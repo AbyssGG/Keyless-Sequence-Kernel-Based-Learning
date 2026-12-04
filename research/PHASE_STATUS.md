@@ -360,14 +360,19 @@ Derived the conditional log-loss identity for a deterministic history
 compression and a specified finite future block. Exact zero excess risk is
 equivalent to equality of the full-history and state-conditioned laws for
 that block, almost surely. A two-symbol deterministic continuation example
-shows why one-step sufficiency does not imply longer-horizon sufficiency.
-The result is an established consequence of proper scoring rules and
-predictive-state theory; it is not a new theorem or candidate. The kernel
-causal-state and PSR literature directly occupies the all-continuation
-representation idea.
+shows that a one-step partition at one prefix need not preserve a longer
+target. The review also established the converse condition: exact one-step
+laws at every reachable prefix plus an exact closed state update imply all
+finite-horizon laws by induction. These are established consequences of
+proper scoring rules and predictive-state theory, not new theorems or a
+candidate. Kernel causal-state and PSR literature directly occupies the
+all-continuation representation idea.
 
 Added `PREDICTIVE_SUFFICIENCY_BOUNDARY.md`, prior-art/design-space entries,
-and P67. No K13 was created; K0–K12 dispositions are unchanged. No code,
+and P67–P68. During adversarial review, corrected an earlier overbroad
+sentence by distinguishing a one-step partition at one prefix from a
+recursively closed state that is one-step sufficient at all reachable
+prefixes. No K13 was created; K0–K12 dispositions are unchanged. No code,
 test, benchmark, or experiment was added or run. Phases 1–3 remain in
 progress, and Phases 4–6 remain incomplete pending a candidate that passes
 Phase 3. Human originality review remains pending.

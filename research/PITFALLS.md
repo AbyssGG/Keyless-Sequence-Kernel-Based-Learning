@@ -662,23 +662,48 @@ only for their stated problem; require an order-sensitive task-level
 property before using them as a KSKBL sequence mechanism. See PRIOR_ART.md
 and SIMILARITY_AUDIT.md.
 
-### P67: treating one-step sufficiency as full predictive sufficiency
+### P67: treating a one-step loss as proof of predictive-state closure
 
-**Trap.** Claiming that a state preserves the future or is a recursively
-closed sequence state after showing only that it predicts the next token
-optimally.
+**Trap.** Claiming that a state preserves all futures or is recursively
+closed after reporting only a next-token loss or a one-step identity at one
+fixed prefix.
 
 **Evidence.** For a fixed future block `Y` and state `S=f(H)`, log-loss excess
 Bayes risk is exactly `E[KL(P(Y|H) || P(Y|S))]`. Zero excess certifies equality
 of conditional laws only for that target block, almost surely. Two histories
-can have the same deterministic next token and different second tokens, so
-they are equivalent for a one-step target but not for a two-step target. The
-all-continuation predictive quotient is established PSR and causal-state
-prior art; a kernel embedding does not itself supply a recursive update.
+can have the same deterministic next token and different second tokens, so a
+one-step partition at the current time need not preserve a two-step target.
+However, exact one-step sufficiency at every reachable prefix plus an exact
+state update `S_(t+1)=Phi(S_t,X_(t+1))` implies all finite-horizon
+sufficiency by the chain rule. The all-continuation predictive quotient is
+established PSR and causal-state prior art; a kernel embedding alone does not
+establish update closure.
 
 **Control.** Name the stochastic process, prediction horizon, loss, state
-budget, and whether sufficiency is exact or approximate. Test or prove the
-claim at that horizon. Do not infer all-future equivalence from a next-token
-loss, or originality from kernelizing a known predictive quotient. See
+budget, and whether sufficiency is exact or approximate. For an all-future
+claim, prove one-step conditional sufficiency at every reachable prefix and
+prove exact state-update closure, or prove the finite-horizon laws directly.
+Do not infer closure from empirical next-token fit or originality from
+kernelizing a known predictive quotient. See
 `PREDICTIVE_SUFFICIENCY_BOUNDARY.md`, `PRIOR_ART.md`, and
 `SIMILARITY_AUDIT.md`.
+
+### P68: overlooking the all-horizon consequence of closed one-step state
+
+**Trap.** Asserting that one-step predictive sufficiency can never imply
+longer-horizon sufficiency, even when the same state is updated exactly and
+the one-step conditional law is correct at every reachable prefix.
+
+**Evidence.** Under `S_(t+1)=Phi(S_t,X_(t+1))` and
+`P(X_(t+1)|H_t)=q(.|S_t)` almost surely at every time, repeated conditioning
+shows that every finite continuation probability is a product of the
+one-step probabilities along the state trajectory. The separator example
+only refutes a one-step partition at a single prefix when closure or
+successor-prefix sufficiency is absent. An earlier draft of P67 blurred
+these conditions; the corrected derivation is in
+`PREDICTIVE_SUFFICIENCY_BOUNDARY.md`.
+
+**Control.** Check both directions carefully: one-step loss alone does not
+prove recursive closure, while exact one-step sufficiency plus closed update
+does imply finite-horizon sufficiency. State the quantifiers over reachable
+prefixes and record whether the claim is exact, approximate, or empirical.

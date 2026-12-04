@@ -673,11 +673,13 @@ block `Y`, log loss gives the exact excess Bayes risk
 
 Thus exact predictive sufficiency is target-specific: it requires equality of
 the conditional laws for the chosen future block, almost surely under the
-process. One-step sufficiency does not imply sufficiency for longer futures.
-The all-continuation predictive quotient is established PSR/computational-
-mechanics territory, and RKHS causal-state estimation is prior art. A
-positive-definite kernel does not by itself provide a recursively closed
-state, a learning rule, or a novelty gap.
+process. A one-step partition at a fixed prefix need not preserve longer
+futures. If exact one-step conditional laws are represented at every
+reachable prefix and a closed state update is proved, induction does imply
+all finite-horizon prediction. The all-continuation predictive quotient is
+established PSR/computational-mechanics territory, and RKHS causal-state
+estimation is prior art. A positive-definite kernel does not by itself
+provide recursive closure, a learning rule, or a novelty gap.
 
 Research constraint: define the process class, target horizon, loss, state
 budget, and exact or approximate sufficiency criterion before deriving a

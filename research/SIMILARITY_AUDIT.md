@@ -1432,9 +1432,11 @@ strict propriety makes the state-only Bayes prediction optimal exactly when
 `P(Y|H)=P(Y|S)` almost surely. Under log loss, the excess Bayes risk is the
 expected conditional KL divergence. The statement does not imply equivalence
 for a longer horizon, a different loss, or histories outside the process
-support. An explicit separator example in
-`PREDICTIVE_SUFFICIENCY_BOUNDARY.md` distinguishes one-step and two-step
-sufficiency.
+support. A single-prefix separator example distinguishes one-step and
+two-step sufficiency; by contrast, exact one-step conditional laws at every
+reachable prefix plus an exact closed state update imply all finite-horizon
+laws by induction. The assumptions and proof are in
+`PREDICTIVE_SUFFICIENCY_BOUNDARY.md`.
 
 This is a decision-theoretic derivation, not an originality result. Predictive
 state representations and computational-mechanics causal states already use

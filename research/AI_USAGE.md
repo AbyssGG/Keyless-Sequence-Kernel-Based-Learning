@@ -478,4 +478,7 @@ any submission.
   is an elementary constructed counterexample, not an experiment.
 - Classified the result as an established decision-theoretic constraint,
   not an original theorem. No candidate, code, test, training, or empirical
-  result was created. Human review remains pending.
+  result was created. Adversarial review corrected an overbroad draft claim:
+  exact one-step sufficiency at every reachable prefix plus exact update
+  closure implies all finite-horizon sufficiency. Human review remains
+  pending.

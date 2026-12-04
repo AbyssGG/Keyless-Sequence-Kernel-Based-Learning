@@ -62,21 +62,44 @@ induced by that loss, and it vanishes only when the conditional laws agree.
 This statement requires the loss's integrability and propriety assumptions;
 the KL formula is specific to log loss.
 
-## Horizon scope and a counterexample
+## Horizon scope and recursive closure
 
-One-step sufficiency only concerns \(m=1\). It does not imply sufficiency for
-\(m=2\), much less all future horizons. Consider histories \(h_a\) and
-\(h_b\) whose next symbol is deterministically a separator \(0\), followed
-by a deterministic symbol \(a\) or \(b\), respectively. Their next-token
-laws are identical, while their two-token future laws differ. A state that
-merges the histories is optimal for the one-step target at that instant but
-cannot be an exact state for the two-step target. If it must also update
-recursively, it has no information after reading the common separator that
-would recover which continuation to emit.
+One-step sufficiency at a fixed time does not by itself imply sufficiency
+for a longer block. Consider histories \(h_a\) and \(h_b\) whose next symbol
+is deterministically a separator \(0\), followed by a deterministic symbol
+\(a\) or \(b\), respectively. Their next-token laws agree, but their
+two-token future laws differ. A partition that merges just these histories
+is sufficient for their current one-step prediction and insufficient for
+their two-step prediction. By itself, this partition is not a recursively
+closed predictive state.
 
-This finite counterexample establishes only the horizon distinction. It is
-not a new theorem about predictive states, and it does not rule out an
-approximate state or a task whose target is one-step only.
+There is a stronger condition under which one-step prediction does imply all
+finite-horizon prediction. Suppose that, at every reachable time, (a) the
+conditional law of the next observation given the full history is a function
+\(q(\cdot\mid S_t)\) of the state, and (b) the state has an exact update
+\(S_{t+1}=\Phi(S_t,X_{t+1})\). Then, for a finite alphabet, induction using
+the chain rule defines state-dependent block probabilities recursively:
+
+\[
+p_1(x_1\mid s)=q(x_1\mid s),\qquad
+p_m(x_{1:m}\mid s)
+=q(x_1\mid s)
+  p_{m-1}(x_{2:m}\mid \Phi(s,x_1)),\quad m\ge 2.
+\]
+
+The chain rule and the two assumptions give
+\(P(X_{t+1:t+m}=x_{1:m}\mid H_t)=p_m(x_{1:m}\mid S_t)\), so every finite
+continuation law is determined by \(S_t\). In the separator
+example, merging \(h_a\) and \(h_b\) under such an update would also merge
+their successor states after reading \(0\), contradicting the assumed
+one-step sufficiency at that next prefix. This implication depends on exact
+one-step sufficiency at every reachable prefix and exact recursive closure;
+an empirical next-token loss or an isolated one-step identity does not
+establish either condition.
+
+The induction is a standard predictive-state argument, not a new theorem.
+The finite counterexample establishes only that one-step sufficiency without
+recursive closure is insufficient for a longer target.
 
 ## Consequences for kernel-based candidates
 
@@ -85,10 +108,11 @@ approximate state or a task whose target is one-step only.
 2. State the loss and whether the claim is exact or approximate. For an
    approximate log-loss state, report or bound the expected conditional KL
    term above under a specified process distribution.
-3. If the claim covers all finite continuations, require equality of the
-   conditional laws for every finite future block, not just the next token.
-   The resulting predictive-equivalence idea is established in predictive
-   state representations and computational mechanics.
+3. If the claim covers all finite continuations, either establish equality
+   of the conditional laws for every finite future block or prove exact
+   one-step sufficiency at every reachable prefix together with an exact
+   closed state update. The resulting predictive-state idea is established
+   in predictive state representations and computational mechanics.
 4. A positive-definite kernel on histories or predictive laws does not by
    itself provide a recursively closed finite state, an estimator, or a
    learning algorithm. A characteristic kernel can separate the represented

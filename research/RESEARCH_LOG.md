@@ -1618,14 +1618,18 @@ I fixed a history `H`, deterministic compressed state `S=f(H)`, future block
 `Y`, and log-loss objective. Direct conditioning gives
 `R(S)-R(H)=E[KL(P(Y|H)||P(Y|S))]`; equality holds exactly when the
 conditional laws agree almost surely for that specified target. A simple
-separator construction shows that one-step sufficiency need not preserve a
-two-step continuation. Strictly proper losses give the analogous zero-risk
-criterion through their associated divergences, subject to their domain and
-integrability assumptions.
+separator construction shows that a one-step partition at one prefix need
+not preserve a two-step continuation. Adversarial review also established
+the closure implication: exact one-step sufficiency at every reachable prefix
+plus a closed state update implies all finite-horizon laws by induction.
+Strictly proper losses give the analogous zero-risk criterion through their
+associated divergences, subject to their domain and integrability
+assumptions.
 
 This is established decision theory and predictive-state semantics. PSRs,
 causal states, and kernel causal-state inference are direct prior-art context;
 no distinct KSKBL mechanism follows. Added a scoped theorem note, design
-constraint, and P67 to prevent future horizon overclaims. No numbered
+constraint and P67–P68 to prevent both overclaims and an overbroad no-go
+reading. No numbered
 candidate, implementation, test, training run, or experiment was made. Phase
 3 remains open and Phases 4–6 remain incomplete.
