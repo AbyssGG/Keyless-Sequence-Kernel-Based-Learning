@@ -3,7 +3,7 @@
 ## Summary
 
 The project has not completed Phase 6 for a KSKBL algorithm. The Phase 3
-originality gate remains open: K0–K9 have all been rejected as core
+originality gate remains open: K0–K10 have all been rejected as core
 candidates, and no human originality review has occurred. The later phases
 depend on admitting a candidate, so diagnostic code and tests do not count as
 completion of Phases 4–8.
@@ -13,11 +13,11 @@ completion of Phases 4–8.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K9 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, quantized-filter, recurrent kernel-state, finite-budget kernel, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, and prefix-scannable models. The KAPS, multi-state recurrent kernel, and FRACTAL sources have access limits; the search is non-exhaustive and human review is required. |
-| 2. Independent mathematical research | In progress | K0–K9 have dated derivation records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
-| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K9 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
-| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8 and K9 have isolated NumPy math witnesses only, not core reference implementations. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
-| 5. Correctness verification | Not complete | The 67 passing tests exercise earlier diagnostic mechanisms and prior-art regressions. The K8 NumPy witness checks finite-dimensional projection identities. The K9 NumPy witness checks one fixed-bank coordinate identity and finite Gram-matrix behavior only; neither witness is a Phase 5 suite for an accepted PyTorch core. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K10 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, quantized-filter, recurrent kernel-state, finite-budget kernel, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, and online softmax. The KAPS, multi-state recurrent kernel, and FRACTAL sources have access limits; the search is non-exhaustive and human review is required. |
+| 2. Independent mathematical research | In progress | K0–K10 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
+| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K10 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
+| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
+| 5. Correctness verification | Not complete | The 67 passing tests exercise earlier diagnostic mechanisms and prior-art regressions. K8–K10 NumPy witnesses check limited mathematical identities only; none is a Phase 5 suite for an accepted PyTorch core. |
 | 6. Learning verification | Not complete | The one-seed K0 lag-one probe is a rejected-candidate sanity check. No learning experiment has tested an accepted KSKBL mechanism. |
 
 ## Recorded test evidence
@@ -44,6 +44,14 @@ on Python 3.14.7 with PyTorch 2.15.0+cpu. The standalone
 root was not on the import path for the `research` namespace; the documented
 module invocation passed without source changes. The K8 NumPy witness was
 run separately and is not part of these 67 tests.
+
+The K10 follow-up reran the full suite on 2026-12-05; 67 tests passed in
+1.63 seconds with Python 3.14.7 and PyTorch 2.15.0+cpu. Its separate NumPy
+2.5.5 witness reported maximum absolute errors of 0, 2.22e-16, 0, and
+2.22e-16 for streaming, chunked, associativity, and permutation checks.
+Pyink left the script unchanged and Pylint rated it 10.00/10. These results
+validate only the rejected pooling arithmetic and existing diagnostic suite;
+they do not satisfy Phases 5 or 6 for KSKBL.
 
 ## Gate to continue
 
@@ -165,6 +173,23 @@ for continuous encoders of open, continuation-distinguishable history
 families. The characteristic-kernel argument is therefore recorded as a
 narrow application of established theory, not as a new dimension result.
 
+## Phase 1–3 follow-up — K10 query-free weighted pooling, 2026-12-05
+
+The search compared the project-specific operational meaning of Keyless with
+three published uses: Long et al. (2018) pool bidirectional-LSTM annotations,
+Liu et al. (2024) pool EHR code and modality embeddings with itemwise MLP
+scores, and Gao and Xu (2026) route queries against cached values. These works
+share terminology or components but are not asserted equivalent as complete
+models. The stable online recurrence for itemwise weighted pooling was derived
+from its sufficient statistics and screened against Milakov and Gimelshein's
+online softmax and FlashAttention. Its terminal itemwise pool is
+permutation-invariant, and the feature inner product is a generic kernel
+construction rather than a kernel learning mechanism. K10 is rejected before
+core implementation. A seeded NumPy witness checks the direct, streamed, and
+chunked identities, associativity, and permutation invariance; this does not
+validate learning or originality. See K10's derivation, the prior-art and
+similarity records, and P51–P52 in PITFALLS.md.
+
 ## Phase 7–8 status
 
 | Phase | Status | Evidence and remaining condition |
@@ -174,7 +199,8 @@ narrow application of established theory, not as a new dimension result.
 
 Phases 7 and 8 were checked against the roadmap in `AGENTS.md`. Neither
 can produce valid KSKBL performance evidence while the Phase 3 gate is open
-and Phases 4–6 have no accepted algorithm to exercise. No latency,
+and Phases 4–6 have no accepted algorithm to exercise. K10 adds only an
+equation diagnostic and is not eligible for those phases. No latency,
 throughput, memory, hardware comparison, or ablation claim was produced.
 
 ## Phase 1 follow-up — adaptive forgetting and nonstationarity, 2026-12-05

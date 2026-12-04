@@ -38,6 +38,10 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
 - K9 positive exponential-mixture history kernel: Rejected before core
   implementation; finite exponential memory modes and fractional long-memory
   approximations are established, and the state-induced kernel is standard.
+- K10 query-free stable weighted pooling: Rejected before core implementation;
+  its update is established online softmax pooling, its itemwise terminal
+  summary is permutation invariant, and no kernel-dependent learning rule
+  was specified.
 - Fixed-state characteristicness boundary: a scoped topological design
   constraint, not a candidate or a general impossibility result for
   fixed-state sequence prediction.
@@ -47,6 +51,9 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
 - Human originality review: Pending.
 - Diagnostic test suite: 67 passed on 2026-12-05. These tests do not verify
   an accepted KSKBL core.
+- K10 identity witness: direct, streamed, and chunked weighted pooling agreed
+  within 2.3e-16 absolute error on one seeded float64 diagnostic; this does not
+  validate a KSKBL core or establish originality.
 - K0 synthetic learning probe: one seed on CPU; diagnostic only, not evidence
   for an accepted architecture.
 - Intel XPU and GPU execution: Not Tested.

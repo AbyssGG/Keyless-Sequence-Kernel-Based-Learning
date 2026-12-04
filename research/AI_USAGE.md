@@ -313,3 +313,23 @@ any submission.
   validated core from P4–P6, the requested performance/comparison stages
   cannot be executed as KSKBL evaluations. Recorded the blocked gate without
   turning it into a performance claim.
+
+### Phase 1–3 screening and K10 rejection: 2026-12-05
+
+- Used AI assistance to formalize an itemwise query-free weighted-pooling
+  problem, derive its stable sufficient-statistic recurrence and chunk merge,
+  and analyze its order and kernel properties.
+- Inspected primary sources: the official AAAI 2018 proceedings PDF and
+  record for Long et al.; the author-hosted published PDF for Liu et al.'s
+  DuKA; official arXiv v2 texts for online softmax and FlashAttention; and
+  official arXiv v3 for Gao and Xu's Keyless Attention, including the
+  conditional single-head and multi-head logit-equivalence theorems.
+- Rejected K10 because its core is established query-free weighted pooling
+  with online-softmax accumulation, its terminal itemwise form is
+  permutation-invariant, and no kernel-dependent learning rule was defined.
+  Added one isolated NumPy identity witness; no KSKBL core, learning run,
+  profiling experiment, or comparative benchmark was added.
+- Recorded the terminology distinction, equation scope, access details, and
+  failure controls in the candidate, prior-art, similarity, phase, and
+  provenance files. The review is AI-assisted and does not certify global
+  originality; human review remains pending.

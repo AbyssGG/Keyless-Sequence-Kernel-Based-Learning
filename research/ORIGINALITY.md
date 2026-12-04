@@ -65,16 +65,18 @@ rejection; they do not validate a new candidate.
 | K7: Hellinger-quantized predictive filtering | Rejected | Pending | The recursive Bayesian filter with finite-state rounding is substantially equivalent to established quantized filtering; the Hellinger kernel changes only the quantizer geometry, with no new stability theorem, learning principle, or capability established. No implementation was made. |
 | K8: basis-transported kernel mean state | Rejected | Pending | The update is the standard recursive empirical kernel mean expressed in a supplied changing finite-rank basis; basis transport is ordinary coordinate change. The moment-derived instantiation collides on a two-token reversal, while K8 specifies no path-dependent basis update. KAPS (2026) directly occupies adaptive RKHS subspaces and online basis/filter-coefficient updates. No unmet task-level gap was established. Retain only as a failed derivation, two-token collision witness, and isolated projection-identity diagnostic. |
 | K9: positive exponential-mixture history kernel | Rejected | Pending | A positive Laplace-mixture approximation of a power-law lag response yields a finite diagonal exponential state-space bank; its one-mode case is K0. FRAC (arXiv:2609.36314, 2026) directly uses a finite sum-of-exponentials fractional-memory bank; RetNet (2023) uses fixed per-head exponential decays for multiple time scales; recurrent-state sequence kernels and prefix scans are established. A fixed-coefficient K9 filter and a matching FRAC mode bank have an exact input-output intersection under diagonal state rescaling, but this is not equivalence of the complete parameterized architectures. The explicit feature inner-product kernel is positive definite but standard. No approximation guarantee or distinct capability was established. No core implementation was made. |
+| K10: query-free stable weighted pooling | Rejected | Pending | The itemwise softmax-weighted sum is established Keyless Attention pooling (Long et al., 2018; Liu et al., 2024). Its stable running maximum and normalizer follow online softmax (Milakov and Gimelshein, 2018); weighted-value accumulation and chunking are used in FlashAttention (Dao et al., 2022). The terminal itemwise pool is permutation invariant and does not use a positive-definite kernel in its learning rule. An isolated NumPy witness checks algebraic identities only. |
 
 ## Consolidated originality finding: 2026-12-05
 
 No candidate currently meets the project's originality gate. This is the
 working research conclusion, not a claim that a global literature or patent
-search has proved nonexistence. K0–K9 remain rejected as KSKBL core
-contributions. K0–K3 code and tests are diagnostic artifacts; K4–K9 were
+search has proved nonexistence. K0–K10 remain rejected as KSKBL core
+contributions. K0–K3 code and tests are diagnostic artifacts; K4–K10 were
 rejected before a core implementation. K4–K7 have no code; K8 has an
-isolated NumPy projection witness, and K9 has a derivation plus an isolated
-NumPy equivalence witness. Neither diagnostic is integrated into the core.
+isolated NumPy projection witness, K9 has a derivation plus an isolated NumPy
+equivalence witness, and K10 has an isolated NumPy pooling-identity witness.
+These diagnostics are not integrated into the core.
 No candidate is approved for integration.
 
 The K3 recheck makes its mathematical relation more precise. Under the
@@ -394,7 +396,7 @@ K0–K7 status changed.
 
 The current audit does not establish global or complete originality. A finite,
 targeted search cannot prove that no equivalent mechanism exists in all
-published, unpublished, proprietary, or differently named work. K0–K8 are
+published, unpublished, proprietary, or differently named work. K0–K10 are
 rejected as KSKBL core candidates. No candidate currently has a Distinct Candidate status, and no KSKBL core
 has passed the Phase 3 gate. In particular,
 an implementation, a passing test, or a new name cannot close that gate.

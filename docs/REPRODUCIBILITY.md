@@ -32,15 +32,21 @@ metadata with its measured loss values. Its raw output is
 results/lag_one_cpu.json.
 
 The latest full test run was executed on 2026-12-05 with
-`.venv\Scripts\python.exe -m pytest -q`. Pytest reported 67 passed in 1.58
+`.venv\Scripts\python.exe -m pytest -q`. Pytest reported 67 passed in 1.63
 seconds, using Python 3.14.7 and PyTorch 2.15.0+cpu. The suite covers K0–K3
 diagnostics, their stated mathematical witnesses, and prior-art regression
 checks. K4–K8 have no core implementations; K8 has a separate NumPy identity
 witness. No accepted KSKBL core exists, so this run does not complete Phase 5
-for a KSKBL algorithm or establish originality. No core code or tests were
-added for K8.
-Earlier formatting and static-analysis results are historical checks and
-were not rerun in this pass.
+for a KSKBL algorithm or establish originality.
+
+The same review ran `research/candidates/K10/verify_pooling_identity.py` with
+Python 3.14.7 and NumPy 2.5.5. The direct/streaming, direct/chunked,
+associativity, and permutation checks had maximum absolute errors of
+0, 2.22e-16, 0, and 2.22e-16, respectively. These checks cover one seeded
+float64 diagnostic of a rejected pooling identity; they are not a core test,
+learning experiment, benchmark, or originality evidence. Pyink left the
+script unchanged, and Pylint rated it 10.00/10.
+Earlier test and static-analysis results remain as historical records.
 
 The K0 experiment record has `git_commit: null` because that experiment ran
 before Git initialization. That historical value is accurate; it does not

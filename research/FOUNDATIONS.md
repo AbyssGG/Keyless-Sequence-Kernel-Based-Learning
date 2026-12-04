@@ -66,6 +66,25 @@ This operational definition is a scope boundary, not an originality claim.
 It must be reviewed against the exact read and write equations of each
 candidate.
 
+Published mechanisms use the term Keyless Attention in different ways. Long
+et al. (AAAI 2018) score each bidirectional annotation independently and
+softmax-pool the sequence; Liu et al. (2024) use similar item-wise scores in
+hierarchical EHR embedding pools. Gao and Xu (2026) remove a dedicated key
+projection but score each query against cached value vectors. These papers
+use their own terminology; the KSKBL criterion remains the project-specific
+exclusion of query-addressed token retrieval. The first two examples are
+sequence-level pooling modules, not causal streaming state operators. See
+PRIOR_ART.md and the equation-level screen in SIMILARITY_AUDIT.md.
+
+A causal weighted pool of itemwise scores has an exact stable streaming
+implementation using a running maximum, a normalizer, and a weighted-value
+sum. This is the standard online-softmax sufficient-statistic algebra, and
+its terminal result is permutation invariant when each score and value is a
+function of that item alone. A post hoc feature inner product over pooled
+vectors is positive definite by construction, but does not make the pooling
+update a kernel-learning mechanism. See the K10 rejection record and
+Milakov and Gimelshein (2018) in PRIOR_ART.md.
+
 ## Learning
 
 Learning means estimating model parameters or a data-dependent state rule

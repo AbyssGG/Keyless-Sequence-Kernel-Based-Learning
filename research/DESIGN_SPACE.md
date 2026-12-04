@@ -520,3 +520,18 @@ and mode budget were never established. An isolated numeric witness checks
 one conditional state-coordinate identity and finite Gram positivity only.
 See research/candidates/K9/DERIVATION.md,
 PRIOR_ART.md, SIMILARITY_AUDIT.md, and P48–P50 in PITFALLS.md.
+
+### Query-free stable weighted pooling
+
+K10 asked whether learned itemwise scalar scores could provide a causal,
+constant-size online summary. Deriving the update from the normalized
+weighted-sum objective yields the standard running maximum, normalizer, and
+weighted-value numerator used by online softmax. The chunk merge is an
+associative rescaling of those same sufficient statistics, and the terminal
+itemwise pool is permutation invariant. Long et al. (2018) and Liu et al.
+(2024) provide “Keyless Attention” pooling prior art; Milakov and Gimelshein
+(2018) and Dao et al. (2022) cover the online normalization and weighted-value
+accumulation. A post hoc dot product of pooled vectors is a generic feature
+kernel and not a kernel-dependent learning mechanism. K10 is rejected before
+core implementation. See `candidates/K10/DERIVATION.md`, `PRIOR_ART.md`,
+`SIMILARITY_AUDIT.md`, and P51–P52 in `PITFALLS.md`.

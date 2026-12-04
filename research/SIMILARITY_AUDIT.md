@@ -782,3 +782,85 @@ No PyTorch core, test, benchmark, or learning experiment was made. Full
 derivation and limitations are in research/candidates/K9/DERIVATION.md. The relevant
 prior-art records and access limits are in PRIOR_ART.md; P48–P50 record the
 resulting design constraints.
+
+## K10 query-free stable weighted pooling: 2026-12-05
+
+K10 tested whether query-free itemwise relevance scores yield a causal,
+fixed-memory weighted sequence summary. Given a scalar score \(a_i=g(x_i)\)
+and value \(v_i=f(x_i)\), the target prefix output was
+
+\[
+p_t=\frac{\sum_{i\le t}e^{a_i}v_i}{\sum_{i\le t}e^{a_i}}.
+\]
+
+Subtracting the running maximum \(m_t=\max_{i\le t}a_i\) gives stable
+sufficient statistics \(z_t=\sum_{i\le t}e^{a_i-m_t}\) and
+\(u_t=\sum_{i\le t}e^{a_i-m_t}v_i\). Their exact updates are
+
+\[
+z_t=e^{m_{t-1}-m_t}z_{t-1}+e^{a_t-m_t},\qquad
+u_t=e^{m_{t-1}-m_t}u_{t-1}+e^{a_t-m_t}v_t,
+\]
+
+with a zero rescaling factor at the first update from the empty state. The
+chunk merge is the same rescaled sum at a shared maximum. Its associativity
+follows from addition of unnormalized weighted sums, not from a new sequence
+algebra.
+
+The equation is established query-free weighted pooling: Long et al. (AAAI
+2018) apply it over bidirectional-LSTM video annotations, and Liu et al.
+(2024) use itemwise additive scores for hierarchical EHR embedding pools.
+The stable normalizer recurrence is given by Milakov and Gimelshein (2018);
+FlashAttention (Dao et al., 2022) combines the same online softmax statistics
+with weighted values. Exact chunkability is therefore not a novelty basis.
+
+The itemwise terminal summary is invariant to permutations of the paired
+scores and values. If order-sensitive contextual embeddings are supplied, the
+context encoder rather than this pool carries the order dependence. The
+weighted mean does not by itself use a positive-definite kernel in its core
+rule; taking a feature inner product after pooling is a generic kernel
+construction and not a learned kernel mechanism. **Decision: Rejected as a
+KSKBL core.** No KSKBL implementation or learning experiment was made.
+
+The isolated NumPy witness at `research/candidates/K10/verify_pooling_identity.py`
+compared direct, tokenwise, and chunked evaluation on one deterministic
+finite input and checked associativity and permutation invariance within
+floating-point tolerance. This is an equation diagnostic, not a general
+correctness suite, learning result, benchmark, or originality test. See the
+full derivation and limits in `research/candidates/K10/DERIVATION.md`, source
+access details in `PRIOR_ART.md`, and P51–P52 in `PITFALLS.md`.
+
+## “Keyless Attention” terminology and mechanism boundary: 2026-12-05
+
+The name has at least three distinct published uses in the inspected sources.
+Long et al. (AAAI 2018) compute a scalar score per bidirectional LSTM
+annotation, softmax-normalize across temporal positions, and pool a video
+representation. The score-normalize-pool component has the same algebraic
+form as K10 under the corresponding score and value maps; the bidirectional
+encoder and classification system are not thereby equivalent to K10 or to a
+causal KSKBL core. Liu et al. (2024) apply itemwise MLP scores and normalized
+weighted sums hierarchically to medical-code and modality embeddings within
+visits. This is component-level overlap in query-free pooling, not identity of
+the full model or of a causal stream update.
+
+Gao and Xu (2026) use “Keyless Attention” for query-to-value routing:
+\(Q'=XW^QW^R\), \(V=XW^V\), with logits \(Q'V^\top\) and softmax-weighted
+values. It deletes the independent key projection, but stores token-indexed
+values and compares each current query against them. Under the KSKBL
+operational definition this is address-based retrieval, not Keyless. Their
+Theorem 1 gives exact standard-attention logit matching for a single head
+when \(W^V\in\mathbb R^{d\times d}\) is full rank, with
+\(\widetilde W^Q=W^Q(W^K)^\top(W^V)^{-\top}\). Their multi-head Theorem 2
+requires each \(W_h^V\in\mathbb R^{d\times d_k}\) to have full column rank
+and \(\operatorname{col}(\Omega_h^\top)\subseteq\operatorname{col}(W_h^V)\),
+where \(\Omega_h=W_h^Q(W_h^K)^\top\). This theorem is conditional
+representational equivalence with standard attention; it is not a theorem
+about KSKBL and does not make Gao and Xu's complete trained architecture
+equivalent to the older pooling models.
+
+The audit therefore separates four findings: shared terminology; exact
+overlap of the itemwise weighted-pool component; conditional equivalence
+between Gao and Xu's attention logits and standard attention; and no
+established full-model equivalence to KSKBL. The project-specific definition
+must not be used to erase prior use of the name, and lexical overlap must not
+be misreported as mathematical identity.

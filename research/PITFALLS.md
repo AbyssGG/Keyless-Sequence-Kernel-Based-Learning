@@ -299,3 +299,38 @@ schedule unless a distinct state algebra or learning capability is proved.
 **Control.** Compare the state-composition operator and sequential semantics
 against the established scan model classes. Attribute scan complexity
 correctly and isolate any independent contribution from the schedule.
+
+### P51: treating project-specific terminology as a literature gap
+
+**Trap.** Defining “Keyless” operationally for KSKBL and assuming that papers
+using the same term either share the same mechanism or do not count as prior
+art.
+
+**Evidence.** Long et al. (2018) use itemwise scoring and sequence pooling over
+bidirectional annotations; Liu et al. (2024) use itemwise MLP scores and
+hierarchical pooling; Gao and Xu (2026) remove the key projection but retain
+query-to-cached-value retrieval. These are distinct mechanisms, and none is
+asserted equivalent to a complete KSKBL architecture.
+
+**Control.** Audit the equations and task pipeline separately. Record shared
+terminology, component overlap, conditional equivalence, and full-model
+equivalence as different findings.
+
+### P52: treating causal weighted pooling as a new kernel sequence operator
+
+**Trap.** Rewriting itemwise softmax pooling as a running state, adding a
+running maximum for numerical stability, or deriving an associative chunk
+merge and calling that update a new sequence-learning mechanism.
+
+**Evidence.** The stable normalizer update is Milakov and Gimelshein's online
+softmax recurrence. FlashAttention combines those statistics with weighted
+values. The resulting terminal pool is permutation invariant if the score and
+value maps act independently on each item. A later feature inner product is
+positive definite by the ordinary feature-map argument, but the pool does not
+thereby become a kernel-dependent learning rule. See the rejected K10 record.
+
+**Control.** Prove the pool's order behavior, identify any contextual encoder
+that carries order information, derive the minimum sufficient statistics,
+compare the chunk operator to online softmax, and state the kernel's actual
+role in the learning objective. Do not promote the pool to KSKBL on the basis
+of its streaming implementation.

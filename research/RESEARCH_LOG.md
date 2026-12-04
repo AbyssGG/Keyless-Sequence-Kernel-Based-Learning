@@ -1244,3 +1244,46 @@ checks the derived coordinate identity and one numerical Gram matrix only;
 the analytic PSD proof is the feature-inner-product argument. This is not a
 general test suite, uniform approximation proof, learning result, performance
 measurement, or originality evidence.
+
+### 2026-12-05 — K10 query-free stable pooling screen
+
+Started from the constrained question of whether itemwise query-free
+relevance scoring can produce a causal, fixed-memory weighted summary. For
+scores \(a_i=g(x_i)\) and values \(v_i=f(x_i)\), defined the prefix output as
+\(p_t=\sum_{i\le t}e^{a_i}v_i/\sum_{i\le t}e^{a_i}\). Subtracting the running
+maximum gives the stable normalizer and numerator states. The recurrence and
+chunk merge were derived from their defining sums. The merge is associative
+because it represents addition after common rescaling; permutation invariance
+of the terminal itemwise pool follows because both numerator and denominator
+are sums over the paired items.
+
+Inspected the official AAAI proceedings record and paper for Long et al.
+(2018), the author-hosted published PDF for Liu et al. (2024), official arXiv
+v2 texts for Milakov and Gimelshein's online softmax and Dao et al.'s
+FlashAttention, and Gao and Xu's official arXiv v3 text including Theorems 1
+and 2. The prior-art record now distinguishes three meanings of “Keyless
+Attention”: annotation-level pooling with a bidirectional encoder, hierarchical
+itemwise embedding pooling, and query-to-cached-value attention. The latter
+paper's single-head attention-logit match requires square full-rank \(W^V\);
+its multi-head result requires full column rank and a stated column-space
+inclusion. Neither conditional result establishes equivalence to KSKBL.
+
+K10 is rejected before core implementation. The pooling rule is established
+query-free weighted aggregation; its stable update is standard online softmax
+with a weighted numerator; the terminal itemwise form is permutation
+invariant; and no positive-definite kernel participates in a learning rule.
+An isolated witness ran under Python 3.14.7 and NumPy 2.5.5 with seed
+20261205: maximum absolute errors were 0 for tokenwise evaluation, 2.22e-16
+for chunk combination, 0 for the two associative merge orders, and 2.22e-16
+for permutation. The maximum tested normalizer was within the analytic
+\([1,37]\) bound. These are finite numeric checks, not proofs of novelty or
+learning utility. The existing suite reported 67 passed in 1.63 seconds under
+Python 3.14.7 and PyTorch 2.15.0+cpu. Pyink left the witness unchanged and
+Pylint rated it 10.00/10.
+
+Updated `candidates/K10/DERIVATION.md`, the isolated witness, prior-art,
+similarity, foundation, originality, provenance, pitfalls, phase, README, and
+reproducibility records. No PyTorch core, learning experiment, performance
+profile, or fair comparative benchmark was created. Phase 3 remains open;
+Phases 4–6 remain incomplete. Phase 7–8 remain not started because running
+them on rejected candidates would not produce KSKBL evidence.
