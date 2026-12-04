@@ -107,6 +107,25 @@ claim.
 - Repository tests: not run; no implementation was changed.
 - Candidate dispositions: K0–K12 unchanged; human review remains pending.
 
+## Research artifact provenance — K13 truncated path-signature screen
+
+- Date: 2026-12-05.
+- Artifacts: `candidates/K13/DERIVATION.md`, `PRIOR_ART.md`,
+  `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`, `PHASE_STATUS.md`, and P25 in
+  `PITFALLS.md`.
+- Type: Independent derivation of the standard truncated path-signature
+  recurrence followed by equation-level comparison to signature-kernel and
+  recurrent signature-feature prior art. This is a rejected candidate, not
+  an originality claim.
+- Sources: Király and Oberhauser (JMLR 2019); Salvi et al. (SIAM J. Math.
+  Data Sci. 2021); Tóth et al. (AISTATS/PMLR 2025). Primary publisher records
+  were checked; no source implementation was copied or run.
+- New/copied code, data, figures, and experiments: none.
+- Repository tests: not run; no implementation was changed.
+- Candidate disposition: K13 rejected before implementation. K0–K13 remain
+  rejected as cores; human review remains pending.
+- Git commit: to be filled after the research-record commit.
+
 ## Research artifact provenance — kernel-core admission clarification
 
 - Date: 2026-12-05.

@@ -1510,3 +1510,54 @@ process and budget, and a falsifiable task-level distinction against these
 methods and the recurrent kernel/predictive-state methods already screened.
 No candidate was admitted by this review. See
 `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md` and P72.
+
+## K13: truncated path-signature state — 2026-12-05
+
+### Candidate equations
+
+For \(x_t\in\mathbb{R}^d\), interpreted as the increment of a
+piecewise-linear path, K13 fixes an order \(m\) and updates the truncated
+tensor state by
+
+\[
+S_0=(1,0,\ldots,0),\qquad
+S_t=S_{t-1}\otimes_m
+\left(1,x_t,\frac{x_t^{\otimes2}}{2!},\ldots,
+\frac{x_t^{\otimes m}}{m!}\right).
+\]
+
+It defines \(k_m(X,Y)=\langle S_m(X),S_m(Y)\rangle\). The Gram matrix is
+positive semidefinite because this is an explicit inner-product feature map.
+Truncated tensor multiplication is associative, so the chunk law is the
+truncated Chen identity. The state has \(H_m=\sum_{j=0}^{m}d^j\) coordinates;
+a dense update costs \(O(mH_m)\) per token, with the dimension exponential
+in \(m\) for fixed \(d>1\).
+
+### Equation-level comparison
+
+Király and Oberhauser's sequentialized sequence kernels use ordered tensor
+moment features and include the signature/path-kernel construction. For
+piecewise-linear paths, the K13 levels are precisely the truncated iterated
+integrals of that standard signature feature map. Thus K13 does not propose a
+new state representation, kernel, or chunk operation. Its exact relation is
+feature/state-level overlap; it is not an assertion that the paper's full
+learning framework is the same complete model as K13.
+
+The signature-kernel Goursat-PDE work independently establishes the full
+path-kernel object. Tóth et al.'s recurrent decayed random Fourier signature
+features add a learned predictive system around a closely related causal
+signature state. The latter is not complete-model equivalence, but it
+precludes presenting recurrent signature features plus a standard readout as
+a distinct core mechanism without another proved contribution.
+
+K13 generalizes K3's degree-two signature projection only in truncation
+order. It inherits the same Chen-algebra state construction. The feature map
+is keyless under the repository's operational definition and can support a
+valid kernel; satisfying those conditions does not resolve the direct prior
+art overlap. Its fixed-order state also discards information above degree
+\(m\), while increasing \(m\) incurs exponential state and update costs.
+
+**Disposition:** Rejected as a KSKBL core before implementation. No code,
+tests, or experiments were added. This is not full-model equivalence to any
+single cited paper. See `candidates/K13/DERIVATION.md`, `PRIOR_ART.md`, and
+pitfall P25.

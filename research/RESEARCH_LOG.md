@@ -1736,3 +1736,18 @@ and prior-art screen. Added P73 to distinguish state-object equivalence from
 full-model equivalence. This is an elementary mapping to prior art, not a new
 theorem or candidate. No code or tests were added or run. Candidate statuses
 are unchanged; Phase 3 remains open and Phases 4–6 remain incomplete.
+
+## 2026-12-05 — K13 truncated path-signature candidate rejected
+
+Started from ordered finite-order interactions, exact chunk composition, and
+a positive-definite similarity. The resulting truncated tensor-signature
+state has the exact update (S_t=S_{t-1}\otimes_m E_m(x_t)), PSD kernel
+(k_m(X,Y)=\langle S_m(X),S_m(Y)\rangle), and Chen chunk law. Its state
+dimension is \(H_m=\sum_{j=0}^m d^j\), with a dense \(O(mH_m)\) update per
+token. Primary-source screening found direct feature-family overlap with
+Király–Oberhauser's sequentialized kernels and close recurrent state prior
+art in Tóth et al.'s RFDSF model. K13 only raises K3's signature order; no
+distinct learner or process-specific capability emerged. Rejected before
+implementation. Added the full record in `candidates/K13/DERIVATION.md`,
+updated the candidate register and similarity/prior-art records, and extended
+P25. No code, tests, training, or experiments were added or run.

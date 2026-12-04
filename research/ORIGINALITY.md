@@ -68,13 +68,14 @@ rejection; they do not validate a new candidate.
 | K10: query-free stable weighted pooling | Rejected | Pending | The itemwise softmax-weighted sum is established Keyless Attention pooling (Long et al., 2018; Liu et al., 2024). Its stable running maximum and normalizer follow online softmax (Milakov and Gimelshein, 2018); weighted-value accumulation and chunking are used in FlashAttention (Dao et al., 2022). The terminal itemwise pool is permutation invariant and does not use a positive-definite kernel in its learning rule. An isolated NumPy witness checks algebraic identities only. |
 | K11: RKHS prediction and innovation correction | Rejected | Pending | The proposed generic kernel-state prediction plus feature-residual correction is equation-level component overlap with the Kernel Kalman Rule (Gebhardt et al., 2019), including its finite-subspace variant; conditional kernel filtering and latent RKHS transfer operators are also established. This is not a finding of full-model equivalence to a neural token predictor. No task-level gap was specified, so no implementation or experiment was warranted. See `candidates/K11/DERIVATION.md`. |
 | K12: finite-group product state with kernel readout | Rejected | Pending | The recurrent cumulative-product state, its order-sensitive finite-group task, and associativity-based parallel composition are directly covered by Marchetti et al. (ICML 2026). The state kernel is a standard PSD pullback, and the quotient loses histories that share a product. No distinct learning objective or capability was established. See `candidates/K12/DERIVATION.md`. |
+| K13: truncated path-signature state | Rejected | Pending | The finite-order tensor state, its chunk product, and its induced PSD kernel are standard truncated path-signature/signature-kernel constructions. K13 extends K3's order-two projection but does not change the core algebra. Király–Oberhauser (2019) and recurrent signature-feature learning (Tóth et al., 2025) are direct prior art. No distinct learner or task capability was established. See `candidates/K13/DERIVATION.md`. |
 
 ## Consolidated originality finding: 2026-12-05
 
 No candidate currently meets the project's originality gate. This is the
 working research conclusion, not a claim that a global literature or patent
-search has proved nonexistence. K0–K12 remain rejected as KSKBL core
-contributions. K0–K3 code and tests are diagnostic artifacts; K4–K12 were
+search has proved nonexistence. K0–K13 remain rejected as KSKBL core
+contributions. K0–K3 code and tests are diagnostic artifacts; K4–K13 were
 rejected before a core implementation. K4–K7 have no code; K8 has an
 isolated NumPy projection witness, K9 has a derivation plus an isolated NumPy
 equivalence witness, and K10 has an isolated NumPy pooling-identity witness.
@@ -490,3 +491,17 @@ rate-distortion objective already identified for K1-B. These findings do
 not establish equivalence to a complete KSKBL architecture. K0–K12 remain
 Rejected as core candidates; no new candidate was opened and human review
 remains pending. See `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md`.
+
+### K13: truncated path-signature state, 2026-12-05
+
+K13 was derived from order sensitivity, fixed-order finite state, causal
+streaming, positive definiteness, and exact chunk composition. Its recurrence
+is the standard truncated tensor signature update, its kernel is the explicit
+signature-feature inner product, and its chunk law is Chen concatenation.
+Király–Oberhauser (2019) cover sequence kernels built from ordered tensor
+features; Tóth et al. (2025) provide close recurrent signature-feature
+learning prior art. K13 only raises K3's signature truncation order and does
+not define a distinct core operator or learning contribution. It is rejected
+before implementation. This is a scoped overlap judgment, not full-model
+equivalence to any one paper and not a global originality certification.
+K0–K13 are rejected as KSKBL cores; human review remains pending.

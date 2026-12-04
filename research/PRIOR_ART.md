@@ -525,6 +525,19 @@ derive a sequence-kernel transition that adds a testable property, and
 compare at matched state and compute budgets. See
 `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md` and pitfall P72.
 
+### Truncated signature-state screen — 2026-12-05
+
+| Work | Contribution and mathematical mechanism | Relation to K13 | Conflict |
+| --- | --- | --- | --- |
+| Franz J. Király and Harald Oberhauser, 2019, [Kernels for Sequentially Ordered Data](https://www.jmlr.org/papers/v20/16-314.html) | Sequentializes positive-definite kernels for sequences. The associated features are ordered tensor moments; the paper develops signature/path kernels and efficient dynamic-programming and low-rank tensor methods. | The K13 feature map is the finite truncation of the ordered path-signature feature family for piecewise-linear input increments. | Direct core feature and kernel overlap. The full framework is not asserted equivalent to K13's complete predictor. |
+| Cristopher Salvi, Thomas Cass, James Foster, Terry Lyons, and Weixin Yang, 2021, [The Signature Kernel Is the Solution of a Goursat PDE](https://doi.org/10.1137/20M1366794) | Characterizes the signature kernel on continuous paths as the solution of a Goursat partial differential equation and develops numerical methods. | Prior art for the full path signature kernel underlying K13's truncated inner-product kernel. | Direct kernel-object overlap; K13's finite recurrence is not the same numerical PDE algorithm. |
+| Csaba Tóth, Masaki Adachi, Michael A. Osborne, and Harald Oberhauser, 2025, [Learning to Forget: Bayesian Time Series Forecasting using Recurrent Sparse Spectrum Signature Gaussian Processes](https://proceedings.mlr.press/v258/toth25b.html) | Introduces recurrent random Fourier decayed signature features, with a Bayesian forecasting model and a learned decay mechanism. | Close architecture-level prior art for a keyless recurrent signature-feature state with a learned predictive readout. | The Bayesian objective and complete model are not claimed equivalent; reuse of the signature-state recurrence would still be core-operator overlap. |
+
+K13 was rejected because its state and induced kernel are standard truncations
+of the path-signature construction, while its readout is a standard learner.
+This is a scoped overlap finding, not a claim that all signature-based
+learning systems are equivalent.
+
 ### Kernelized predictive distortion and recursive RKHS filtering screen — 2026-12-05
 
 | Work | Contribution and mathematical mechanism | Relation to the screened direction | Conflict |
