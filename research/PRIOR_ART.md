@@ -524,3 +524,18 @@ are already occupied. A surviving candidate must specify a narrower task,
 derive a sequence-kernel transition that adds a testable property, and
 compare at matched state and compute budgets. See
 `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md` and pitfall P72.
+
+### Kernelized predictive distortion and recursive RKHS filtering screen — 2026-12-05
+
+| Work | Contribution and mathematical mechanism | Relation to the screened direction | Conflict |
+| --- | --- | --- | --- |
+| Susanne Still, 2014, [Information Bottleneck Approach to Predictive Inference](https://doi.org/10.3390/e16020968) | Reviews predictive rate-distortion and information-bottleneck formulations, including recursive predictive inference. | Prior art for compressing past information while preserving future prediction and for recursive objective-level variants. | A kernel score substituted into such an objective is not, by itself, a new kernel-dependent inference operator. |
+| Michael Hahn and Richard Futrell, 2019, [Estimating Predictive Rate–Distortion Curves via Neural Variational Inference](https://doi.org/10.3390/e21070640) | Uses a recurrent stochastic encoder and autoregressive decoder for a predictive information-bottleneck objective. | Directly occupies learned recurrent predictive compression at the objective and model-family levels. | This screen does not claim complete equivalence to any proposed kernel recursion; the objective alone is not the KSKBL core. |
+| Kan Li and Jose C. Principe, 2019 preprint, [Functional Bayesian Filter](https://arxiv.org/abs/1911.10606) | Uses positive-definite kernels and RKHS representations for recursive nonlinear Bayesian state estimation; the paper describes learned RKHS IIR/recurrent forms. | Direct prior art for broad kernel-dependent recursive state evolution in time series. | Its filtering problem and operator are not asserted equivalent to an unconstrained causal neural sequence layer. A narrower candidate still requires an equation-level comparison. |
+
+The search for this screen used primary records for predictive inference,
+predictive rate-distortion, and the Functional Bayesian Filter. It did not
+establish an exhaustive search for every kernelized predictive-distortion
+variant, nor did it identify a distinct KSKBL inference operator. The result
+is therefore a rejected *direction as currently specified*, not a proof that
+no future mechanism in this area can contribute. See pitfall P74.

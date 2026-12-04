@@ -447,3 +447,22 @@ history-state formation, transition, or prediction readout; loss-only use is
 auxiliary. Updated the predictive-sufficiency and prequential-score screens
 and P69. This changes no candidate decisions; Phases 1–3 remain in progress,
 and Phases 4–6 remain incomplete.
+
+## Phase 1–3 follow-up — kernelized predictive-distortion screen, 2026-12-05
+
+Screened the idea of changing approximate finite-state predictive compression
+with a characteristic-kernel discrepancy. The mathematical distinction is
+limited: for a fixed target law, strict properness preserves the exact
+zero-risk conditional-law equivalence classes, while a different divergence
+can change the geometry and ranking of approximate finite-capacity solutions.
+Neither fact defines a kernel-dependent inference-time state update. The
+broad predictive-information-bottleneck direction is covered by Still (2014)
+and Hahn–Futrell (2019); recursive positive-definite-kernel filtering is
+covered by Li–Principe's Functional Bayesian Filter (2019 preprint). We do
+not claim those works are complete-model equivalents to KSKBL. The proposed
+direction, as currently stated, fails the kernel-core admission gate and is
+not opened as a candidate. Searches were scoped and non-exhaustive; absence
+of an identical formula is not evidence of originality. Added P74 and a
+prior-art entry. K0–K12 remain rejected; no new candidate, code, tests,
+training, or experiments were added or run. Phase 1 remains in progress,
+Phase 3 remains open, and Phases 4–6 remain incomplete.

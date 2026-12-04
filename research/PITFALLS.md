@@ -819,3 +819,31 @@ readout, objective, or full algorithm), list the parameter and process
 restrictions, and prove the mapping in the direction claimed. Prove a reverse
 mapping only when claiming mutual equivalence. See
 `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md` and the K1 derivation.
+
+### P74: treating a kernelized predictive distortion as a kernel sequence core
+
+**Trap.** Replacing the predictive loss in a past-future compression objective
+with a characteristic-kernel discrepancy and calling the resulting model a
+new kernel-based sequence mechanism. A kernelized objective changes the
+training geometry, but by itself it does not specify a kernel-dependent
+inference-time state formation, transition, or readout.
+
+**Evidence.** Predictive information bottleneck and recursive predictive
+compression are established prior art (Still, 2014; Hahn and Futrell, 2019).
+Recursive RKHS filtering is also established: Li and Principe's Functional
+Bayesian Filter describes kernel-dependent recursive state estimation and
+RKHS IIR/recurrent forms (arXiv:1911.10606). These are not asserted to be
+complete KSKBL equivalents; they show that the broad objective and broad
+kernel-recursion directions are already occupied. A characteristic scoring
+rule has the same exact zero-risk conditional-law minimizer as any strictly
+proper score, while its divergence can change approximate finite-capacity
+tradeoffs. That observation does not provide a state update or establish a
+new architecture.
+
+**Control.** Treat a kernelized distortion as an objective-level variation
+unless a separate derivation defines how the kernel changes the causal
+inference operator. Compare any proposed recursive operator against RKHS
+filters, predictive-state filters, and kernel conditional-embedding methods
+at matched process assumptions and state resources. Do not infer originality
+from a search that fails to find the same formula. No new K candidate is
+admitted by this screen.
