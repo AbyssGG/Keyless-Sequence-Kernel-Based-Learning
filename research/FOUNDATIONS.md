@@ -66,6 +66,19 @@ This operational definition is a scope boundary, not an originality claim.
 It must be reviewed against the exact read and write equations of each
 candidate.
 
+For KSKBL admission, “no Key projection” is not a sufficient mechanism
+definition. A candidate must specify (a) the causal history/state domain of
+its positive-definite kernel, (b) where that kernel changes the state update,
+readout, or fitted objective, and (c) how the state is updated without
+token-indexed historical addresses or query-conditioned retrieval of stored
+token contents. A kernel that only compares final outputs, or a recurrent
+model with an arbitrary similarity added after the fact, does not meet the
+core-kernel condition. A finite support set or learned basis must be described
+separately from sequence-history storage and audited for address-based
+retrieval. These conditions are an admission contract, not a claim of
+novelty; recurrent sequence kernels and RKHS filters are established prior
+art.
+
 Published mechanisms use the term Keyless Attention in different ways. Long
 et al. (AAAI 2018) score each bidirectional annotation independently and
 softmax-pool the sequence; Liu et al. (2024) use similar item-wise scores in
@@ -115,6 +128,33 @@ The operator is KSKBL-admissible only when its kernel role, causal semantics,
 learning objective, state/read equations, resource costs, and prior-art
 relations are all defined. This contract is not itself an algorithm. At
 present, no KSKBL core operator has been accepted.
+
+### Core-mechanism admission checklist
+
+Before assigning a candidate status beyond Pending Review, answer each item
+with equations and a scoped comparison:
+
+1. Does the kernel's domain consist of complete causal prefixes, a specified
+   causal state, or another explicitly justified history representation?
+2. Does the kernel participate in the transition, prediction/readout, or
+   training objective, rather than only a diagnostic or post-hoc similarity?
+3. Can the complete read/write computation be expressed without comparing a
+   current query with token-indexed addresses for the purpose of retrieving
+   stored past-token contents?
+4. If streaming is claimed, is state storage bounded independently of
+   sequence length, and are initialization, update, reset, and chunk semantics
+   specified?
+5. What function class, data-generating process, or resource-constrained task
+   is not adequately handled by the closest kernel filters, recurrent kernel
+   models, and sequence-kernel estimators?
+6. What theorem, exact counterexample, or matched-budget experiment could
+   falsify the claimed distinction?
+
+The first four items test whether the proposal fits the project-specific
+name and engineering scope. They do not establish originality. Items five
+and six are needed to motivate and review a research contribution. The
+K11 screen in `candidates/K11/DERIVATION.md` shows why a generic RKHS
+prediction/innovation correction fails this gate.
 
 ## Necessary properties and optional engineering goals
 

@@ -397,3 +397,21 @@ These sources constrain a candidate built around long-tail retention, sparse
 identity updates, or scanability. Replacing one lag profile, gate, mode
 spacing, or scan schedule is not sufficient evidence of a new learning
 mechanism. The screen is targeted and does not establish global novelty.
+
+## RKHS sequential filtering and innovation updates
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL | Classification and access |
+| --- | --- | --- | --- |
+| Le Song, Kenji Fukumizu, and Arthur Gretton, [Hilbert Space Embeddings of Conditional Distributions with Applications to Dynamical Systems](https://icml.cc/Conferences/2009/papers/538.pdf), ICML 2009 | Defines conditional mean embedding operators and applies them to dynamical-system beliefs. Filtering propagates an RKHS belief through conditional operators and conditions on the latest observation using kernelized inference. | Direct prior art for recursively propagating and updating a kernel embedding of sequential state. It is a probabilistic filtering method, not asserted equivalent to a general learned neural sequence layer. | Official ICML primary full text inspected, including conditional-embedding and filtering sections. Results not reproduced. |
+| Gregor H. W. Gebhardt, Andras Kupcsik, and Gerhard Neumann, [The Kernel Kalman Rule: Efficient Nonparametric Inference by Recursive Least-Squares and Subspace Projections](https://doi.org/10.1007/s10994-019-05816-z), *Machine Learning* 108 (2019): 2113–2157 | Derives a kernel Kalman rule from an RKHS recursive least-squares objective. The kernel Kalman filter combines state prediction with an innovation correction. In the empirical representation, `m_t^+ = m_t^- + Q_t(g_{y_t} - G_yy O m_t^-)`; the covariance state is updated as well. A subspace version represents the state in a chosen finite-dimensional RKHS subspace. | Equation-level prior art against generic proposals that predict an RKHS state, compute a kernelized observation residual, and correct the state with a learned or covariance-derived gain. Bounded/subspace state alone is not a distinguishing claim. The method is a state estimator, not asserted identical to a token-prediction neural architecture. | Springer publisher full text inspected, including Eqs. 64 and 67–76, the subspace representation, and the per-step kernel-matrix computation. No results reproduced. |
+| Naichang Ke, Ryogo Tanaka, and Yoshinobu Kawahara, [Learning Stochastic Nonlinear Dynamics with Embedded Latent Transfer Operators](https://proceedings.mlr.press/v258/ke25a.html), AISTATS 2025, PMLR 258:4861–4869 | Learns an operator-based latent Markov representation embedded in an RKHS, estimates transfer and observation operators by spectral learning, and applies the representation to sequential state estimation and mode decomposition. | Adjacent prior art for learned kernel-embedded latent transitions and sequential estimation. Its full spectral realization procedure is not asserted equivalent to a finite-state neural sequence learner. | Official PMLR record and official arXiv v3 full text inspected, including empirical operator-estimation and filtering algorithms. Results not reproduced. |
+| Palle E. T. Jorgensen and James F. Tian, [Operator-Valued Kernels, Machine Learning, and Dynamical Systems](https://arxiv.org/abs/2405.09315), arXiv:2405.09315v2 (2024) | Develops positive operator-valued kernel factorization and applications to dynamics and machine learning. | Foundational prior art for operator-valued PSD kernels. It is general mathematical framework, not a sequence-learning algorithm or exact KSKBL match. | Official arXiv v2 full text inspected. No algorithmic equivalence or empirical claim is inferred. |
+
+These sources occupy the generic mechanism family “predict an RKHS state,
+form a current-observation innovation in feature space, and correct a
+belief/state with an operator or gain.” The equations do not establish
+equivalence to a complete differentiable neural sequence architecture, but
+they prevent that state-update pattern from being claimed as a new KSKBL core
+without an independent task, objective, and distinguishing theorem or
+matched-budget capability. See the rejected K11 screen in
+`candidates/K11/DERIVATION.md` and `SIMILARITY_AUDIT.md`.

@@ -334,3 +334,25 @@ that carries order information, derive the minimum sufficient statistics,
 compare the chunk operator to online softmax, and state the kernel's actual
 role in the learning objective. Do not promote the pool to KSKBL on the basis
 of its streaming implementation.
+
+### P53: treating RKHS innovation correction as a new keyless sequence core
+
+**Trap.** Removing explicit Transformer Key matrices, then defining a fixed
+RKHS state prediction and observation-feature residual correction as a new
+Keyless Sequence Kernel mechanism.
+
+**Evidence.** The Kernel Kalman Rule already predicts an embedded state and
+updates its mean with a kernelized observation innovation and gain; it also
+propagates covariance and has finite-subspace variants. Conditional mean
+embedding filters and the learned Embedded Latent Transfer Operator family
+provide additional prior art for kernel-space sequential state evolution.
+These are component-level overlaps, not claims that those full estimators are
+identical to a differentiable token-prediction neural architecture.
+
+**Control.** Define Keyless by the absence of token-indexed historical
+address/value retrieval, and define the kernel's role in the causal history
+operator or learning objective. Then specify a task gap not addressed by KKR,
+conditional-embedding filters, recurrent kernel models, or sequence-kernel
+estimators. A bounded state, learned gain, kernel residual, or lack of explicit
+Key projection alone does not establish originality. See K11 and
+`FOUNDATIONS.md`.

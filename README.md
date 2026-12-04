@@ -42,12 +42,20 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
   its update is established online softmax pooling, its itemwise terminal
   summary is permutation invariant, and no kernel-dependent learning rule
   was specified.
+- K11 RKHS prediction and innovation correction: Rejected before core
+  implementation; the generic kernel-state prediction and feature-residual
+  correction overlap the Kernel Kalman Rule. This is a component-level
+  finding, not full-model equivalence to a neural token predictor.
 - Fixed-state characteristicness boundary: a scoped topological design
   constraint, not a candidate or a general impossibility result for
   fixed-state sequence prediction.
 - Phase 0–8 gate status: see research/PHASE_STATUS.md. Phases 4–8 are not
   complete for an accepted KSKBL core because no candidate passed Phase 3.
 - Working mathematical definition: research/FOUNDATIONS.md.
+- A KSKBL core must use a positive-definite kernel in its causal history/state
+  computation or learning objective and must not retrieve historical token
+  contents through token-indexed query-address lookup. Removing a Transformer
+  Key projection alone does not meet the originality gate.
 - Human originality review: Pending.
 - Diagnostic test suite: 67 passed on 2026-12-05. These tests do not verify
   an accepted KSKBL core.

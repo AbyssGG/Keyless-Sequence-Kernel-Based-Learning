@@ -1287,3 +1287,30 @@ reproducibility records. No PyTorch core, learning experiment, performance
 profile, or fair comparative benchmark was created. Phase 3 remains open;
 Phases 4–6 remain incomplete. Phase 7–8 remain not started because running
 them on rejected candidates would not produce KSKBL evidence.
+
+### 2026-12-05 — K11 RKHS innovation-filter screen
+
+Continued the search under the stricter requirement that KSKBL's core be a
+kernel mechanism over causal sequence information, rather than merely a model
+with the Transformer Key projection removed. Screened the hypothesis of a
+causal RKHS state advanced by a transition operator and corrected by a
+kernelized observation residual. Read the primary full text of Gebhardt,
+Kupcsik, and Neumann's 2019 Kernel Kalman Rule, including its innovation gain,
+empirical update equations, covariance recursion, and finite-subspace
+representation. Compared the mechanism with the official ICML 2009
+conditional-embedding filter paper and Ke, Tanaka, and Kawahara's AISTATS
+2025 ELTO paper and full preprint. Also checked Jorgensen and Tian's
+operator-valued kernel framework for foundation-level context.
+
+The generic state-prediction and feature-residual correction has direct
+equation-level component overlap with KKR; its fixed/subspace representation
+does not rescue the novelty claim. ELTO and conditional mean embedding are
+adjacent prior art. No concrete sequence-learning task gap was established.
+The finding is scoped: this is not full-model equivalence to a neural
+next-token architecture, and it does not imply that all RKHS filters violate
+the project-specific Keyless definition. K11 is rejected before core
+implementation. No PyTorch code, correctness test, learning experiment, or
+performance run was made. Added the K11 screen and equation comparison, a
+stricter core-kernel admission checklist, four prior-art records, and P53.
+Phases 1–3 remain in progress; Phases 4–6 remain incomplete. Human review is
+pending.

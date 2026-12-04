@@ -864,3 +864,63 @@ between Gao and Xu's attention logits and standard attention; and no
 established full-model equivalence to KSKBL. The project-specific definition
 must not be used to erase prior use of the name, and lexical overlap must not
 be misreported as mathematical identity.
+
+## K11 RKHS prediction and innovation correction: 2026-12-05
+
+### Hypothesis and KSKBL fit
+
+The screened direction proposed a fixed-size causal history summary in an
+RKHS, advanced by a learned transition and corrected using the current
+observation's feature residual. A valid kernel over causal state/history
+features could satisfy the project-specific Kernel-Based condition if it
+participated in the state/read/learning rule. The absence of explicit
+Transformer keys would satisfy only one design constraint; it would not be
+an originality argument. No concrete task-level gap was established before
+screening, so this was treated as a direction hypothesis, not a surviving
+candidate.
+
+### Equation-level comparison
+
+An abstract prediction/innovation family is
+
+    m_t^- = T m_(t-1)^+
+    S_t^- = T S_(t-1)^+ T^T + Q
+    G_t = S_t^- O^T (O S_t^- O^T + R)^(-1)
+    m_t^+ = m_t^- + G_t (phi(y_t) - O m_t^-)
+    S_t^+ = S_t^- - G_t O S_t^-
+
+The RKHS Kalman gain and innovation correction are derived in Gebhardt et
+al. (2019), Eqs. 64 and 67–70. In the empirical basis, their mean update is
+
+    m_t^+ = m_t^- + Q_t (g_(y_t) - G_yy O m_t^-),
+
+and they also propagate the covariance state. Their subspace KKR explicitly
+projects the mean and covariance representations to a selected finite
+subspace (Eqs. 71–76). Consequently, the proposed generic “kernel innovation
+correction” is equation-level component overlap, not an independent core
+mechanism. Ke et al. (2025) provide adjacent prior art for spectral learning
+of latent RKHS transfer/observation operators and sequential state
+estimation. Song et al. (2009) establish the conditional-embedding filtering
+foundation.
+
+### Scope of finding
+
+Classification: **Rejected** as a KSKBL core direction due to a
+**Substantially Equivalent** component mechanism. This does not assert that
+the full KKR or ELTO system is identical to a differentiable neural
+next-token sequence architecture. KKR is a probabilistic state-estimation
+algorithm with empirical kernel operators and a covariance-bearing belief
+state. Its chosen finite subspace can bound inference-state dimensions; thus
+“fixed state” alone does not distinguish the screened update. Its use of a
+sample kernel basis is also not automatically identical to token-indexed
+historical Key/Value retrieval under the repository's operational Keyless
+definition. Those differences limit full-model equivalence claims but do not
+remove the direct overlap in the state prediction and innovation equations.
+
+No implementation or experiment was warranted: equation-level overlap and
+the absence of a specified unmet task already fail the admission gate. The
+review does not conclude that all kernel filters are non-Keyless or that no
+KSKBL mechanism can exist. It concludes that renaming this filtering pattern,
+removing explicit Key matrices, shrinking its basis, or putting it in a
+PyTorch block would not be an original KSKBL core. See
+`candidates/K11/DERIVATION.md`, `PRIOR_ART.md`, and P53 in `PITFALLS.md`.
