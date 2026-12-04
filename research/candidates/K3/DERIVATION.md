@@ -5,6 +5,9 @@
 - Date: 2026-12-05. Human review: Pending.
 - Originality status: Rejected as a core contribution; ordered second-order
   features are established sequence-kernel machinery.
+- Baseline derivation commit: `f5f3a7b83da02593d81a5fc64f917e09b96bf909`.
+  The signature-projection recheck in this working-tree revision is not yet
+  represented by a commit.
 - Implementation: isolated PyTorch diagnostic `ordered_pair_witness.py`.
   It is not part of the KSKBL core. No third-party code was copied.
 
@@ -34,6 +37,43 @@ component and isolates the change under pair reversal:
 These equations follow by splitting pairs according to whether j=t. By
 induction A_t = T_t - T_t^T and A_t^T = -A_t. They are not derived from a
 loss or claimed to be the only rules satisfying the desired properties.
+
+### Exact relation to a projected degree-two signature
+
+Treat each token x_i as the increment of a piecewise-linear path starting at
+zero. Its first two signature levels are
+
+    S_1(X) = sum_i x_i = s_X
+    S_2(X) = 1/2 sum_i x_i x_i^T + sum_(i<j) x_i x_j^T
+           = 1/2 sum_i x_i x_i^T + T_X.
+
+Each self-term x_i x_i^T is symmetric, so
+
+    S_2(X) - S_2(X)^T = T_X - T_X^T = A_X.
+
+Consequently, the complete K3 feature map is exactly a fixed linear image
+of the truncated signature (S_1, S_2):
+
+    Psi(X) = (s_X, vec(A_X))
+           = P(S_1(X), S_2(X)),
+    P(u, v) = (u, vec(v - v^T)).
+
+For a,b >= 0, the K3 kernel is the corresponding weighted projected-feature
+kernel, with P_(a,b)(u,v) = (sqrt(a) u, sqrt(b) vec(v-v^T)). Thus K3 is
+exactly a restricted, projected degree-two signature construction under
+this increment convention. It is not the full degree-two signature kernel,
+because the symmetric part of S_2 is discarded. That distinction limits the
+scope of the equivalence; it does not establish a new sequence feature.
+
+The chunk rule is inherited as well. Chen's concatenation identity at level
+two is
+
+    S_1(XY) = S_1(X) + S_1(Y)
+    S_2(XY) = S_2(X) + S_1(X) S_1(Y)^T + S_2(Y).
+
+Applying P gives the recorded K3 chunk formula. Its associativity and exact
+chunk closure are therefore consequences of signature concatenation, not a
+separate K3 invariant or a new parallel algorithm.
 
 ## Kernel and distinguishing example
 

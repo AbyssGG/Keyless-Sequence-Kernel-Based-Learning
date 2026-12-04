@@ -2,10 +2,11 @@
 
 ## Current status
 
-The repository has no Git metadata, so the recorded commit ID is null. Do not
-infer authorship or history from filesystem timestamps. Add Git tracking under
-the project owner's normal process before treating later results as commit
-reproducible.
+Git is initialized. The diagnostic test run recorded below used source at
+commit `c75c4a21101173e9808df137a529a116bf0a7328`; the working tree also
+contained uncommitted research-document changes. Do not infer authorship or
+history from filesystem timestamps. Earlier candidate research predates Git
+initialization and has no contemporaneous commits.
 
 The recorded K0 reference run used Python 3.14.7 and PyTorch 2.15.0+cpu on
 Windows 11, build 26200. The processor is an Intel Core Ultra 7 270K Plus with
@@ -30,18 +31,21 @@ availability, dtype, configuration, date, commit ID, and training-time
 metadata with its measured loss values. Its raw output is
 results/lag_one_cpu.json.
 
-The latest K1 verification on this checkout reported 48 Pytest cases passed
-in 2.31 seconds. Pyink left the two new Python files unchanged. Pylint rated
-the checked source at 10.00/10. Mypy found no issues in nine source files.
-The test run emitted a PyTorch warning because NumPy is not installed; the
-K1 diagnostic does not use NumPy. An earlier dependency check reported no
-broken requirements; pip check was not rerun in the K1 pass. The suite includes
-equation-level regression checks for two documented K0 prior-art subcases.
-These tests do not validate a novel architecture. It now also includes the
-exact K1 finite-horizon closure counterexample. The suite includes CPU
-float16, bfloat16, float32, and float64 recurrence checks, but does not measure
-mixed-precision training or performance. The earlier K0 synthetic experiment
-emitted the same missing-NumPy warning; neither diagnostic uses NumPy.
+The latest full test run was executed on 2026-12-05 with
+`.venv\Scripts\python.exe -m pytest -q`. Pytest reported 67 passed in 1.56
+seconds, using Python 3.14.7 and PyTorch 2.15.0+cpu. The suite covers K0–K3
+diagnostics, their stated mathematical witnesses, and prior-art regression
+checks. K4–K6 have no implementations. No accepted KSKBL core exists, so this
+run does not complete Phase 5 for a KSKBL algorithm or establish originality.
+No K6 code or tests were added.
+Earlier formatting and static-analysis results are historical checks and
+were not rerun in this pass.
+
+The K0 experiment record has `git_commit: null` because that experiment ran
+before Git initialization. That historical value is accurate; it does not
+mean the current checkout lacks Git metadata. The experiment is a one-seed
+CPU sanity check of a rejected diagnostic and does not complete Phase 6 for
+KSKBL.
 
 ## Evidence boundaries
 

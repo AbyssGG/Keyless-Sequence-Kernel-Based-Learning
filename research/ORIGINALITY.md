@@ -59,6 +59,44 @@ rejection; they do not validate a new candidate.
 | K1-C: all-horizon predictive-equivalence quotient | Rejected | Pending | This is the established PSR/causal-state notion of exact predictive sufficiency, not a new learned computation rule. |
 | K2: finite-state predictive-law packing bound | Rejected | Pending | The proposition is an elementary metric-packing lower bound, not an algorithm; finite-state prediction and recent recursive-memory work already study state capacity and prediction-versus-continuation costs. Retain only as a design constraint and finite witness. |
 | K3: antisymmetric ordered-pair state | Rejected | Pending | A fixed antisymmetric projection of ordered second-order tensor features; related sequence kernels predate this candidate. Retain only as an isolated diagnostic. |
+| K4: continuation-sensitive predictive distance | Rejected | Pending | A bounded-trace behavioral pseudometric with no learning rule or positive-definite kernel; overlaps established behavioral pseudometrics, approximate bisimulation, and K1-C continuation equivalence. Retain as a specification constraint only. |
+| K5: Hankel-rank predictive realization | Rejected | Pending | The minimal state and symbol update are established weighted-automaton and spectral-PSR realization results; no positive-definite kernel is specified. Retain as a state-realization baseline only. |
+| K6: discounted continuation kernel | Rejected | Pending | The discounted trace-behavior distance overlaps established probabilistic-process metrics; exponentiating a conditionally negative definite distance is a standard Schoenberg transform. It defines no learned sequence state or training rule. Retain only as a cited kernelization diagnostic. |
+
+## Consolidated originality finding: 2026-12-05
+
+No candidate currently meets the project's originality gate. This is the
+working research conclusion, not a claim that a global literature or patent
+search has proved nonexistence. K0–K3 remain rejected as KSKBL core
+contributions; their code and tests are diagnostic artifacts. K4–K6 were
+rejected before implementation and have no code. No candidate is approved
+for integration into the core.
+
+The K3 recheck makes its mathematical relation more precise. Under the
+explicit convention that input tokens are increments of a piecewise-linear
+path, K3's entire feature state is a fixed linear projection of the
+degree-two truncated path signature. Its scalar kernel is the corresponding
+projected feature inner product, and its chunk composition follows from
+Chen's identity. This is not identity with the full signature kernel or a
+complete published learning system; it does remove the proposed state and
+chunk rule as independent core novelty. The derivation and scope are recorded
+in [`candidates/K3/DERIVATION.md`](candidates/K3/DERIVATION.md) and
+[`SIMILARITY_AUDIT.md`](SIMILARITY_AUDIT.md).
+
+The next originality work must start from a specified sequence prediction
+problem, a process class, a loss, a finite-precision resource model, and a
+falsifiable capability not supplied by the reviewed prior art. It must derive
+a mechanism before implementation, compare state-coordinate and
+kernel-feature transformations against the closest sources, and stop if the
+candidate reduces to a known feature map, objective, recurrence, behavioral
+metric, generic packing bound, or Hankel-rank realization. K4 adds the
+constraint that a continuation distance alone does not provide a learned
+update or a valid kernel. K5 adds the constraint that exact finite-rank
+state closure is already provided by weighted automata and spectral PSRs.
+K6 adds the constraint that applying a general positive-definite transform to
+a discounted behavioral metric does not by itself supply a sequence-learning
+architecture. The current audit does not identify a surviving KSKBL
+mechanism or support an originality claim. Human review remains required.
 
 ## K1 and K2 adjudication
 

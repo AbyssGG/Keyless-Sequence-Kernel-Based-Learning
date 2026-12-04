@@ -1,22 +1,89 @@
 # Mathematical similarity audit
 
+## K6 discounted continuation kernel screen: 2026-12-05
+
+K6 defines a discounted sum of total-variation distances between output laws
+reached after shared input words. Each fixed-word distance is a pullback of
+half the \(\ell_1\) distance on a probability simplex. Since \(\ell_1\) is
+conditionally negative definite, positive weighted sums preserve this
+property, and Schoenberg's theorem makes \(\exp(-\tau d)\) positive definite
+for \(\tau>0\). The proof is mathematically valid under the finite output
+alphabet and \(0<\rho<1\) assumptions.
+
+The discounted behavioral-distance objective substantially overlaps the
+established probabilistic-process metric of Song, Deng, and Cai (2007) and
+the discounted finite-horizon total-variation form of the Cantor-Kantorovich
+distance studied by Banse, Abate, and Jungers (2025). K6's deterministic-input
+endpoint-law setup is not asserted to be equation-level identical to either
+complete model. Its exponential kernelization follows a general theorem and
+does not add a learned state update, training objective, or sequence-model
+capability. **Decision: Rejected** as a novel KSKBL core before
+implementation. See `candidates/K6/DERIVATION.md` for assumptions, bounds,
+complexity, and source-access details.
+
+## K5 Hankel-rank realization screen: 2026-12-05
+
+K5 starts with the sequence-probability Hankel matrix \(H(u,v)=f(uv)\).
+When its rank is finite, a rank factorization gives a finite-dimensional
+linear representation, and shifted Hankel blocks give per-symbol state
+transitions. The conditional future law after a positive-probability prefix
+is read from the same representation after normalization.
+
+This is the established finite-rank weighted-automaton realization and
+spectral-learning construction. Arrivault et al. derive the Hankel rank
+factorization, minimal weighted automaton, transition matrices, and empirical
+SVD learner. Linear PSRs are an established predictive-state form of the
+same sequence representation. K5 is not asserted to equal every complete
+PSR or spectral learner, but its defining state/update mechanism is already
+known. It also lacks a positive-definite kernel, so it does not meet the
+project's Kernel-Based definition. **Decision: Rejected** as a novel KSKBL
+core before implementation. The derivation, probabilistic caveats, and
+source access notes are in `candidates/K5/DERIVATION.md`.
+
+## K4 continuation-distance screen: 2026-12-05
+
+K4 defines \(d_r(s,s')\) as the maximum total-variation distance between
+output laws after any shared input word of length at most \(r\). The
+recurrence follows by splitting the empty word from continuations beginning
+with one input symbol. Each fixed-word distance is a pullback of total
+variation, so the finite maximum is a pseudometric. These facts establish a
+bounded-trace behavioral distance, not a new learning theorem.
+
+The continuation-preservation objective overlaps established behavioral
+pseudometrics and approximate probabilistic bisimulation. Bian and Abate
+derive finite-horizon trace total-variation guarantees from approximate
+probabilistic bisimulation; van Breugel and Worrell develop behavioral
+pseudometrics for probabilistic transition systems. K4 is not claimed to be
+equation-level identical to either paper's complete model. It also has no
+learned state encoder, parameter objective, valid positive-definite kernel,
+or efficient continuous-input algorithm. **Decision: Rejected** as a KSKBL
+core mechanism before implementation. Full setup, proof, cost limits, and
+source access notes are in `candidates/K4/DERIVATION.md`.
+
 ## K3 ordered-pair review: 2026-12-05
 
-K3's pair tensor T = sum_(i<j) x_i x_j^T is an ordered second-order
-cross-moment feature. Its state A = T - T^T is a fixed antisymmetric
-projection. [Kiraly and Oberhauser (2019)](https://www.jmlr.org/papers/v20/16-314.html)
-develop ordered tensor feature maps for sequential kernels; [Lodhi et al.
-(2002)](https://www.jmlr.org/papers/v2/lodhi02a.html) study ordered string
-subsequences. K3 is rejected as a novel core on feature-level overlap, not
-claimed to be identical to either complete model. The reversed-token example
-only separates K3 from a sum-only representation. Human review is pending.
+K3's pair tensor T = sum_(i<j) x_i x_j^T is an established ordered
+second-order feature. More strongly, if tokens are path increments, the
+whole K3 state (s, A) is exactly a fixed linear projection of the first two
+levels of the path signature: s = S_1 and A = S_2 - S_2^T. Its chunk law is
+Chen concatenation followed by that projection. [Király and Oberhauser
+(2019)](https://www.jmlr.org/papers/v20/16-314.html) define sequentialized
+kernel features as ordered moments and give the relevant strict-subsequence
+construction; [Lodhi et al. (2002)](https://www.jmlr.org/papers/v2/lodhi02a.html)
+study ordered string subsequences. K3 is rejected as a novel core. This is an
+exact equivalence to a restricted feature map, not to the full signature
+kernel or its complete learning procedure. The reversed-token example only
+separates K3 from a sum-only representation. Human review is pending.
 
-Follow-up: Remark 4.10(i) of Kiraly and Oberhauser explicitly omits first
+Follow-up: Remark 4.10(i) of Király and Oberhauser explicitly omits first
 differences. With the linear token kernel, its degree-two feature is T above.
-K3's A=T-T^T equals twice the standard antisymmetric projection of T. The
-projected Gram kernel is not generally the paper's full scalar kernel. For
-piecewise-linear paths whose increments are the tokens, A also equals the
-antisymmetric second signature level; its conventional half is signed area.
+K3's A=T-T^T equals twice the standard antisymmetric projection of T. For
+piecewise-linear paths whose increments are the tokens, A=S_2-S_2^T. The
+weighted K3 kernel is the inner product after a fixed projection of the
+truncated degree-two signature. It is not generally the paper's full scalar
+kernel or the full signature kernel. See the exact derivation in
+`candidates/K3/DERIVATION.md`. The conventional half of this antisymmetric
+matrix is signed area.
 
 ## K0: constant-decay accumulation
 

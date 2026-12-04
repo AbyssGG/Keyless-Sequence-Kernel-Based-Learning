@@ -320,6 +320,24 @@ specified learning problem, derive its state and kernel from that problem,
 prove the claimed computational properties, and be compared against the
 families above before implementation as a KSKBL core.
 
+K4 additionally screened a finite-horizon continuation distance. It is a
+behavioral pseudometric over output traces, related to approximate
+bisimulation and bounded-trace equivalence. Because it supplies neither a
+learned update nor a positive-definite kernel, it was rejected before code
+implementation. See `candidates/K4/DERIVATION.md`.
+
+K5 screened a finite-rank Hankel realization. Its state and symbol updates
+are the established weighted-automaton and spectral-PSR construction; it
+does not specify a positive-definite kernel. It was rejected before code
+implementation. See `candidates/K5/DERIVATION.md`.
+
+K6 screened a discounted continuation distance and its exponential kernel.
+The distance is closely related to established discounted trace metrics, and
+the positive-definite result follows from the general Schoenberg theorem.
+Because the construction does not derive a learned state update or learning
+objective, it was rejected before code implementation. See
+`candidates/K6/DERIVATION.md`.
+
 ## Candidate admission test
 
 Do not promote a formula to a candidate merely because it is new to this

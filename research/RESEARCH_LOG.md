@@ -729,3 +729,73 @@ claims and diagnostic behavior. Added explicit candidate-review checklist
 entries for P23–P29. Corrected P15's historical Git status: earlier research
 predated Git initialization, and the initial archive is not a reconstructed
 development history. This documentation-only update did not run tests.
+### 2026-12-05 — K4 continuation-sensitive distance screen
+
+Started from the concrete gap exposed by K1 and K2: a fixed-horizon
+predictive state may not remain sufficient after a shared continuation, and
+a state-count bound does not construct a recursively valid compressor.
+Defined a finite-horizon distance between deterministic-input transducer
+states by maximizing output-law TV over all shared continuations up to a
+specified length. Proved its recursion and pseudometric property from
+pullbacks of total variation. The result is a behavioral comparison
+criterion, not a learned update or kernel. Compared the idea with van
+Breugel and Worrell's behavioral pseudometrics and Bian and Abate's bounded
+trace-TV results. The overlap and lack of a PSD kernel, learning objective,
+or scalable continuous-input computation reject K4 before implementation.
+Recorded the derivation in `candidates/K4/DERIVATION.md`, added prior-art
+entries, and added P30. No code or tests were added or run. This search was
+targeted; human review remains pending.
+
+### 2026-12-05 — Full diagnostic test-suite checkpoint
+
+Ran `.venv\Scripts\python.exe -m pytest -q` from the repository root.
+Pytest reported 67 passed in 1.60 seconds with Python 3.14.7 and PyTorch
+2.15.0+cpu. The source commit was
+`c75c4a21101173e9808df137a529a116bf0a7328`; research-document edits were
+present in the working tree. The suite exercises diagnostic candidates K0–K3
+and prior-art regression tests. It does not test a KSKBL core: no candidate
+has passed originality review, and K4 has no code. This checkpoint therefore
+does not complete Phase 5 or Phase 6 for KSKBL. No new learning experiment
+was run.
+
+### 2026-12-05 — K5 Hankel-rank realization screen
+
+Started from the K1 recursive-closure gap and K2 state-capacity question.
+For a finite-alphabet process with sequence probabilities f(w), defined
+H(u,v)=f(uv), then derived the finite-rank realization: a factorization of H
+gives a fixed-dimensional prefix state, shifted Hankel blocks give symbol
+transitions, and normalized continuations give conditional future laws for
+positive-probability histories. Checked the equations against the primary
+spectral-learning treatment by Arrivault et al. and the sequence-Hankel basis
+selection work of Quattoni et al. The state rank, update, and empirical SVD
+learner are established weighted-automaton/spectral-PSR machinery; the
+candidate also lacks an explicit PSD kernel. Rejected K5 before code.
+Recorded its derivation and P31 so future work does not repackage Hankel rank
+or a new basis heuristic as a novel core. No code or tests were added.
+
+### 2026-12-05 — K6 discounted continuation-kernel screen
+
+Starting from K4's missing positive-definite kernel, defined a discounted sum
+of total-variation distances between endpoint output laws reached after
+shared input words. Under a finite output alphabet and discount in (0, 1),
+each term is a pullback of half the l1 distance, so the sum is conditionally
+negative definite; the exponential transform is positive definite by
+Schoenberg's theorem. The fixed-point equation is a contraction for a known
+finite transducer, but it does not learn the transition system or a sequence
+state. Primary-source review found close established discounted-trace metric
+prior art: Song, Deng, and Cai (2007), and the discounted finite-horizon TV
+form of the Cantor-Kantorovich distance in Banse, Abate, and Jungers (2025).
+The K6 setup is not claimed to be equation-level identical to either full
+model. Rejected K6 as a KSKBL core because the distance is established and
+kernelization is a generic theorem application, with no distinct learning
+rule or capability. Added candidate record, P32, and phase-status notes. No
+code or tests were added. Human originality review remains pending.
+
+### 2026-12-05 — Post-audit diagnostic suite rerun
+
+After adding the K6 research and phase-status records, reran
+`.venv\Scripts\python.exe -m pytest -q`. Pytest reported 67 passed in 1.56
+seconds with Python 3.14.7 and PyTorch 2.15.0+cpu. No Python implementation
+changed in this documentation pass, and K6 has no implementation. The result
+continues to cover only K0–K3 diagnostic code and prior-art regression tests;
+it does not satisfy Phase 5 or Phase 6 for a KSKBL core.

@@ -2,7 +2,9 @@
 
 KSKBL is an experimental sequence-modeling research project developed by
 Isvik-Team. Phase 0 has established the research audit and environment
-records. No KSKBL core mechanism has passed originality review.
+records. Phases 1–3 remain in progress. No KSKBL core mechanism has passed
+originality review, so reference implementation and learning verification for
+an accepted core have not started.
 
 The first mathematical diagnostic, K0 (constant-decay accumulation), is
 recorded as a rejected candidate. Its recurrence is a diagonal linear
@@ -15,9 +17,25 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
 - K0 originality status: Rejected.
 - K1 predictive-state hypotheses: Rejected as core proposals; see
   research/candidates/K1/DERIVATION.md.
+- K2 finite-state packing result: Rejected as a novel theorem or algorithm;
+  retained as a capacity diagnostic.
+- K3 ordered-pair state: Rejected as a novel core; it is a projected
+  degree-two signature feature under the recorded path-increment convention.
+- K4 continuation distance: Rejected before implementation; it is a
+  behavioral pseudometric, not a learned kernel mechanism.
+- K5 Hankel-rank realization: Rejected before implementation; its finite
+  state update is established weighted-automaton and spectral-PSR machinery.
+- K6 discounted continuation kernel: Rejected before implementation; its
+  behavioral distance has established discounted-trace predecessors, and its
+  exponential positive-definite transform follows a general theorem.
+- Phase 0–6 gate status: see research/PHASE_STATUS.md. Phases 4–6 are not
+  complete for an accepted KSKBL core because no candidate passed Phase 3.
 - Working mathematical definition: research/FOUNDATIONS.md.
 - Human originality review: Pending.
-- PyTorch reference checks: recorded in docs/REPRODUCIBILITY.md.
+- Diagnostic test suite: 67 passed on 2026-12-05. These tests do not verify
+  an accepted KSKBL core.
+- K0 synthetic learning probe: one seed on CPU; diagnostic only, not evidence
+  for an accepted architecture.
 - Intel XPU and GPU execution: Not Tested.
 - License: no repository license was present; none was added or selected.
 
