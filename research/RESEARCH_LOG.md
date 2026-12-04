@@ -814,6 +814,9 @@ Belief Net (Chen, Chang, and Mehta, 2026) establishes trainable HMM filtering
 under next-observation loss. Pagès and Pham (2005) provide earlier recursive
 filter-quantization prior art. Changing the quantizer metric does not create
 a distinct learning mechanism, and no Hellinger-specific error theorem was
-derived. Rejected K7 before implementation. Added the derivation, prior-art
-comparison, similarity audit, and P33; no code, tests, or learning
-experiments were added. Human review remains pending.
+derived. An independent two-state positive HMM calculation gives a local
+Hellinger expansion factor of about 2.7597 under one fixed observation,
+which is a concrete counterexample to transferring Hilbert contraction
+unchanged. Rejected K7 before implementation. Added the derivation,
+counterexample, prior-art comparison, similarity audit, and P33; no code,
+tests, or learning experiments were added. Human review remains pending.

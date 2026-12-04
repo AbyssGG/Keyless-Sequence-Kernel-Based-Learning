@@ -25,7 +25,10 @@ finite-state generation setting. Thus, under the same quantizer metric, the
 K7 state update is the established construction. Replacing the Hilbert
 quantizer with a Hellinger-nearest codebook changes one component but does
 not change the core filter-and-round mechanism. K7 proves no Hellinger
-contraction or metric-specific end-to-end error bound.
+contraction or metric-specific end-to-end error bound. An explicit positive
+two-state HMM counterexample in `candidates/K7/DERIVATION.md` has local
+Hellinger expansion factor approximately 2.7597 for one fixed-observation
+filter update, so the cited Hilbert contraction cannot simply be transferred.
 
 Chen, Chang, and Mehta (2026) independently establish a learning mechanism
 for the exact HMM forward filter: Belief Net learns initial, transition,

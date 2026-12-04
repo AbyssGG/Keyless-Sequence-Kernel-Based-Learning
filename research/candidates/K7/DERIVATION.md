@@ -127,6 +127,43 @@ error recursion for a Hellinger-nearest quantizer. The compactness of the
 filter image alone does not imply the claimed contraction. No such
 Hellinger error theorem is claimed here.
 
+The metric substitution also fails a simple nonexpansion check. Take two
+hidden states, transition matrix
+
+\[
+P=\begin{pmatrix}999/1000&1/1000\\1/1000&999/1000\end{pmatrix},
+\]
+
+and binary emissions with probabilities of observation \(y=1\) equal to
+\(1/10\) and \(9/10\) in states 0 and 1, respectively; let the probabilities
+of \(y=0\) be their complements. If \(p\) is the prior probability of state
+1, then after observing \(y=1\) and transitioning, the new probability of
+state 1 is
+
+\[
+f(p)=\frac{1}{1000}+\frac{998}{1000}\frac{9p}{1+8p}.
+\]
+
+At \(p=1/100\), \(f(p)=101/1200\) and \(f'(p)=2495/324\). The local
+expansion factor for the Hellinger distance is
+
+\[
+|f'(p)|\sqrt{\frac{p(1-p)}{f(p)(1-f(p))}}
+ =\sqrt{\left(\frac{2495}{324}\right)^2
+   \frac{14256}{110999}}
+ \approx 2.7597>1.
+\]
+
+The factor follows by differentiating the Euclidean feature
+\((\sqrt{1-p},\sqrt p)\), so sufficiently close beliefs around this point
+are separated more after the same observation. The filter image is the
+interval \([1/1000,999/1000]\), which contains the base point and its nearby
+perturbations; all transition and emission probabilities are positive. Thus
+the fixed-observation filter is not globally nonexpansive, or contractive,
+in this Hellinger distance under these assumptions. This refutes a direct
+transfer of the Hilbert-metric contraction argument. It does not rule out a
+different bound under additional assumptions, but K7 supplies none.
+
 The exact update costs \(O(m^2)\) arithmetic per observed token for dense
 \(P\), and the next-observation readout costs \(O(m|\mathcal{Y}|)\) if all
 symbols are scored. A naive nearest-codeword search adds \(O(|\mathcal{C}|m)\)
