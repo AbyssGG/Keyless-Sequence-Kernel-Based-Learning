@@ -20,7 +20,7 @@ that these features suffice for arbitrary prediction. Count O(d^2) state
 scalars; finite-bit capacity requires a separate precision assumption.
 
 The desired properties are: invariance of the first-order sum to permutation;
-second-order response to swapping distinct inputs; deterministic causal
+second-order response to swapping some distinct inputs; deterministic causal
 updates; and an explicitly positive-semidefinite sequence kernel. A sum
 alone cannot meet the second property. Requiring a bilinear, additive
 contribution from every ordered pair i < j gives the ordered tensor
@@ -53,23 +53,57 @@ recurrent models at equal budget. In d=1, A is identically zero. Even for
 d>=2, distinct sequences can share both states; they are not sufficient for
 arbitrary future laws or recursively sufficient predictive states.
 
+Distinct inputs do not guarantee separation. For two tokens u and v, swapping
+them changes A by 2(uv^T-vu^T), which is zero when they are linearly
+dependent. For example, (e1, 2e1) and (2e1, e1) have identical s and A.
+Even when d>=2, the state is not injective: (e1,-e1) and (2e1,-2e1) both
+have s=0 and A=0. Consequently the associated kernel is not characteristic
+on all finite sequences: the point masses at these distinct sequences have
+the same feature embedding.
+
+For a concrete predictive counterexample, assign probability 1/2 to each
+history (e1,-e1) and (2e1,-2e1), then let the next token be e1 after the
+first history and -e1 after the second. Their next-token laws are distinct
+point masses at TV distance 1, but the two states coincide. Any shared
+decoder has worst-case TV error at least 1/2 by the triangle inequality.
+
+## Closure and chunk composition
+
+For sequences X and Y with states (s_X,A_X), (s_Y,A_Y), splitting ordered
+pairs into pairs within X, within Y, and across chunks gives
+
+    s_XY = s_X + s_Y
+    A_XY = A_X + A_Y + s_X s_Y^T - s_Y s_X^T.
+
+This operation is associative: expanding either parenthesization gives all
+three within-chunk terms and one antisymmetric cross term for each ordered
+pair of chunks. The zero state is its identity. It gives exact chunk-state
+composition in real arithmetic and a theoretical associative scan. The
+reference diagnostic implements a sequential loop, not a scan; floating-point
+reassociation can change results. No efficient parallel implementation or
+benchmark has been established. This closure describes the chosen feature
+computation, not predictive sufficiency for an arbitrary stochastic process.
+
 ## Cost and numerical limits
 
 For one layer, batch B, length N and feature dimension d, the sequential
 reference update costs O(B N d^2) arithmetic and O(B d^2) inference state;
-the sum takes O(B d). Naive reverse-mode through the reference loop may
-retain O(B N d^2) intermediates; exact allocations depend on implementation.
-Feature projections and network layers add their own cost. No parallel scan,
-latency, mixed-precision, or device performance has been established.
+the sum takes O(B d). The diagnostic accepts one [N,d] sequence; B denotes
+conceptual independent copies, not implemented batch support. O(B N d^2)
+is a conservative bound for storing full per-step states, not a measured
+activation cost of PyTorch autograd, which may retain different tensors.
+Feature projections and network layers add their own cost. No parallel scan
+implementation, latency, mixed-precision, or device performance has been
+established.
 Without normalization, for ||x_t||<=R, ||s_t||<=tR and
 ||A_t||_F<=t(t-1)R^2; long sequences can overflow or lose precision.
 
 ## Adversarial prior-art audit
 
 The ordered tensor T is a degree-two ordered subsequence feature. The map
-T -> T-T^T is a fixed linear projection of that feature, and K uses the
-inner product after that projection. Thus the core construction is a
-restricted linear readout/projection of established ordered tensor features,
+T -> T-T^T is twice the standard antisymmetric projection (T-T^T)/2, and K
+uses the inner product after that linear transformation. Thus the core is a
+restricted linear readout of established ordered tensor features,
 not evidence for a new sequence-learning mechanism. Kiraly and Oberhauser,
 [Kernels for Sequentially Ordered Data](https://www.jmlr.org/papers/v20/16-314.html),
 JMLR 20(31), 2019, define sequentialized kernel feature maps as ordered
@@ -79,6 +113,24 @@ equals their complete kernel or training procedure. Lodhi et al.,
 [Text Classification using String Kernels](https://www.jmlr.org/papers/v2/lodhi02a.html),
 JMLR 2, 2002, provide earlier ordered subsequence features for strings;
 they are related precedent, not a proof of identical continuous-input code.
+
+More precisely, Remark 4.10(i) of Kiraly and Oberhauser permits omitting
+first differences; with k(u,v)=u dot v, its order-two strict-index feature is
+T(X)=sum_(i<j) x_i tensor x_j. K3's A is exactly T-T^T. The resulting scalar
+kernel satisfies <A_X,A_Y> = 2(<T_X,T_Y>-<T_X,T_Y^T>); it is the
+scaled antisymmetric feature kernel, not generally the paper's full scalar
+kernel.
+Alternatively, treat the tokens as increments of a piecewise linear path.
+Its second signature level is S2=T+1/2 sum_i x_i x_i^T, so A=S2-S2^T;
+the convention using (S2-S2^T)/2 calls this half the antisymmetric matrix
+the signed area. This is an exact feature-level relation, subject to the
+stated path and normalization conventions.
+
+The reference accepts rank-two floating tensors, including empty inputs. For
+an empty input, it returns allocated zeros detached from the input graph; it
+does not provide an input gradient. For nonempty floating inputs it uses
+ordinary differentiable PyTorch operations. It returns only the final state,
+not the complete prefix sequence, and does not implement a learned readout.
 
 Decision: **Rejected** as an original core. The order example demonstrates
 only separation from sum-only state, an insufficient comparison to the closest

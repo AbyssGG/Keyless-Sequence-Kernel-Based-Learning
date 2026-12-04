@@ -13,8 +13,9 @@ def ordered_pair_state(
 
     Returns:
         A tuple of the feature sum [features] and antisymmetric matrix
-        [features, features]. Both remain on the input device and support
-        automatic differentiation.
+        [features, features]. Both remain on the input device. For nonempty
+        inputs, both support automatic differentiation; empty inputs return
+        detached zero tensors.
 
     Raises:
         ValueError: If inputs is not a rank-two floating tensor.

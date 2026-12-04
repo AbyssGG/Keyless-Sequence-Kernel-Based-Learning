@@ -11,6 +11,13 @@ subsequences. K3 is rejected as a novel core on feature-level overlap, not
 claimed to be identical to either complete model. The reversed-token example
 only separates K3 from a sum-only representation. Human review is pending.
 
+Follow-up: Remark 4.10(i) of Kiraly and Oberhauser explicitly omits first
+differences. With the linear token kernel, its degree-two feature is T above.
+K3's A=T-T^T equals twice the standard antisymmetric projection of T. The
+projected Gram kernel is not generally the paper's full scalar kernel. For
+piecewise-linear paths whose increments are the tokens, A also equals the
+antisymmetric second signature level; its conventional half is signed area.
+
 ## K0: constant-decay accumulation
 
 - Design date: 2026-12-04.

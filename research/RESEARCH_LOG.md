@@ -686,3 +686,24 @@ and focused tests were created. No training, benchmark, or novelty proof was
 performed. The first test run passed two tests; Pyink initially requested
 formatting, which was applied. The final focused run passed 2 tests in 1.54
 seconds, and Pyink reported both Python files unchanged.
+
+### 2026-12-05 — K3 continuation audit
+
+Checked K3's remaining properties and diagnostic. Corrected the claim that
+all distinct swaps are detectable: linearly dependent tokens are a
+counterexample. Gave two distinct colliding histories and a finite process
+with disjoint next-token laws, which proves that state closure does not imply
+predictive sufficiency. Derived exact associative chunk composition in real
+arithmetic; no parallel scan is implemented or benchmarked. Clarified that
+the reference processes one sequence and its empty input produces detached
+zeros, and qualified the unmeasured autograd memory bound.
+
+Rechecked Kiraly and Oberhauser Remark 4.10(i): for a linear token kernel,
+the order-two feature is T=sum_(i<j) x_i tensor x_j, while K3's A is twice
+its standard antisymmetric projection. The same A is the antisymmetric second
+signature level of the piecewise-linear path with token increments. The
+feature-level mapping does not equate the complete kernels or algorithms.
+Added tests for chunk composition, a feature collision, and empty-input
+autograd behavior. Focused pytest: 4 passed in 1.48 seconds; Pyink check:
+2 files unchanged. No model training, performance experiment, or exhaustive
+literature search was performed. K3 remains rejected as an original core.

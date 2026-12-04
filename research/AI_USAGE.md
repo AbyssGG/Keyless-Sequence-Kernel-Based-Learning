@@ -162,3 +162,7 @@ any submission.
   compared its tensor features with published sequentialized kernels.
 - Added an isolated PyTorch reference and two focused tests; the initial run
   passed. K3 remains rejected as a novel core and requires human review.
+
+- Follow-up audit checked the exact ordered-feature mapping, chunk closure,
+  collision counterexamples and empty-input autograd. Four focused tests
+  passed and Pyink check passed; no model or performance experiment ran.
