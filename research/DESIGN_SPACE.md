@@ -637,3 +637,29 @@ Kernel-Based learning, and cannot inherit novelty from this ONS bound or
 from replacing its explicit lag window with a different parameterization.
 No candidate is proposed by this screen; see PRIOR_ART.md,
 SIMILARITY_AUDIT.md, and pitfall P65.
+
+## Online Bayesian sequence prediction versus temporal sequence state
+
+Ohn (2026) provides two useful but distinct resource results. In its
+infinite-dimensional exponential-family example, a category context selects
+a coordinate parameter, and a truncated product posterior stores counts
+and response sums for the first m categories. The selected rank grows as
+T^(1/(a+2s+1)) under the paper's oracle smoothness and horizon assumptions;
+this is sublinear memory, not constant-size state. The result controls
+predictive regret for that i.i.d.-context model.
+
+Its sparse variational GP example uses a Mercer basis and recursive
+rank-one covariance updates, but the task is random-design regression.
+The inducing rank grows with the horizon to retain the stated regret rate,
+and the update is the established Bayesian linear-Gaussian posterior update
+in a finite spectral feature basis.
+
+These methods are online because they process observations over time.
+Their terminal sufficient statistics are commutative aggregates of the
+observed sample pairs; they do not encode temporal order as a latent
+sequence state. A KSKBL candidate must specify whether order changes its
+predictive state and output under a fixed multiset of observations, and
+must distinguish that causal mechanism from an online learner's posterior
+state. Neither source supplies a fixed-size causal history state or a new
+kernel sequence operator. See PRIOR_ART.md, SIMILARITY_AUDIT.md, and
+pitfall P66.

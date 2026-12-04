@@ -13,7 +13,7 @@ completion of Phases 4–8.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K12 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, and infinite-memory logistic minimax prediction. The KAPS, multi-state recurrent kernel, FRACTAL, and ICML 2026 group-composition full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K12 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, and infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, and sparse variational GP. The KAPS, multi-state recurrent kernel, FRACTAL, and ICML 2026 group-composition full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
 | 2. Independent mathematical research | In progress | K0–K12 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
 | 3. Originality review | In progress | The candidate register and similarity audit classify K0–K12 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
 | 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11 and K12 have no code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
@@ -337,3 +337,19 @@ Updated PRIOR_ART.md, SIMILARITY_AUDIT.md, DESIGN_SPACE.md, and PITFALLS.md.
 No K13 candidate or implementation was created, and no tests, training, or
 experiments were run. Phase 1 remains in progress; Phase 3 is open; Phases
 4–6 remain incomplete. Human review remains pending.
+
+## Phase 1 follow-up — online approximate Bayes and sparse GP, 2026-12-05
+
+Inspected Ohn's official arXiv v1 full text, including the approximate-
+posterior regret comparison, the i.i.d.-context exponential-family model,
+its truncated-posterior algorithm and minimax-rate result, and the
+population-spectral sparse GP recurrence. The former uses sublinear but
+horizon-growing coordinate storage; the latter is kernel-based but is
+pointwise random-design regression with a horizon-growing inducing rank.
+Both terminal states are sufficient statistics over sample pairs, not
+order-sensitive causal history states. No full-model KSKBL equivalence is
+claimed.
+
+Updated PRIOR_ART.md, SIMILARITY_AUDIT.md, DESIGN_SPACE.md, and PITFALLS.md.
+No K13 candidate, code, test, training, or experiment was added. Phase 1
+remains in progress; Phase 3 is open; Phases 4–6 remain incomplete.

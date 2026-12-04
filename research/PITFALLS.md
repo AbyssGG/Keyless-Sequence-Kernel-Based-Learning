@@ -637,3 +637,27 @@ buffer, and (c) the model's recurrent representation. State whether each
 dimension depends on the horizon, envelope support, precision, or task class.
 Do not infer a Mercer-kernel mechanism or a KSKBL core from an online regret
 bound. See PRIOR_ART.md and SIMILARITY_AUDIT.md.
+
+### P66: confusing online sample order with a causal sequence-history mechanism
+
+**Trap.** Treating an online predictor that consumes an ordered data stream as
+a sequence model whose output depends on the order of the input history.
+
+**Evidence.** Ohn's Section 4 model has i.i.d. categorical contexts and a
+fixed coordinate parameter for each category. Its posterior state consists
+of per-category counts and response sums, which are unchanged when the same
+observed pairs are permuted. Its truncated posterior changes memory and
+regret but does not define an order-sensitive transition over token
+histories. Section 5's sparse GP update likewise accumulates feature Gram
+and response statistics through commutative sums. It is a kernel-based
+online regression method, not an autoregressive sequence-state operator.
+
+**Control.** For every sequential-learning reference, write the conditional
+data model and the state actually retained. Test whether permuting a fixed
+set of observed pairs changes the terminal state and the next prediction
+after all pairs have been processed; intermediate online predictions can
+still differ when prefixes differ. Distinguish an online sample index from
+a temporal lag or causal continuation. Classify memory and regret results
+only for their stated problem; require an order-sensitive task-level
+property before using them as a KSKBL sequence mechanism. See PRIOR_ART.md
+and SIMILARITY_AUDIT.md.

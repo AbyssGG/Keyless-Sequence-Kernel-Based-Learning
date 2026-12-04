@@ -1582,3 +1582,31 @@ established machinery, and no candidate was inferred from it. Updated the
 prior-art, similarity, design-space, pitfall, and phase records. No code,
 test, benchmark, or model experiment was added. Phase 3 remains open and
 Phases 4–6 remain incomplete.
+
+### Phase 1–2 follow-up — online approximate Bayes and sparse GP, 2026-12-05
+
+Inspected Ohn's official arXiv v1 HTML for the general predictive comparison
+theorem and both online applications relevant to state resources. In
+Section 4, i.i.d. categorical contexts select fixed coordinate parameters
+in a canonical exponential family. The conjugate posterior stores
+coordinate counts and response sums; Algorithm 2 updates only the first m
+coordinates and leaves the prior on the tail unchanged. Under its oracle
+Sobolev/prior assumptions, m ≍ T^(1/ζ), ζ = a + 2s + 1, yields the stated
+minimax predictive regret order with O(m) storage and O(1) update work per
+observation apart from a scalar normalizer calculation. This is not a
+memory lower bound.
+
+Section 5 studies random-design GP regression. Its sparse variational
+posterior uses population spectral features and a Sherman–Morrison
+covariance update costing O(J^2) per observation. The rank J grows as
+T^(d/(d+2s)) for the reported regret order. This overlaps generic
+streaming sparse-GP posterior updates but does not create an
+order-sensitive state over temporal input history.
+
+The Section 4 sufficient statistics and Section 5 regression statistics
+are commutative aggregates of sample pairs. This distinguishes online
+sample processing from the project's causal, order-sensitive sequence
+task. No candidate was created and no implementation, test, benchmark, or
+experiment was run. Updated prior-art, similarity, design-space, pitfall,
+phase, and AI-usage records. Phase 3 remains open; Phases 4–6 remain
+incomplete.

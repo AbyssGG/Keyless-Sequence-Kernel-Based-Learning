@@ -1371,3 +1371,56 @@ prove a fixed-state lower bound for neural models. See P65 in
 No K13 candidate, kernel operator, implementation, test, or experiment was
 created from this screen. Its role is to sharpen task and state-budget
 requirements for a future independent derivation.
+
+## Online approximate Bayes, coordinate truncation, and sparse GP updates — 2026-12-05
+
+Ohn (2026) studies computational approximations to sequential Bayesian
+prediction. Two sections are relevant but describe different model classes.
+
+In Section 4, contexts are i.i.d. positive-integer categories `X_t=j`,
+responses follow a canonical exponential family with a fixed parameter
+coordinate `θ*_j`, and the coordinates lie in a Sobolev ellipsoid. The exact
+posterior factorizes across coordinates. Algorithm 2 stores the conjugate
+sufficient statistics
+`N_(t,j)=Σ_(i≤t) 1{X_i=j}` and `S_(t,j)=Σ_(i≤t)Y_i 1{X_i=j}` for the first
+`m` coordinates and retains the prior on the unresolved tail. Under the
+paper's oracle smoothness and prior assumptions, `m ≍ T^(1/ζ)`, where
+`ζ=a+2s+1`, yields minimax regret order `T^(1/ζ)` with `O(m)` memory and
+constant state-update work per observation. The lower bound is on
+predictive regret, not on the memory required by all algorithms.
+
+Because these statistics are sums over observed pairs, permuting the same
+pairs leaves the terminal posterior and the next prediction unchanged.
+The conditional source has no order-dependent transition from one token
+history to the next; it is not a causal sequence-history state in the
+project's first-stage task definition. It is also not a kernel mechanism.
+
+In Section 5, the paper's random-design GP regression uses the first `J`
+population spectral features. Let `φ_i=ψ_(1:J)(X_i)` and let `σ_ξ²` be the
+observation-noise variance. Its posterior statistics are
+`V_(t,J)^(-1)=Λ_J^(-1)+σ_ξ^(-2)Σ_(i≤t)φ_iφ_i^T` and
+`b_(t,J)=Σ_(i≤t)φ_iY_i`. The covariance statistic has the recursive
+Sherman–Morrison update
+
+`V_(t+1,J) = V_(t,J) - V_(t,J) φ_(t+1) φ_(t+1)^T V_(t,J) / (σ_ξ² + φ_(t+1)^T V_(t,J) φ_(t+1))`,
+
+and the feature-response statistic is updated additively. This is exact
+online computation of the sparse variational posterior in that inducing
+family and costs `O(J²)` per observation. The paper chooses
+`J ≍ T^(d/(d+2s))` for its regret rate, so the kernel-posterior state is
+horizon-growing. Both posterior statistics are sums over the paired
+observations, so the terminal posterior and next prediction are invariant
+to sample order. The regression target is pointwise in the current
+covariate, not a causal transition over ordered token history.
+
+**Classification:** Section 4 is direct prior art for sublinear-memory
+online Bayesian prediction in its specified i.i.d.-context model. Section 5
+is close kernel-based online-prediction prior art for inducing-feature
+compression and recursive covariance updates. Neither is a complete-model
+equivalence to an order-sensitive KSKBL sequence architecture. A candidate
+that uses coordinate truncation or the sparse-GP posterior update without a
+distinct sequence task and a proved capability would have substantial
+mechanism overlap. No candidate was created from this screen. The paper
+assumes known smoothness, oracle prior/rank choices, and other model-specific
+conditions; its regret theorems do not prove a fixed-state neural lower
+bound. See PRIOR_ART.md and pitfall P66.

@@ -471,3 +471,20 @@ its regret result as evidence that a new KSKBL state has fixed size, but it
 does not rule out distinct kernel sequence learners. See P65 in
 `PITFALLS.md` and the scoped mathematical comparison in
 `SIMILARITY_AUDIT.md`.
+
+## Online Bayesian approximation for infinite-dimensional prediction
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL | Classification and access |
+| --- | --- | --- | --- |
+| Ilsang Ohn, [Fast Rates in Bayesian Online Learning with Approximate Posteriors](https://arxiv.org/abs/2608.25706), arXiv:2608.25706v1 (2026) | Gives a general comparison between exact Gibbs-posterior regret and approximate-posterior regret through posterior contraction and Wasserstein tracking error. Section 4 studies an infinite-dimensional canonical exponential-family model with i.i.d. categorical contexts `X_t=j`, `P(X_t=j)=p_j ≍ j^(-a)`, and response law parameterized by coordinate `θ*_j` in a Sobolev ellipsoid. A conjugate product prior yields coordinate sufficient statistics `(N_t,j,S_t,j)`. The truncated posterior updates only the first `m` coordinates and leaves the prior unchanged on the tail. For `ζ=a+2s+1` and oracle rank `m ≍ T^(1/ζ)`, it attains minimax cumulative predictive regret order `T^(1/ζ)` with `O(m)` storage and `O(1)` state-update work per observation, excluding a one-dimensional conjugate normalizer evaluation. | Direct prior art for online Bayesian prediction, posterior approximation under a predictive loss, and a sublinear-memory coordinate truncation tradeoff. Section 4 is not a causal sequence-history mechanism: conditional responses depend on the current i.i.d. category and a fixed coordinate parameter, while the stored counts are order-invariant sufficient statistics. It is not a Mercer-kernel method. Its rank grows with horizon and the theorem is not a fixed-state lower bound. | Official arXiv v1 HTML inspected, including Sections 2 and 4, Algorithm 2, Theorems 4.5–4.8, stated assumptions, rank choice, and memory/update costs. The source assumes known smoothness and an oracle prior/rank choice in this analysis. No code was copied and no results were reproduced. |
+| Same work, Section 5: online population-spectral sparse variational Gaussian process | For random-design GP regression, projects onto the first `J` population covariance eigenfunctions. The posterior covariance statistic `V_t,J` receives a Sherman–Morrison rank-one update, and the response statistic receives an additive feature-weighted update. This computes the sparse variational GP posterior exactly within that fixed inducing family at `O(J^2)` work per observation. Choosing `J ≍ T^(d/(d+2s))` preserves the stated predictive regret order, so the inducing state still grows with horizon. | Close kernel-based online-prediction prior art against generic claims to spectral inducing features, recursive low-rank GP updates, rank-one covariance updates, or predictive-regret-preserving sparse kernel posteriors. It is random-design regression, not an order-sensitive causal sequence state or a neural sequence architecture. A candidate using the same posterior state and Sherman–Morrison update would require a substantive task-level distinction. | Official arXiv v1 HTML inspected, including Sections 5.1–5.2, Eqs. 46–55, Algorithm 3, Theorems 5.4–5.6, and the stated complexity assumptions. No GP computation or experiment was reproduced. |
+
+The two applications in this paper must not be conflated. Section 4's
+coordinate-indexed exponential-family posterior has no Mercer kernel, while
+Section 5's sparse GP has an explicit Mercer feature basis but addresses
+pointwise regression under random design. Both maintain online parameter
+posterior statistics; neither defines an order-sensitive state transition
+over the observed input history. The source constrains generic claims about
+streaming Bayesian or sparse kernel prediction without establishing complete
+model equivalence to KSKBL. See P66 in PITFALLS.md and the comparison in
+SIMILARITY_AUDIT.md.

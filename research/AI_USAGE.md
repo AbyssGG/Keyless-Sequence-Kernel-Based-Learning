@@ -448,3 +448,19 @@ any submission.
   proposed; no code, tests, model training, or experiments were produced.
   Updated the prior-art, similarity, design-space, pitfall, phase, and
   research-log records. Human review remains pending.
+
+### Phase 1–2: approximate Bayesian online prediction screen, 2026-12-05
+
+- Used AI assistance to inspect Ohn's official arXiv v1 HTML for the
+  predictive-regret approximation theorem, Section 4's truncated
+  exponential-family posterior, and Section 5's sparse variational GP.
+- Checked the model distinctions: the exponential-family example uses
+  i.i.d. category contexts and coordinate sufficient statistics; the GP
+  example uses pointwise random-design regression and spectral inducing
+  features. Both terminal posterior states depend on commutative sample
+  aggregates rather than token-history order.
+- Recorded the sublinear `O(m)` memory with horizon-growing rank in Section
+  4 and the `O(J^2)` covariance update with horizon-growing inducing rank in
+  Section 5. Classified these as online-prediction and sparse-kernel prior
+  art, not full KSKBL sequence-model equivalence. No candidate, code, test,
+  training, or experiment was added; human review remains pending.
