@@ -122,3 +122,9 @@ contribution beyond using these established objects or changing their names.
 The project must not claim complete global originality. A defensible review
 can only report what was searched, what was compared, what overlap was found,
 and which claims remain unresolved.
+
+For arbitrary real-valued histories, do not require a fixed-dimensional
+continuous state to preserve every history distribution injectively. The
+topological obstruction and its precise scope are recorded in
+`research/FIXED_STATE_CHARACTERISTICNESS.md`. This is a design constraint,
+not an accepted KSKBL mechanism.

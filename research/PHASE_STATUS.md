@@ -143,3 +143,18 @@ experiment was added. Added the disposition to
 `SIMILARITY_AUDIT.md`, and `PROVENANCE.md`; added P42–P44 to
 `PITFALLS.md`. The NumPy witness is diagnostic evidence only. Phases
 4–6 remain incomplete.
+
+## Phase 2 follow-up — fixed-state characteristicness boundary
+
+Derived a scoped no-go constraint from two established results: a
+characteristic history kernel separates Dirac measures, while invariance of
+domain forbids a continuous injection from an open \(\mathbb{R}^{nd}\) token
+history domain into \(\mathbb{R}^H\) when \(nd>H\). Thus a fixed-size
+continuous neural state cannot induce a characteristic kernel over all laws
+on arbitrary real-valued histories at all lengths. This is not a general
+impossibility result for prediction, a novel theorem, or a candidate. It is
+distinct from P36's finite-rank linear-readout density argument and P19's
+finite-bit risk bounds. The proof, assumptions, escape conditions, and primary
+sources are documented in `FIXED_STATE_CHARACTERISTICNESS.md`; P45 records
+the scope pitfall. It gives no admissible KSKBL algorithm, so the Phase 3
+gate remains open and Phases 4–6 remain incomplete.

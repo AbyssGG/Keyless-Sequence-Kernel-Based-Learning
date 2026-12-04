@@ -353,3 +353,10 @@ their state, estimator, objective, and resource profile; they are not
 asserted to be identical to a complete KSKBL architecture. Any future
 candidate must identify its own learning problem and demonstrate a
 falsifiable property outside these established mechanisms.
+
+## Mathematical foundations for fixed-state identity constraints
+
+| Work | Established result used here | Relation to the design constraint | Access |
+| --- | --- | --- | --- |
+| L. E. J. Brouwer, [Beweis der Invarianz des n-dimensionalen Gebiets](https://gdz.sub.uni-goettingen.de/id/PPN235181684_0071?tify=%7B%22pages%22%3A%5B319%5D%7D), *Mathematische Annalen* 71, 305–313 (issue metadata labels 1912) | Invariance of domain: an injective continuous map from an open subset of \(\mathbb{R}^m\) into \(\mathbb{R}^m\) has open image. | Composing an injection from an open \(\mathbb{R}^m\) domain into a lower-dimensional \(\mathbb{R}^H\), \(H<m\), with the standard inclusion contradicts invariance of domain because the image lies in a subspace with empty interior. This is a standard theorem application, not sequence-model prior art or a KSKBL contribution. | Original journal scan hosted by Göttingen Digitalization Center inspected. |
+| Bharath K. Sriperumbudur, Arthur Gretton, Kenji Fukumizu, Bernhard Schölkopf, and Gert R. G. Lanckriet, [Hilbert Space Embeddings and Metrics on Probability Measures](https://www.jmlr.org/papers/v11/sriperumbudur10a.html), *Journal of Machine Learning Research* 11 (2010): 1517–1561 | Defines characteristic kernels through injectivity of the probability-measure mean embedding. | Supplies the standard implication that equal embeddings of two Dirac measures contradict characteristicness. The paper is not about fixed-state sequence models. | Official JMLR article page and full text inspected; no result was reproduced. |

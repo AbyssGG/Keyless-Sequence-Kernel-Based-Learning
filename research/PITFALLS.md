@@ -187,3 +187,25 @@ its feature map, update, objective, support/sample storage, and complexity
 against temporal reservoir kernels, recurrent Gaussian processes, and
 sequentialized kernels. Do not infer exact equivalence to a whole model from
 shared feature-map construction.
+
+### P45: requiring universal characteristic encoding through a fixed continuous state
+
+**Trap.** Requiring one fixed-dimensional continuous state to induce a
+characteristic kernel over all probability laws on arbitrary finite
+real-valued histories, then treating failure of that requirement as a general
+impossibility for fixed-state sequence learning.
+
+**Evidence.** If the induced history kernel is characteristic, its mean
+embedding separates Dirac measures, so the state encoder must be injective.
+For a history domain containing an open subset of \(\mathbb{R}^{nd}\), a
+continuous injection into \(\mathbb{R}^H\) is impossible when \(nd>H\), by
+Brouwer's invariance-of-domain theorem. This is an application of established
+topology and the standard characteristic-kernel definition, not a new
+KSKBL theorem.
+
+**Control.** State whether the objective requires injectivity of every history
+law or only predictive sufficiency for a specified task and process family.
+Distinguish this topological claim from finite-rank RKHS universality (P36),
+finite-bit prediction-risk bounds (P19), and general fixed-state learning.
+Do not use the obstruction to rule out task-specific models. See
+`research/FIXED_STATE_CHARACTERISTICNESS.md` for the assumptions and proof.

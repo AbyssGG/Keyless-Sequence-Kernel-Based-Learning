@@ -257,3 +257,18 @@ any submission.
   including P43 for representation-created research problems and P44 for
   recursive-error accounting. No PyTorch core code, pytest suite, or learning
   experiment was added.
+
+### Phase 2: fixed-state characteristicness boundary, 2026-12-05
+
+- Used AI assistance to derive and check an application of characteristic
+  kernel injectivity and Brouwer's invariance-of-domain theorem. The proof is
+  explicitly classified as a design constraint, not original mathematics or
+  an algorithm.
+- Checked the argument against the project's P36 finite-rank universality
+  result and P19 finite-bit prediction-risk discussion. Recorded the distinct
+  assumptions and conclusions, limited scope, primary source links, and
+  remaining Phase 3–6 blockers in research/FIXED_STATE_CHARACTERISTICNESS.md,
+  research/PRIOR_ART.md, research/PITFALLS.md, research/PHASE_STATUS.md, and
+  research/RESEARCH_LOG.md.
+- No candidate, source code, test, benchmark, or experiment was created.
+  Human review and a task-level research gap remain outstanding.

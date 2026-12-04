@@ -1066,3 +1066,46 @@ implementation. Added `candidates/K8/DERIVATION.md`, updated the originality,
 similarity, provenance, phase, and design-space records, and added P42–P44 to
 `PITFALLS.md`. Added the isolated diagnostic script; no PyTorch core
 implementation, K8 pytest suite, or learning experiment was added.
+
+### 2026-12-05 — Fixed-dimensional characteristic-history obstruction
+
+Started from a design question rather than a new state formula: can a
+fixed-size continuous state preserve the identity of every probability law
+over arbitrary finite histories from a continuous token domain? For a
+nonempty open \(U\subset\mathbb{R}^d\), a length-\(n\) encoder
+\(s_n:U^n\to\mathbb{R}^H\), and a positive-definite base kernel \(\kappa\),
+define \(k_n(x,y)=\kappa(s_n(x),s_n(y))\). If \(k_n\) is characteristic
+over all Borel laws on \(U^n\), equality \(s_n(x)=s_n(y)\) makes the
+kernel sections for \(x\) and \(y\) equal; characteristicness on Dirac
+measures therefore forces \(x=y\). When \(nd>H\), this would be a continuous
+injection from an open subset of \(\mathbb{R}^{nd}\) into \(\mathbb{R}^H\).
+Composing with the standard inclusion into \(\mathbb{R}^{nd}\) contradicts
+Brouwer invariance of domain: the image would have to be open, yet lies in a
+proper linear subspace with empty interior.
+
+The result requires an open continuous token domain, continuity of the
+length-\(n\) state map, fixed finite \(H\), and characteristicness over every
+probability law on the entire history domain. It does not prohibit
+task-specific predictive state, restricted process families, finite-horizon
+state, increasing dimension, or useful non-characteristic kernels. It is
+not a learning-risk bound or a sequence prediction impossibility theorem.
+
+Adversarially compared this with P36. P36 concerns failure of a finite-rank
+kernel's linear RKHS to be dense in the continuous functions on an infinite
+history space. This argument concerns injectivity of all history-law
+embeddings through a continuous bottleneck. They share the resource theme but
+have different mathematical properties and scope; the argument is also
+distinct from P19's finite-bit prediction-risk bounds. Its proof is an
+elementary application of established characteristic-kernel and topology
+results, not original research or a KSKBL contribution.
+
+Inspected Sriperumbudur et al. (2010), the official JMLR full text defining
+characteristicness through injective probability-measure embeddings, and
+Brouwer's original journal scan through the Göttingen Digitalization Center.
+Indexed issue metadata vary on the year, so the exact title, volume, pages,
+archive link, and date ambiguity are recorded in
+`FIXED_STATE_CHARACTERISTICNESS.md`; no DOI is asserted. Added the proof to
+that file, a pointer to `FOUNDATIONS.md`, source records to `PRIOR_ART.md`,
+and misuse warning P45 to `PITFALLS.md`. This is a Phase 2 design constraint
+only. It creates no candidate, code, test, experiment, or originality status.
+Phases 3–6 remain open or incomplete; no core algorithm is admitted.
