@@ -437,7 +437,8 @@ as standalone KSKBL novelty claims. It also records that non-associative tree
 semantics need not equal a left-fold recurrence and use logarithmic online
 state. The framework does not require a Mercer kernel or the project's
 Keyless property, and no equivalence to any unspecified KSKBL model is
-claimed. No K12 candidate was created and K0–K11 dispositions are unchanged.
+claimed. At that earlier PSM screen, no K12 candidate had been created and
+K0–K11 dispositions were unchanged.
 See `PREFIX_SCAN_SCREEN.md`, `SIMILARITY_AUDIT.md`, and P61 in
 `PITFALLS.md`.
 
