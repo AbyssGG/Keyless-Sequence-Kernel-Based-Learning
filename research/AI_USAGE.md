@@ -189,3 +189,33 @@ any submission.
   ran.
 - Archived the research update in commit `d45a296`; no originality claim was
   made and human review remains outstanding.
+
+### Phase 1 follow-up: multiple-feedback RFF prior art, 2026-12-05
+
+- Used web search to inspect publisher-indexed excerpts for Zhao et al.
+  (2024), including the delayed-output feature definition, random Fourier
+  feature maps, concatenated readout, and normalized LMS update. Re-derived
+  that update as normalized LMS over the concatenated finite features. The
+  publisher page was inaccessible, so the full article and experiments were
+  not reviewed or reproduced.
+- Recorded this as direct prior art for the generic combination of multiple
+  delayed output feedback, random kernel features, and normalized online
+  adaptation. Did not claim equivalence to a general offline-trained neural
+  sequence architecture and did not create a new candidate or implementation.
+- Updated prior-art, similarity, design-space, phase-status, and research-log
+  records; added P39 to research/PITFALLS.md. No tests were run because only
+  documentation changed.
+
+### Phase 1 follow-up: multi-state recurrent kernel prior art, 2026-12-05
+
+- Screened the ScienceDirect publisher record for Zhao, Chen, and Li's
+  MSRKGMC article (DOI 10.1016/j.sigpro.2026.110878).
+- Recorded its abstract-level claims about multiple previous kernel-state
+  feedback, generalized maximum correntropy, joint online adaptation, and
+  Lyapunov convergence analysis. Marked the result as mechanism-level prior
+  art because the full update equations were not available.
+- Recorded the publisher's February 2027 issue date and the unavailable
+  explicit online date; did not infer equation-level identity with KSKBL.
+- Updated PRIOR_ART.md, SIMILARITY_AUDIT.md, DESIGN_SPACE.md, ORIGINALITY.md,
+  PHASE_STATUS.md, and PITFALLS.md. No candidate, code, test, or experiment
+  was created.

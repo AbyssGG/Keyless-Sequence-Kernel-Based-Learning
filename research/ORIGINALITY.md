@@ -349,3 +349,28 @@ identity with a complete KSKBL architecture, but generic recurrent feature
 kernels are not an open novelty claim. No new candidate was defined, so no
 candidate status is assigned. Any later proposal needs a distinct objective,
 operator, and falsifiable capability. Human review remains pending.
+
+### Multiple-feedback finite-feature kernel-filter screen: 2026-12-05
+
+Zhao et al. (2024) describe an online scalar time-series filter that
+concatenates random Fourier features of the current regressor and multiple
+delayed desired outputs, then applies a normalized LMS update. This establishes
+direct prior art for that generic mechanism combination. The paper is not
+asserted equivalent to a general offline-trained neural sequence architecture;
+publisher-indexed excerpts were available, but the full article and its
+experiments were not reviewed. No candidate was generated and no K0–K7
+disposition changed. The screen does not support a global novelty or
+non-novelty claim. See `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, and P39 in
+`PITFALLS.md`. Human review remains pending.
+
+### Multi-state recurrent kernel boundary: 2026-12-05
+
+The publisher-indexed record for Zhao, Chen, and Li's MSRKGMC further
+occupies multi-state recurrent kernel feedback, generalized maximum
+correntropy training, and joint online adaptation of recurrent and kernel
+weights. This is a prior-art boundary on the generic mechanism combination,
+not a finding that the complete algorithm is equivalent to KSKBL: the article
+is listed in a February 2027 issue, its explicit online-publication date was
+not available, and its full equations were not inspected. No new candidate
+was created. The conclusion remains that none of K0–K7 passed the core
+originality gate and that no human originality certification has occurred.

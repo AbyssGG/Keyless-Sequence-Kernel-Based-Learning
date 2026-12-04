@@ -922,3 +922,49 @@ with Python 3.14.7, PyTorch 2.15.0+cpu, Windows 11, CPU execution, and 24
 PyTorch CPU threads. CUDA and XPU were unavailable. This run covers only
 existing diagnostic implementations and regression checks; it does not
 satisfy Phases 4–6.
+
+### 2026-12-05 — Multiple-feedback RFF kernel-filter screen
+
+Screened Zhao et al. (2024), “Random Fourier features based nonlinear
+recurrent kernel normalized LMS algorithm with multiple feedbacks,” using
+publisher-indexed excerpts from the *ISA Transactions* article (DOI
+10.1016/j.isatra.2024.10.014). The excerpts expose the current-regressor and
+delayed-desired-output feature branches, separate Gaussian random Fourier
+feature maps, their concatenated finite feature vector, the output readout,
+and the normalized LMS update. In particular, the update is standard NLMS
+applied to the concatenated features; the sequence-specific ingredient is
+multiple delayed output feedback in an online scalar adaptive filter.
+
+This is direct prior art against claiming that combination alone as a new
+KSKBL core. The paper is not asserted equivalent to a general offline-trained
+neural sequence architecture. The ScienceDirect page could not be opened;
+the indexed excerpts are incomplete and the reported experiments were not
+reviewed or reproduced. No K8 candidate or code was created. Updated
+`PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `DESIGN_SPACE.md`, `PHASE_STATUS.md`,
+and added P39 to `PITFALLS.md`. No tests were run because this update changes
+documentation only.
+
+### 2026-12-05 — Multi-state recurrent kernel prior-art screen
+
+Screened Zhao, Chen, and Li, “A generalized maximum correntropy based
+multi-state recurrent kernel online learning algorithm” (DOI
+10.1016/j.sigpro.2026.110878), using the ScienceDirect publisher record. Its
+indexed abstract describes feedback from kernel hidden states at multiple
+past moments, a generalized maximum correntropy objective for non-Gaussian
+noise, joint adaptation of kernel and recurrent weights, and a Lyapunov
+convergence analysis. The introduction positions the method as an extension
+of single-state recurrent kernel online learning and discusses earlier
+multiple-delay output-feedback filters.
+
+This establishes a direct mechanism-level prior-art boundary against
+claiming multi-state recurrent kernel feedback, robust correntropy training,
+or their generic combination as a standalone KSKBL contribution. The article
+is listed for the February 2027 issue but is already present in the publisher
+record as of this 2026-12-05 screen; the explicit online-publication date
+could not be verified. The method equations were not exposed by the accessible
+record, so this is not an equation-level equivalence finding. The reported
+experiments were not reviewed or reproduced. No candidate, code, tests, or
+experiment were created. Updated `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`,
+`DESIGN_SPACE.md`, `ORIGINALITY.md`, `PHASE_STATUS.md`, and P40 in
+`PITFALLS.md`. Phases 4–6 remain incomplete because K0–K7 are rejected and
+no candidate has passed Phase 3.

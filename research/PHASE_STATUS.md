@@ -13,7 +13,7 @@ completion of Phases 4–6.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted primary-source screens cover K0–K7 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, quantized-filter, recurrent kernel-state, finite-budget kernel, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, and recurrent GP-kernel work. The PubMed abstract record for Fan and Song (2014) and publisher-indexed abstract/introduction excerpt for Fan et al. (2015) strengthen the recurrent-kernel prior-art screen, but do not expose full update equations. The search remains non-exhaustive and human source review is required. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K7 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, quantized-filter, recurrent kernel-state, finite-budget kernel, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, and online recurrent kernel-adaptive filtering work. The 2024 RFF multiple-feedback filter and a 2026-indexed/2027-issue multi-state recurrent kernel learner add relevant prior-art boundaries; both remain short of full-paper equation review. The search is non-exhaustive and human review is required. |
 | 2. Independent mathematical research | In progress | K0–K7 have dated derivation records. Each was stopped or retained as a diagnostic after its mathematical relation or missing learning mechanism was identified. No candidate has survived. |
 | 3. Originality review | In progress | The candidate register and similarity audit classify K0–K7 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
 | 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
@@ -79,3 +79,26 @@ generic state-induced kernels, learned recurrent sequence kernels, or
 recurrent kernel feedback alone as novelty claims. Fan et al.'s exact update
 equations remain unavailable in the inspected sources. The screen remains
 targeted; no candidate passed the Phase 3 gate.
+
+## Phase 1 follow-up — 2026-12-05
+
+A publisher-indexed screen of Zhao et al. (2024) exposed the RFF feature map
+and normalized LMS update for nonlinear recurrent kernel filtering with
+multiple delayed outputs. This rules out that generic combination as a
+novelty claim, while not establishing equivalence to a general KSKBL neural
+architecture. The publisher page and full experimental record were not
+reviewed. No candidate passed the Phase 3 gate.
+
+## Phase 1 follow-up — 2026-12-05
+
+The ScienceDirect record for Zhao, Chen, and Li's MSRKGMC describes
+multi-state kernel-hidden-state feedback, generalized maximum correntropy,
+joint recurrent/kernel weight adaptation, and a Lyapunov convergence
+analysis. This blocks novelty claims based only on those components or their
+generic combination. The publisher record is indexed as of this search, while
+its issue is dated February 2027; the explicit online date and full equations
+remain unverified. We record mechanism-level prior art, not exact equivalence
+with a complete KSKBL architecture. Added the source to `PRIOR_ART.md`, the
+scope analysis to `SIMILARITY_AUDIT.md`, and P40 to `PITFALLS.md`. No candidate
+or code was created. Phases 4–6 remain incomplete because no candidate passed
+the Phase 3 gate.

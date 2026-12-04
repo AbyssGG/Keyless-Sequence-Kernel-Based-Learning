@@ -77,6 +77,45 @@ between either paper and any complete KSKBL candidate: the publisher page
 could not be opened, and its indexed method equations were truncated. The
 search is not exhaustive. See `PRIOR_ART.md` and P34/P38 in `PITFALLS.md`.
 
+## Multiple-delay output feedback with finite kernel features: direction screen, 2026-12-05
+
+Zhao et al. (2024) provide a closer match to the generic combination of
+nonlinear output feedback, kernel features, and fixed-size online learning.
+Let `u_i` be the current regressor and
+`d_{r,i} = [d_{i-1}, ..., d_{i-r}]^T` the r-step delayed desired-output vector.
+Their indexed formulation uses separate Gaussian random Fourier
+feature maps and concatenates them as
+
+\[
+z_i=[z_1(u_i);z_2(d_{r,i})],\qquad
+\hat y_i=\Omega_{i-1}^T z_i,
+\]
+
+then updates the finite feature weight by
+
+\[
+\Omega_i=\Omega_{i-1}+
+\frac{\eta e_i z_i}{\epsilon+\|z_i\|^2}.
+\]
+
+This is a normalized least-mean-square update in a concatenated finite
+feature space. The paper explicitly treats single-delay NR-KNLMS as a
+special case of its multiple-feedback mechanism, and describes random
+Fourier features as a fixed-dimensional alternative to a growing kernel
+dictionary. The generic claim “multiple delayed outputs + nonlinear
+kernel/RFF features + normalized online adaptation” is therefore already
+occupied.
+
+The scope differs from a general KSKBL architecture: this is online scalar
+time-series adaptive filtering, with a regressor and delayed desired outputs;
+the indexed formulation does not establish equivalence to an offline-trained
+vector-valued neural sequence layer. The publisher-indexed excerpts expose
+the formulation and parts of the convergence section, but the full page was
+inaccessible and no full-paper or experiment audit was performed. This
+screen rejects only the generic mechanism claim, not every possible KSKBL
+architecture. No candidate or code was created. See `PRIOR_ART.md` and P39
+in `PITFALLS.md`.
+
 ## K6 discounted continuation kernel screen: 2026-12-05
 
 K6 defines a discounted sum of total-variation distances between output laws
@@ -503,3 +542,25 @@ recurrent sequence kernel.” Their model classes and estimators are not
 identical to a complete KSKBL architecture, and no such identity is claimed.
 This search created no K8 candidate or code. Full-paper checks and limits are
 recorded in PRIOR_ART.md and PITFALLS.md.
+
+## Multi-state recurrent kernel learning with a robust objective: direction screen, 2026-12-05
+
+Zhao, Chen, and Li's *Signal Processing* article on MSRKGMC describes three
+components that are directly relevant to future KSKBL proposals: feedback of
+kernel hidden-state information from multiple previous moments, a generalized
+maximum correntropy objective for non-Gaussian noise, and joint online
+adaptation of kernel and recurrent weights. Its abstract reports a Lyapunov
+convergence analysis. The article presents the multi-state feedback rule as
+an extension of single-state recurrent kernel online learning and discusses
+earlier multi-delay output-feedback kernel filters.
+
+This is mechanism-level prior art. It makes “multi-state recurrent kernel
+feedback,” “robust correntropy training,” and their generic combination
+unavailable as standalone novelty claims. The publisher record lists the
+article in a February 2027 issue and was discoverable on 2026-12-05; the
+explicit online date was not available in the inspected record. Although
+the publisher-indexed abstract and method-section snippets were accessible,
+the full equations were not. Therefore this audit does not claim
+equation-level identity between MSRKGMC and any complete KSKBL architecture.
+It does not assess the reported experiments, and it creates no K8 candidate
+or code. See `PRIOR_ART.md` and P40 in `PITFALLS.md`.

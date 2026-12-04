@@ -353,9 +353,14 @@ sparse kernel updates; Fan et al. (2015) describe kernel-hidden-state
 feedback and joint online adaptation. Fixed-budget kernel dictionaries and
 stable kernel-based nonlinear state-space learning are also established
 components. No candidate was derived from their combination; combining them
-mechanically would repeat the composition error recorded in P34 and P38. The
-available abstract and introduction excerpts are insufficient to assert
-equation-level identity with any KSKBL candidate. See `PRIOR_ART.md` and
+mechanically would repeat the composition error recorded in P34 and P38. Zhao
+et al. (2024) further establish the combination of multiple delayed output
+feedback, separate Gaussian random Fourier feature maps, a concatenated
+finite feature vector, and a normalized LMS update for online scalar
+time-series filtering. This closes off that generic combination as a novelty
+claim. The article is not asserted to be equivalent to a general
+offline-trained neural sequence architecture; the publisher-indexed excerpts
+are not a substitute for full-paper review. See `PRIOR_ART.md` and
 `SIMILARITY_AUDIT.md`.
 
 ## Candidate admission test
@@ -434,3 +439,15 @@ Therefore, any candidate using state-induced similarity must compare both
 the actual history kernel and its estimator to these mechanisms. No
 candidate formula was derived from this screen. See PRIOR_ART.md and
 PITFALLS.md.
+
+### Multi-state recurrent kernel feedback boundary
+
+The publisher record for Zhao, Chen, and Li's MSRKGMC describes kernel hidden
+states from multiple past moments as feedback, a generalized maximum
+correntropy objective, and joint online adaptation of recurrent and kernel
+weights. This occupies the generic direction “multi-state feedback + kernel
+online learning + robust loss.” A new proposal must identify a different
+problem class, state/update semantics, learning objective, and falsifiable
+capability. Because the method equations were not available in the inspected
+record, no equation-level equivalence is claimed. See `PRIOR_ART.md` and
+`SIMILARITY_AUDIT.md`.
