@@ -384,3 +384,29 @@ any submission.
   originality, pitfall, and research-log records. No candidate, code, test,
   benchmark, or experiment was produced; the paper's experiments were not
   reproduced. Human review remains pending.
+
+### Phase 1–2: prefix-scan and recurrent-kernel screen, 2026-12-05
+
+- Used AI assistance to inspect the official ICLR 2026 proceedings record
+  and full paper for Prefix-Scannable Models (PSMs), including the PSM
+  definition, associative affine scan, non-associative fixed-tree semantics,
+  binary-counter streaming algorithm, theorem, and stated complexities.
+- Compared those results with the equation and sequential-computation note
+  in Liang et al.'s NeurIPS 2019 recurrent-kernel paper. Classified PSMs as
+  prior art for generic parallel scans and tree aggregation, not as a
+  positive-definite kernel mechanism or proof of full RKM/KSKBL equivalence.
+- Independently calculated a small non-associativity witness to show why a
+  fixed-tree result need not equal a left fold. The witness is not a kernel,
+  algorithm candidate, or experiment.
+- Added `PREFIX_SCAN_SCREEN.md` and updated the prior-art, design-space,
+  similarity, phase, pitfall, and research-log records. No candidate,
+  repository implementation or test, benchmark, or model experiment was
+  produced. Human review remains pending.
+- A separate operation-count audit identified that the displayed online
+  pseudocode folds the occupied roots for every emitted prefix. Derived a
+  cached-prefix update with `O(log R)` storage and at most one additional
+  aggregation per insertion, where `R` is the number of chunks. A transient
+  symbolic check matched exact parenthesized outputs through 512 chunks; it is
+  not a benchmark. Root lookup still needs an explicit bit-operation model.
+  This is an accounting caveat, not a refutation of the paper's result. No
+  repository code or test was added.

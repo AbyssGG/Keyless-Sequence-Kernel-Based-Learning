@@ -1473,3 +1473,60 @@ were not reproduced. Phase 1 and Phase 2 remain in progress; Phase 3 remains
 open; Phases 4–6 remain incomplete. The search remains targeted, and human
 review is pending. See PRIOR_ART.md, SIMILARITY_AUDIT.md,
 KERNEL_CAUSAL_STATE_SCREEN.md, DESIGN_SPACE.md, and P60 in PITFALLS.md.
+
+### 2026-12-05 — parallel-scan semantics for kernel recurrences
+
+After recording the 2019 recurrent-kernel sequence model, the search checked
+whether its sequential recurrence leaves parallel training as an unoccupied
+mechanism. The RKM paper explicitly notes that its hidden-state computation
+is sequential and undermines parallel training. This describes its stated
+recurrence, not a lower bound on all reformulations.
+
+The full ICLR 2026 paper by Yau et al. was then inspected. Prefix-Scannable
+Models (PSMs) cover associative affine scans and define non-associative
+aggregation under a fixed Blelloch tree. Their binary-counter streaming
+algorithm reproduces that same tree with logarithmic aggregate-root memory.
+The paper claims amortized constant aggregation calls online. For
+non-associative operators, the tree semantics differ from the left fold in
+general. The elementary operator
+`a ⊕ b = a + b + a²b²` has identity zero yet produces 41 for
+`(1 ⊕ 1) ⊕ 2` and 57 for `1 ⊕ (1 ⊕ 2)`.
+
+PSM is direct computational prior art for generic parallel prefix trees and
+sequential/parallel consistency under tree semantics. The framework does not
+require a Mercer kernel or the project's Keyless read path. Its general
+non-associative state grows logarithmically with chunk count; fixed-state
+affine scans are also an established family. No complete PSM/RKM equivalence
+is claimed. No new K12 candidate, operator, repository implementation, test,
+model experiment, or performance claim was produced. A finite symbolic
+consistency check is recorded below. Phase 3 remains open and Phases 4–6
+remain incomplete. See `PREFIX_SCAN_SCREEN.md`, `PRIOR_ART.md`,
+`SIMILARITY_AUDIT.md`, `DESIGN_SPACE.md`, and P61 in `PITFALLS.md`.
+
+### 2026-12-05 — PSM emitted-prefix operation count
+
+A closer read of Algorithm 2 in the ICLR 2026 paper found that the pseudocode
+emits each prefix by folding all occupied binary-counter roots. For a prefix
+of length `m`, this is `popcount(m)` calls to the general aggregation
+operator, separate from the carry merges. Since
+`Σ_{m=1}^R popcount(m) = Θ(R log R)`, where `R` is the number of chunks, the
+displayed pseudocode does not itself show the claimed amortized `O(1)` total
+work per output prefix. Appendix E's work argument counts carry merges, while
+the displayed work argument does not mention this fold.
+
+An `O(log R)` cache of prefix folds appears sufficient: keep the MSB-to-current
+root fold for each occupied level, where a cache at level `k` stops at that
+root and excludes lower levels. When a carry creates a root at `k`, the
+nearest occupied higher level `j` and its cache are unchanged; set
+`P_k = Agg(P_j, carry)`, or use the carry directly if no such `j` exists.
+This preserves the MSB-to-LSB fold and adds at most one aggregation per
+insertion, while carry merges remain amortized constant. The update count is
+for `Agg` calls; locating `j` needs a separately stated bit-operation model.
+
+An ephemeral symbolic diagnostic checked exact parenthesized equality for
+every prefix through 512 chunks. At 512 chunks it counted 2,816 calls for the
+printed procedure and 1,013 for the cached update. This finite check is not a
+benchmark, does not prove device runtime, and was not added as a repository
+test. The cache is an accounting repair, not a new algorithm or a refutation
+of the PSM result. See `PREFIX_SCAN_SCREEN.md`, `SIMILARITY_AUDIT.md`, and P62
+in `PITFALLS.md`.

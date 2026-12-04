@@ -512,3 +512,69 @@ readout, task, and resource budget against the primary paper. Do not treat a
 new pointwise map, gate, projection, or code path as a substantive distinction
 without a proved or measured task-level property. See
 KERNEL_CAUSAL_STATE_SCREEN.md and the official NeurIPS paper in PRIOR_ART.md.
+
+### P61: equating a non-associative scan with the original recurrence
+
+**Trap.** Replacing a left-to-right recurrence with a parallel tree reduction
+and assuming that the outputs, chunked computation, and streaming state are
+unchanged even when the binary operator is non-associative.
+
+**Evidence.** Prefix-Scannable Models (Yau et al., ICLR 2026) define
+non-associative aggregation by a fixed Blelloch tree and use an online
+binary-counter algorithm to reproduce that same tree. The paper distinguishes
+these tree prefixes from a left-fold recurrence. The general PSM inference
+state stores logarithmically many chunk roots, not a constant-size state.
+For example, `a ⊕ b = a + b + a²b²` has identity zero but
+`(1 ⊕ 1) ⊕ 2 = 41` while `1 ⊕ (1 ⊕ 2) = 57`.
+
+**Control.** State the parenthesization as part of the model definition.
+Prove equality between parallel, chunked, and online paths under that exact
+semantics; report state growth in `N` and chunk size. Do not claim a new
+parallel algorithm from generic prefix scans or binary-counter streaming.
+For KSKBL admission, separately prove kernel positive definiteness and
+audit the actual Keyless read path. See `PREFIX_SCAN_SCREEN.md` and the PSM
+primary paper in `PRIOR_ART.md`.
+
+### P62: counting binary-counter merges but omitting prefix reads
+
+**Trap.** Claiming amortized `O(1)` aggregation work per streamed prefix by
+counting only binary-counter carry merges while omitting the work to emit the
+prefix summary.
+
+**Evidence.** The PSM paper's Algorithm 2 folds every occupied root from
+most-significant to least-significant bit to emit `p`. For a prefix of `m`
+chunks, that loop makes `popcount(m)` aggregation calls as written. The carry
+merges sum to `O(R)`, but the emitted-prefix loops over `R` chunks sum to
+`Σ_{m=1}^R popcount(m) = Θ(R log R)`. A cached fold for occupied roots can
+reduce the output update to one additional aggregation while preserving the
+tree order and `O(log R)` memory, but this cache is not shown in the inspected
+pseudocode. This is an operation-accounting gap, not proof that the paper's
+claimed complexity is false.
+
+**Control.** Count state updates and prefix-output computation separately.
+If using a cached fold, define the cache at level `k` as the fold ending at
+that occupied root, excluding lower roots. Prove the carry update against
+that invariant and separately account for locating the next occupied level.
+The symbolic check through 512 chunks is recorded in
+`PREFIX_SCAN_SCREEN.md`; it is finite verification, not a runtime benchmark.
+
+### P63: misreading a prefix-cache invariant during review
+
+**Trap.** Declaring a cached prefix invalid because a binary carry changes
+lower roots, without first specifying which roots each cache includes.
+
+**Evidence.** In the PSM binary-counter state, define `P_k` only for an
+occupied root at level `k`, as the left fold from the most-significant
+occupied root through `k`. A carry at level `k` clears lower roots and
+replaces the root at `k`; caches for occupied levels above `k` remain
+unchanged because they exclude all lower levels. If `j` is the nearest
+occupied level above `k`, the new cache is `P_k = Agg(P_j, carry)`; if no such
+level exists, it is the carry. A transient symbolic check confirmed exact
+parenthesized equality through 512 chunks. An earlier review objection that
+all higher caches became stale was incorrect.
+
+**Control.** Write the cache invariant with its index boundary before
+assessing invalidation. Check the transition for (a) no carry, (b) a carry
+with a higher occupied root, and (c) a carry with no higher root. Keep the
+finite check separate from the algebraic proof and from a full runtime
+complexity claim. See `PREFIX_SCAN_SCREEN.md` and P62.

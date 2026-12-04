@@ -1224,3 +1224,57 @@ or implementation is not enough absent a task-level property. No candidate
 or originality status is assigned. The primary paper's experiments were not
 reproduced, and this remains a targeted literature screen rather than a
 global novelty certification.
+
+## Prefix-Scannable Models and recurrent-kernel parallelism: 2026-12-05
+
+The recurrent kernel machine of Liang et al. (2019) evaluates a memory
+recurrence through `q_θ(c_{t−1})`; the paper identifies the resulting hidden
+computation as sequential and notes its training-parallelism limitation. This
+is a limitation of that recurrence as written, not a lower bound against all
+possible RKM reformulations.
+
+Yau et al. (ICLR 2026) define Prefix-Scannable Models (PSMs) over chunk
+encodings, a binary aggregator, chunk inference, and an identity. Their
+associative affine aggregator covers established scan-compatible families.
+Their broader PSM definition also admits non-associative aggregators by
+fixing a Blelloch tree; the binary-counter online algorithm reproduces that
+same tree using logarithmically many aggregate roots. For non-associative
+aggregation, this tree result is not equivalent in general to the ordinary
+left-fold recurrence. The elementary identity-bearing witness
+`a ⊕ b = a + b + a²b²` gives `(1 ⊕ 1) ⊕ 2 = 41` and
+`1 ⊕ (1 ⊕ 2) = 57`.
+
+The PSM abstraction gives no positive-definite-kernel condition and no
+project-specific Keyless guarantee. Its generic scan/tree method is prior art
+against claiming prefix scan, sequential/parallel duality, or
+non-associative tree aggregation as a standalone contribution. Its
+non-associative online stack grows as `O(log r)` in the number `r` of chunks,
+while associative fixed-dimensional affine recurrences belong to established
+scan families. A candidate must separately define its kernel-dependent
+operator, exact parenthesization, state budget, and keyless read/write path.
+
+There is a pseudocode/accounting caveat in the online complexity argument.
+Algorithm 2 emits each prefix by folding all occupied roots. This costs
+`popcount(m)` aggregator calls at prefix length `m`; summing these calls gives
+`Θ(R log R)` over `R` chunk prefixes, in addition to the linear total number
+of carry merges. A cached fold per occupied root restores linear total `Agg`
+calls with `O(log R)` memory while preserving the same MSB-to-LSB fold. The
+cache at level `k` stops at that root; when a carry creates a new root at `k`,
+the nearest occupied higher-level cache remains unchanged and supplies the
+prefix for one new aggregation. This invariant is not shown in the inspected
+algorithm. Locating the nearest higher root has a separate bit-operation cost
+that must be specified in an implementation. The cache is a correction to
+the displayed pseudocode's operation accounting, not a refutation of the
+paper's theorem. A transient symbolic check matched the exact tree-prefix
+parenthesization through 512 chunks; no repository test or benchmark was
+added. See P62 and P63 in `PITFALLS.md`.
+
+**Classification:** computational-family overlap and a design constraint;
+not equation-level equivalence between PSMs and the complete RKM family, and
+not equivalence to any unspecified KSKBL candidate. No K12 candidate, new
+operator, repository implementation or test, model experiment, or performance
+claim was produced. A finite symbolic consistency check is documented above. The
+official ICLR 2026 full text was inspected, including Definition 3.1,
+Lemma 3.4, Theorem 3.5, Corollary 3.6, and the complexity appendix. The
+paper's experiments were not reproduced. See `PREFIX_SCAN_SCREEN.md`,
+`PRIOR_ART.md`, and P61 in `PITFALLS.md`.

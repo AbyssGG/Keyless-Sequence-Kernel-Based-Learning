@@ -82,6 +82,16 @@ that encode LSTM inductive biases. These works are not all equivalent to a
 finite-state neural sequence mixer; they establish that kernel/recurrent
 connections span several established formulations.
 
+The RKM memory recurrence is sequential as written when its pointwise kernel
+map is nonlinear. Yau et al.'s Prefix-Scannable Models (ICLR 2026) provide
+parallel scans for associative affine updates and a tree-based parallel
+construction for general, potentially non-associative aggregators. For a
+non-associative aggregator, the fixed tree defines the model semantics and
+can differ from the left-to-right RKM recurrence; online inference uses a
+logarithmic stack of chunk summaries. Therefore, scanability alone is not an
+RKM distinction, and the PSM framework does not by itself supply a kernel or
+the project's Keyless guarantee. See `PREFIX_SCAN_SCREEN.md`.
+
 The full RKM formulation is also direct prior art under the project's
 operational Keyless criterion: it recursively carries a finite memory state
 and does not query token-indexed historical values by token address. Its

@@ -1,0 +1,186 @@
+# Prefix-scan and recurrent-kernel boundary
+
+## Status
+
+This is a targeted prior-art screen, not a KSKBL candidate. It does not alter
+the rejected status of K0–K11 or establish global originality. The source
+review was performed on 2026-12-05. No paper source code was copied or
+executed, and no model or benchmark experiment was reproduced. A separate
+finite symbolic check of the cache update was run; its scope is recorded below.
+
+## Research question
+
+Can a kernel-defined, keyless sequence operator retain a compact recurrent
+state and support parallel training while preserving its specified online
+semantics?
+
+The question matters because Liang et al.'s recurrent kernel machine (RKM)
+provides direct prior art for kernel-based recurrent sequence prediction, but
+its nonlinear memory update is sequential as written. Parallel computation
+and sequential inference must be compared at the level of the exact state
+operator and semantics, not inferred from the use of a kernel.
+
+## RKM's sequential update
+
+Liang et al. define a memory-cell recurrence
+
+\[
+c_t = \widetilde{X}x_t + q_\theta(c_{t-1}),\qquad
+h'_t = q_\theta(c_t),\qquad y_t = A h'_t.
+\]
+
+The paper describes the hidden output computation as sequential and notes
+that this undermines parallel computation during training. The input-filter
+convolutions can be computed over sequence positions, but this fact alone
+does not remove the dependency through `q_θ(c_{t−1})`. This observation
+concerns the paper's stated recurrence; it is not a lower bound against all
+possible reformulations of an RKM.
+
+## Prefix-Scannable Models
+
+Yau et al. (ICLR 2026) define a Prefix-Scannable Model (PSM) through a chunk
+encoder `Enc`, a binary aggregation operator `Agg_θ`, an inference module
+`Inf_φ`, and an identity element. Training applies a static Blelloch scan to
+the chunk encodings. Their online binary-counter algorithm reproduces the
+same prefix tree using one root per set bit in the number of chunks, at most
+`floor(log2 r) + 1` roots for `r >= 1`. The paper states linear work and
+logarithmic parallel depth for training, claims constant amortized
+aggregation work online, and states logarithmic inference memory, with chunk
+and module costs detailed separately. Let `R` denote the number of encoded
+chunks in a stream.
+
+### Operation-count audit of emitted prefixes
+
+Algorithm 2 also reconstructs the emitted prefix `p` by folding all occupied
+roots from most-significant to least-significant bit. After `m` chunks this
+loop makes `popcount(m)` calls to `Agg_θ` as printed (or one fewer if the
+identity operation is elided). This is separate from the carry merges, whose
+total count is linear. Across a complete stream, the printed prefix-fold
+loops therefore make
+
+\[
+\sum_{m=1}^{R}\operatorname{popcount}(m)=\Theta(R\log R)
+\]
+
+aggregation calls, not `O(R)`. Appendix E's amortized constant claim counts
+the carry merges but does not account for the displayed per-prefix fold.
+
+An `O(log R)`-space cache can remove this repeated fold: store, alongside
+each occupied root, its left fold with all more-significant occupied roots.
+When a carry replaces lower roots at level `k`, the higher roots remain
+unchanged; combine their cached prefix once with the new carry to set the
+prefix cache at `k`. The emitted prefix is then the cache at the least
+significant occupied root. This preserves the paper's MSB-to-LSB
+parenthesization and adds at most one aggregation per insertion, while the
+carry merges remain amortized constant. This is a mathematical repair to the
+operation accounting, not a KSKBL mechanism, and it is not described in the
+paper's pseudocode inspected here. No repository implementation or benchmark
+was run; a finite symbolic consistency check is reported below.
+
+More explicitly, let `r_k` denote an occupied root at level `k`, and cache
+`P_k`, the left fold of all occupied roots from the most-significant level
+through `k`. A carry at level `k` clears all lower roots and creates a new
+root `u` at `k`; roots above `k` are unchanged. If `j` is the nearest
+occupied level above `k`, set `P_k = Agg_θ(P_j, u)`. If no such `j` exists,
+set `P_k = u`. The cache at the least-significant occupied level is the
+emitted prefix. This invariant follows directly from the MSB-to-LSB fold
+order and requires one new aggregation per insertion.
+
+The discrepancy is recorded as a pseudocode/accounting gap, not as proof that
+the paper's complexity result is false: the cached-prefix augmentation
+reduces the aggregation-call count to `O(R)` with `O(log R)` stored roots and
+prefixes. Locating the nearest higher occupied level is a separate operation;
+constant-time total lookup requires an explicit model such as a word-RAM bit
+scan over a root mask that fits in one word. The paper's displayed loop does
+not include this cache.
+
+An ephemeral symbolic diagnostic compared exact parenthesized outputs for
+every prefix through `R = 512`. They matched. At `R = 512`, the printed
+uncached procedure used 2,816 `Agg_θ` calls, including calls with the identity;
+the cache update used 1,013. These counts are a finite consistency check, not
+a benchmark or a proof of runtime on a particular device.
+
+For associative `Agg_θ`, the tree prefixes equal the ordinary left-to-right
+recurrence. For a non-associative operator, the tree parenthesization defines
+the result and can differ from a sequential left fold. The PSM paper states
+this distinction explicitly and proves that its online binary-counter
+procedure reproduces the static tree, not an arbitrary left-fold recurrence.
+
+An elementary witness makes the semantic difference explicit. Define
+
+\[
+a\oplus b = a+b+a^2b^2.
+\]
+
+Zero is a two-sided identity, but the operation is not associative:
+
+\[
+(1\oplus1)\oplus2 = 41,\qquad
+1\oplus(1\oplus2) = 57.
+\]
+
+This witness is not a kernel, learner, or candidate mechanism. It only
+illustrates why a non-associative parallel tree must be treated as part of a
+model's mathematical semantics. Chunk size, tree shape, and token-to-chunk
+boundary may affect the operator and require explicit definition.
+
+## Relation to KSKBL requirements
+
+The PSM framework is prior art for general prefix-tree computation and
+sequential/parallel consistency under its stated tree semantics. It rules out
+claiming the generic use of a prefix scan, binary-counter streaming, or
+non-associative tree aggregation as a new KSKBL contribution.
+
+PSM membership alone does not make a model Keyless or Kernel-Based. The
+framework does not require a positive-definite kernel, and its
+Transformer-PSM instantiation uses a Transformer aggregation module. A
+concrete KSKBL candidate would still need to define and verify its kernel,
+state meaning, read/write behavior, and absence of query-addressed retrieval.
+
+The non-associative PSM inference state uses `O(log r)` aggregate roots, not
+a fixed-size state as `r` grows. Associative affine recurrences can use a
+fixed-dimensional state, but their scan construction and broad model family
+are established prior art. No mathematical equivalence between PSMs and the
+full RKM family is claimed. In particular, applying a PSM tree to the RKM
+recurrence does not preserve ordinary RKM step outputs unless one proves an
+appropriate associative closure or an exact representation of recurrence
+composition.
+
+## Disposition
+
+No K12 candidate is opened. This screen narrows the design constraints:
+
+1. Specify whether parallel evaluation must match a left-to-right recurrence
+   or instead defines a fixed tree-parenthesized model.
+2. Count the state stored at inference and distinguish fixed state from
+   logarithmically growing aggregate stacks.
+3. Prove chunk-boundary and tree semantics before claiming full-sequence,
+   chunked, and tokenwise equivalence.
+4. Audit the actual aggregation module for both positive-definite kernel use
+   and keyless reads; the PSM abstraction guarantees neither.
+5. Compare any scan, tree, or associative-composition claim against PSMs and
+   established affine-recurrence scans.
+
+No task-specific capability or candidate update operator follows from this
+screen. Phase 1 and Phase 2 remain in progress. Phase 3 remains open, and
+Phases 4–6 remain incomplete.
+
+## Primary sources
+
+- Kevin J. Liang, Guoyin Wang, Yitong Li, Ricardo Henao, and Lawrence Carin.
+  2019. [Kernel-Based Approaches for Sequence Modeling: Connections to Neural
+  Methods](https://papers.nips.cc/paper_files/paper/2019/file/7e9e346dc5fd268b49bf418523af8679-Paper.pdf).
+  The primary full text was inspected for the memory-cell recurrence and its
+  sequential-computation limitation.
+- Morris Yau, Sharut Gupta, Valerie Engelmayer, Kazuki Irie, Stefanie
+  Jegelka, and Jacob Andreas. 2026. [Sequential Parallel Duality in Prefix
+  Scannable Models](https://proceedings.iclr.cc/paper_files/paper/2026/hash/4fef2f009c960581664363987fbe34d5-Abstract-Conference.html).
+  The official ICLR proceedings record and [full paper
+  PDF](https://proceedings.iclr.cc/paper_files/paper/2026/file/4fef2f009c960581664363987fbe34d5-Paper-Conference.pdf)
+  were inspected for the PSM definition, associative affine scan,
+  non-associative tree semantics, binary-counter inference, theorem, and
+  stated complexities.
+
+The paper experiments were not reproduced. This is a targeted mechanism
+screen, not a complete literature or patent search. Human review remains
+pending.

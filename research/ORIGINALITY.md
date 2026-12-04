@@ -428,3 +428,13 @@ but it is not a proof of complete-model equivalence to every possible KSKBL
 architecture. No K12 candidate is opened; K0–K11 dispositions are unchanged.
 See KERNEL_CAUSAL_STATE_SCREEN.md, SIMILARITY_AUDIT.md, and P60 in
 PITFALLS.md.
+
+The ICLR 2026 Prefix-Scannable Models screen further rules out generic prefix
+scans, binary-counter streaming, and fixed-tree non-associative aggregation
+as standalone KSKBL novelty claims. It also records that non-associative tree
+semantics need not equal a left-fold recurrence and use logarithmic online
+state. The framework does not require a Mercer kernel or the project's
+Keyless property, and no equivalence to any unspecified KSKBL model is
+claimed. No K12 candidate was created and K0–K11 dispositions are unchanged.
+See `PREFIX_SCAN_SCREEN.md`, `SIMILARITY_AUDIT.md`, and P61 in
+`PITFALLS.md`.
