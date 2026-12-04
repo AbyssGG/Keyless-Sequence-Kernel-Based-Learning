@@ -62,13 +62,14 @@ rejection; they do not validate a new candidate.
 | K4: continuation-sensitive predictive distance | Rejected | Pending | A bounded-trace behavioral pseudometric with no learning rule or positive-definite kernel; overlaps established behavioral pseudometrics, approximate bisimulation, and K1-C continuation equivalence. Retain as a specification constraint only. |
 | K5: Hankel-rank predictive realization | Rejected | Pending | The minimal state and symbol update are established weighted-automaton and spectral-PSR realization results; no positive-definite kernel is specified. Retain as a state-realization baseline only. |
 | K6: discounted continuation kernel | Rejected | Pending | The discounted trace-behavior distance overlaps established probabilistic-process metrics; exponentiating a conditionally negative definite distance is a standard Schoenberg transform. It defines no learned sequence state or training rule. Retain only as a cited kernelization diagnostic. |
+| K7: Hellinger-quantized predictive filtering | Rejected | Pending | The recursive Bayesian filter with finite-state rounding is substantially equivalent to established quantized filtering; the Hellinger kernel changes only the quantizer geometry, with no new stability theorem, learning principle, or capability established. No implementation was made. |
 
 ## Consolidated originality finding: 2026-12-05
 
 No candidate currently meets the project's originality gate. This is the
 working research conclusion, not a claim that a global literature or patent
 search has proved nonexistence. K0–K3 remain rejected as KSKBL core
-contributions; their code and tests are diagnostic artifacts. K4–K6 were
+contributions; their code and tests are diagnostic artifacts. K4–K7 were
 rejected before implementation and have no code. No candidate is approved
 for integration into the core.
 
@@ -95,8 +96,12 @@ update or a valid kernel. K5 adds the constraint that exact finite-rank
 state closure is already provided by weighted automata and spectral PSRs.
 K6 adds the constraint that applying a general positive-definite transform to
 a discounted behavioral metric does not by itself supply a sequence-learning
-architecture. The current audit does not identify a surviving KSKBL
-mechanism or support an originality claim. Human review remains required.
+architecture. K7 adds the constraint that quantized Bayesian filtering plus
+a standard belief-space kernel does not become a distinct sequence learner by
+changing the quantizer metric; any new error guarantee must be proved in that
+metric and compared against recursive filter quantization. The current audit
+does not identify a surviving KSKBL mechanism or support an originality
+claim. Human review remains required.
 
 ## K1 and K2 adjudication
 

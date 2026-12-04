@@ -43,6 +43,7 @@ prove global originality or guarantee that every future mistake is prevented.
 | P30 | Treating a continuation-sensitive state distance as a new predictive mechanism. | K4's finite-horizon maximum of output-law distances is a behavioral pseudometric over shared continuations; exact zero distance is trace/behavior equivalence. Approximate bisimulation and trace metrics already study bounded behavioral preservation. | Separate a state-comparison criterion from a learned update, objective, and kernel. Compare against behavioral pseudometrics, approximate bisimulation, predictive-state equivalence, and finite-trace metrics before proposing a compression algorithm. |
 | P31 | Treating a Hankel factorization or its induced linear state as a new sequence-learning mechanism. | For finite-rank sequence series, Hankel rank characterizes minimal weighted-automaton dimension; spectral learning recovers the transition matrices from shifted Hankel blocks. Linear PSRs provide the predictive-state interpretation. | Compare the full state/read/update equations with weighted automata, finite-rank Hankel realization, spectral PSRs, and kernel PSRs. A new basis-selection heuristic or an added kernel feature map alone does not establish a new core. |
 | P32 | Treating a Schoenberg transform of a discounted behavior metric as a new sequence architecture. | K6's distance has established discounted-trace metric predecessors; the implication from conditional negative definiteness to an exponential positive-definite kernel is a general theorem. | Separate a valid kernelization from an original learning mechanism. Check discounted trace metrics, probabilistic process metrics, and generic distance-to-kernel theorems; require a distinct learnable state update or falsifiable capability before admitting a core. |
+| P33 | Combining a Bayesian HMM filter, finite-state filter quantization, and a standard belief-space kernel under a new name. | Feng and Meng (2026) give recursive finite-state quantized filtering and generation bounds; Belief Net (Chen et al., 2026) learns HMM filters with next-observation loss; Pagès and Pham (2005) study quantized nonlinear filters. A Hellinger feature map does not by itself prove filter contraction. | Compare filter equations and quantizer transitions first. Treat a change of belief metric as a component variation; prove a metric-specific stability/error theorem and a task-specific capability before considering a new core. Do not assume global Bayesian-filter contraction. |
 
 ## Candidate review checklist
 
@@ -60,6 +61,9 @@ Before promoting any candidate, record a response for every relevant item:
   Chen's identity, and provide collisions and a predictive-sufficiency test.
 - [ ] P28–P29: distinguish local artifacts from research novelty, and check
   implemented shapes, empty-input gradients, and unmeasured resource claims.
+- [ ] P30–P33: distinguish behavioral metrics and kernelizations from learned
+  mechanisms; compare finite-state filters and belief quantization; prove any
+  metric-specific stability claim instead of assuming global contraction.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited
   separately.
 - [ ] P13–P15: evidence, scope, limitations, and provenance are explicit.

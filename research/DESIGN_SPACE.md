@@ -338,6 +338,15 @@ Because the construction does not derive a learned state update or learning
 objective, it was rejected before code implementation. See
 `candidates/K6/DERIVATION.md`.
 
+K7 screened finite-state predictive filtering with belief quantization under
+a Hellinger-derived kernel. Positive-transition HMM filtering, recursive
+finite-state quantization, and quantized filter error control already have
+direct prior art. Replacing the quantizer's Hilbert metric with Hellinger
+distance does not establish a new filter mechanism, and K7 proves no
+Hellinger-specific stability result. Learning the HMM with next-observation
+loss also overlaps differentiable HMM filtering. K7 was rejected before
+implementation. See `candidates/K7/DERIVATION.md`.
+
 ## Candidate admission test
 
 Do not promote a formula to a candidate merely because it is new to this

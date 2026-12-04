@@ -799,3 +799,21 @@ seconds with Python 3.14.7 and PyTorch 2.15.0+cpu. No Python implementation
 changed in this documentation pass, and K6 has no implementation. The result
 continues to cover only K0–K3 diagnostic code and prior-art regression tests;
 it does not satisfy Phase 5 or Phase 6 for a KSKBL core.
+
+### 2026-12-05 — K7 Hellinger-quantized predictive-filter screen
+
+Started from the unresolved fixed-state precision question and defined the
+finite-HMM predictive belief, exact observation-conditioned update, and
+finite-codebook recursion. Verified that the proposed belief similarity
+`sum_i sqrt(u_i v_i)` is positive semidefinite by its explicit square-root
+feature map; this does not imply contraction of the filter in Hellinger
+distance. The official arXiv HTML for Feng and Meng (2026) gives the same
+Bayesian filter, finite recursive quantization, Hilbert-metric contraction,
+and prediction-versus-generation analysis. The official PMLR record for
+Belief Net (Chen, Chang, and Mehta, 2026) establishes trainable HMM filtering
+under next-observation loss. Pagès and Pham (2005) provide earlier recursive
+filter-quantization prior art. Changing the quantizer metric does not create
+a distinct learning mechanism, and no Hellinger-specific error theorem was
+derived. Rejected K7 before implementation. Added the derivation, prior-art
+comparison, similarity audit, and P33; no code, tests, or learning
+experiments were added. Human review remains pending.

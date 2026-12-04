@@ -1,5 +1,49 @@
 # Mathematical similarity audit
 
+## K7 Hellinger-quantized predictive filtering: 2026-12-05
+
+K7 starts with a finite hidden Markov model (HMM). For predictive belief
+\(u\), transition matrix \(P\), and emission matrix \(D_y\), its exact
+per-observation filter is
+
+\[
+\Psi_y(u)=\frac{uD_y}{uD_y\mathbf{1}}P.
+\]
+
+The proposed finite-state model rounds this belief after every observation
+and uses the rounded belief both to score the next observation and to update
+again. The proposed belief kernel
+\(k_H(u,v)=\langle\sqrt u,\sqrt v\rangle\) is positive semidefinite by its
+explicit Euclidean feature map. That fact alone says nothing about recursive
+filter stability or learning.
+
+Feng and Meng (2026), arXiv:2611.13760v1, use the same predictive-belief
+filter and a finite quantizer after each observation. Their Theorem 3.1
+proves uniform future-event prediction using Hilbert-metric rounding and
+Birkhoff contraction; Theorem 4.3 and Appendix A.4 analyze the related
+finite-state generation setting. Thus, under the same quantizer metric, the
+K7 state update is the established construction. Replacing the Hilbert
+quantizer with a Hellinger-nearest codebook changes one component but does
+not change the core filter-and-round mechanism. K7 proves no Hellinger
+contraction or metric-specific end-to-end error bound.
+
+Chen, Chang, and Mehta (2026) independently establish a learning mechanism
+for the exact HMM forward filter: Belief Net learns initial, transition,
+and emission parameters by causal next-observation prediction. Adding
+finite-codebook filter rounding to this learner would combine two known
+mechanisms. Pagès and Pham (2005) provide earlier prior art on quantization
+of recursively updated nonlinear filters. Yoon and Kim (2026) explicitly
+caution against assuming global contraction for arbitrary Bayesian belief
+updates.
+
+The Hellinger kernel is a kernel on beliefs, not a sequence kernel derived
+from an independent learning objective. It does not establish a new
+Keyless Sequence Kernel-Based Learning operator. **Decision: Rejected** as
+a core before implementation. The overlap is substantial at the defining
+state mechanism, though K7's proposed Hellinger quantizer is not claimed to
+be equation-level identical to Feng and Meng's Hilbert quantizer. Sources,
+assumptions, and limits are in `candidates/K7/DERIVATION.md`.
+
 ## K6 discounted continuation kernel screen: 2026-12-05
 
 K6 defines a discounted sum of total-variation distances between output laws

@@ -28,6 +28,10 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
 - K6 discounted continuation kernel: Rejected before implementation; its
   behavioral distance has established discounted-trace predecessors, and its
   exponential positive-definite transform follows a general theorem.
+- K7 Hellinger-quantized predictive filtering: Rejected before
+  implementation; recursive quantized filtering and differentiable HMM
+  filtering have direct prior art, and the metric substitution has no new
+  stability theorem.
 - Phase 0–6 gate status: see research/PHASE_STATUS.md. Phases 4–6 are not
   complete for an accepted KSKBL core because no candidate passed Phase 3.
 - Working mathematical definition: research/FOUNDATIONS.md.

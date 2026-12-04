@@ -3,7 +3,7 @@
 ## Summary
 
 The project has not completed Phase 6 for a KSKBL algorithm. The Phase 3
-originality gate remains open: K0–K6 have all been rejected as core
+originality gate remains open: K0–K7 have all been rejected as core
 candidates, and no human originality review has occurred. The later phases
 depend on admitting a candidate, so diagnostic code and tests do not count as
 completion of Phases 4–6.
@@ -13,9 +13,9 @@ completion of Phases 4–6.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted primary-source screens cover K0–K6 and related sequence, kernel, predictive-state, automata, trace-metric, and signature-kernel work. The search is not exhaustive; human source review remains required. |
-| 2. Independent mathematical research | In progress | K0–K6 have dated derivation records. Each was stopped or retained as a diagnostic after its mathematical relation or missing learning mechanism was identified. No candidate has survived. |
-| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K6 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
+| 1. Prior art investigation | In progress | Targeted primary-source screens cover K0–K7 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, and quantized-filter work. The search is not exhaustive; human source review remains required. |
+| 2. Independent mathematical research | In progress | K0–K7 have dated derivation records. Each was stopped or retained as a diagnostic after its mathematical relation or missing learning mechanism was identified. No candidate has survived. |
+| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K7 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
 | 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
 | 5. Correctness verification | Not complete | The 67 passing tests exercise diagnostic mechanisms and prior-art regressions. They do not verify an accepted KSKBL core. |
 | 6. Learning verification | Not complete | The one-seed K0 lag-one probe is a rejected-candidate sanity check. No learning experiment has tested an accepted KSKBL mechanism. |
@@ -24,9 +24,11 @@ completion of Phases 4–6.
 
 On 2026-12-05, a follow-up run of `.venv\Scripts\python.exe -m pytest -q`
 reported 67 passed in 1.56 seconds with Python 3.14.7 and PyTorch 2.15.0+cpu.
-The run followed the K6 documentation update but exercised no K6 code. It is
-limited to diagnostic implementations and regression checks; it does not
-pass the Phase 5 or Phase 6 gate for KSKBL.
+The run followed the K6 documentation update but exercised no K6 code. The
+subsequent K7 review added documentation only and also added no code. The
+suite is limited to diagnostic implementations and regression checks; it
+does not pass the Phase 5 or Phase 6 gate for KSKBL. No new test run was made
+for the K7 documentation change.
 
 ## Gate to continue
 

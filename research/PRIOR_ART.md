@@ -25,7 +25,9 @@ Gaussian-process memory, context-conditioned state-space operators, and
 portable input-gated LTI models. This remains a targeted search, not an
 exhaustive literature or patent search. The K1 pass also checks predictive
 state representations, conditional kernel embeddings, causal-state
-equivalence, and predictive rate-distortion.
+equivalence, and predictive rate-distortion. This follow-up checks
+positive-transition HMM filtering, recursive filter quantization, and
+differentiable HMM learning for K7.
 
 ## Related work
 
@@ -220,6 +222,22 @@ The exact K2 statement was not found in these works. Their existence narrows
 the novelty space: K2 is a generic metric covering consequence in a mature
 literature on rate-distortion, approximate predictive states, and stochastic
 model compression.
+
+## K7 recursive filtering and quantized beliefs
+
+| Work | Contribution and mathematical mechanism | Relation to K7 | Classification and access |
+| --- | --- | --- | --- |
+| Pengbin Feng and Chunlei Meng, 2026, [Recursive Memory for Prediction and Generation](https://arxiv.org/abs/2611.13760) | For a positive-transition finite-state HMM, defines the predictive-belief filter \(\Psi_y(u)=uD_yP/(uD_y\mathbf{1})\). It constructs finite-state recursive filters by rounding beliefs in Hilbert's projective metric and uses Birkhoff contraction to bound accumulated rounding error. It separately analyzes the greater precision needed for deterministic-state autoregressive generation under total loss. | Direct overlap with K7's defining Bayesian update followed by finite-codebook quantization and predictive readout. The same Hilbert quantizer is the same construction; substituting Hellinger geometry is a metric variation. | Strong, mechanism-level prior art. Official arXiv HTML inspected, including Theorems 3.1–3.3, 4.1–4.3 and Appendices A.1/A.4. Preprint; results not independently reproduced. |
+| Reginald Zhiyan Chen, Heng-Sheng Chang, and Prashant G. Mehta, 2026, [Differentiable Filtering for Learning Hidden Markov Models](https://proceedings.mlr.press/v331/chen26c.html), L4DC 2026, PMLR 331:1035–1054 | Belief Net expresses the HMM forward filter as a structured causal neural network and learns initial, transition, and emission parameters by stochastic gradient descent on autoregressive next-observation prediction. | Direct overlap with K7's proposed learning objective and trainable HMM filter. Combining this learner with finite filter quantization composes known mechanisms. | Strong learning-mechanism prior art. Official PMLR record and abstract inspected; full paper was not independently reproduced. |
+| Gilles Pagès and Huyên Pham, 2005, [Optimal quantization methods for nonlinear filtering with discrete-time observations](https://doi.org/10.3150/bj/1130077599), *Bernoulli* 11(5):893–932 | Develops finite-grid quantization methods for recursively computed nonlinear filters and analyzes approximation error. | Establishes earlier filter-quantization methods. It is not the same HMM learning architecture as K7, but the use of a finite grid to approximate a recursively updated belief is established. | Adjacent-to-direct filtering prior art. Project Euclid full-text PDF accessed. |
+| Hyung-Jin Yoon and Hunmin Kim, 2026, [Finite Reliability Representations: Noise-Calibrated Belief-Space Covers for Reliable Decision-Making](https://arxiv.org/abs/2607.04019) | Defines reliability covers for belief spaces and distinguishes Bayesian filtering maps from predictive observation laws and controlled belief transitions; cautions that arbitrary fixed-observation Bayesian updates need not be globally contractive. | Relevant to K7's unproved assumption that changing the quantizer metric to Hellinger retains a uniform contraction/error recursion. The task is decision-making, not sequence learning. | Mathematical caution, not an equivalent algorithm. Official arXiv abstract inspected; full text not inspected in this pass. |
+
+The K7 recurrence can be mathematically stated, but its Hellinger kernel
+\(k(u,v)=\langle\sqrt u,\sqrt v\rangle\) is a standard feature-map kernel
+on beliefs. It neither changes the HMM filter nor supplies a new sequence
+learning objective. No metric-specific Hellinger stability theorem was
+derived. The candidate was rejected as a KSKBL core before implementation;
+this targeted screen is not an exhaustive literature or patent search.
 
 ### K2 predictive-state and predictive rate-distortion sources: 2026-12-05
 
