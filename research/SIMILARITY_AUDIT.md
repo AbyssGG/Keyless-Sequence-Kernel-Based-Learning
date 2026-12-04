@@ -473,3 +473,10 @@ generic use of kernel recursion or ordered tensor features is not an open
 novelty claim. No K8 equation, candidate, or code was created. See
 PRIOR_ART.md; the Volterra preprint full text was inspected, not the final
 journal text, and no reported experiment was reproduced.
+
+The finite-rank universality constraint is narrowly scoped. Grigoryeva and
+Ortega's JMLR 2018 results concern universal families with state dimension
+varying across members and include nonlinear readouts. They do not establish
+universality for one fixed-H linear kernel feature map and do prevent
+generalizing the no-go to every finite-state neural architecture. See
+PRIOR_ART.md and DESIGN_SPACE.md.

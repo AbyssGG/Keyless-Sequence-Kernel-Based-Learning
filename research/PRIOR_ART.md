@@ -302,6 +302,7 @@ Volterra expansion, making its parameters trainable, or placing it inside a
 neural block would require a separate contribution argument; those changes
 alone do not establish one. This is a targeted screen, not an exhaustive
 search.
+
 ### Equation-level comparison
 
 Using the notation of the inspected arXiv exposition, for bounded histories
@@ -319,3 +320,9 @@ matrix and O(nd) work per predicted step, with d the input dimension.
 Those are sample-kernel costs; they do not establish fixed-H neural-state
 costs. The recursion and these complexity claims are cited prior results,
 not KSKBL derivations.
+
+## Related reservoir-family universality
+
+| Work | Contribution | Relation to the finite-rank constraint | Access |
+| --- | --- | --- | --- |
+| Lyudmila Grigoryeva and Juan-Pablo Ortega, [Universal discrete-time reservoir computers with stochastic inputs and linear readouts using non-homogeneous state-affine systems](https://www.jmlr.org/papers/v19/18-020.html), *Journal of Machine Learning Research* 19 (2018):1–40 | Proves universality results for families of causal fading-memory reservoir systems. The paper covers reservoir families with nonlinear readouts and a restricted non-homogeneous state-affine family with linear readouts; state dimension N varies across the family. | This is not a counterexample to the finite-rank constraint: universality is a property of a family with varying dimension (and, in one result, nonlinear readouts), not one fixed finite-dimensional linear feature map. It is a relevant prior result against overgeneralizing the constraint to all finite-state neural architectures. | Official JMLR full text inspected. Results not reproduced. |

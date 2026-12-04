@@ -156,3 +156,8 @@ readout. Distinguish exact universality from task-specific approximation or
 a sequence of increasing finite dimensions. This argument concerns
 finite-rank kernels with linear RKHS readouts; it does not rule out every
 finite-state neural architecture.
+
+**Scope check.** Grigoryeva and Ortega (2018) prove universality for
+families of reservoir systems with varying state dimension, including
+families with nonlinear readouts. Do not generalize the finite-rank kernel
+argument to all finite-state neural architectures.

@@ -410,3 +410,9 @@ the error tolerance shrinks, or finite-state neural systems with a
 different nonlinear readout class. A fixed-size KSKBL design must state
 which of these scopes it targets; it cannot claim exact equivalence to a
 universal infinite-dimensional kernel from a finite feature truncation.
+
+Scope check: Grigoryeva and Ortega (2018) prove universality for families
+of reservoir systems whose dimension can vary; their results include
+nonlinear readout families and a restricted linear-readout family. This
+does not contradict the fixed-H finite-rank kernel argument, and it rules
+out extending that argument to every finite-state neural architecture.

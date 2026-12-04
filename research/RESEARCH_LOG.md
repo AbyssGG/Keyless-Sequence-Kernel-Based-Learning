@@ -869,3 +869,13 @@ rule out task-specific approximation or nonlinear neural readouts, and it
 is not claimed as a new theorem. Added the scope and proof argument to
 DESIGN_SPACE.md and the recurrence control to PITFALLS.md. This does not
 create or admit a KSKBL candidate. No code or tests were changed.
+
+### 2026-12-05 — Universality-scope adversarial check
+
+Checked the finite-rank constraint against the primary JMLR paper by
+Grigoryeva and Ortega (2018). It establishes universality over families of
+reservoir systems whose state dimension may vary and includes nonlinear
+readout families as well as a restricted linear-readout family. This is
+consistent with the finite-H linear-RKHS no-go and prevents extending it to
+all fixed-state neural architectures. Recorded the scope in PRIOR_ART.md,
+DESIGN_SPACE.md, and PITFALLS.md. No algorithm candidate or code was added.

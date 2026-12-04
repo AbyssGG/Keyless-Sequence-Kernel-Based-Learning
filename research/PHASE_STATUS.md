@@ -56,3 +56,8 @@ a scoped design constraint, not a new KSKBL theorem or candidate. It rules
 out exact finite-feature/linear-RKHS equivalence on the full infinite
 history domain; it does not rule out task-specific approximation or
 nonlinear readouts.
+
+The finite-rank scope was adversarially checked against the JMLR 2018
+reservoir-family universality result. That result varies state dimension
+across the approximating family and includes nonlinear readouts, so it does
+not contradict the scoped kernel claim.
