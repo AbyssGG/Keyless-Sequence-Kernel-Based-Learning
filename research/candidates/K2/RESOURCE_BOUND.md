@@ -495,3 +495,30 @@ need a nontrivial process-class-specific bound, a matching construction, or
 an update-sufficient learning mechanism whose value is not just this generic
 packing argument. Human review remains pending; the literature search is
 targeted, not exhaustive.
+
+## Continuation-sufficient memory comparison: 2026-12-05
+
+Alvarez (2026, arXiv:2610.13881v1) provides additional task-specific results
+that sharpen the resource boundary without duplicating K2's proposition:
+
+- K2 assumes a deterministic encoder with at most `M` states and uniform
+  total-variation error for one fixed-horizon conditional-law family. Its
+  lower bound follows from a `2 epsilon`-packing and the triangle inequality.
+- Alvarez's ridge theorem lower-bounds continuous real state dimension for
+  exact cumulative updates, including evidence invisible in the current
+  predictor. Its finite-bit theorem instead studies average squared error
+  for one specific ridge update under a stated random probe distribution.
+- Alvarez's kernel-attention theorem characterizes the exact continuous
+  continuation state for a specified normalized kernel-attention operator.
+  The exponential attention result assumes an open query domain and distinct
+  real keys. This is query-addressed attention and does not satisfy the
+  project's Keyless definition.
+
+The theorem classes, state models, losses, and error quantifiers differ, so
+these results are not an equation-level replacement for K2's generic
+TV-packing lemma. They do establish stronger, process-specific resource
+results in nearby areas and reinforce that K2 contributes no sequence
+mechanism or nontrivial capacity theorem. Relevant equations and assumptions
+are recorded in `../../SIMILARITY_AUDIT.md`; source and access details are in
+`../../PRIOR_ART.md`. Alvarez's preprint results were not independently
+reproduced, and peer-review status was not verified.

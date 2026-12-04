@@ -53,6 +53,14 @@ and recurrent Gaussian-process kernels are prior-art examples. Candidates
 must specify whether the kernel acts on histories, recurrent states, or
 training examples, and account for estimator storage and computation.
 
+Recurrent signature-feature Gaussian processes are another established
+sequence-kernel family. Tóth et al. (AISTATS 2025) report a recurrent,
+data-driven forgetting mechanism over random Fourier signature features
+(RFDSF). Therefore, adding recurrence or adaptive forgetting to a signature
+feature kernel is not by itself a KSKBL contribution. The paper's method
+equations were not accessible in the latest screen; see `PRIOR_ART.md` for
+the access limit and scope.
+
 ## Keyless
 
 For this project, Keyless means that the core does not store token-indexed
@@ -88,6 +96,19 @@ use their own terminology; the KSKBL criterion remains the project-specific
 exclusion of query-addressed token retrieval. The first two examples are
 sequence-level pooling modules, not causal streaming state operators. See
 PRIOR_ART.md and the equation-level screen in SIMILARITY_AUDIT.md.
+
+Kernel attention remains a relevant boundary even when the similarity is a
+valid positive-definite kernel: if the current query evaluates the kernel
+against token-indexed historical keys and uses those scores to retrieve token
+values, the mechanism is not Keyless under this project's definition.
+Alvarez (2026) also shows that, for its specified strictly positive
+query-key score family, the normalized readout is not a
+continuation-sufficient state; the unnormalized numerator and denominator
+are identifiable from allowed continuations. The general dimension theorem
+does not require Mercer positive definiteness; the exponential-dot-product
+special case is positive definite. The exact assumptions are recorded in
+`PRIOR_ART.md` and `SIMILARITY_AUDIT.md`; they are not generalized to all
+sequence models.
 
 A causal weighted pool of itemwise scores has an exact stable streaming
 implementation using a running maximum, a normalizer, and a weighted-value

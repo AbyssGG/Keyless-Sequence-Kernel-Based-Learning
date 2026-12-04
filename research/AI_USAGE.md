@@ -333,3 +333,33 @@ any submission.
   failure controls in the candidate, prior-art, similarity, phase, and
   provenance files. The review is AI-assisted and does not certify global
   originality; human review remains pending.
+
+### Phase 1–3: continuation-sufficient memory and kernel attention, 2026-12-05
+
+- Used AI assistance to inspect and compare the relevant primary text of
+  Alvarez's *Prediction Is Not a Sufficient Memory State* (arXiv:2610.13881v1)
+  against K2's TV-packing bound, the fixed-state characteristicness note,
+  K10's query-free pooling, and the KSKBL Keyless criterion.
+- Recorded the paper's theorem scopes for exact ridge continuation state,
+  finite-bit one-update ridge prediction, and kernel-attention sufficient
+  statistics. Classified its kernel-attention operator as query-to-token-key
+  retrieval and did not adopt it as a KSKBL mechanism.
+- Updated the prior-art, similarity, foundation, K2, phase, README, research
+  log, and pitfall records. No candidate formula, code, test, benchmark, or
+  experiment was created. The preprint was not independently reproduced and
+  human originality review remains pending.
+
+### Phase 1–3: recurrent decayed signature-feature screen, 2026-12-05
+
+- Used AI assistance to search official proceedings and inspect the PMLR
+  record for Tóth et al.'s AISTATS 2025 RFDSF work. The abstract directly
+  describes data-driven forgetting over random Fourier signature features
+  and one-pass recurrent Gaussian-process processing.
+- Treated this as a prior-art boundary against a generic adaptive-decayed
+  signature feature candidate. Did not claim whole-architecture equivalence
+  or originality. The linked full paper was inaccessible to the web
+  inspection tool; equations and experimental claims were not independently
+  checked or reproduced.
+- Updated the prior-art, foundations, design-space, similarity, phase, and
+  pitfall records. No new candidate, code, test, training run, or benchmark
+  was created. Human review remains pending.

@@ -356,3 +356,52 @@ conditional-embedding filters, recurrent kernel models, or sequence-kernel
 estimators. A bounded state, learned gain, kernel residual, or lack of explicit
 Key projection alone does not establish originality. See K11 and
 `FOUNDATIONS.md`.
+
+### P54: treating a normalized kernel readout as continuation-sufficient state
+
+**Trap.** Storing only the current normalized kernel output, or assuming that
+an exact kernel-attention read can be represented by a fixed-dimensional
+continuous state for arbitrary keys and queries.
+
+**Evidence.** Alvarez (2026, arXiv:2610.13881v1), Proposition 7, shows that
+two alternative next-token values at the same key reveal the prior unnormalized
+numerator and denominator functions. Theorem 8, stated for a strictly
+positive query-key score function (not necessarily a Mercer
+positive-definite kernel), gives exact continuous state dimension
+`r_kappa(p + 1)` for positively weighted histories when the score-section
+span has finite dimension, and no finite state for infinite span under its
+assumptions. For exponential attention over an open query domain with
+distinct real keys, the exact fixed-length state dimension grows as
+`N(d + p)`; this special score is positive definite on the common real
+domain. This is a theorem about query-to-key/value attention, not about
+every KSKBL model. Its finite-bit ridge law is also task-specific and does
+not imply a language-model lower bound.
+
+**Control.** State the allowed continuation set, what the stored state must
+reconstruct, whether the query domain is restricted, and the loss and
+precision model. Audit whether kernel evaluation retrieves token-indexed
+historical contents; such a mechanism fails KSKBL's Keyless condition even
+if it is a valid kernel method. Do not transfer exact or finite-bit bounds to
+other model classes without a reduction. See the continuation-state screen
+in `SIMILARITY_AUDIT.md`.
+
+### P55: treating decayed signature features as an unoccupied kernel mechanism
+
+**Trap.** Proposing a sequence-signature feature state with trainable or
+data-dependent forgetting and claiming novelty because it is recurrent,
+finite-dimensional, or has no query-to-token-key retrieval.
+
+**Evidence.** Tóth, Adachi, Osborne, and Oberhauser (AISTATS 2025) describe
+Random Fourier Decayed Signature Features (RFDSF), a data-driven forgetting
+mechanism for random Fourier signature features, used in a recurrent
+variational Gaussian-process forecaster. This is mechanism-family prior art,
+not proof of equivalence to a complete, separately specified KSKBL model.
+The official abstract was inspected; the linked full paper was inaccessible
+in this pass, so detailed equations were not checked.
+
+**Control.** Treat signature kernels, recurrent signature features, and
+adaptive forgetting as established components. Define a task and resource
+regime first, then show that a kernel-dependent keyless update has a
+falsifiable capability beyond RFDSF, recurrent kernel models, predictive
+kernel states, and RKHS filters. Do not vary only the feature approximation,
+decay, or output head. See the 2026-12-05 entry in `SIMILARITY_AUDIT.md`.

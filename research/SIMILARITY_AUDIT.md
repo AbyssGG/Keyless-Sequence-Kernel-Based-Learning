@@ -924,3 +924,132 @@ KSKBL mechanism can exist. It concludes that renaming this filtering pattern,
 removing explicit Key matrices, shrinking its basis, or putting it in a
 PyTorch block would not be an original KSKBL core. See
 `candidates/K11/DERIVATION.md`, `PRIOR_ART.md`, and P53 in `PITFALLS.md`.
+
+## Continuation-sufficient memory and kernel-attention boundary: 2026-12-05
+
+### Primary source and theorems inspected
+
+Alvarez's arXiv preprint *Prediction Is Not a Sufficient Memory State*
+(arXiv:2610.13881v1, submitted 2026-10-09) distinguishes a state that
+reproduces the current readout from one that supports future updates. The
+relevant exact results are scoped to specified update systems:
+
+- For cumulative ridge regression, the exact continuous state requires the
+  predictor coordinates plus the symmetric sufficient-statistic matrix;
+  on zero-label histories, the predictor is fixed at zero while the matrix
+  still contributes `d(d+1)/2` distinguishable coordinates.
+- For a stated class of smooth convex residual losses on unrestricted real
+  feature and label domains, finite-dimensional continuous exact closure is
+  characterized by polynomial losses. The bounded logistic result gives a
+  separate non-polynomial obstruction on its specified data family.
+- The finite-bit theorem gives matching average squared-error exponents for
+  a specific one-update ridge task under random unit-vector probes. Its
+  upper code is an offline quantizer; it does not establish an efficient
+  streaming quantizer or a language-model memory lower bound.
+- For normalized attention with a strictly positive query-key score function
+  `kappa` (the paper calls this kernel attention),
+
+      Z_h(q) = sum_i t_i kappa(q, k_i)
+      B_h(q) = sum_i t_i kappa(q, k_i) v_i
+      f_h(q) = B_h(q) / Z_h(q)
+
+  two alternative one-token continuations with the same appended key and
+  values `0` and `e_1` recover the old `Z_h(q)` and `B_h(q)` from their
+  outputs. Thus the normalized readout alone is not a continuation state.
+  The theorem statement uses score-section span and does not require a
+  Mercer positive-definite kernel; do not infer an RKHS from the terminology.
+  If the score-section span has finite dimension `r_kappa`, the exact
+  continuous state dimension for positively weighted histories is
+  `r_kappa * (p + 1)`; an infinite section span admits no fixed finite
+  continuous state under the theorem's assumptions. For unweighted
+  exponential attention over an open query set and distinct real keys, the
+  exact length-`N` state dimension is `N * (d + p)`.
+
+### Relation to KSKBL and candidate disposition
+
+This is a major boundary on generic claims that kernel attention can be
+compressed to fixed continuous memory while preserving every query and
+continuation. It does **not** provide a KSKBL operator or establish that all
+finite-state sequence models fail: finite key dictionaries, restricted
+queries, approximate criteria, task-average risk, and different read/write
+semantics change the problem.
+
+The attention theorem retains token-indexed keys/values and uses query-to-key
+score evaluation. Its general score need not be a positive-definite kernel,
+so the theorem is not in itself an RKHS result. The exponential-dot-product
+special case is a valid positive-definite kernel on the common real domain.
+Neither variant meets KSKBL's
+project-specific Keyless rule. It is not a complete-model equivalence result
+for KSKBL. K10's query-free itemwise pool is algebraically a fixed-query
+weighted-sum restriction (for example, `q = 1`, `k_i = a_i`, and
+`kappa(q,k_i) = exp(q*k_i)`), but this restricted pooling identity does not
+give K10 a kernel-dependent training rule or order sensitivity. K10 remains
+rejected for its existing reasons; no candidate status changes here.
+
+K2's generic fixed-horizon TV packing proposition is also not equivalent to
+Alvarez's task-specific exact continuous-state dimension theorem or
+randomized average finite-bit ridge law. The resource objects, losses, and
+quantifiers differ. The new source strengthens the prior-art boundary around
+continuation-aware state capacity but supplies no new KSKBL algorithm.
+
+### Adversarial conclusion and limitations
+
+The strongest challenge to a future keyless sequence-kernel proposal is that
+it may preserve only current outputs or a normalized state and silently lose
+information required after the next input. The paper supplies concrete
+continuation probes for ridge and kernel-attention systems. A future KSKBL
+candidate must state its own allowed continuations and prove that its stored
+state suffices for them, or quantify approximation error on a declared task
+distribution. It cannot transfer Alvarez's bounds to a different sequence
+learner without a reduction.
+
+The inspected source is a 35-page arXiv preprint. Relevant body sections and
+appendices were inspected, but the results were not independently
+reproduced, the supplementary executable checks were not run, and peer-review
+status was not verified. See `PRIOR_ART.md`, the K2 record, and P54 in
+`PITFALLS.md`.
+
+## Recurrent signature features with adaptive forgetting: 2026-12-05
+
+### Prior-art result
+
+The targeted search located Tóth, Adachi, Osborne, and Oberhauser,
+“Learning to Forget: Bayesian Time Series Forecasting using Recurrent Sparse
+Spectrum Signature Gaussian Processes,” published in AISTATS 2025 (PMLR
+258:4654–4662). Its official abstract describes Random Fourier Decayed
+Signature Features (RFDSF), a data-driven forgetting mechanism for random
+Fourier signature features, and a variational Gaussian-process procedure
+that processes a sequence in one pass using recurrence.
+
+This is a direct mechanism-family overlap with any future proposal whose
+central contribution is “signature features + adaptive forgetting + a
+recurrent kernel predictor.” It is not evidence that an unspecified KSKBL
+architecture is equivalent to RFDSF. A complete comparison would require
+the candidate's exact state, feature map, learning objective, parameter
+constraints, and resource model.
+
+### Adversarial result and remaining question
+
+The tempting proposal to derive a path-sensitive feature state from a
+signature and then add trainable decay is not admitted as a new candidate:
+signature kernels and recurrent signature features are established, and
+RFDSF explicitly occupies the adaptive-forgetting extension. Merely changing
+the random-feature map, decay parameterization, or neural readout would not
+establish a distinct core mechanism.
+
+The remaining research question is task-specific rather than formula-first:
+is there a declared sequence-prediction problem and resource regime for
+which a positive-definite kernel must alter a keyless state transition or
+learning objective, and can that operator yield a falsifiable capability or
+error bound not implied by recurrent signature GPs, predictive kernel
+states, RKHS filters, or finite-state prediction results? No such task,
+operator, theorem, or empirical result is established here. The next screen
+must define a process class, continuation family, loss, and state budget
+before proposing an equation.
+
+The official PMLR record and abstract were inspected. Its linked full-text
+PDF was inaccessible to the inspection tool in this pass, so detailed
+equations, assumptions, and empirical claims were not checked or reproduced.
+This is a targeted AI-assisted prior-art update, not a global novelty search
+or originality certification. No candidate status changed; Phases 1–3 remain
+in progress and Phases 4–6 remain incomplete.

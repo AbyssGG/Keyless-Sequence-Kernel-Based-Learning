@@ -46,6 +46,11 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
   implementation; the generic kernel-state prediction and feature-residual
   correction overlap the Kernel Kalman Rule. This is a component-level
   finding, not full-model equivalence to a neural token predictor.
+- Continuation-aware kernel memory: screened against Alvarez (2026), which
+  proves task-specific exact state bounds for kernel attention and ridge
+  updates. The attention result uses token keys and values and is not a
+  Keyless KSKBL core; its assumptions do not establish a universal bound for
+  other sequence models.
 - Fixed-state characteristicness boundary: a scoped topological design
   constraint, not a candidate or a general impossibility result for
   fixed-state sequence prediction.

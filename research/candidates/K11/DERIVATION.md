@@ -58,7 +58,7 @@ independent derivation or a KSKBL contribution.
    \(m_t^+=m_t^-+Q_t(g_{y_t}-G_{yy}Om_t^-)\), with a jointly propagated
    covariance matrix and kernelized state/observation operators. Their
    subspace KKR gives projected finite-dimensional equations. See
-   `PRIOR_ART.md` and the publisher full text, especially Eqs. 64 and 69–76.
+   `../../PRIOR_ART.md` and the publisher full text, especially Eqs. 64 and 69–76.
 2. **Kernel Kalman Filter (KKF).** KKR combined with the kernel sum rule
    already performs recursive state prediction followed by observation
    innovation correction in RKHS. The 2019 paper derives both full-sample

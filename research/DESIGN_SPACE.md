@@ -535,3 +535,21 @@ accumulation. A post hoc dot product of pooled vectors is a generic feature
 kernel and not a kernel-dependent learning mechanism. K10 is rejected before
 core implementation. See `candidates/K10/DERIVATION.md`, `PRIOR_ART.md`,
 `SIMILARITY_AUDIT.md`, and P51–P52 in `PITFALLS.md`.
+
+### Recurrent signature features with adaptive forgetting
+
+Signature features provide ordered, noncommutative path information, but
+signature kernels and recurrent feature approximations are established
+sequence-kernel methods. Tóth et al. (AISTATS 2025) further report RFDSF, a
+data-driven forgetting mechanism over random Fourier signature features
+inside a recurrent Gaussian-process forecaster. This rules out generic
+“signature state plus learned decay” as a standalone KSKBL contribution.
+
+The exact RFDSF equations were not reviewed because the official linked PDF
+was inaccessible in this pass. Do not infer a complete-architecture
+equivalence from its abstract. Any remaining proposal must begin with a
+specified process class, continuation probes, loss, and state budget; it
+must then make the positive-definite kernel alter the keyless state update
+or fitted objective in a way with a proved or measured task-level difference.
+That narrower problem is unresolved and has not yet passed a broader
+literature search. See `PRIOR_ART.md` and `SIMILARITY_AUDIT.md`.

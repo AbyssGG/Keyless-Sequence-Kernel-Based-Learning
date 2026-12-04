@@ -1314,3 +1314,64 @@ performance run was made. Added the K11 screen and equation comparison, a
 stricter core-kernel admission checklist, four prior-art records, and P53.
 Phases 1–3 remain in progress; Phases 4–6 remain incomplete. Human review is
 pending.
+
+### 2026-12-05 — continuation-sufficient memory and kernel-attention screen
+
+Continued the finite-state sequence-information investigation with Alvarez's
+35-page arXiv preprint *Prediction Is Not a Sufficient Memory State*
+(arXiv:2610.13881v1). Inspected the stated assumptions and relevant results
+for ridge continuation-state dimension, bounded logistic updates,
+finite-bit average one-update ridge risk, and kernel-attention closure,
+including Appendix F's continuation probes and feature-section dimension
+argument. The general attention theorem assumes a strictly positive score
+function and does not require Mercer positive definiteness; exponential dot
+product is a positive-definite special case. The paper explicitly states
+that it does not propose a new regression algorithm or claim trained-model
+gains.
+
+The kernel-attention theorem gives an exact boundary for its own query-to-key
+operator: finite-dimensional kernel-section span yields a finite exact state
+for positively weighted histories; infinite span does not, under the stated
+continuity and positivity assumptions. Open-domain exponential attention
+with distinct real keys has a length-dependent exact state dimension. This
+mechanism stores/query-addresses token keys and values, so it is not a
+Keyless KSKBL core. Its result must not be copied as a KSKBL algorithm or
+transferred to a different learner without a reduction. K10's weighted pool
+has a fixed-query algebraic restriction of the numerator/denominator
+calculation, but the source does not give K10 a kernel-learning rule or order
+sensitivity. K2's worst-case TV packing bound remains mathematically distinct
+from the source's task-specific continuous-state and randomized average-bit
+results.
+
+No new candidate, code, test, or experiment was created. Expanded the Alvarez
+prior-art entry, added the continuation-state audit and P54, and cross-linked
+the K2 resource record. The source was not independently reproduced, and its
+peer-review status was not verified. No Phase 3 candidate has passed;
+Phases 4–6 remain incomplete.
+
+### 2026-12-05 — recurrent decayed signature-feature screen
+
+The targeted prior-art search located Tóth, Adachi, Osborne, and Oberhauser,
+“Learning to Forget: Bayesian Time Series Forecasting using Recurrent Sparse
+Spectrum Signature Gaussian Processes,” AISTATS 2025, PMLR 258:4654–4662.
+The official PMLR abstract describes Random Fourier Decayed Signature
+Features (RFDSF), a data-driven forgetting mechanism over random Fourier
+signature features, with variational Gaussian-process prediction and a
+one-pass recurrent sequence transform.
+
+This closes a generic “signature feature state plus learned/adaptive decay”
+direction as a standalone novelty claim. It does not prove equivalence to an
+unspecified KSKBL architecture. The official full-text PDF was inaccessible
+to the web inspection tool, so the detailed equations, assumptions, and
+experiments were not audited or reproduced. The existing signature-kernel
+and kernel causal-state records remain relevant additional prior art.
+
+The remaining question is not yet a candidate: specify a process family,
+continuation probes, objective, and state budget where the positive-definite
+kernel changes a genuinely keyless state transition or learning rule; then
+derive a falsifiable risk or capability result and search that narrower
+problem before writing an equation. This pass produced no operator, theorem,
+code, test, or experiment. Phases 1–3 remain in progress, no candidate has
+passed the originality gate, and Phases 4–6 remain incomplete. See
+`PRIOR_ART.md`, `DESIGN_SPACE.md`, `SIMILARITY_AUDIT.md`, and P55 in
+`PITFALLS.md`.
