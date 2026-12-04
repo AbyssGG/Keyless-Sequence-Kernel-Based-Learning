@@ -100,8 +100,11 @@ architecture. K7 adds the constraint that quantized Bayesian filtering plus
 a standard belief-space kernel does not become a distinct sequence learner by
 changing the quantizer metric; any new error guarantee must be proved in that
 metric and compared against recursive filter quantization. The current audit
-does not identify a surviving KSKBL mechanism or support an originality
-claim. Human review remains required.
+also screens out a generic combination of recurrent kernel-state feedback,
+online kernel adaptation, fixed-budget support pruning, and stability
+constraints as insufficient on its own. It does not identify a surviving
+KSKBL mechanism or support an originality claim. Human review remains
+required.
 
 ## K1 and K2 adjudication
 
@@ -322,3 +325,16 @@ realization and a different error metric. They nevertheless establish
 additional prior art for finite-horizon predictive state and state-count vs
 sequence-approximation questions. They do not make K2's elementary packing
 lemma a substantial contribution.
+
+### Volterra sequence-kernel direction screen: 2026-12-05
+
+The Volterra reservoir kernel and its recursive Gram computation are
+established prior art for positive-definite kernels over ordered sequence
+histories and high-order interactions. Infinite-dimensional NG-RC further
+establishes kernelization of polynomial lag features and an extension to
+Volterra kernels. Neither paper is asserted to be equivalent to a complete
+KSKBL neural architecture. No new KSKBL candidate was defined in this
+screen, so no originality status is assigned. A finite-state implementation
+or trainable parameterization would need an independently derived objective,
+operator, and capability; those surface changes alone are insufficient.
+Human review remains pending.

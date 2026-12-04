@@ -44,6 +44,7 @@ prove global originality or guarantee that every future mistake is prevented.
 | P31 | Treating a Hankel factorization or its induced linear state as a new sequence-learning mechanism. | For finite-rank sequence series, Hankel rank characterizes minimal weighted-automaton dimension; spectral learning recovers the transition matrices from shifted Hankel blocks. Linear PSRs provide the predictive-state interpretation. | Compare the full state/read/update equations with weighted automata, finite-rank Hankel realization, spectral PSRs, and kernel PSRs. A new basis-selection heuristic or an added kernel feature map alone does not establish a new core. |
 | P32 | Treating a Schoenberg transform of a discounted behavior metric as a new sequence architecture. | K6's distance has established discounted-trace metric predecessors; the implication from conditional negative definiteness to an exponential positive-definite kernel is a general theorem. | Separate a valid kernelization from an original learning mechanism. Check discounted trace metrics, probabilistic process metrics, and generic distance-to-kernel theorems; require a distinct learnable state update or falsifiable capability before admitting a core. |
 | P33 | Combining a Bayesian HMM filter, finite-state filter quantization, and a standard belief-space kernel under a new name. | Feng and Meng (2026) give recursive finite-state quantized filtering and generation bounds; Belief Net (Chen et al., 2026) learns HMM filters with next-observation loss; Pagès and Pham (2005) study quantized nonlinear filters. A positive two-state HMM in K7's audit locally expands Hellinger distance by about 2.76, so a Hellinger feature map does not imply filter contraction. | Compare filter equations and quantizer transitions first. Treat a change of belief metric as a component variation; prove a metric-specific stability/error theorem and a task-specific capability before considering a new core. Do not assume global Bayesian-filter contraction. |
+| P34 | Treating kernel-state recurrence, online adaptation, fixed support budgets, or stability constraints as a new sequence-learning mechanism by combining them. | SRKOL already recycles a kernel hidden state and jointly adapts kernel and recurrent weights; fixed-budget KRLS maintains a prescribed support budget; kernel-based nonlinear state-space learning already imposes explicit stability constraints. | Compare each mechanism separately and in combination. Require a sequence-specific operator and objective plus a falsifiable capability not obtained by stacking established components. Record source-access limits; do not infer exact equivalence from broad thematic overlap. |
 
 ## Candidate review checklist
 
@@ -61,9 +62,10 @@ Before promoting any candidate, record a response for every relevant item:
   Chen's identity, and provide collisions and a predictive-sufficiency test.
 - [ ] P28–P29: distinguish local artifacts from research novelty, and check
   implemented shapes, empty-input gradients, and unmeasured resource claims.
-- [ ] P30–P33: distinguish behavioral metrics and kernelizations from learned
-  mechanisms; compare finite-state filters and belief quantization; prove any
-  metric-specific stability claim instead of assuming global contraction.
+- [ ] P30–P36: distinguish behavioral metrics and kernelizations from learned
+  mechanisms; compare finite-state filters, recurrent kernel states, budgeted
+  dictionaries, recursive high-order kernels, and finite-rank universality limits;
+  prove metric-specific stability claims instead of assuming global contraction.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited
   separately.
 - [ ] P13–P15: evidence, scope, limitations, and provenance are explicit.
@@ -120,3 +122,37 @@ supports only a scoped, provisional Distinct Candidate assessment.
 - Ambrus Tamás and Balázs Csanád Csáji. 2024. [Recursive Estimation of
   Conditional Kernel Mean
   Embeddings](https://www.jmlr.org/papers/v25/23-0168.html).
+
+### P35: treating recursive high-order sequence kernels as an open mechanism
+
+**Trap.** Inferring novelty from a positive-definite kernel over sequence
+histories, ordered high-order interactions, or a recursive Gram computation.
+
+**Evidence.** The Volterra reservoir kernel has an infinite-dimensional
+tensor-algebra feature map, an explicit recursive Gram update, and a
+universality result for bounded-input fading-memory filters. Infinite-
+dimensional next-generation reservoir computing connects polynomial lag
+features to kernel ridge regression and extends the construction to
+Volterra kernels.
+
+**Control.** Compare the candidate's state object and training/inference
+complexities against sequence-kernel estimators and recurrent-kernel state
+models. A finite truncation, trainable parameterization, or neural wrapper
+is not by itself a distinct mechanism. Require a problem-derived learning
+rule and a falsifiable capability before implementation.
+
+### P36: claiming finite-rank kernel universality on an infinite history space
+
+**Trap.** Claiming a fixed finite feature map exactly preserves the
+universality of a kernel over all bounded semi-infinite histories.
+
+**Evidence.** A feature map into finite-dimensional R^H yields an RKHS of
+dimension at most H. On an infinite compact history space, C(K) is
+infinite-dimensional, and a finite-dimensional subspace is closed, so that
+RKHS cannot be dense in C(K).
+
+**Control.** Scope universality claims to the actual function class and
+readout. Distinguish exact universality from task-specific approximation or
+a sequence of increasing finite dimensions. This argument concerns
+finite-rank kernels with linear RKHS readouts; it does not rule out every
+finite-state neural architecture.

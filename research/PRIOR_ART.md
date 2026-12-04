@@ -223,22 +223,6 @@ the novelty space: K2 is a generic metric covering consequence in a mature
 literature on rate-distortion, approximate predictive states, and stochastic
 model compression.
 
-## K7 recursive filtering and quantized beliefs
-
-| Work | Contribution and mathematical mechanism | Relation to K7 | Classification and access |
-| --- | --- | --- | --- |
-| Pengbin Feng and Chunlei Meng, 2026, [Recursive Memory for Prediction and Generation](https://arxiv.org/abs/2611.13760) | For a positive-transition finite-state HMM, defines the predictive-belief filter \(\Psi_y(u)=uD_yP/(uD_y\mathbf{1})\). It constructs finite-state recursive filters by rounding beliefs in Hilbert's projective metric and uses Birkhoff contraction to bound accumulated rounding error. It separately analyzes the greater precision needed for deterministic-state autoregressive generation under total loss. | Direct overlap with K7's defining Bayesian update followed by finite-codebook quantization and predictive readout. The same Hilbert quantizer is the same construction; substituting Hellinger geometry is a metric variation. | Strong, mechanism-level prior art. Official arXiv HTML inspected, including Theorems 3.1–3.3, 4.1–4.3 and Appendices A.1/A.4. Preprint; results not independently reproduced. |
-| Reginald Zhiyan Chen, Heng-Sheng Chang, and Prashant G. Mehta, 2026, [Differentiable Filtering for Learning Hidden Markov Models](https://proceedings.mlr.press/v331/chen26c.html), L4DC 2026, PMLR 331:1035–1054 | Belief Net expresses the HMM forward filter as a structured causal neural network and learns initial, transition, and emission parameters by stochastic gradient descent on autoregressive next-observation prediction. | Direct overlap with K7's proposed learning objective and trainable HMM filter. Combining this learner with finite filter quantization composes known mechanisms. | Strong learning-mechanism prior art. Official PMLR record and abstract inspected; full paper was not independently reproduced. |
-| Gilles Pagès and Huyên Pham, 2005, [Optimal quantization methods for nonlinear filtering with discrete-time observations](https://doi.org/10.3150/bj/1130077599), *Bernoulli* 11(5):893–932 | Develops finite-grid quantization methods for recursively computed nonlinear filters and analyzes approximation error. | Establishes earlier filter-quantization methods. It is not the same HMM learning architecture as K7, but the use of a finite grid to approximate a recursively updated belief is established. | Adjacent-to-direct filtering prior art. Project Euclid full-text PDF accessed. |
-| Hyung-Jin Yoon and Hunmin Kim, 2026, [Finite Reliability Representations: Noise-Calibrated Belief-Space Covers for Reliable Decision-Making](https://arxiv.org/abs/2607.04019) | Defines reliability covers for belief spaces and distinguishes Bayesian filtering maps from predictive observation laws and controlled belief transitions; cautions that arbitrary fixed-observation Bayesian updates need not be globally contractive. | Relevant to K7's unproved assumption that changing the quantizer metric to Hellinger retains a uniform contraction/error recursion. The task is decision-making, not sequence learning. | Mathematical caution, not an equivalent algorithm. Official arXiv abstract inspected; full text not inspected in this pass. |
-
-The K7 recurrence can be mathematically stated, but its Hellinger kernel
-\(k(u,v)=\langle\sqrt u,\sqrt v\rangle\) is a standard feature-map kernel
-on beliefs. It neither changes the HMM filter nor supplies a new sequence
-learning objective. No metric-specific Hellinger stability theorem was
-derived. The candidate was rejected as a KSKBL core before implementation;
-this targeted screen is not an exhaustive literature or patent search.
-
 ### K2 predictive-state and predictive rate-distortion sources: 2026-12-05
 
 | Work | Contribution checked in the primary source | Relation to K2 | Classification |
@@ -259,6 +243,7 @@ by the source and representation. K2 also replaces expected rate-distortion
 with a deterministic, finite-horizon, worst-case code-size constraint. This
 is close formulation-level prior art, not an equation-level match or a KSKBL
 mechanism.
+
 ### K2 finite-horizon realization sources: 2026-12-05
 
 | Work | Contribution checked in the primary source | Relation to K2 | Classification |
@@ -266,3 +251,71 @@ mechanism.
 | Paweł Wieczyński, [Identifiability of finite-state epsilon-machines from finite summaries](https://arxiv.org/abs/2609.06735), 2026 preprint | Gives exact finite-block-law identifiability horizons for exact finite-state generator epsilon-machines using synchronization and predictive-separation radii. | Related to finite-horizon conditional prediction tables and exact predictive-state equivalence. It assumes equality of laws and compares structured generators; K2 gives a worst-case approximate-TV cardinality lower bound for an arbitrary law family. | Adjacent exact-identifiability theorem, not an approximate packing result. Preprint; peer-review status not verified. |
 | Franz Kiraly and Harald Oberhauser, [Kernels for Sequentially Ordered Data](https://www.jmlr.org/papers/v20/16-314.html), JMLR 2019 | Develops sequence kernels with ordered tensor cross-moment feature maps. | K3's ordered pair tensor is a degree-two ordered feature; its antisymmetric matrix is a fixed projection. | Core feature overlap; K3 is rejected as a novel core. Paper abstract and feature formulation inspected. |
 | Clara Lacroce, Borja Balle, Prakash Panangaden, and Guillaume Rabusseau, [Optimal approximate minimization of one-letter weighted finite automata](https://doi.org/10.1017/S0960129524000276), 2024 | Solves state-budgeted optimal approximation for real weighted automata over a one-letter alphabet using Hankel-operator spectral norm and bounds the induced function error. | Directly studies state count versus sequence-behavior error, but with a structured WFA, unary alphabet, and spectral/l2 metrics rather than K2's conditional future laws and worst-case TV. | Strongly adjacent state-compression theory; not K2's proposition. Full text inspected. |
+
+## K7 recursive filtering and quantized beliefs
+
+| Work | Contribution and mathematical mechanism | Relation to K7 | Classification and access |
+| --- | --- | --- | --- |
+| Pengbin Feng and Chunlei Meng, 2026, [Recursive Memory for Prediction and Generation](https://arxiv.org/abs/2611.13760) | For a positive-transition finite-state HMM, defines the predictive-belief filter \(\Psi_y(u)=uD_yP/(uD_y\mathbf{1})\). It constructs finite-state recursive filters by rounding beliefs in Hilbert's projective metric and uses Birkhoff contraction to bound accumulated rounding error. It separately analyzes the greater precision needed for deterministic-state autoregressive generation under total loss. | Direct overlap with K7's defining Bayesian update followed by finite-codebook quantization and predictive readout. The same Hilbert quantizer is the same construction; substituting Hellinger geometry is a metric variation. | Strong, mechanism-level prior art. Official arXiv HTML inspected, including Theorems 3.1–3.3, 4.1–4.3 and Appendices A.1/A.4. Preprint; results not independently reproduced. |
+| Reginald Zhiyan Chen, Heng-Sheng Chang, and Prashant G. Mehta, 2026, [Differentiable Filtering for Learning Hidden Markov Models](https://proceedings.mlr.press/v331/chen26c.html), L4DC 2026, PMLR 331:1035–1054 | Belief Net expresses the HMM forward filter as a structured causal neural network and learns initial, transition, and emission parameters by stochastic gradient descent on autoregressive next-observation prediction. | Direct overlap with K7's proposed learning objective and trainable HMM filter. Combining this learner with finite filter quantization composes known mechanisms. | Strong learning-mechanism prior art. Official PMLR record and abstract inspected; full paper was not independently reproduced. |
+| Gilles Pagès and Huyên Pham, 2005, [Optimal quantization methods for nonlinear filtering with discrete-time observations](https://doi.org/10.3150/bj/1130077599), *Bernoulli* 11(5):893–932 | Develops finite-grid quantization methods for recursively computed nonlinear filters and analyzes approximation error. | Establishes earlier filter-quantization methods. It is not the same HMM learning architecture as K7, but the use of a finite grid to approximate a recursively updated belief is established. | Adjacent-to-direct filtering prior art. Project Euclid full-text PDF accessed. |
+| Hyung-Jin Yoon and Hunmin Kim, 2026, [Finite Reliability Representations: Noise-Calibrated Belief-Space Covers for Reliable Decision-Making](https://arxiv.org/abs/2607.04019) | Defines reliability covers for belief spaces and distinguishes Bayesian filtering maps from predictive observation laws and controlled belief transitions; cautions that arbitrary fixed-observation Bayesian updates need not be globally contractive. | Relevant to K7's unproved assumption that changing the quantizer metric to Hellinger retains a uniform contraction/error recursion. The task is decision-making, not sequence learning. | Mathematical caution, not an equivalent algorithm. Official arXiv abstract inspected; full text not inspected in this pass. |
+
+The K7 recurrence can be mathematically stated, but its Hellinger kernel
+\(k(u,v)=\langle\sqrt u,\sqrt v\rangle\) is a standard feature-map kernel
+on beliefs. It neither changes the HMM filter nor supplies a new sequence
+learning objective. No metric-specific Hellinger stability theorem was
+derived. The candidate was rejected as a KSKBL core before implementation;
+this targeted screen is not an exhaustive literature or patent search.
+
+## Recurrent kernel states and bounded memory
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL design space | Classification and access |
+| --- | --- | --- | --- |
+| Haijin Fan, Qing Song, Xulei Yang, and Zhao Xu, 2015, [Kernel online learning algorithm with state feedbacks](https://doi.org/10.1016/j.knosys.2015.07.001), *Knowledge-Based Systems* 89:173–180 | The state recurrent kernel online learning (SRKOL) method feeds the previous kernel hidden-state vector into the next step and jointly adapts the kernel and recurrent weights online. | Direct precedent for kernel-feature state feedback and online recurrent kernel learning. A new recurrent kernel state or a joint update of kernel/recurrent weights is not novel by itself. | Publisher page preview, abstract, and mechanism description inspected; full text was not accessible in this pass. |
+| Steven Van Vaerenbergh, Ignacio Santamaría, Weifeng Liu, and José C. Príncipe, 2010, [Fixed-budget kernel recursive least-squares](https://doi.org/10.1109/ICASSP.2010.5495350), ICASSP 2010, 1882–1885 | Updates the KRLS solution as a new support point is added and a selected point is pruned, maintaining a fixed dictionary budget for nonlinear online mapping and tracking. | Direct precedent for kernel-based online learning under a fixed support/memory budget. It is not a neural sequence architecture, but the finite-budget kernel-learning ingredient is established. | Author-hosted full paper inspected. |
+| M. F. Shakib, Roland Tóth, A. Y. Pogromskiy, A. Pavlov, and Nathan van de Wouw, 2024, [Kernel-based learning of stable nonlinear state-space models](https://doi.org/10.1109/CDC49753.2023.10383312), CDC 2023, 2897–2902 | Learns nonlinear state-transition and output maps in a kernel-based state-space model and imposes convergence stability over compact invariant sets through convex constraints. | Directly relevant to kernel-based nonlinear state-space learning and the use of mathematical stability constraints. It targets system identification and does not establish a token sequence architecture. | Published-version PDF inspected. |
+
+These papers solve different problems and are not asserted to be equivalent
+to one another or to any complete KSKBL design. Collectively, they make the
+generic combination “kernel features + recurrent feedback + bounded support
+or stability constraints” insufficient as an originality argument. Any
+future candidate in this area must define a distinct sequence-learning
+objective and operator, then show a capability not supplied by the closest
+individual mechanisms or their standard combination. This screen is
+targeted, and the full text of Fan et al. was unavailable.
+
+## Volterra and next-generation reservoir kernels
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL design space | Classification and access |
+| --- | --- | --- | --- |
+| Lukas Gonon, Lyudmila Grigoryeva, and Juan-Pablo Ortega, [Reservoir kernels and Volterra series](https://doi.org/10.1109/TNNLS.2025.3630143), *IEEE Transactions on Neural Networks and Learning Systems*, 37(5):2181–2192 (2026) | Constructs a positive-definite sequence kernel from an infinite-dimensional tensor-algebra feature map. The kernel has an explicit recursive Gram update and a universality result for bounded-input causal, time-invariant fading-memory filters. | Direct prior art for recursively computable kernels over ordered sequence histories and high-order interactions. Its sample-Gram estimator is not a fixed-size, differentiable neural state update. | Institutional full-text preprint inspected; final journal metadata and DOI confirmed in the institutional record. The final published text was not compared line by line. No results were reproduced. |
+| Lyudmila Grigoryeva, Hannah Lim Jing Ting, and Juan-Pablo Ortega, [Infinite-dimensional next-generation reservoir computing](https://arxiv.org/abs/2412.09800), arXiv:2412.09800 (2024) | Shows finite-lag, finite-degree next-generation reservoir computing is equivalent to polynomial-kernel ridge regression, then extends the construction to Volterra kernels with unbounded lags and polynomial degrees. The paper reports O(n²d) Gram construction and O(nd) per-step prediction for its stated Volterra estimator. | Direct prior art for kernelizing polynomial history features and using universal sequence kernels. The estimator is sample-based kernel ridge regression, not a fixed-size trainable neural recurrence. | Official arXiv full HTML inspected. Preprint status; numerical results were not reproduced. |
+
+These works close off generic novelty claims based on recursive kernel
+evaluation, ordered high-order history interactions, or sequence-wide RKHSs.
+The Volterra feature map is infinite-dimensional even though kernel values
+are computed by recursion. A future proposal must distinguish its state
+object, learning rule, and resource guarantees from both this kernel
+estimator and finite-state recurrent kernel learning. Truncating the
+Volterra expansion, making its parameters trainable, or placing it inside a
+neural block would require a separate contribution argument; those changes
+alone do not establish one. This is a targeted screen, not an exhaustive
+search.
+### Equation-level comparison
+
+Using the notation of the inspected arXiv exposition, for bounded histories
+and parameters satisfying θ²M² < 1 and 0 < λ < sqrt(1 − θ²M²), the
+Volterra sequence kernel obeys
+
+    K(z, z') = 1 + λ² K(T₁z, T₁z') / (1 − θ²⟨z₀, z'₀⟩).
+
+Here T₁ removes the current item and the inner product couples the current
+items of a pair of histories. The recursion is a contraction in the kernel
+value under the stated parameter condition and follows from an
+infinite-dimensional tensor-state feature map. For a dataset of n prefixes,
+the cited NG-RC exposition reports O(n²d) work to form the Volterra Gram
+matrix and O(nd) work per predicted step, with d the input dimension.
+Those are sample-kernel costs; they do not establish fixed-H neural-state
+costs. The recursion and these complexity claims are cited prior results,
+not KSKBL derivations.

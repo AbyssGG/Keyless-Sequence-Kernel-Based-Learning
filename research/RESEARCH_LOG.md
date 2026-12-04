@@ -820,3 +820,52 @@ which is a concrete counterexample to transferring Hilbert contraction
 unchanged. Rejected K7 before implementation. Added the derivation,
 counterexample, prior-art comparison, similarity audit, and P33; no code,
 tests, or learning experiments were added. Human review remains pending.
+
+### 2026-12-05 — Recurrent kernel-state direction screen
+
+To continue Phase 1 without generating another formula variant, screened the
+broader idea of online kernel learning with a recursively reused finite state.
+The ScienceDirect publisher preview for Fan et al. (2015) describes SRKOL,
+which feeds the previous kernel hidden-state vector forward and jointly
+adapts kernel and recurrent weights; full text was unavailable. Inspected the
+author-hosted full paper by Van Vaerenbergh et al. (2010), which maintains a
+fixed KRLS support budget by adding a new point and pruning a selected point.
+Inspected the published-version paper by Shakib et al. (2024), which learns
+kernel-based nonlinear state-space models under convex convergence-stability
+constraints. These works are not equation-level identical, but they cover
+the proposed generic ingredients. Did not create a new candidate or code.
+Added the comparison to `PRIOR_ART.md` and `SIMILARITY_AUDIT.md`, and added
+P34 to prevent treating a mechanical combination as a core contribution.
+
+### 2026-12-05 — Volterra sequence-kernel prior-art screen
+
+Inspected the institutional full-text preprint and recursive Gram equations
+for Gonon, Grigoryeva, and Ortega, “Reservoir kernels and Volterra series.”
+Confirmed final journal metadata and DOI in the institutional record; did
+not compare the final article line by line. The kernel uses an
+infinite-dimensional tensor-algebra feature map while its Gram values have
+an explicit recursive update. Inspected the official arXiv full HTML for
+Grigoryeva, Lim Jing Ting, and Ortega, “Infinite-dimensional next-generation
+reservoir computing,” which establishes equivalence between finite
+polynomial lag features and polynomial-kernel ridge regression and extends
+the method to Volterra kernels. These sources occupy generic recursive
+sequence-kernel and ordered high-order-history directions. Their sample-
+Gram estimators are not equivalent to a fixed-size learned neural
+recurrence; that difference alone does not establish novelty. No K8
+candidate, formula, code, test, or experiment was created. Added the sources
+to PRIOR_ART.md, a scoped direction screen to SIMILARITY_AUDIT.md,
+DESIGN_SPACE.md, and ORIGINALITY.md, and recorded the recurrence
+control in PITFALLS.md. No tests were run because no code changed.
+
+### 2026-12-05 — Finite-rank universality constraint
+
+Derived a scoped no-go consequence from the standard finite-dimensional
+subspace theorem and the Volterra reservoir kernel's universality statement.
+On an infinite compact history domain K_M, a feature map into fixed finite
+R^H yields an RKHS of dimension at most H; that closed subspace cannot be
+dense in infinite-dimensional C(K_M). This rules out exact preservation of
+that universal RKHS by finite-rank features with linear readout. It does not
+rule out task-specific approximation or nonlinear neural readouts, and it
+is not claimed as a new theorem. Added the scope and proof argument to
+DESIGN_SPACE.md and the recurrence control to PITFALLS.md. This does not
+create or admit a KSKBL candidate. No code or tests were changed.

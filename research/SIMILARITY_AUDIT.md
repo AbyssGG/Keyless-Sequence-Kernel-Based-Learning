@@ -47,6 +47,28 @@ state mechanism, though K7's proposed Hellinger quantizer is not claimed to
 be equation-level identical to Feng and Meng's Hilbert quantizer. Sources,
 assumptions, and limits are in `candidates/K7/DERIVATION.md`.
 
+## Recurrent kernel state with bounded memory: direction screen, 2026-12-05
+
+This was a prior-art screen, not a new candidate: no K8 equation or
+implementation was created. The possible direction was a causal learner
+that uses kernel-derived state features, feeds a compact state forward, and
+updates its predictor online under a memory budget. The search found three
+distinct established components: Fan et al.'s SRKOL feeds a previous kernel
+hidden state into the next update and jointly adapts kernel and recurrent
+weights; Van Vaerenbergh et al.'s fixed-budget KRLS grows and prunes a support
+dictionary while maintaining a prescribed memory budget; Shakib et al. learn
+kernel-based nonlinear state-space models under explicit stability
+constraints. Recurrent Kernel Networks and recurrent kernel machines are
+additional sequence-specific prior art already recorded above.
+
+These works are not claimed to be one identical algorithm. They do establish
+that kernel-state feedback, online kernel adaptation, finite support budgets,
+and stable RKHS state-space learning are individually known. A candidate that
+merely combines these components would not pass the originality gate.
+**Disposition: Do not formulate this generic combination as a KSKBL core.**
+The current screen is limited by the inaccessible full text of Fan et al. and
+is not an exhaustive search. See `PRIOR_ART.md` and P34 in `PITFALLS.md`.
+
 ## K6 discounted continuation kernel screen: 2026-12-05
 
 K6 defines a discounted sum of total-variation distances between output laws
@@ -435,3 +457,19 @@ The search found stronger context for the research question, not a matching
 K2 theorem. Exact finite-state identification and best approximate automata
 are distinct from K2's unconstrained codebook geometry. The verdict remains
 **Rejected as a substantial KSKBL contribution**.
+
+### Volterra and next-generation reservoir-kernel direction screen: 2026-12-05
+
+Gonon, Grigoryeva, and Ortega construct a universal Volterra reservoir
+kernel for bounded-input fading-memory filters. Its feature map lives in an
+infinite-dimensional tensor algebra, while its sequence Gram entries admit
+an explicit recursive computation. Grigoryeva, Lim Jing Ting, and Ortega
+show that finite-lag, finite-degree next-generation reservoir computing is
+equivalent to polynomial-kernel ridge regression and extend that line to
+Volterra kernels. These works directly occupy recursive sequence kernels
+and high-order ordered history interactions. Their sample-Gram estimators
+are not the same object as a fixed-size learned neural recurrence, but the
+generic use of kernel recursion or ordered tensor features is not an open
+novelty claim. No K8 equation, candidate, or code was created. See
+PRIOR_ART.md; the Volterra preprint full text was inspected, not the final
+journal text, and no reported experiment was reproduced.

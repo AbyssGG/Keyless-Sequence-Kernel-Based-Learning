@@ -13,7 +13,7 @@ completion of Phases 4–6.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted primary-source screens cover K0–K7 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, and quantized-filter work. The search is not exhaustive; human source review remains required. |
+| 1. Prior art investigation | In progress | Targeted primary-source screens cover K0–K7 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, quantized-filter, recurrent kernel-state, finite-budget kernel, stable kernel state-space, Volterra reservoir-kernel, and kernelized NG-RC work. Fan et al.'s full text was unavailable; the search remains non-exhaustive and human source review is required. |
 | 2. Independent mathematical research | In progress | K0–K7 have dated derivation records. Each was stopped or retained as a diagnostic after its mathematical relation or missing learning mechanism was identified. No candidate has survived. |
 | 3. Originality review | In progress | The candidate register and similarity audit classify K0–K7 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
 | 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
@@ -39,3 +39,20 @@ falsifiable capability, and a scoped distinction from the closest prior art.
 Only then begin the Phase 4 reference implementation, Phase 5 correctness
 checks, and Phase 6 learning experiment. If no candidate meets that bar, keep
 Phases 4–6 marked incomplete and record the evidence.
+
+## Phase 1 follow-up — 2026-12-05
+
+A targeted screen now includes recursive Volterra reservoir kernels and
+kernelized next-generation reservoir computing. It narrows claims around
+ordered high-order history interaction and recursive sequence-kernel
+evaluation. The search remains non-exhaustive. No Phase 3 candidate is
+admitted; Phases 4–6 remain incomplete for the reasons above.
+
+## Phase 2 follow-up — 2026-12-05
+
+The Phase 2 follow-up derived a finite-rank universality constraint from
+standard functional analysis and the Volterra kernel's prior theorem. It is
+a scoped design constraint, not a new KSKBL theorem or candidate. It rules
+out exact finite-feature/linear-RKHS equivalence on the full infinite
+history domain; it does not rule out task-specific approximation or
+nonlinear readouts.

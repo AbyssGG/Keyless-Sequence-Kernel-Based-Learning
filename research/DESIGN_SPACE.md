@@ -347,6 +347,13 @@ Hellinger-specific stability result. Learning the HMM with next-observation
 loss also overlaps differentiable HMM filtering. K7 was rejected before
 implementation. See `candidates/K7/DERIVATION.md`.
 
+A separate P1 screen covered recurrent kernel state with bounded memory.
+Kernel-hidden-state feedback with online weight adaptation, fixed-budget
+kernel dictionaries, and stable kernel-based nonlinear state-space learning
+are established components. No candidate was derived from their combination;
+combining them mechanically would repeat the composition error recorded in
+P34. See `PRIOR_ART.md` and `SIMILARITY_AUDIT.md`.
+
 ## Candidate admission test
 
 Do not promote a formula to a candidate merely because it is new to this
@@ -366,3 +373,40 @@ repository. Before implementing a proposed core, record:
 Failure at items 2–4 means reject or redesign the candidate. Passing them
 permits only a provisional similarity status; it does not prove worldwide
 originality. The current project has no candidate that passes this gate.
+
+### Volterra sequence-kernel screen
+
+The Volterra reservoir kernel provides a recursively computable positive-
+definite kernel over semi-infinite input sequences, built from an
+infinite-dimensional ordered tensor feature map. Its RKHS has a universality
+result for bounded-input fading-memory filters. Kernelized next-generation
+reservoir computing also identifies finite polynomial history regression
+with polynomial-kernel ridge regression and extends to Volterra kernels.
+These results close off generic novelty claims based on recursive kernel
+evaluation, ordered high-order history interactions, or kernelized lag
+features. The studied estimators use sample Gram matrices and are not
+mathematically identical to a finite-size, differentiable neural state
+update. That difference is a constraint for future derivation, not a
+research contribution. No candidate equation was generated from this
+screen. See PRIOR_ART.md and SIMILARITY_AUDIT.md.
+
+### Finite-feature universality obstruction
+
+This is a standard functional-analysis constraint derived from the Volterra
+kernel's stated universality theorem; it is not a new KSKBL theorem.
+
+Let K_M be the infinite compact set of uniformly bounded semi-infinite
+histories with the product topology, and let C(K_M) carry the uniform norm.
+Suppose a kernel over K_M has a feature map φ: K_M → R^H for fixed finite H.
+Its RKHS consists of linear combinations of at most H coordinate
+functions of φ, so it is finite-dimensional. Finite-dimensional subspaces
+of C(K_M) are closed, while C(K_M) is infinite-dimensional. Therefore this
+RKHS cannot be dense in C(K_M). It cannot preserve the Volterra kernel's
+universality over all continuous history functionals exactly.
+
+The conclusion applies only to finite-rank kernels with linear RKHS
+readouts. It does not rule out task-specific approximation, increasing H as
+the error tolerance shrinks, or finite-state neural systems with a
+different nonlinear readout class. A fixed-size KSKBL design must state
+which of these scopes it targets; it cannot claim exact equivalence to a
+universal infinite-dimensional kernel from a finite feature truncation.
