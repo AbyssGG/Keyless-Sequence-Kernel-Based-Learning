@@ -653,3 +653,18 @@ coordinate-change issue is an unmet research problem.
 **Decision: Rejected** as a KSKBL core. Full derivation is in
 `candidates/K8/DERIVATION.md`. The NumPy script is an isolated
 mathematical diagnostic; no KSKBL implementation or pytest suite was made.
+
+## Fixed-state characteristic-history obstruction
+
+The proof recorded in research/FIXED_STATE_CHARACTERISTICNESS.md is a
+standard invariance-of-domain argument applied to characteristic kernel
+sections. Its closest inspected mathematical prior art is Alvarez (2026),
+Lemma 11 / Appendix A.1: any continuous exact encoder of an open,
+continuation-distinguishable history family needs at least the family
+dimension. Characteristicness supplies a particular way to make distinct
+histories distinguishable, so the KSKBL note is a narrow application of the
+same dimension obstruction. It does not claim an independent theorem,
+algorithm, or new state-capacity result. Alvarez's paper studies specified
+cumulative-learning and kernel-attention computations; it does not define
+the induced characteristic history kernel used in the note. The preprint
+was inspected but not independently reproduced.

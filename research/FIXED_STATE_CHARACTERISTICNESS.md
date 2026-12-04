@@ -103,11 +103,25 @@ not establish a KSKBL contribution.
   Schölkopf, and Gert R. G. Lanckriet, “Hilbert Space Embeddings and Metrics
   on Probability Measures,” *Journal of Machine Learning Research* 11
   (2010): 1517–1561. [Official JMLR article](https://www.jmlr.org/papers/v11/sriperumbudur10a.html).
+- Robert Jenkinson Alvarez, “Prediction Is Not a Sufficient Memory State,”
+  arXiv:2610.13881v1 (2026). Lemma 11 and Appendix A.1 apply invariance of
+  domain to continuous encoders of open, continuation-distinguishable
+  history families. [arXiv full text](https://arxiv.org/html/2610.13881).
 
 The journal volume/year metadata for Brouwer's article vary across indexed
 records. The record above preserves the exact title, volume, pages, and
 archive link without asserting a DOI. No AI-generated or secondary statement
 was used as a theorem source.
+
+Alvarez's Lemma 11 is the closest inspected mathematical prior art for the
+dimension argument. The present kernel statement follows the same
+invariance-of-domain proof pattern: characteristicness ensures distinct
+histories are distinguishable by kernel-section readouts, creating the
+injective family to which the dimension argument applies. The task setup and
+state semantics differ, but this is not a novel topological technique or a
+new general state-capacity theorem. Alvarez's result is a preprint and was
+inspected here for its abstract, Lemma 11, Appendix A.1, and stated scope;
+it was not independently reproduced.
 
 ## Research disposition
 

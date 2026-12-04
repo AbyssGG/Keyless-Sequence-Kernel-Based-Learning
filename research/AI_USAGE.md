@@ -272,3 +272,9 @@ any submission.
   research/RESEARCH_LOG.md.
 - No candidate, source code, test, benchmark, or experiment was created.
   Human review and a task-level research gap remain outstanding.
+- A later adversarial search inspected Alvarez (2026), arXiv:2610.13881v1,
+  including Lemma 11 and Appendix A.1. The similarity review was corrected to
+  classify the fixed-state kernel argument as a specialization of an existing
+  invariance-of-domain dimension-bound method, not as a new theoretical
+  contribution. Updated the prior-art, similarity, phase, and research-log
+  records; no algorithm or experiment was added.

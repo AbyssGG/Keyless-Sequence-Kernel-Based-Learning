@@ -199,13 +199,15 @@ impossibility for fixed-state sequence learning.
 embedding separates Dirac measures, so the state encoder must be injective.
 For a history domain containing an open subset of \(\mathbb{R}^{nd}\), a
 continuous injection into \(\mathbb{R}^H\) is impossible when \(nd>H\), by
-Brouwer's invariance-of-domain theorem. This is an application of established
-topology and the standard characteristic-kernel definition, not a new
-KSKBL theorem.
+Brouwer's invariance-of-domain theorem. Alvarez (2026, Lemma 11) already uses
+the same topological dimension obstruction for open families distinguished by
+allowed continuations and readouts. A characteristic-kernel instance is a
+narrow application of that established argument, not a new KSKBL theorem.
 
 **Control.** State whether the objective requires injectivity of every history
 law or only predictive sufficiency for a specified task and process family.
 Distinguish this topological claim from finite-rank RKHS universality (P36),
 finite-bit prediction-risk bounds (P19), and general fixed-state learning.
+Inspect Alvarez's task-specific theorem before making a memory-capacity claim.
 Do not use the obstruction to rule out task-specific models. See
 `research/FIXED_STATE_CHARACTERISTICNESS.md` for the assumptions and proof.

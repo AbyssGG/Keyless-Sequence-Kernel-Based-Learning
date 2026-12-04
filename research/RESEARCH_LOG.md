@@ -1109,3 +1109,31 @@ that file, a pointer to `FOUNDATIONS.md`, source records to `PRIOR_ART.md`,
 and misuse warning P45 to `PITFALLS.md`. This is a Phase 2 design constraint
 only. It creates no candidate, code, test, experiment, or originality status.
 Phases 3–6 remain open or incomplete; no core algorithm is admitted.
+
+### 2026-12-05 — Adversarial prior-art recheck of the dimension argument
+
+Searched for sequence-memory results using invariance of domain and inspected
+the primary arXiv HTML for Robert Jenkinson Alvarez, “Prediction Is Not a
+Sufficient Memory State,” arXiv:2610.13881v1 (submitted 2026-10-09).
+Lemma 11 and Appendix A.1 state a general dimension lower bound for a
+continuous encoder of an open fixed-length history family when distinct
+members are distinguishable by an allowed continuation and readout. The
+proof embeds the lower-dimensional state into the larger ambient dimension
+and invokes invariance of domain, exactly the topological argument pattern
+used in the preceding characteristic-kernel note.
+
+The kernel note remains mathematically correct under its explicit
+characteristicness assumption: that property makes distinct histories
+distinguishable by kernel-section readouts. However, this is a narrow
+specialization of the established dimension-obstruction pattern and offers
+no new topological technique, general state-capacity theorem, or sequence
+algorithm. Alvarez studies specified cumulative-learning and kernel-attention
+updates rather than the induced characteristic history kernel; the present
+comparison is mathematical-method overlap, not identity of the full task
+models. Inspected the arXiv abstract, Lemma 11, Appendix A.1, and scope
+statements; the preprint was not independently reproduced or peer-reviewed.
+
+Updated the Alvarez prior-art entry, the similarity audit, the fixed-state
+constraint note, P45, and phase status. This strengthens the rejection of
+the dimension argument as any potential originality claim. It does not
+produce a KSKBL candidate or change the P3–P6 gates.

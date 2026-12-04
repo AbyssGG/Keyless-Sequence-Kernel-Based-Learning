@@ -32,6 +32,12 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
   implementation; recursive quantized filtering and differentiable HMM
   filtering have direct prior art, and the metric substitution has no new
   stability theorem.
+- K8 basis-transported kernel mean state: Rejected before core implementation;
+  its update is recursive kernel mean estimation followed by projection, and
+  adaptive RKHS subspace filtering is prior art.
+- Fixed-state characteristicness boundary: a scoped topological design
+  constraint, not a candidate or a general impossibility result for
+  fixed-state sequence prediction.
 - Phase 0–6 gate status: see research/PHASE_STATUS.md. Phases 4–6 are not
   complete for an accepted KSKBL core because no candidate passed Phase 3.
 - Working mathematical definition: research/FOUNDATIONS.md.

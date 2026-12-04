@@ -158,3 +158,9 @@ finite-bit risk bounds. The proof, assumptions, escape conditions, and primary
 sources are documented in `FIXED_STATE_CHARACTERISTICNESS.md`; P45 records
 the scope pitfall. It gives no admissible KSKBL algorithm, so the Phase 3
 gate remains open and Phases 4–6 remain incomplete.
+
+An additional prior-art check found that Alvarez (2026), Lemma 11 and
+Appendix A.1, already use the same invariance-of-domain dimension obstruction
+for continuous encoders of open, continuation-distinguishable history
+families. The characteristic-kernel argument is therefore recorded as a
+narrow application of established theory, not as a new dimension result.
