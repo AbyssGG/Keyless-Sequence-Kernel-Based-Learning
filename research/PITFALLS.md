@@ -208,6 +208,7 @@ narrow application of that established argument, not a new KSKBL theorem.
 law or only predictive sufficiency for a specified task and process family.
 Distinguish this topological claim from finite-rank RKHS universality (P36),
 finite-bit prediction-risk bounds (P19), and general fixed-state learning.
-Inspect Alvarez's task-specific theorem before making a memory-capacity claim.
+Inspect the exact assumptions and task-specific results in Alvarez's paper
+before making a memory-capacity claim.
 Do not use the obstruction to rule out task-specific models. See
 `research/FIXED_STATE_CHARACTERISTICNESS.md` for the assumptions and proof.
