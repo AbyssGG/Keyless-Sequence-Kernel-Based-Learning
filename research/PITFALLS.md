@@ -490,3 +490,25 @@ full-model identity with generic next-token models; do not treat the
 controlled-task difference as evidence of novelty by itself. Require a
 falsifiable capability beyond RFF-PSR/RPSP and neighboring predictive-state
 and kernel-filter methods. See KERNEL_CAUSAL_STATE_SCREEN.md.
+
+### P60: overlooking recurrent kernel machines as keyless sequence models
+
+**Trap.** Treating the combination of a causal fixed state, a recursively
+evaluated sequence kernel, a learned readout, or dynamic memory gates as an
+unoccupied KSKBL mechanism, or treating kernel-based recurrence as novel
+because it avoids token-addressed retrieval.
+
+**Evidence.** Liang, Wang, Li, Henao, and Carin (NeurIPS 2019) derive a
+recurrent kernel machine with memory update
+`c_t = X̃ x_t + q_θ(c_{t−1})` and output `h′_t = q_θ(c_t)`. They impose
+Mercer conditions on the kernel construction, derive feedback and gated
+RKM-LSTM/RKM-CIFG variants, and report next-word language modeling on Penn
+Treebank and WikiText-2. This is direct prior art under the project's
+operational Keyless definition. It does not establish equivalence to every
+possible KSKBL model.
+
+**Control.** Compare the full kernel definition, memory update, feedback,
+readout, task, and resource budget against the primary paper. Do not treat a
+new pointwise map, gate, projection, or code path as a substantive distinction
+without a proved or measured task-level property. See
+KERNEL_CAUSAL_STATE_SCREEN.md and the official NeurIPS paper in PRIOR_ART.md.

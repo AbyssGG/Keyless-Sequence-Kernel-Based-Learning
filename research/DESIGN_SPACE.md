@@ -82,6 +82,13 @@ that encode LSTM inductive biases. These works are not all equivalent to a
 finite-state neural sequence mixer; they establish that kernel/recurrent
 connections span several established formulations.
 
+The full RKM formulation is also direct prior art under the project's
+operational Keyless criterion: it recursively carries a finite memory state
+and does not query token-indexed historical values by token address. Its
+kernel construction and state update therefore occupy the broad intended
+KSKBL category. A future candidate needs a mathematical and task-level
+distinction from the RKM, not merely the absence of a Transformer key matrix.
+
 Kernel regression also has a recent fixed-state recurrent precedent. Kernel
 Ridge Attention (Chen et al., 2026 preprint) maintains regression coefficients
 and a covariance state, uses covariance-guided writes, and relates its output

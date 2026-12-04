@@ -1190,3 +1190,37 @@ show a task-level distinction under matched feature/state size, horizon,
 parameter count, and learning objective. Their reported experiments were
 not reproduced; no new candidate, implementation, test, or performance
 claim was made.
+
+## Recurrent kernel machines for sequence modeling: 2026-12-05
+
+Liang et al. (NeurIPS 2019) derive a sequence model from a recurrent kernel
+machine. Their fixed-dimensional memory cell and output are
+
+\[
+c_t = \widetilde{X}x_t + q_\theta(c_{t-1}),\qquad
+h'_t = q_\theta(c_t),\qquad y_t = A h'_t.
+\]
+
+The construction views kernel evaluations through an implicit feature map
+and states a Mercer condition. The paper adds recurrent feedback and derives
+input/forget/output-gated variants. It uses the output for next-word
+prediction and reports Penn Treebank and WikiText-2 perplexity. No reported
+experiment was reproduced here.
+
+Under the repository's operational Keyless criterion, this cell carries a
+fixed state and does not retrieve token-indexed historical values by
+querying stored token addresses. It is therefore direct prior art for the
+intended keyless, kernel-based, recurrent sequence-learning category. K0's
+restricted recurrence relationship is separately described in PRIOR_ART.md;
+the present finding is broader and rules out treating the generic category
+itself as unoccupied.
+
+**Classification:** substantial prior-art overlap at the mechanism-family
+level; no complete-model equivalence claim is made for an unspecified KSKBL
+architecture. Any candidate needs a concrete task and a term-by-term
+comparison of kernel construction, state update, feedback, readout, and
+resource budget. A different pointwise nonlinearity, gate, parameterization,
+or implementation is not enough absent a task-level property. No candidate
+or originality status is assigned. The primary paper's experiments were not
+reproduced, and this remains a targeted literature screen rather than a
+global novelty certification.

@@ -152,6 +152,39 @@ task-level capability beyond these predictive-state filters and demonstrate
 it under matched horizon, state dimension, parameter budget, and learning
 objective.
 
+## Recurrent kernel machines for sequence modeling
+
+Liang, Wang, Li, Henao, and Carin (NeurIPS 2019) derive a recurrent kernel
+machine (RKM) directly as a sequence model. Their memory-cell form is
+
+\[
+c_t = \widetilde{X}x_t + q_\theta(c_{t-1}),\qquad
+h'_t = q_\theta(c_t),\qquad y_t = A h'_t.
+\]
+
+The paper defines a Mercer kernel through an implicit feature map and uses
+the recursive memory cell to evaluate a kernel on causal sequence features.
+For a language model, the output is used to predict the next word. The paper
+also adds feedback and dynamic gates to derive RKM-LSTM and RKM-CIFG. The
+authors report word-level language-model perplexity on Penn Treebank and
+WikiText-2. Those experiments were not reproduced in this repository.
+
+Under the project's operational Keyless criterion, the RKM memory cell
+recursively carries a fixed-dimensional state and does not retrieve
+token-indexed historical values by comparing a current query with stored
+token addresses. Its learned kernel filters and recurrent state are still
+material parts of the algorithm; they must not be described as a mere
+Key-projection deletion. This is direct prior art for keyless recurrent
+kernel sequence learning and next-token prediction.
+
+The finding is not full-model equivalence to any unspecified KSKBL model.
+The RKM paper establishes a substantial mechanism-family boundary. Any
+candidate must be compared equation by equation against its kernel
+construction, memory update, feedback, and readout. Changing the pointwise
+function, adding gates, or changing projections is not by itself a
+task-level distinction. No new task gap or K12 candidate is inferred from
+this paper.
+
 ## Candidate disposition
 
 No K12 candidate is opened. This screen identifies a direct prior-art
@@ -159,11 +192,12 @@ boundary, not a new operator. The generic direction “kernelized predictive
 state with causal state evolution” is not available as an originality claim.
 The remaining research question is to identify a constrained sequence task
 where a kernel-dependent update has a provable or measurable advantage over
-kernel ε-machines, RFF-PSR/RPSP, finite-state predictors, recurrent kernel
-filters, and existing sequence-kernel models. A fixed-dimensional state or
-support-free feature map alone is not a gap because RFF-PSR/RPSP occupy that
-mechanism family in controlled settings. No such task-level gap, operator,
-theorem, implementation, or learning result is established here.
+kernel ε-machines, RFF-PSR/RPSP, recurrent kernel machines, finite-state
+predictors, recurrent kernel filters, and existing sequence-kernel models.
+A fixed-dimensional state or support-free feature map alone is not a gap
+because these methods already occupy that mechanism family in their stated
+settings. No such task-level gap, operator, theorem, implementation, or
+learning result is established here.
 
 Phase 1 remains in progress. Phase 2 remains in progress. Phase 3 remains
 open. Phases 4–6 remain incomplete.
@@ -189,6 +223,11 @@ open. Phases 4–6 remain incomplete.
   80:1949–1958. The primary proceedings paper and supplement were inspected
   for the state update, kernel Bayes conditioning, RFF feature construction,
   and differentiable training path.
+- Kevin J. Liang, Guoyin Wang, Yitong Li, Ricardo Henao, and Lawrence Carin,
+  “Kernel-Based Approaches for Sequence Modeling: Connections to Neural
+  Methods,” NeurIPS 2019. The primary full text was inspected for the
+  recursive memory-cell equation, Mercer-kernel construction, feedback and
+  gating variants, and language-modeling scope.
 
 The papers' experiments were not reproduced. The conclusions above are
 equation- and scope-level screening findings, not a complete model

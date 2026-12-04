@@ -420,3 +420,11 @@ kernel-feature predictive states, recursive kernel conditioning, and
 differentiable prediction-trained filters in controlled systems. This
 narrows the search boundary but does not establish equivalence to every
 generic sequence model or create a KSKBL candidate. See P59 in PITFALLS.md.
+
+The equation-level NeurIPS 2019 screen records recurrent kernel machines as
+direct prior art for keyless recurrent kernel sequence modeling and
+next-word prediction. This occupies the broad intended mechanism category,
+but it is not a proof of complete-model equivalence to every possible KSKBL
+architecture. No K12 candidate is opened; K0–K11 dispositions are unchanged.
+See KERNEL_CAUSAL_STATE_SCREEN.md, SIMILARITY_AUDIT.md, and P60 in
+PITFALLS.md.

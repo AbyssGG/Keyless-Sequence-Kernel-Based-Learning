@@ -1447,3 +1447,29 @@ was produced. The existing Phase 3 gate remains open. Phases 4–6 remain
 incomplete because no candidate has passed originality review. See
 PRIOR_ART.md, SIMILARITY_AUDIT.md, KERNEL_CAUSAL_STATE_SCREEN.md, and P59 in
 PITFALLS.md.
+
+### 2026-12-05 — recurrent kernel sequence-model boundary
+
+The search was broadened from predictive-state filters to the general
+keyless sequence-kernel category. The primary NeurIPS 2019 paper by Liang,
+Wang, Li, Henao, and Carin was inspected at equation level. It derives a
+recurrent kernel machine with finite memory cell
+`c_t = X̃ x_t + q_θ(c_{t−1})`, kernel feature output `h′_t = q_θ(c_t)`,
+and learned readout `y_t = A h′_t`. The paper states a Mercer condition,
+derives recurrent feedback and dynamic-gate variants, and evaluates
+next-word prediction on Penn Treebank and WikiText-2.
+
+Under the repository's operational definition, the RKM carries a fixed
+recurrent state and does not retrieve token-indexed past values via
+query-to-token-address lookup. This is direct prior art for keyless recurrent
+kernel sequence learning. It rules out treating that broad combination as
+unoccupied, but does not prove complete-model equivalence to an unspecified
+KSKBL architecture. It reinforces that the project's distinction cannot be
+“remove the Transformer Key matrix.”
+
+No candidate was opened, and K0–K11 dispositions did not change. No new
+algorithm, code, test, or experiment was produced. The paper's experiments
+were not reproduced. Phase 1 and Phase 2 remain in progress; Phase 3 remains
+open; Phases 4–6 remain incomplete. The search remains targeted, and human
+review is pending. See PRIOR_ART.md, SIMILARITY_AUDIT.md,
+KERNEL_CAUSAL_STATE_SCREEN.md, DESIGN_SPACE.md, and P60 in PITFALLS.md.

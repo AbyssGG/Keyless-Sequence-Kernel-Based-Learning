@@ -267,3 +267,13 @@ network; task and objective differences remain to be examined against any
 concrete candidate. Experiments were not reproduced. No candidate, code,
 tests, or learning result were added. Phase 3 remains open; Phases 4–6 remain
 incomplete.
+
+## Phase 1 follow-up — recurrent kernel sequence models, 2026-12-05
+
+Inspected the primary NeurIPS 2019 paper by Liang et al. for its recurrent
+kernel memory equation, Mercer-kernel construction, feedback, gated variants,
+and language-modeling scope. This establishes direct prior art for the broad
+keyless recurrent kernel sequence-learning category. It is not full-model
+equivalence to an unspecified KSKBL architecture. K0–K11 remain rejected;
+no K12 candidate or new implementation was created. Phase 3 remains open and
+Phases 4–6 remain incomplete.
