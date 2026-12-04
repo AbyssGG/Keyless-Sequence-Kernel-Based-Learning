@@ -1,0 +1,256 @@
+# Originality review
+
+## Policy
+
+Every candidate receives a dated derivation record, a prior-art comparison, a
+similarity assessment, source provenance, and a human-review field. The
+assessment labels are Pending Review, Potential Overlap, Substantially
+Equivalent, Distinct Candidate, and Rejected.
+
+Review the individual recurrence traps in research/PITFALLS.md at the start of
+each candidate cycle. Record why each applicable item has been ruled out; a
+general statement that the candidate is different is insufficient.
+
+An automated or AI-assisted assessment is not academic certification.
+Distinct Candidate would mean only that the documented search found a
+substantive difference; it would not establish global novelty. The project
+owner must review a candidate before any publication or novelty claim.
+
+## Iterative research loop
+
+Prior-art search, mathematical exploration, argument, and prototype work can
+proceed in short documented iterations. Iteration does not permit a candidate
+to be treated as original before its audit.
+
+1. State the concrete learning problem, constraints, and candidate hypothesis
+   before implementing it. Derive the equations from elementary mathematics;
+   do not use a published architecture as a template.
+2. Keep every derivation and prototype dated and isolated under a candidate
+   record. Mark unreviewed work Pending Review. Do not place it in the accepted
+   KSKBL core or describe it as original.
+3. Continue searching primary literature while exploring. Record sources,
+   versions, equations inspected, search dates, and access limits.
+4. For every new relevant result, compare equations, update rules, invariants,
+   state representations, and computational graphs. If a substantial overlap
+   appears, stop promoting that prototype and reject or redesign it.
+5. Preserve failed candidates and unfavorable evidence. Tests and benchmarks
+   can validate correctness or utility; neither proves originality.
+6. Assign Distinct Candidate only after the documented audit finds a
+   substantive distinction within its stated scope. This label is provisional,
+   requires human review, and does not prove global originality.
+7. Keep third-party baseline code isolated. Existing K0 code and tests are
+   audit artifacts for a rejected diagnostic; they are not an accepted KSKBL
+   core.
+
+An absolute global originality guarantee is not supportable from finite
+literature searches. The enforceable commitment is to avoid copying or
+intentionally adopting known third-party core mechanisms, disclose any
+overlap found, and reject candidates that fail the mathematical audit. The
+two tests in tests/test_prior_art_equivalence.py encode known K0 overlaps for
+rejection; they do not validate a new candidate.
+
+## Candidate register
+
+| Candidate | Status | Human review | Decision |
+| --- | --- | --- | --- |
+| K0: constant-decay accumulation | Rejected | Pending | Exact restricted case of a 2017 sequence-kernel-derived recurrent module with a learned decay vector; also a diagonal LTI recurrence and a rescaled simple exponential smoother. Retain only as a diagnostic baseline. |
+| K1-A: finite-horizon characteristic-kernel future embedding | Rejected | Pending | Predictive-kernel-state principle is substantially equivalent to HSE-PSR and PSRNN representations; a marginal finite-horizon embedding is not recursively closed in general. Retain only as a documented hypothesis and counterexample. |
+| K1-B: bounded-information predictive compression | Rejected | Pending | The derived objective is predictive rate-distortion / past-future information bottleneck; recursive predictive bottleneck methods also exist. No distinct update rule or theorem was derived. |
+| K1-C: all-horizon predictive-equivalence quotient | Rejected | Pending | This is the established PSR/causal-state notion of exact predictive sufficiency, not a new learned computation rule. |
+| K2: finite-state predictive-law packing bound | Rejected | Pending | The proposition is an elementary metric-packing lower bound, not an algorithm; finite-state prediction and recent recursive-memory work already study state capacity and prediction-versus-continuation costs. Retain only as a design constraint and finite witness. |
+
+## K1 and K2 adjudication
+
+The audit does not support an affirmative originality claim for K1 or K2.
+K1 is a family of three mathematical hypotheses, not one completed algorithm;
+each hypothesis has a different established predecessor:
+
+- **K1-A, finite-horizon kernel embedding:**
+  `E[phi(F) | H=h]` is a kernel mean embedding of a conditional future law.
+  Characteristicness gives injectivity, but the representation principle is
+  already covered by predictive-state representations and Hilbert-space
+  embedded PSRs; PSRNNs add learned recurrent predictive-state updates.
+  K1-A is substantially equivalent at the representation level, though it is
+  not identical to the complete HSE-PSR or PSRNN algorithms. Its marginal
+  finite-horizon state also fails recursive closure for unrestricted
+  processes. See [Boots et al. (2013)](https://proceedings.mlr.press/r11/boots13a.html)
+  and [Downey et al. (2017)](https://proceedings.neurips.cc/paper_files/paper/2017/hash/2bb0502c80b7432eee4c5847a5fd077b-Abstract.html).
+- **K1-B, bounded predictive compression:**
+  Under the recorded Markov and finite-entropy assumptions, the excess
+  log-loss is `H(F | Z) - H(F | H) = I(H; F | Z)`. Constraining `I(H; Z)` is
+  the predictive rate-distortion / past-future information bottleneck
+  objective. Neural PRD estimation and recursive information-bottleneck
+  dynamics predate K1. The K1 record derives no distinct transition or
+  guarantee. See [Still (2014)](https://doi.org/10.3390/e16020968) and
+  [Hahn and Futrell (2019)](https://doi.org/10.3390/e21070640).
+- **K1-C, all-horizon predictive equivalence:**
+  Histories are identified exactly when all finite-future conditional laws
+  agree. This is the established predictive-state / causal-state quotient,
+  not a new learned computation rule. See
+  [Littman et al. (2001)](https://proceedings.neurips.cc/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html)
+  and [Shalizi and Crutchfield (2001)](https://doi.org/10.1023/A:1010388907793).
+- **K2, finite-state predictive-law packing:**
+  The valid lower bound follows from the pigeonhole principle and the
+  triangle inequality. It is a generic metric-packing constraint, not a
+  sequence-learning algorithm. Finite-state universal prediction already
+  studies performance versus state count; recent work gives more structured
+  finite-bit prediction and recursive-generation bounds. These results are
+  not all algebraically identical to K2, so the finding is scoped: no
+  distinct KSKBL contribution is established, rather than a claim that every
+  sequence-memory result is the same theorem. See
+  [Meron and Feder (2004)](https://doi.org/10.1109/TIT.2004.830749),
+  [Alvarez (2026)](https://arxiv.org/abs/2610.13881), and
+  [Feng and Meng (2026)](https://arxiv.org/abs/2611.13760).
+
+The local derivations, diagnostics, and tests have repository provenance, but
+independent authorship of those artifacts does not establish algorithmic or
+theorem-level novelty. K0 remains rejected. No K1 or K2 mechanism is approved
+for the KSKBL core. Human review remains pending, and the audit is not a
+global literature or patent search.
+
+No candidate is currently approved as the KSKBL core. The K0 recurrence is
+implemented under kskbl/candidates/ to test recurrence semantics, gradients,
+and reproducibility. Its location does not make it an accepted architecture.
+
+The expanded prior-art search has identified recursive sequence kernels,
+kernel-derived recurrent machines, recurrent kernel networks, GP-LSTM,
+kernel-based associative memory, temporal restricted kernel machines, and
+parallel diagonal-to-dense RNNs. The shared-decay case of K0 also falls within
+a linear recurrent-kernel memory update. Kernel Ridge Attention (arXiv
+preprint posted 2026-11-18) adds recent prior art for covariance-guided
+recurrent kernel regression. The additional 2025–2026 review records online
+HiPPO Gaussian-process memory, orthogonal cache writes in Lattice, input-gated
+LTI state-space operators in SelectLTI, and context-conditioned recurrent
+kernels in MaRK. These findings do not make K0 equivalent to all of those
+complete models; they materially narrow the space for future kernel-based
+recurrent cores, superficial LTI gate variants, and claims based only on
+removing key projections or compressing memory. Recent searches also found
+Keyless Attention, Interdomain Attention, Contextual Priority Attention, and
+MemSizer. See PRIOR_ART.md and DESIGN_SPACE.md for the mathematical relations
+and access limits. The recurring failure patterns and required checks are
+listed individually in PITFALLS.md.
+
+The next research iteration formalized the KSKBL terminology and examined
+predictive sufficiency under finite-horizon kernels, an information budget,
+and all-horizon equivalence. These are established directions: HSE-PSR and
+PSRNN work already use conditional future predictions or embeddings as state,
+and predictive rate-distortion already formalizes memory-versus-prediction
+trade-offs. The finite-horizon marginal state also lacks a closed update for
+arbitrary processes. See FOUNDATIONS.md, candidates/K1/DERIVATION.md,
+SIMILARITY_AUDIT.md, and PRIOR_ART.md. This is a scoped rejection, not evidence
+that all possible KSKBL mechanisms have been exhausted.
+
+The current mathematical finding is Substantially Equivalent at the core
+filter level to established recurrence families, including a restricted
+instance of a sequence-kernel-derived recurrent module published in 2017. K0
+is rejected as a KSKBL research contribution. This does not show that its
+complete network is identical to the full String Kernel NN, S4, S4D, DLR,
+Mega, or Average Attention architectures.
+
+## Audit coverage
+
+Review formulas, state transitions, aggregation kernels, memory and forgetting
+rules, computational graphs, parameterization, training parallelism, recurrent
+inference, source code, documentation, figures, and experimental data. Compare
+mathematical mechanisms, including special cases and parameter/state
+transformations; do not rely on text similarity alone.
+
+The current audit is preliminary. It covers the closest known families listed
+in PRIOR_ART.md. It is not a complete search of all literature, patents,
+software, or unpublished work.
+
+The test module tests/test_prior_art_equivalence.py encodes two restricted
+equation-level matches: K0 against the n = 1 identity-map String Kernel NN
+recurrence and the tied-scalar-decay linear recurrent-kernel-memory subcase.
+These tests are regression checks for the documented overlap. They do not
+prove originality, and they do not implement or validate a new KSKBL core.
+
+### Supplemental K1/K2 search: 2026-12-04
+
+The follow-up primary-source search added two direct K1 comparisons. Brodu
+and Crutchfield's kernel ε-machine work combines predictive-equivalence causal
+states and RKHS inference. Wang and Dai's 2026 preprint formalizes fixed-target
+predictive states, log-loss information loss, and the distinction between a
+fixed-horizon state and a recursively closed full-future state. These works
+strengthen the K1 rejection at the representation and problem-formulation
+levels. Neither is claimed to be identical to a full KSKBL architecture.
+
+The follow-up search did not find the exact K2 TV-packing statement in a
+sequence-prediction paper. K2's proof is still a general packing argument
+using state counting and the triangle inequality; an unlocated identical
+statement does not make that generic lemma an original sequence mechanism.
+Feng and Meng's 2026 preprint supplies close, but mathematically distinct,
+prior art for state-limited recursive generation and accumulated predictive
+quantization error.
+
+The decisions remain unchanged: K1-A, K1-B, K1-C, and K2 are rejected as
+originality claims. This targeted search is not exhaustive and does not
+certify global originality.
+
+### K2-specific novelty recheck: 2026-12-05
+
+K2's decoder codebook is an epsilon-cover of the realized predictive-law set
+under total variation. Every pairwise-more-than-2-epsilon packing requires
+distinct codewords, giving the lower bound by the generic packing/covering
+inequality. A targeted search still did not find the identical sequence-
+specific statement. Finite-state prediction work already studies predictive
+performance as a function of state count, although the checked regret bounds
+are not algebraically identical to K2. The exact statement's novelty is
+therefore not certified; its proof and lack of a process-specific theorem do
+not establish substantial innovation. K2 remains rejected as a KSKBL
+contribution and retained as a generic design constraint.
+### K2 adjacent-field review: 2026-12-05
+
+The follow-up found closer application-level precedent than the initial
+finite-state-prediction search alone: approximate information states use
+total-variation predictive constraints on compressed histories; HMM
+compression minimizes finite observation-sequence TV under state partitions;
+and probabilistic automata work studies bounded-error state minimization and
+finite-horizon trace approximation. Rate-distortion and metric-entropy theory
+provides the generic packing/covering framework. These are not all equivalent
+to K2's exact proposition, but they show that its modeling ingredients and
+application area are established. No exact matching statement was located.
+K2's proof remains immediate from codebook covering and the triangle
+inequality. The current decision is unchanged: **no substantial innovation
+has been established**; retain K2 as a design constraint, not a core result.
+
+### K2 predictive-compression formulation review: 2026-12-05
+
+The targeted search now includes predictive rate-distortion, predictive state
+representations, approximate predictive state representations, and
+approximate information states. Marzen and Crutchfield's predictive
+rate-distortion formulation compresses the past to preserve its conditional
+future law, using a decoder conditioned on a compressed representation and
+an expected distortion constraint. Their admissible predictive distortions
+include L1 distance between future laws, which is total variation up to
+normalization. Their reconstruction law is the source conditional future
+distribution given the compressed representation; K2 allows an arbitrary
+decoder law per state. K2 also replaces expected rate-distortion with a
+fixed-horizon, deterministic, worst-case finite-codebook guarantee. This is
+close overlap in the predictive target and distortion family, not an
+identical optimization problem or literal feasible-set inclusion. K2's
+packing statement remains the generic metric packing/covering consequence.
+
+PSRs and approximate PSRs also establish prediction-based states and compact
+approximate state updates. Approximate information-state work adds recursive
+transition and reward conditions. These sources further weaken any claim
+that K2's representation objective or application is new. This targeted
+review does not establish global absence of an identical proposition.
+
+**Decision: Rejected.** No substantial KSKBL contribution is supported. K2
+remains a general capacity diagnostic; do not present it as an original
+algorithm or novel predictive-compression objective. Human review remains
+pending.
+### K2 finite-horizon automata and state-budget audit: 2026-12-05
+
+A further search checked exact finite-state generator identifiability and
+state-budgeted approximate automata minimization. The 2026 epsilon-machine
+preprint bounds the block horizon needed to identify two exact generators
+from equality of their finite predictive summaries. Lacroce et al. (2024)
+solve a structured one-letter weighted-automaton approximation problem under
+a Hankel spectral norm and a state budget. These results are not the same as
+K2: the first is exact identifiability, and the second uses a structured
+realization and a different error metric. They nevertheless establish
+additional prior art for finite-horizon predictive state and state-count vs
+sequence-approximation questions. They do not make K2's elementary packing
+lemma a substantial contribution.

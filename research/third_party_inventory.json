@@ -1,0 +1,952 @@
+{
+  "inventory_date": "2026-12-04",
+  "environment": "Local Windows Python 3.14.7 virtual environment",
+  "excluded": [
+    "pip was excluded because it bootstraps installation and is not a project dependency.",
+    "kskbl-research was excluded because it is this repository's package."
+  ],
+  "packages": [
+    {
+      "name": "ast_serialize",
+      "version": "0.13.1",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "MIT",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/mypyc/ast_serialize",
+      "project_urls": [
+        {
+          "label": "Homepage",
+          "url": "https://github.com/mypyc/ast_serialize"
+        },
+        {
+          "label": "Issues",
+          "url": "https://github.com/mypyc/ast_serialize/issues"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "astroid",
+      "version": "4.4.0",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "LGPL-2.1-or-later",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/pylint-dev/astroid",
+      "project_urls": [
+        {
+          "label": "Bug tracker",
+          "url": "https://github.com/pylint-dev/astroid/issues"
+        },
+        {
+          "label": "Discord server",
+          "url": "https://discord.gg/Egy6P8AMB5"
+        },
+        {
+          "label": "Docs",
+          "url": "https://pylint.readthedocs.io/projects/astroid/en/latest/"
+        },
+        {
+          "label": "Source Code",
+          "url": "https://github.com/pylint-dev/astroid"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "black",
+      "version": "26.5.1",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "MIT",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/psf/black",
+      "project_urls": [
+        {
+          "label": "Documentation",
+          "url": "https://black.readthedocs.io/"
+        },
+        {
+          "label": "Changelog",
+          "url": "https://github.com/psf/black/blob/main/CHANGES.md"
+        },
+        {
+          "label": "Repository",
+          "url": "https://github.com/psf/black"
+        },
+        {
+          "label": "Issues",
+          "url": "https://github.com/psf/black/issues"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "BSD-3-Clause",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/pallets/click/",
+      "project_urls": [
+        {
+          "label": "Changes",
+          "url": "https://click.palletsprojects.com/page/changes/"
+        },
+        {
+          "label": "Chat",
+          "url": "https://discord.gg/pallets"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://click.palletsprojects.com/"
+        },
+        {
+          "label": "Donate",
+          "url": "https://palletsprojects.com/donate"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/pallets/click/"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "BSD License",
+      "license_metadata_source": "Trove license classifier",
+      "official_project_url": "https://github.com/tartley/colorama",
+      "project_urls": [
+        {
+          "label": "Homepage",
+          "url": "https://github.com/tartley/colorama"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "dill",
+      "version": "0.4.1",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "BSD-3-Clause",
+      "license_metadata_source": "License metadata",
+      "official_project_url": "https://github.com/uqfoundation/dill",
+      "project_urls": [
+        {
+          "label": "Documentation",
+          "url": "http://dill.rtfd.io"
+        },
+        {
+          "label": "Source Code",
+          "url": "https://github.com/uqfoundation/dill"
+        },
+        {
+          "label": "Bug Tracker",
+          "url": "https://github.com/uqfoundation/dill/issues"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "filelock",
+      "version": "4.2.4",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "MIT",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/tox-dev/py-filelock",
+      "project_urls": [
+        {
+          "label": "Documentation",
+          "url": "https://py-filelock.readthedocs.io"
+        },
+        {
+          "label": "Homepage",
+          "url": "https://github.com/tox-dev/py-filelock"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/tox-dev/py-filelock"
+        },
+        {
+          "label": "Tracker",
+          "url": "https://github.com/tox-dev/py-filelock/issues"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "BSD-3-Clause",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/fsspec/filesystem_spec",
+      "project_urls": [
+        {
+          "label": "Changelog",
+          "url": "https://filesystem-spec.readthedocs.io/en/latest/changelog.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://filesystem-spec.readthedocs.io/en/latest/"
+        },
+        {
+          "label": "Homepage",
+          "url": "https://github.com/fsspec/filesystem_spec"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "MIT",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/pytest-dev/iniconfig",
+      "project_urls": [
+        {
+          "label": "Homepage",
+          "url": "https://github.com/pytest-dev/iniconfig"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "isort",
+      "version": "9.0.2",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "MIT",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/PyCQA/isort",
+      "project_urls": [
+        {
+          "label": "Homepage",
+          "url": "https://isort.readthedocs.io/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://isort.readthedocs.io/"
+        },
+        {
+          "label": "Repository",
+          "url": "https://github.com/PyCQA/isort"
+        },
+        {
+          "label": "Changelog",
+          "url": "https://github.com/PyCQA/isort/releases"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "BSD License",
+      "license_metadata_source": "Trove license classifier",
+      "official_project_url": "https://github.com/pallets/jinja/",
+      "project_urls": [
+        {
+          "label": "Changes",
+          "url": "https://jinja.palletsprojects.com/changes/"
+        },
+        {
+          "label": "Chat",
+          "url": "https://discord.gg/pallets"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://jinja.palletsprojects.com/"
+        },
+        {
+          "label": "Donate",
+          "url": "https://palletsprojects.com/donate"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/pallets/jinja/"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "librt",
+      "version": "0.17.0",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "MIT",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/mypyc/librt",
+      "project_urls": [
+        {
+          "label": "Homepage",
+          "url": "https://github.com/mypyc/librt"
+        },
+        {
+          "label": "Issues",
+          "url": "https://github.com/mypyc/mypyc/issues"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.3",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "BSD-3-Clause",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/pallets/markupsafe/",
+      "project_urls": [
+        {
+          "label": "Donate",
+          "url": "https://palletsprojects.com/donate"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://markupsafe.palletsprojects.com/"
+        },
+        {
+          "label": "Changes",
+          "url": "https://markupsafe.palletsprojects.com/page/changes/"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/pallets/markupsafe/"
+        },
+        {
+          "label": "Chat",
+          "url": "https://discord.gg/pallets"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "mccabe",
+      "version": "0.7.0",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "MIT License (Expat)",
+      "license_metadata_source": "License metadata and OSI MIT classifier",
+      "official_project_url": "https://github.com/PyCQA/mccabe",
+      "project_urls": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/PyCQA/mccabe"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "BSD",
+      "license_metadata_source": "License metadata",
+      "official_project_url": "https://github.com/fredrik-johansson/mpmath",
+      "project_urls": [
+        {
+          "label": "Source",
+          "url": "https://github.com/fredrik-johansson/mpmath"
+        },
+        {
+          "label": "Tracker",
+          "url": "https://github.com/fredrik-johansson/mpmath/issues"
+        },
+        {
+          "label": "Documentation",
+          "url": "http://mpmath.org/doc/current/"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "mypy",
+      "version": "2.4.1",
+      "purpose": "Optional type checker.",
+      "dependency_class": "direct",
+      "license": "MIT",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/python/mypy",
+      "project_urls": [
+        {
+          "label": "Homepage",
+          "url": "https://www.mypy-lang.org/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://mypy.readthedocs.io/en/stable/index.html"
+        },
+        {
+          "label": "Repository",
+          "url": "https://github.com/python/mypy"
+        },
+        {
+          "label": "Changelog",
+          "url": "https://github.com/python/mypy/blob/master/CHANGELOG.md"
+        },
+        {
+          "label": "Issues",
+          "url": "https://github.com/python/mypy/issues"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "mypy_extensions",
+      "version": "1.2.0",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "MIT",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/python/mypy_extensions",
+      "project_urls": [
+        {
+          "label": "Homepage",
+          "url": "https://github.com/python/mypy_extensions"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "networkx",
+      "version": "3.7",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "BSD-3-Clause",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/networkx/networkx",
+      "project_urls": [
+        {
+          "label": "Homepage",
+          "url": "https://networkx.org/"
+        },
+        {
+          "label": "Bug Tracker",
+          "url": "https://github.com/networkx/networkx/issues"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://networkx.org/documentation/stable/"
+        },
+        {
+          "label": "Source Code",
+          "url": "https://github.com/networkx/networkx"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "purpose": "Optional environment support for PyTorch NumPy interoperability; not imported by the KSKBL core.",
+      "dependency_class": "environment-only",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://numpy.org",
+      "project_urls": [
+        {
+          "label": "homepage",
+          "url": "https://numpy.org"
+        },
+        {
+          "label": "documentation",
+          "url": "https://numpy.org/doc/"
+        },
+        {
+          "label": "source",
+          "url": "https://github.com/numpy/numpy"
+        },
+        {
+          "label": "download",
+          "url": "https://pypi.org/project/numpy/#files"
+        },
+        {
+          "label": "tracker",
+          "url": "https://github.com/numpy/numpy/issues"
+        },
+        {
+          "label": "release notes",
+          "url": "https://numpy.org/doc/stable/release"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/pypa/packaging",
+      "project_urls": [
+        {
+          "label": "Documentation",
+          "url": "https://packaging.pypa.io/"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/pypa/packaging"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "pathspec",
+      "version": "1.1.1",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "Mozilla Public License 2.0 (MPL 2.0)",
+      "license_metadata_source": "Trove license classifier",
+      "official_project_url": "https://github.com/cpburnz/python-pathspec",
+      "project_urls": [
+        {
+          "label": "Change Log",
+          "url": "https://python-path-specification.readthedocs.io/en/latest/changes.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://python-path-specification.readthedocs.io/en/latest/index.html"
+        },
+        {
+          "label": "Issue Tracker",
+          "url": "https://github.com/cpburnz/python-pathspec/issues"
+        },
+        {
+          "label": "Source Code",
+          "url": "https://github.com/cpburnz/python-pathspec"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.14.9",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "MIT",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/tox-dev/platformdirs",
+      "project_urls": [
+        {
+          "label": "Changelog",
+          "url": "https://platformdirs.readthedocs.io/en/latest/changelog.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://platformdirs.readthedocs.io"
+        },
+        {
+          "label": "Homepage",
+          "url": "https://github.com/tox-dev/platformdirs"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/tox-dev/platformdirs"
+        },
+        {
+          "label": "Tracker",
+          "url": "https://github.com/tox-dev/platformdirs/issues"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "MIT",
+      "license_metadata_source": "License metadata",
+      "official_project_url": "https://github.com/pytest-dev/pluggy",
+      "project_urls": [
+        {
+          "label": "Homepage",
+          "url": "https://github.com/pytest-dev/pluggy"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://pluggy.readthedocs.io/"
+        },
+        {
+          "label": "Changelog",
+          "url": "https://pluggy.readthedocs.io/en/latest/changelog.html"
+        },
+        {
+          "label": "Repository",
+          "url": "https://github.com/pytest-dev/pluggy"
+        },
+        {
+          "label": "Issues",
+          "url": "https://github.com/pytest-dev/pluggy/issues"
+        },
+        {
+          "label": "Funding",
+          "url": "https://tidelift.com/subscription/pkg/pypi-pluggy"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.0",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "BSD-2-Clause",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/pygments/pygments",
+      "project_urls": [
+        {
+          "label": "Homepage",
+          "url": "https://pygments.org"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://pygments.org/docs"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/pygments/pygments"
+        },
+        {
+          "label": "Bug Tracker",
+          "url": "https://github.com/pygments/pygments/issues"
+        },
+        {
+          "label": "Changelog",
+          "url": "https://github.com/pygments/pygments/blob/master/CHANGES"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "pyink",
+      "version": "26.5.1",
+      "purpose": "Optional Python formatter.",
+      "dependency_class": "direct",
+      "license": "MIT",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/google/pyink",
+      "project_urls": [
+        {
+          "label": "Changelog",
+          "url": "https://github.com/google/pyink/blob/pyink/CHANGES.md"
+        },
+        {
+          "label": "Repository",
+          "url": "https://github.com/google/pyink"
+        },
+        {
+          "label": "Issues",
+          "url": "https://github.com/google/pyink/issues"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "pylint",
+      "version": "4.1.5",
+      "purpose": "Optional static analyzer.",
+      "dependency_class": "direct",
+      "license": "GPL-2.0-or-later",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/pylint-dev/pylint",
+      "project_urls": [
+        {
+          "label": "Bug Tracker",
+          "url": "https://github.com/pylint-dev/pylint/issues"
+        },
+        {
+          "label": "Discord Server",
+          "url": "https://discord.com/invite/Egy6P8AMB5"
+        },
+        {
+          "label": "Docs: Contributor Guide",
+          "url": "https://pylint.readthedocs.io/en/latest/development_guide/contributor_guide/index.html"
+        },
+        {
+          "label": "Docs: User Guide",
+          "url": "https://pylint.readthedocs.io/en/latest/"
+        },
+        {
+          "label": "Source Code",
+          "url": "https://github.com/pylint-dev/pylint"
+        },
+        {
+          "label": "What's New",
+          "url": "https://pylint.readthedocs.io/en/latest/whatsnew/4/"
+        },
+        {
+          "label": "homepage",
+          "url": "https://github.com/pylint-dev/pylint"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "purpose": "Optional test runner.",
+      "dependency_class": "direct",
+      "license": "MIT",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/pytest-dev/pytest",
+      "project_urls": [
+        {
+          "label": "Changelog",
+          "url": "https://docs.pytest.org/en/stable/changelog.html"
+        },
+        {
+          "label": "Contact",
+          "url": "https://docs.pytest.org/en/stable/contact.html"
+        },
+        {
+          "label": "Funding",
+          "url": "https://docs.pytest.org/en/stable/sponsor.html"
+        },
+        {
+          "label": "Homepage",
+          "url": "https://docs.pytest.org/en/latest/"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/pytest-dev/pytest"
+        },
+        {
+          "label": "Tracker",
+          "url": "https://github.com/pytest-dev/pytest/issues"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "pytokens",
+      "version": "0.4.1",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "MIT License",
+      "license_metadata_source": "Trove license classifier",
+      "official_project_url": "https://github.com/tusharsadhwani/pytokens",
+      "project_urls": [
+        {
+          "label": "Homepage",
+          "url": "https://github.com/tusharsadhwani/pytokens"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "setuptools",
+      "version": "78.1.0",
+      "purpose": "Build backend and editable installation support.",
+      "dependency_class": "direct",
+      "license": "MIT License",
+      "license_metadata_source": "Trove license classifier",
+      "official_project_url": "https://github.com/pypa/setuptools",
+      "project_urls": [
+        {
+          "label": "Source",
+          "url": "https://github.com/pypa/setuptools"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://setuptools.pypa.io/"
+        },
+        {
+          "label": "Changelog",
+          "url": "https://setuptools.pypa.io/en/stable/history.html"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "sympy",
+      "version": "1.14.0",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "BSD",
+      "license_metadata_source": "License metadata",
+      "official_project_url": "https://github.com/sympy/sympy",
+      "project_urls": [
+        {
+          "label": "Source",
+          "url": "https://github.com/sympy/sympy"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "tomlkit",
+      "version": "0.15.3",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "MIT",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/python-poetry/tomlkit",
+      "project_urls": [
+        {
+          "label": "Changelog",
+          "url": "https://github.com/python-poetry/tomlkit/blob/master/CHANGELOG.md"
+        },
+        {
+          "label": "Homepage",
+          "url": "https://github.com/python-poetry/tomlkit"
+        },
+        {
+          "label": "Repository",
+          "url": "https://github.com/python-poetry/tomlkit"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "torch",
+      "version": "2.15.0+cpu",
+      "purpose": "Runtime tensor operations and automatic differentiation.",
+      "dependency_class": "direct",
+      "license": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/pytorch/pytorch",
+      "project_urls": [
+        {
+          "label": "Homepage",
+          "url": "https://pytorch.org"
+        },
+        {
+          "label": "Repository",
+          "url": "https://github.com/pytorch/pytorch"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://pytorch.org/docs"
+        },
+        {
+          "label": "Issue Tracker",
+          "url": "https://github.com/pytorch/pytorch/issues"
+        },
+        {
+          "label": "Forum",
+          "url": "https://discuss.pytorch.org"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "purpose": "Transitive dependency.",
+      "dependency_class": "transitive",
+      "license": "PSF-2.0",
+      "license_metadata_source": "License-Expression metadata",
+      "official_project_url": "https://github.com/python/typing_extensions",
+      "project_urls": [
+        {
+          "label": "Bug Tracker",
+          "url": "https://github.com/python/typing_extensions/issues"
+        },
+        {
+          "label": "Changes",
+          "url": "https://github.com/python/typing_extensions/blob/main/CHANGELOG.md"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://typing-extensions.readthedocs.io/"
+        },
+        {
+          "label": "Home",
+          "url": "https://github.com/python/typing_extensions"
+        },
+        {
+          "label": "Q & A",
+          "url": "https://github.com/python/typing/discussions"
+        },
+        {
+          "label": "Repository",
+          "url": "https://github.com/python/typing_extensions"
+        }
+      ],
+      "source_copied": false,
+      "source_modified": false,
+      "vendored": false
+    }
+  ]
+}

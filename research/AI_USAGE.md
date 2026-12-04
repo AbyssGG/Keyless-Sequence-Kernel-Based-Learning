@@ -1,0 +1,141 @@
+# AI use disclosure
+
+## Session record
+
+On 2026-12-04, an AI coding assistant (Codex) supported this Phase 0 session.
+The assistant:
+
+- Read the repository research instructions and inspected the local environment.
+- Searched public scholarly sources for sequence-modeling prior art.
+- Helped derive and audit the K0 constant-decay diagnostic.
+- Rechecked K0 against exponential smoothing, diagonal linear RNNs, kernel
+  feature attention, the 2017 String Kernel NN, fast-weight memories, and
+  input-dependent state spaces.
+- Expanded the prior-art review to Recurrent Kernel Networks (2019) and the
+  Kernel Ridge Attention preprint (2026), and added a candidate-admission gate.
+- Screened additional recurrent kernel-machine, GP-LSTM, kernel-memory,
+  temporal restricted-kernel, biological sequence-kernel, and fixed-point RNN
+  literature; recorded exact subcase relations separately from broader overlap.
+- Rechecked primary records for Lattice, OHSVGP, and MaRK, and reviewed the
+  SelectLTI workshop paper record. Added their design-space implications and
+  access limitations to the prior-art map.
+- Expanded the primary-source review to Keyless Attention, Interdomain
+  Attention, Contextual Priority Attention, and MemSizer. Recorded recurrence
+  traps and candidate-specific prevention checks in research/PITFALLS.md.
+  Documentation only was changed in this latest update; no tests were run.
+- Derived and adversarially reviewed three K1 hypotheses based on finite-
+  horizon predictive kernel embeddings, bounded-information predictive
+  compression, and all-horizon predictive equivalence. The hypotheses were
+  rejected against HSE-PSR, PSRNN, predictive rate-distortion, and causal-state
+  prior art. Added an exact two-context closure counterexample, a local
+  PyTorch diagnostic, five focused tests, and the KSKBL working definitions.
+- Added a mathematical design-space note and a test for K0's exponential
+  smoothing rescaling identity.
+- Added equation-level regression tests for K0's restricted String Kernel NN
+  and recurrent-kernel-machine subcases; these tests encode overlap, not
+  originality.
+- Drafted research records, the Phase 0 technical note, project style
+  configuration, PyTorch diagnostic code, tests, and a synthetic experiment.
+- Ran the full test suite (43 passed), checked Pyink formatting on eight
+  Python files, ran Mypy on eight source files, and ran Pylint on kskbl, tests,
+  and experiments (10.00/10). pip check reported no broken requirements.
+  PyTorch emitted a warning because NumPy is absent from this CPU-only
+  environment.
+- After the K1 counterexample was added, reran the full suite (48 passed),
+  checked Pyink on both new Python files, ran Pylint (10.00/10), and ran Mypy
+  on nine source files with no issues. The K1 pytest run also emitted the
+  missing-NumPy environment warning; no K1 benchmark or accelerator test ran.
+- Continued the K1 research by deriving a fixed-horizon total-variation
+  packing lower bound for finite-state predictive summaries and an exact
+  point-mass minimax witness. Searched and inspected primary arXiv texts for
+  Alvarez (2026), Feng and Meng (2026), and Song (2026), alongside older
+  finite-state universal-prediction records. Rejected the generic bound as a
+  novelty claim, added a small exact-arithmetic diagnostic and tests, and
+  recorded source scope and access limits in the K2 audit. These recent
+  preprints were not independently reproduced or peer-reviewed by the
+  project.
+- Ran the K2-focused tests (9 passed), the full test suite (57 passed), Pyink
+  on the new Python files, Pylint with the repository as its source root, and
+  Mypy on the source and test in separate namespace-package invocations.
+  Recorded initial PATH and
+  duplicate-module invocation failures as P21 and P22 in
+  research/PITFALLS.md and corrected both command paths.
+- Rechecked the K1 and K2 originality findings against the primary PMLR and
+  NeurIPS records, full publisher texts for predictive information-bottleneck
+  and neural PRD work, and primary arXiv texts for recent recursive-memory
+  and finite-bit capacity results. Added a consolidated K1/K2 adjudication to
+  research/ORIGINALITY.md and logged why all four hypotheses remain rejected
+  as originality claims. Verified NumPy 2.5.2 in the global Python 3.14
+  installation. The isolated project .venv contains PyTorch but lacks NumPy;
+  the global interpreter has NumPy but lacks PyTorch.
+- Installed NumPy 2.5.5 in the project .venv after confirming the global
+  interpreter could not run the PyTorch tests. Updated the environment
+  inventory and third-party notice without changing project dependencies.
+  The full test suite then passed all 57 tests in 1.48 seconds with no NumPy
+  warning.
+- Reported only checks that actually ran in this environment.
+
+The assistant is not a human author, investigator, or originality certifier.
+All generated mathematical statements, citations, code, and result summaries
+require verification by the project owner. No paper authorship or contribution
+credit is assigned to the assistant.
+
+## Disclosure limits
+
+This record documents assistance in this development session. It does not
+replace policy-specific disclosures required by a journal, preprint server,
+conference, or institutional process. Check current submission rules before
+any submission.
+
+### Supplemental literature search: 2026-12-04
+
+- Used web search to locate and inspect primary arXiv texts for Brodu and
+  Crutchfield (RKHS ε-machines), Wang and Dai (predictive-state preservation),
+  and Feng and Meng (recursive memory for prediction and generation). The
+  findings were added to the K1/K2 prior-art and originality records.
+- Search-result discovery is not a substitute for a systematic database
+  search, exhaustive literature review, independent reproduction, or human
+  academic review. The 2026 sources are treated as preprints unless their
+  publication status is separately verified.
+
+### K2 innovation recheck: 2026-12-05
+
+- Rechecked the K2 proof against finite-state universal-prediction sources.
+  Inspected Meron and Feder's author-affiliated metadata/abstract and Dar and
+  Feder's arXiv full text. The mathematical classification follows directly
+  from rewriting the proposition as a generic packing/covering bound.
+- The exact fixed-horizon TV statement was not found in the targeted search.
+  This absence is not treated as evidence of originality. Human review and a
+  broader literature search remain open.
+- Expanded the search to metric entropy/rate-distortion, approximate
+  information states, HMM compression, probabilistic automata, and trace
+  metrics. Recorded the mathematical differences; adjacent results were not
+  labeled as exact equivalents to K2.
+
+- Inspected primary sources for predictive rate-distortion, exact and
+  approximate predictive-state representations, and approximate information
+  states. K2 was classified as a close formulation-level relation to
+  established predictive compression plus a generic packing bound, not as an
+  original objective or algorithm. A follow-up equation check recorded that
+  predictive rate-distortion conditions its reconstruction law on the code,
+  while K2 permits a free decoder law. No code or test result was generated.
+- Also inspected primary sources for exact finite-state epsilon-machine
+  identifiability and state-budgeted weighted-automaton approximation.
+  Recorded their finite-horizon/state-count relevance and the differences in
+  exactness, model structure, and error metric from K2.
+
+### K2 proof and diagnostic consistency audit: 2026-12-05
+
+- Re-derived the point-mass minimax decoder radius from the finite-alphabet TV
+  definition, then checked the balanced-partition formula and integer bit
+  bound. Added an exhaustive assignment test for one through six laws. This
+  test checks the combinatorial cluster-size term, not the analytic decoder
+  optimization or the general packing theorem.
+- Tightened the theorem's conditional-law, finite-epsilon, positive-integer,
+  shared-decoder, and side-information assumptions. Added a recursive-closure
+  corollary only under a uniform post-prefix guarantee, valid continuations,
+  and identical decoder context.
+- Ran the focused K2 test module: 15 passed in 0.04 seconds. Pyink reported
+  both diagnostic Python files unchanged after formatting. No model was
+  implemented or trained, and no experiment or originality certification
+  resulted from these checks.

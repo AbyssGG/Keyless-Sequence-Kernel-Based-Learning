@@ -1,0 +1,117 @@
+# Working mathematical definition of KSKBL
+
+## Status
+
+This document defines an audit contract for future candidates. It does not
+define an accepted KSKBL algorithm. K0 is rejected and remains diagnostic
+only. No candidate currently supplies an accepted core computation operator.
+
+The definitions below are project-specific operational definitions. They do
+not claim that the words or the underlying mathematical concepts are new.
+
+## Sequence
+
+Let \((X_t)_{t\geq 1}\) be an ordered process on a measurable observation
+space \(\mathcal{X}\). Its observed history through time \(t\) is
+\(H_t=(X_1,\ldots,X_t)\), and its information filtration is
+\(\mathcal{F}_t=\sigma(X_1,\ldots,X_t)\).
+
+A causal prediction at time \(t\) is a measurable function of
+\(\mathcal{F}_t\). In particular, a prediction for \(X_{t+1}\) must not
+depend on \(X_{t+1:}\). A deterministic input sequence uses the same prefix
+condition without a probability model.
+
+Order is part of the input. A model that is invariant to every permutation of
+the prefix does not satisfy a sequence-learning task that distinguishes
+order, unless the task definition explicitly makes order irrelevant.
+
+## Kernel-based
+
+A real-valued function \(k:\mathcal{U}\times\mathcal{U}\to\mathbb{R}\) is a
+positive-definite kernel here if it is symmetric and every finite Gram matrix
+\([k(u_i,u_j)]_{i,j=1}^n\) is positive semidefinite. Such a kernel defines a
+feature map \(\phi\) into a reproducing kernel Hilbert space with
+\(k(u,v)=\langle\phi(u),\phi(v)\rangle\).
+
+Calling a KSKBL mechanism kernel-based requires a specified domain and a
+positive-definite kernel, or an equivalent feature map whose inner products
+define that kernel, to participate in the core learning or computation rule.
+The use of a scalar decay, an arbitrary similarity, or a function called a
+kernel does not meet this condition. If a proposed function is not positive
+definite, its actual role must be named without claiming an RKHS kernel.
+
+For a probability law \(Q\), the mean embedding
+\(\mu_Q=\mathbb{E}_{U\sim Q}[\phi(U)]\) requires Bochner integrability, for
+example \(\mathbb{E}[\sqrt{k(U,U)}]<\infty\). A kernel is characteristic on a
+specified family of laws if this map is injective on that family. Positive
+definiteness alone does not imply characteristicness.
+
+## Keyless
+
+For this project, Keyless means that the core does not store token-indexed
+address vectors and retrieve past token contents by comparing a current query
+against those addresses. Renaming a key, deleting one projection while
+retaining equivalent query-conditioned retrieval, or replacing a dot product
+with a kernel similarity does not satisfy this definition.
+
+Keyless does not mean parameter-free, projection-free, or input-independent.
+This operational definition is a scope boundary, not an originality claim.
+It must be reviewed against the exact read and write equations of each
+candidate.
+
+## Learning
+
+Learning means estimating model parameters or a data-dependent state rule
+from a stated sequence distribution or finite sample under an explicit
+objective. For next-observation prediction, one example is minimizing
+expected conditional log loss,
+\(\mathbb{E}[-\log p_\theta(X_{t+1}\mid H_t)]\).
+The objective, data assumptions, estimator, and generalization target must be
+specified for each candidate. An untrained tensor program is an operator
+prototype, not evidence of learning capability.
+
+## Core computation operator
+
+Every candidate must define a concrete causal operator
+\(\mathcal{A}_\theta\) that maps an observed prefix to its output:
+
+    y_t = A_theta(X_1, ..., X_t).
+
+If the candidate claims fixed-state streaming, it must additionally specify a
+state space \(\mathcal{S}\), initialization, update map
+\(\Phi_\theta:\mathcal{S}\times\mathcal{X}\to\mathcal{S}\), readout, reset
+behavior, and exact correspondence between full-sequence and streamed
+execution. A candidate need not use a recurrence merely to be considered as
+sequence learning; recurrence is required only when claimed as an objective
+or used by the proposed operator.
+
+The operator is KSKBL-admissible only when its kernel role, causal semantics,
+learning objective, state/read equations, resource costs, and prior-art
+relations are all defined. This contract is not itself an algorithm. At
+present, no KSKBL core operator has been accepted.
+
+## Necessary properties and optional engineering goals
+
+| Property | Status | Audit meaning |
+| --- | --- | --- |
+| Causal dependence on the observed prefix | Necessary for the first-stage causal sequence task | Future inputs cannot alter earlier outputs. |
+| A specified positive-definite kernel or equivalent feature map used by the core | Necessary for the name Kernel-Based | Otherwise the project name or mechanism description must be revised. |
+| A defined learning objective and estimation procedure | Necessary for Learning | State how parameters are fitted and what risk is minimized. |
+| No token-address lookup through query-to-key comparison | Necessary for the project-specific Keyless definition | Audit the actual computation graph, including implicit feature-space similarity. |
+| An explicit mathematical computation operator | Necessary before a candidate can be reviewed | No formula is currently accepted as the KSKBL core. |
+| Fixed-size state and streaming update | Project research objective; required for a candidate that claims these properties | State size must be measured in values and precision, not only tensor dimensions. |
+| Linear sequence-interaction work | Project research objective | Separate it from projection cost, backward cost, and training activation memory. |
+| Parallel training, chunking, mixed precision, and accelerator support | Optional engineering properties until proved and measured | They do not establish mathematical originality. |
+| Intel-first, hardware-agnostic execution | Engineering policy | Keep the core equations independent of vendor-specific operations. |
+
+## Originality boundary
+
+These definitions organize the investigation; they are not originality
+criteria by themselves. Predictive states, RKHS embeddings, conditional
+embeddings, recursive filters, kernel methods, and information bottlenecks
+have extensive prior art. A future candidate must show a specific mathematical
+contribution beyond using these established objects or changing their names.
+
+The project must not claim complete global originality. A defensible review
+can only report what was searched, what was compared, what overlap was found,
+and which claims remain unresolved.

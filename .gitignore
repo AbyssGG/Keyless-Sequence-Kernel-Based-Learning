@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.pylint.d/
+.coverage
+*.py[cod]
+kskbl_research.egg-info/
+results/*.tmp

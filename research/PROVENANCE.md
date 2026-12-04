@@ -1,0 +1,39 @@
+# Research provenance
+
+## Repository provenance
+
+- Project: Keyless Sequence Kernel-Based Learning (KSKBL).
+- Research organization: Isvik-Team.
+- Local root: D:\py\Keyless-Sequence-Kernel-Based-Learning.
+- Initial inspection date: 2026-12-04 (Asia/Shanghai).
+- Archive checkpoint: 2026-12-05.
+- Git history: initialized for archival on 2026-12-05. The earlier candidate
+  work predates Git history and has no per-candidate commits; the first commit
+  is a source snapshot, not a reconstruction of the development timeline.
+- Remote archive: private personal repository
+  https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning.
+- Initial inspection found only AGENTS.md. The archive snapshot contains 35
+  non-generated files; the virtual environment, caches, and build metadata
+  are excluded by .gitignore.
+- Existing license: none found. No license was selected or modified.
+- Third-party research code copied: none.
+- Third-party figures, datasets, or benchmark results copied: none.
+- Dependency versions and license metadata for the local environment are
+  inventoried in THIRD_PARTY_NOTICES.md and research/third_party_inventory.json.
+
+## Candidate provenance
+
+| Candidate | Date | Independent starting point | Related work and disposition | Commit |
+| --- | --- | --- | --- | --- |
+| K0: constant-decay accumulation | 2026-12-04 | Minimize per-token arithmetic while retaining a fixed-size state and a causal linear recurrence. | Restricted n = 1 case of the 2017 String Kernel NN recurrence with a learned decay vector; shared-decay subcase of the 2019 recurrent kernel-machine linear memory update; diagonal LTI system; invertibly rescaled simple exponential smoother. Its normalized λ = 1 boundary overlaps Average Attention. Rejected as a KSKBL core; retained as a diagnostic implementation. | No contemporaneous commit; predates Git initialization. |
+| K1-A: finite-horizon characteristic-kernel future embedding | 2026-12-04 | Preserve the conditional law of a finite future block under a characteristic positive-definite kernel. | Substantially overlaps HSE-PSR and PSRNN predictive-kernel-state representations; the marginal state is not recursively closed in general. Rejected as a KSKBL core. An exact finite-distribution counterexample was written locally and tested. | No contemporaneous commit; predates Git initialization. |
+| K1-B: bounded-information predictive compression | 2026-12-04 | Derive a state objective from a memory-rate constraint and predictive log loss. | Algebraically reduces to predictive rate-distortion / past-future information bottleneck. Rejected as a novel objective; no state transition was derived. | No contemporaneous commit; predates Git initialization. |
+| K1-C: all-horizon predictive-equivalence quotient | 2026-12-04 | Preserve every finite-horizon conditional future law with the coarsest exact history partition. | Established PSR and causal-state representation. Rejected as a new mechanism; retained as a baseline definition of exact sufficiency. | No contemporaneous commit; predates Git initialization. |
+| K2: finite-state predictive-law packing bound | 2026-12-04 | Quantify the minimum number of finite states needed to uniformly decode a separated family of finite-horizon conditional laws. | Derived the triangle-inequality packing bound and an exact point-mass witness. Rejected as a novel theorem or algorithm because the result is elementary and finite-state prediction / recursive-memory capacity have direct prior art. The exact-arithmetic script and tests check the point-mass formula; exhaustive assignments through six laws check only the combinatorial largest-cluster term. They do not prove the analytic TV minimax result, the general packing theorem, or a sequence model. | No contemporaneous commit; predates Git initialization. |
+
+## Human responsibility
+
+This is an AI-assisted working record, not an authorship determination or a
+certification of originality. The project owner must verify citations, decide
+whether further investigation is adequate, and review any future research
+claim.

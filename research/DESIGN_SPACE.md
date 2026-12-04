@@ -1,0 +1,341 @@
+# Mathematical design space
+
+## Purpose
+
+This note records structural tests for rejecting superficial candidates before
+implementation. It does not propose a KSKBL algorithm or establish global
+novelty.
+
+## Finite-state linear mechanisms
+
+Consider a linear time-invariant state update with input \(x_t\), state
+\(s_t \in \mathbb{R}^H\), and output \(y_t\):
+
+    s_t = A s_(t-1) + B x_t
+    y_t = C s_t + D x_t
+
+With zero initial state, unrolling gives:
+
+    y_t = D x_t + Σ_(j=1)^t C A^(t-j) B x_j
+
+The sequence kernel is therefore \(K_k = C A^k B\). Its block Hankel matrix
+has rank at most H because each block factors through the H-dimensional
+state. A change from diagonal to companion coordinates, a different
+parameterization of A, or an equivalent convolution or scan does not change
+the represented mechanism.
+
+The K0 diagnostic is the special case \(A = \operatorname{diag}(\lambda)\),
+\(B = I\), \(C = I\), and \(D = 0\). Its per-channel rescaling is simple
+exponential smoothing. These exact relationships are recorded in
+SIMILARITY_AUDIT.md.
+
+There is also a direct kernel-derived neural precedent. Lei et al. (2017)
+define a String Kernel NN state \(c_1[t] = \lambda c_1[t-1] + W^{(1)}x_t\).
+The paper reports a learned constant-decay vector. Its n = 1 specialization
+with identity input map and identity activation exactly recovers K0's
+recurrence and channelwise decay. This is a direct prior-art match, not a
+distinct KSKBL kernel-learning principle.
+
+## Associative computation
+
+An affine token transition has the form \(f_t(s) = a_t \odot s + b_t\).
+Composing two transitions gives another affine transition:
+
+    (a_2, b_2) after (a_1, b_1)
+      = (a_2 ⊙ a_1, a_2 ⊙ b_1 + b_2)
+
+Composition is associative, so a prefix scan can parallelize the recurrence.
+Associativity is a computational property; using a scan over affine maps does
+not, by itself, define a new sequence model.
+
+## Kernel feature statistics and fast weights
+
+A fixed feature map \(\phi\) permits an additive state such as
+
+    S_t = S_(t-1) + φ(k_t) v_t^T
+    y_t = φ(q_t)^T S_t
+
+This is the recurrent sufficient-statistic form of feature-map linear
+attention. Linear Transformers relate this construction to recurrent
+computation, and fast-weight work studies the outer-product memory update.
+Tying queries and keys or changing the feature map is not enough to establish
+a distinct core mechanism.
+
+Kernel-derived recurrences have direct sequence-model precedent beyond linear
+attention. Lei et al. derive recurrent neural operations from string kernels;
+Chen et al. derive Recurrent Kernel Networks by turning the dynamic program
+for a relaxed, gap-allowing substring kernel into a recurrent feature map.
+Deriving a recurrence from a new-looking subsequence weighting or motif
+dynamic program is therefore not sufficient on its own. A candidate must
+identify what kernel, feature map, learning objective, or computational
+property differs and why that difference matters.
+
+Liang et al. (2019) derive a recurrent kernel machine with a memory cell. In
+their linear-kernel case, the update has static input and forget weights. If
+the input contribution has no recurrent feedback and the input map is matched,
+the shared-scalar-decay case reduces to K0's update. Their dynamic input,
+forget, and output gates yield an LSTM-like model, so replacing a fixed decay
+with a learned input-dependent gate is also insufficient by itself. Hermans
+and Schrauwen (2012) had already established recursively defined kernels from
+reservoir dynamics, while Al-Shedivat et al. (2017) constructed GP kernels
+that encode LSTM inductive biases. These works are not all equivalent to a
+finite-state neural sequence mixer; they establish that kernel/recurrent
+connections span several established formulations.
+
+Kernel regression also has a recent fixed-state recurrent precedent. Kernel
+Ridge Attention (Chen et al., 2026 preprint) maintains regression coefficients
+and a covariance state, uses covariance-guided writes, and relates its output
+to prefix kernel ridge regression with a temporal kernel. A proposal based on
+recursive least squares, covariance-aware writes, learned kernel features, or
+associative block updates must be compared directly with this mechanism. This
+note does not claim that every kernel-memory model is equivalent to that work;
+it records specific overlap risks.
+
+Other recent work occupies nearby design directions. Lattice (Karami et al.,
+2025) derives state- and input-dependent memory-slot updates from online cache
+compression, including orthogonal writes and chunkwise parallelization. A
+candidate based on novelty residuals, orthogonalized memory writes, or
+fixed-slot cache compression needs a direct comparison. SelectLTI (Gwak et
+al., 2026) places input-dependent modulators around an LTI state-space block;
+adding lightweight gates around a fixed transition is therefore not enough to
+separate a candidate. MaRK (Omer et al., 2026 preprint) conditions the SSM
+operator parameters from context and studies the resulting Markov-parameter
+sequence. Context-conditioned transitions or temporal kernels also require a
+direct comparison. These papers solve different tasks and are not asserted to
+be mathematically equivalent to K0.
+
+Online HiPPO Sparse Variational Gaussian Processes (Chen et al., 2025) interpret
+time-varying HiPPO projections as interdomain inducing variables and update
+Gaussian-process kernel matrices recurrently. This is not a deterministic
+neural mixer, but it is prior art for recurrently maintained kernel memory and
+projection-based history compression.
+
+Kernel-based associative memory also has a unifying treatment. Iatropoulos et
+al. (2022) derive recurrent and feed-forward memory rules from kernel
+classification or interpolation and recover Hopfield-type models as special
+cases. Recurrent Restricted Kernel Machines (Pandey et al., 2022) introduce
+temporal latent-variable correlations for forecasting. Neither is K0's
+recurrence, but both are relevant if a candidate is motivated as kernel
+memory or latent sequence dynamics. For parallel recurrence, Movahedi et al.
+(2025) study dense linear RNNs as fixed points of parallelizable diagonal
+linear RNNs; a diagonal-to-dense iteration scheme is therefore also known.
+
+The project name's “Keyless” wording also has direct prior art. Keyless
+Attention (Gao and Xu, 2026) removes the key projection but retains queries,
+value-space routing, pairwise softmax attention, and a value-only cache. Thus
+the absence of a key projection alone cannot distinguish KSKBL. Interdomain
+Attention (Kiyohara et al., 2026) combines kernel feature maps with SSM-based
+recurrent compression and query-conditioned readout. A candidate using that
+combination would need a mathematical distinction beyond changing feature
+maps or state parameterization. These attention models are not asserted to be
+equivalent to K0.
+
+Other non-equivalent aggregation precedents include MemSizer (Zhang and Cai,
+2022), which uses compact source projections and parametric memory keys, and
+Contextual Priority Attention (Ben Khaled and Monticolo, 2025/2026), which
+scores tokens against a global context and sparsifies the resulting weights.
+These works constrain proposals based on compact parametric memory or
+global-summary-driven sparse token selection.
+
+Sources:
+
+- Tao Lei, Wengong Jin, Regina Barzilay, and Tommi Jaakkola. 2017. [Deriving
+  Neural Architectures from Sequence and Graph
+  Kernels](https://proceedings.mlr.press/v70/lei17a.html).
+- Angelos Katharopoulos et al. 2020. [Transformers are RNNs: Fast
+  Autoregressive Transformers with Linear
+  Attention](https://proceedings.mlr.press/v119/katharopoulos20a.html).
+- Imanol Schlag, Kazuki Irie, and Jürgen Schmidhuber. 2021. [Linear
+  Transformers Are Secretly Fast Weight
+  Programmers](https://proceedings.mlr.press/v139/schlag21a.html).
+- Dexiong Chen, Laurent Jacob, and Julien Mairal. 2019. [Recurrent Kernel
+  Networks](https://proceedings.neurips.cc/paper_files/paper/2019/hash/d60743aab4b625940d39b3b51c3c6a78-Abstract.html).
+- Haowei Chen, Yichen Wang, and Congfu Xu. 2026. [Kernel Ridge Attention:
+  Nonlinear Memory with Selective
+  Forgetting](https://arxiv.org/abs/2611.23896). arXiv preprint, submitted
+  2026-11-18; not independently reproduced.
+- Mahdi Karami, Razvan Pascanu, and Vahab Mirrokni. 2025. [Lattice: Learning
+  to Efficiently Compress the Memory](https://arxiv.org/abs/2504.05646). arXiv
+  v2, revised 2025-12-30; not independently reproduced.
+- Minseon Gwak, N. Benjamin Erichson, and PooGyeon Park. 2026. [Recovering
+  Selectivity with LTI State Space Operators for Portable Long-Context
+  Inference](https://openreview.net/pdf?id=sUzfGWAzOy). AdaptFM at ICML 2026;
+  PDF endpoint requires browser verification in the current environment.
+- Wenlong Chen, Naoki Kiyohara, Harrison Zhu, Jacob Curran-Sebastian, Samir
+  Bhatt, and Yingzhen Li. 2025. [Recurrent Memory for Online Interdomain
+  Gaussian Processes](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c402501846f9fe03e2cac015b3f0e6b1-Abstract-Conference.html).
+- Syed Ibrahim Omer, Ginny Y. Wong, and Xiangyu Zhao. 2026. [MaRK:
+  Markov-adapted Recurrent Kernels for Dynamic Operator Conditioning in State
+  Space Models](https://arxiv.org/abs/2610.09092). arXiv v3; not independently
+  reproduced.
+- Michiel Hermans and Benjamin Schrauwen. 2012. [Recurrent Kernel Machines:
+  Computing with Infinite Echo State
+  Networks](https://doi.org/10.1162/NECO_a_00200).
+- Maruan Al-Shedivat et al. 2017. [Learning Scalable Deep Kernels with
+  Recurrent Structure](https://www.jmlr.org/papers/v18/16-498.html).
+- Kevin Liang, Guoyin Wang, Yitong Li, Ricardo Henao, and Lawrence Carin.
+  2019. [Kernel-Based Approaches for Sequence Modeling: Connections to Neural
+  Methods](https://papers.nips.cc/paper_files/paper/2019/hash/7e9e346dc5fd268b49bf418523af8679-Abstract.html).
+- Georgios Iatropoulos, Johanni Brea, and Wulfram Gerstner. 2022. [Kernel
+  Memory Networks: A Unifying Framework for Memory
+  Modeling](https://proceedings.neurips.cc/paper_files/paper/2022/hash/e55d081280e79e714debf2902e18eb69-Abstract-Conference.html).
+- Arun Pandey et al. 2022. [Recurrent Restricted Kernel Machines for
+  Time-series Forecasting](https://www.esann.org/sites/default/files/proceedings/2022/ES2022-120.pdf).
+- Sajad Movahedi et al. 2025. [Fixed-Point RNNs: Interpolating from Diagonal
+  to Dense](https://openreview.net/forum?id=KT8y9pFgJE).
+- Alan N. Amin, Debora S. Marks, and Eli N. Weinstein. 2025. [Biological
+  Sequence Kernels with Guaranteed
+  Flexibility](https://www.jmlr.org/papers/v26/23-0455.html).
+- Xin Gao and Xingming Xu. 2026. [Keyless Attention: Value-Space Routing and
+  Value-Only Caching for Efficient Transformers](https://arxiv.org/abs/2606.21848).
+- Naoki Kiyohara, Harrison Bo Hua Zhu, Riccardo El Hassanin, Zhuo Sun, Wenlong
+  Chen, Samir Bhatt, and Yingzhen Li. 2026. [Interdomain Attention: Beyond
+  Token-Level Key-Value Memory](https://arxiv.org/abs/2605.24330).
+- Yizhe Zhang and Deng Cai. 2022. [Linearizing Transformer with Key-Value
+  Memory](https://aclanthology.org/2022.emnlp-main.24/).
+- Karim Ben Khaled and Davy Monticolo. 2025/2026. [Contextual Priority
+  Attention Enables Linear Time Sequence Modeling in
+  Transformers](https://doi.org/10.1038/s41598-025-32639-x).
+
+## Input-dependent transitions
+
+Making \(A_t\), \(B_t\), or a gate a function of the current input changes the
+time-invariant system into an input-dependent recurrence. Selective state
+space models explicitly study input-dependent propagation and forgetting.
+Such a change needs comparison with selective SSMs and gated recurrent
+networks; adding a different scalar gate is not, by itself, evidence of
+originality.
+
+Source:
+
+- Albert Gu and Tri Dao. 2023. [Mamba: Linear-Time Sequence Modeling with
+  Selective State Spaces](https://arxiv.org/abs/2312.00752).
+
+## Order sensitivity
+
+An update of the form \(s_t = s_{t-1} \oplus \psi(x_t)\) with a commutative
+operation \(\oplus\) is invariant to permutations of the inputs, assuming the
+same initialization and no position signal. It cannot distinguish sequences
+that contain the same elements in a different order. A causal sequence model
+must therefore introduce order through position-dependent operations or a
+noncommutative state transition. Both choices require their own prior-art
+review.
+
+## Predictive sufficiency and finite-horizon kernel embeddings
+
+For a history \(h\), define the conditional law of the next \(m\) observations
+as \(Q_h^{(m)}\). If \(k_m\) is a characteristic positive-definite kernel on
+ordered \(m\)-tuples and its feature map is conditionally Bochner integrable,
+then
+
+    μ_h^(m) = E[φ_m(X_(t+1:t+m)) | H_t = h]
+
+is injective over the specified family of conditional laws. Equality of
+embeddings is therefore equivalent to equality of the length-\(m\) predictive
+laws. This proves finite-horizon sufficiency only. It does not show that the
+state predicts longer futures or that the state can be updated recursively
+from the new observation.
+
+The update-closure failure is explicit. In one process, let two distinct
+observed histories induce the pair laws
+
+    Q_0 = [[1/2, 0], [0, 1/2]]
+    Q_1 = [[0, 1/2], [1/2, 0]].
+
+Both one-step marginals, and thus both delta-kernel embeddings, are
+\((1/2,1/2)\). After observing the same first symbol 0, their next-symbol
+laws are \((1,0)\) and \((0,1)\). No exact state update that sees only the
+one-step embedding and the new symbol can be sufficient for both histories.
+The finite PyTorch construction and tests are under candidates/K1 and
+tests/test_k1_finite_horizon_counterexample.py.
+
+This is not a new kernel-state principle. Kernel conditional embeddings for
+dynamical belief states and Hilbert-space predictive state representations
+already provide conditional operator states and update rules. In particular,
+the HSE-PSR update uses a kernel version of Bayes' rule, which supplies the
+joint/conditional information missing from a single marginal future
+embedding. See PRIOR_ART.md and candidates/K1/DERIVATION.md.
+
+## Predictive-state equivalence and information budgets
+
+The exact all-horizon predictive state identifies two histories when every
+finite future event has the same conditional probability under both
+histories. The resulting quotient is a minimal exact predictive
+representation, up to null histories and regular-conditional versions.
+Predictive state representations and causal states establish this concept.
+It is a useful lower-level specification, not a new KSKBL computation rule.
+
+For a discrete future target with finite conditional entropies, if \(H\) is
+the past, \(F\) the future, and \(Z\) a code with \(Z-H-F\), then
+
+    H(F | Z) - H(F | H) = I(H; F | Z).
+
+Thus minimizing predictive loss subject to a code-rate bound is the
+predictive rate-distortion / past-future information bottleneck problem.
+Adding a causal transition constraint \(Z_{t+1}=U(Z_t,X_{t+1})\) does not by
+itself solve or distinguish the mechanism: the transition must be derived,
+its closure proved, and its resource budget defined. Mutual information,
+coordinate width, finite-precision bytes, FLOPs, and latency are different
+quantities.
+
+For unbounded process classes, a fixed block distribution can omit
+continuation information, while an all-horizon predictive quotient can have
+unbounded state complexity. A finite number of real coordinates alone does
+not imply a bounded number of stored bits under unrestricted precision.
+Research claims about bounded memory must specify precision, coding, map
+regularity, and the process class.
+
+## Predictive-law packing as a necessary capacity constraint
+
+For a fixed horizon m, let P_h^(m) be the future-block law after history h.
+If J histories have pairwise total-variation distance greater than 2 epsilon,
+any deterministic encoder with a decoder that uniformly predicts every such
+history to error at most epsilon needs at least J distinct states. Otherwise
+two histories share a state, and the triangle inequality bounds their
+predictive-law distance by 2 epsilon, a contradiction. A fixed b-bit state
+therefore obeys
+
+    b >= log2 N_pack(2 epsilon; {P_h^(m)}_h),
+
+where N_pack is the supremum over finite pairwise-more-than-2-epsilon-
+separated subsets.
+The complete assumptions, proof, exact point-mass example, and scope
+limits are recorded in `candidates/K2/RESOURCE_BOUND.md`.
+
+This is a standard metric-packing obstruction, not an algorithm or a new
+KSKBL result. It is a worst-case fixed-horizon statement. It gives no
+expected-risk guarantee without history probabilities and no recursive
+update construction. A future-token update must preserve continuation-relevant
+distinctions; a model that generates its own outputs also has a separate
+accumulated-loss problem. Recent finite-state and finite-bit prediction work
+studies both issues, while task-specific linear-state results quantify
+forecast risk for selected long-memory processes. See `PRIOR_ART.md` and the
+K2 record before using a capacity argument to motivate a candidate.
+
+## Current status
+
+These tests narrow the search space; they do not exhaust it. No candidate has
+yet passed an originality review. A future candidate must begin with a
+specified learning problem, derive its state and kernel from that problem,
+prove the claimed computational properties, and be compared against the
+families above before implementation as a KSKBL core.
+
+## Candidate admission test
+
+Do not promote a formula to a candidate merely because it is new to this
+repository. Before implementing a proposed core, record:
+
+1. The concrete sequence-learning problem and the limitation of existing
+   methods that motivates the work.
+2. A derivation from that problem's mathematical constraints, written before
+   adapting any published architecture.
+3. The proposed mechanism's defining invariant or capability and a proof or
+   counterexample that separates it from the closest reviewed mechanisms.
+4. Exact special-case, reparameterization, state-coordinate, and kernel-dual
+   checks against the cited prior art.
+5. A minimal falsifiable experiment that can fail, with a task-specific
+   metric and a simple baseline.
+
+Failure at items 2–4 means reject or redesign the candidate. Passing them
+permits only a provisional similarity status; it does not prove worldwide
+originality. The current project has no candidate that passes this gate.

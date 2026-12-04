@@ -1,0 +1,43 @@
+{
+  "candidate": "K0 constant-decay diagnostic",
+  "task": "predict the previous scalar in an independent Gaussian sequence",
+  "seed": 20261204,
+  "train_shape": [
+    128,
+    64,
+    1
+  ],
+  "test_shape": [
+    32,
+    64,
+    1
+  ],
+  "optimizer": "Adam",
+  "learning_rate": 0.03,
+  "steps": 160,
+  "repetitions": 1,
+  "parameters": 3,
+  "hidden_size": 1,
+  "state_size": 1,
+  "dtype": "torch.float32",
+  "compile_mode": "eager",
+  "learned_decay": [
+    0.17545852065086365
+  ],
+  "test_mse": 0.030084216967225075,
+  "zero_predictor_test_mse": 0.9973373413085938,
+  "training_seconds": 0.2280332999998791,
+  "test_timestamp": "2026-12-04T20:24:34+08:00",
+  "git_commit": null,
+  "python": "3.14.7",
+  "pytorch": "2.15.0+cpu",
+  "operating_system": "Windows-11-10.0.26200-SP0",
+  "cpu": "Intel(R) Core(TM) Ultra 7 270K Plus",
+  "system_memory_bytes": 50873466880,
+  "device": "cpu",
+  "torch_threads": 1,
+  "cuda_available": false,
+  "xpu_available": false,
+  "accelerator_driver_version": null,
+  "claim_boundary": "Synthetic sanity check only; no architectural advantage is claimed."
+}

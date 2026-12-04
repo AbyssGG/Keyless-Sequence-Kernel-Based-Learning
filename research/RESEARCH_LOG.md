@@ -1,0 +1,632 @@
+# Research log
+
+## 2026-12-04 — Phase 0 inspection and K0 audit
+
+### Question
+
+Can a minimal causal recurrence meet fixed-state and linear sequence-work
+constraints without importing a distinctive mechanism from another model?
+
+### Environment
+
+- Operating system: Windows 11, build 26200.
+- Python: 3.14.7.
+- PyTorch: 2.15.0+cpu, installed in the repository's ignored .venv.
+- CPU: Intel Core Ultra 7 270K Plus.
+- CPU capability: AVX2; 24 logical processors.
+- Physical memory: 47.4 GiB.
+- Devices reported by Windows: Intel Graphics and NVIDIA GeForce RTX 5080.
+- Device verification: CPU reference run completed; CUDA and XPU unavailable
+  in the installed CPU-only PyTorch build; accelerators not tested.
+- Git: repository not initialized; commit ID unavailable.
+- Repository inputs: AGENTS.md only.
+- License: none found.
+
+### Derivation and prior art
+
+K0 uses the elementary per-channel recurrence
+
+    s_t = λ ⊙ s_(t-1) + x_t,  y_t = s_t.
+
+It requires D multiply-add pairs per token and stores BD state values per
+layer for a batch of size B. It is a diagonal LTI state-space system and is
+therefore not an independent architecture. Its normalized cumulative-sum
+boundary is also related exactly to causal average attention. The candidate
+was rejected as a KSKBL core before implementation; its reference code is
+diagnostic only.
+
+The surrounding minimal design space was screened independently. An
+equal-weight sum is order-insensitive, and its normalized causal form is the
+average-attention operation. A content-dependent decay changes the fixed LTI
+system into an input-dependent recurrent system, overlapping established
+gated RNN and selective-SSM families. An additive key-value outer-product
+state overlaps linear-attention and fast-weight memory families. These
+transformations are not being advanced as new candidates; any future proposal
+must identify a research contribution beyond these established mechanisms.
+The primary-paper comparisons and their access limits are in PRIOR_ART.md.
+
+### Implementation and experiment
+
+The diagnostic reference implementation is in
+kskbl/candidates/constant_decay.py. The expanded suite has 41 passing cases,
+covering explicit recurrence checks across dimensions and dtypes, causality,
+step/chunk/full-sequence equivalence from zero and nonzero states, chunk-boundary
+and gradient equivalence, the exponential-smoothing rescaling identity,
+channel independence, empty chunks, state reset, batch independence,
+non-contiguous inputs, finite long-sequence accumulation, single-token and zero
+inputs, state-dictionary round trips, input and parameter gradients, and
+invalid shapes, devices, dtypes, sizes, and decay values. CPU float16,
+bfloat16, float32, and float64 execution was exercised for recurrence
+behavior; this is not a mixed-precision performance or training experiment.
+
+The final test run reported 41 passed. Pyink reported seven files unchanged,
+Pylint scored the checked source at 10.00/10, Mypy reported no issues in seven
+source files, and pip check found no broken requirements. The test run emitted
+a PyTorch warning because NumPy is absent; this code does not use NumPy.
+
+The synthetic lag-one probe used seed 20261204, 128 training sequences and 32
+held-out sequences, each of length 64 and width one. Adam trained three
+parameters for 160 steps. The learned decay was 0.17546. Held-out MSE was
+0.030084, compared with 0.997337 for a zero predictor. One run on one seed is
+only a sanity check; no architecture comparison or performance claim follows.
+The measured training time was approximately 0.22 seconds on CPU and is not a
+latency benchmark.
+
+Raw measurements and environment metadata are in results/lag_one_cpu.json.
+The experiment uses no external dataset. The repository still has no Git
+metadata, so the commit ID is unavailable.
+
+The interim technical report in docs/WHITEPAPER.md was drafted from these
+records. It is a Phase 0 research note, not a publication-ready architecture
+paper, and makes no claim beyond the recorded evidence.
+
+### 2026-12-04 — Additional originality review
+
+The recurrence was checked against primary sources for classical exponential
+smoothing, diagonal linear recurrent networks, diagonal state-space models,
+and Mega's moving-average sequence mechanism. Brown and Meyer (1961) define
+the recursive exponential smoothing family; Gupta, Mehta, and Berant (2022)
+give a diagonal linear RNN sequence model; Gu et al. (2022) analyze diagonal
+SSMs; Ma et al. (2023; preprint 2022) use an exponential moving average in a
+sequence architecture. Lei et al. (2017) derive recurrent neural modules from
+sequence kernels.
+
+For K0, set α = 1 − λ and transform the state to mₜ = α ⊙ sₜ. Then
+
+    mₜ = α ⊙ xₜ + (1 − α) ⊙ mₜ₋₁.
+
+Since α is nonzero, this is an invertible per-channel state and output scaling
+of simple exponential smoothing. Together with A = diag(λ), B = I, C = I,
+D = 0, this establishes substantive mathematical equivalence for the core
+filter, not plagiarism or code copying. More specifically, the n = 1,
+identity-map specialization of Lei et al.'s String Kernel NN recurrence
+matches K0 exactly, including its learned constant-decay vector. K0 remains
+rejected as a KSKBL core. The complete String
+Kernel NN, Mega, S4D, DLR, and Average Attention architectures are not claimed
+to be identical to K0. Human review remains pending, and this targeted search
+does not establish global novelty for any future candidate.
+
+### 2026-12-04 — Candidate-family screening
+
+The search also maps several tempting low-cost constructions to established
+families. A fixed affine state transition is an LTI state-space or linear RNN
+system. A shared kernel feature map with recurrent sufficient statistics is
+linear attention. An additive outer-product memory is covered by fast-weight
+formulations. Making transition or write parameters input-dependent is already
+a central selective-SSM design direction. An associative scan over affine
+token maps supplies a parallel algorithm, not a distinct sequence mechanism.
+
+These mappings are exclusion tests, not a proof that all possible mechanisms
+have been searched. No new candidate has yet passed them. The next candidate
+must start from an explicit learning problem and derive a mechanism that is not
+just a parameter restriction, kernel feature-map rewrite, gate substitution,
+or module deletion of these families. Candidate status remains Pending until
+its equations and primary-source search are reviewed. The derivations and
+structural tests are in research/DESIGN_SPACE.md.
+
+### Open questions
+
+- Search broader prior art, including other fixed-state kernels and recurrence
+  parameterizations.
+- Read primary-paper full text for all closest candidates before any publication
+  decision.
+- Derive a different candidate from an independently justified problem if it
+  offers research value beyond reparameterizing a known recurrence.
+- Obtain human review from the project owner.
+
+### 2026-12-04 — Kernel-recurrence prior-art expansion
+
+The search was expanded after reviewing the primary NeurIPS 2019 paper
+*Recurrent Kernel Networks*. Chen, Jacob, and Mairal derive a recurrent
+feature computation from a relaxed substring-kernel dynamic program that
+allows gaps and learns a finite-dimensional kernel approximation. This is
+not K0's update, but it is a direct prior-art constraint on new sequence
+kernels implemented as recurrences.
+
+The primary arXiv HTML for *Kernel Ridge Attention: Nonlinear Memory with
+Selective Forgetting* (arXiv:2611.23896v1, submitted 2026-11-18) was also
+inspected. It derives covariance-guided recurrent writes from recursive ridge
+regression and reports a temporal-kernel interpretation and associative block
+maps. This is a recent preprint and its experimental claims were not
+independently reproduced. It is not mathematically equivalent to K0, but it
+precludes treating covariance-aware recursive kernel memory or kernel/recurrence
+duality as an unoccupied design direction.
+
+The candidate-admission gate in research/DESIGN_SPACE.md now requires an
+explicit problem, an independent derivation, a mechanism-separating invariant
+or capability, equivalence checks, and a falsifiable minimal experiment.
+Passing the gate would remain provisional, not a proof of global originality.
+
+### 2026-12-04 — Second-stage kernel and recurrence review
+
+The review read the mechanism sections of Liang et al.'s NeurIPS 2019
+recurrent-kernel-machine paper. Its linear-kernel memory update is
+
+    c_t = σ_i² \tilde{c}_t + σ_f² c_(t-1)
+    \tilde{c}_t = \tilde{X} x_t + \tilde{H} h'_(t-1).
+
+Setting \tilde{H} = 0, matching σ_i²\tilde{X} = I, and tying K0's decay to
+the scalar σ_f² recovers K0's shared-decay case. This is an exact subfamily
+relation, not an identity between K0 and the full RKM model. The same paper
+derives an LSTM-like model by making input, forget, and output gates dynamic;
+therefore, a simple input-dependent decay substitution is not a sufficient
+novelty argument.
+
+The extended screening also recorded recursive kernels from reservoir
+computing (Hermans and Schrauwen, 2012), GP-LSTM kernels (Al-Shedivat et al.,
+2017), recurrent-kernel sequence feature maps (Chen et al., 2019), kernel-based
+associative memory (Iatropoulos et al., 2022), temporal restricted kernel
+machines (Pandey et al., 2022), biological sequence-kernel guarantees (Amin
+et al., 2025), and fixed-point parallelization of dense RNNs (Movahedi et al.,
+2025). The sources and scope labels are in research/PRIOR_ART.md. These works
+do not all implement K0 or one another; they establish more exclusions for
+future candidate designs.
+
+No new KSKBL mechanism was accepted in this pass. No algorithm code changed;
+this pass changes the prior-art map and the evidence required before a new
+candidate can be implemented as a core.
+
+### 2026-12-04 — Continued prior-art screening and overlap tests
+
+The literature search and repository work proceeded in the same pass. Primary
+records were checked for Lattice (arXiv:2504.05646, v2), Online HiPPO Sparse
+Variational Gaussian Processes (NeurIPS 2025), and MaRK (arXiv:2610.09092,
+v3). The SelectLTI primary OpenReview PDF had been inspected in the preceding
+pass, but its endpoint required browser verification when rechecked. Access
+limits and candidate implications are recorded in research/PRIOR_ART.md.
+
+The comparison produced four scope constraints. Orthogonal state writes and
+chunkwise memory compression have direct precedent in Lattice. Online
+projection-based recurrent kernel memory has GP precedent in OHSVGP. Lightweight
+input-dependent gates around a fixed LTI core have direct precedent in
+SelectLTI. Context-conditioned changes to SSM operators and their temporal
+kernels have precedent in MaRK. None of these models is asserted to be
+mathematically equivalent to K0. They do make several tempting variants
+insufficient as originality arguments on their own.
+
+To make the known K0 overlaps executable, tests/test_prior_art_equivalence.py
+now compares K0 against two explicit equation-level special cases: the n = 1,
+identity-input-map String Kernel NN recurrence and the tied-scalar-decay linear
+recurrent-kernel-memory update. The tests verify those mathematical subcases;
+they do not show that K0 is original or validate a new candidate.
+
+Validation on the local CPU environment:
+
+- Pyink reformatted tests/test_prior_art_equivalence.py successfully.
+- Pyink check: eight Python files would be left unchanged.
+- Pytest: 43 passed in 2.34 seconds.
+- Pylint on kskbl, tests, and experiments: 10.00/10.
+- Mypy: no issues found in eight source files.
+- PyTorch emitted one environment warning because NumPy is not installed.
+- No accelerator, performance, or learning-capability experiment was run in
+  this pass.
+- The repository has no Git metadata, so a commit identifier is unavailable.
+
+No new algorithm candidate was accepted. K0 remains rejected. This is a
+process finding, not a claim that the search has proved global novelty or
+exhausted the prior art. The next core design must start from a concrete
+learning problem and a derivation that distinguishes it mathematically from
+the reviewed mechanisms before a candidate implementation is admitted.
+
+### 2026-12-04 — Iterative search and pitfall controls
+
+The owner requested iterative literature search, mathematical exploration,
+argument, and drafting. This supersedes the sequential-only workflow note
+recorded earlier in this log. New derivations and prototypes must remain
+isolated and Pending Review while comparison continues; any overlap found
+requires rejection or redesign. No candidate is accepted by this workflow
+alone.
+
+The expanded search discovered four directly relevant records. Keyless
+Attention (Gao and Xu, arXiv:2606.21848v3) replaces a separate key projection
+with a value-space routing map, but still uses queries, pairwise softmax
+attention, and a value-only cache. This is direct prior art against claims
+based solely on removing the key projection or using “keyless” as the novelty
+argument; it is not the K0 recurrence. Interdomain Attention (Kiyohara et al.,
+arXiv:2605.24330v2) combines kernel query/key features with SSM-compressed
+recurrent state and query-conditioned readout. Contextual Priority Attention
+(Ben Khaled and Monticolo, Scientific Reports 2026) uses a global context,
+token priority scores, and sparse aggregation. MemSizer (Zhang and Cai, EMNLP
+2022) uses compact source representations and parametric memory keys. The
+primary texts and records are summarized in research/PRIOR_ART.md.
+
+These findings were recorded as individual failure modes P05, P06, P09, and
+P10 in research/PITFALLS.md, alongside the earlier K0, gating, scan,
+compression, provenance, and evidence traps. The checklist requires each
+candidate cycle to address every relevant pitfall explicitly. This improves
+traceability and reduces repeated errors; it cannot guarantee that every
+unknown prior work has been found.
+
+No new algorithm implementation was written in this documentation update.
+K0 and its equation-level regression tests remain rejected-candidate audit
+artifacts. No KSKBL core candidate has passed review, and no absolute global
+originality guarantee is claimed. Only documentation changed in this update;
+the code tests were not rerun.
+
+### 2026-12-04 — K1 predictive-sufficiency hypotheses
+
+#### Research question
+
+Can causal predictive sufficiency and bounded information storage determine a
+new kernel-based sequence computation operator that satisfies KSKBL's
+keyless and streaming goals?
+
+#### Independent derivation
+
+The K1 record started from three properties rather than a proposed recurrence:
+
+1. Preserve the conditional law of the next \(m\) observations.
+2. Compress history under a bound on retained information while controlling
+   predictive log loss.
+3. Preserve all finite-horizon future laws using the coarsest exact history
+   equivalence relation.
+
+The operational KSKBL terms and candidate admission requirements are now in
+research/FOUNDATIONS.md. The project-specific Keyless definition excludes
+token-address lookup by query-to-key matching; it is a scope definition, not
+an originality claim. A kernel-based candidate must specify a positive
+definite kernel or an equivalent feature map used in its core.
+
+#### Mathematics and adversarial findings
+
+For hypothesis 1, a characteristic kernel mean embedding is injective over
+the selected family of finite-horizon conditional laws, assuming its
+conditional Bochner expectation exists. This proves only finite-horizon
+sufficiency. An exact counterexample shows that the marginal one-step
+embedding is not recursively closed for arbitrary processes: two observable
+histories have the same next-symbol law \((1/2,1/2)\), but after the same
+observed zero their continuation laws are \((1,0)\) and \((0,1)\).
+
+The counterexample has two contexts with joint future laws
+
+    Q_0 = [[1/2, 0], [0, 1/2]]
+    Q_1 = [[0, 1/2], [1/2, 0]].
+
+Its exact PyTorch implementation is isolated in
+research/candidates/K1/finite_horizon_counterexample.py. The tests verify
+normalization, identical one-step delta-kernel embeddings, and different
+conditioned continuations. This is an existence counterexample to the
+specified state-only update, not a trained model or a general lower bound on
+all finite-state architectures.
+
+For hypothesis 2, for a discrete future target with finite conditional
+entropies and the Markov condition \(Z-H-F\), excess optimal log-loss is
+
+    H(F | Z) - H(F | H) = I(H; F | Z).
+
+Adding a retained-information budget \(I(H;Z)\) yields predictive
+rate-distortion / past-future information bottleneck. The objective therefore
+has direct prior art. A streaming update constraint was not solved.
+
+For hypothesis 3, the quotient by equality of every finite conditional
+future law is exact predictive sufficiency and is established by predictive
+state and causal-state work. It supplies no estimator or finite-precision
+implementation by itself.
+
+Primary source texts and the access status are recorded in
+research/PRIOR_ART.md. Closest work includes HSE-PSRs and PSRNNs for predictive
+kernel states, conditional RKHS embeddings for dynamical belief states,
+predictive rate-distortion, and recursive conditional kernel mean embedding
+estimation. The search remains targeted. The Shalizi and Crutchfield paper
+was inspected at record/abstract level; the Marzen and Crutchfield full text
+was not accessible in this pass.
+
+#### Decisions and constraints learned
+
+- K1-A is rejected as a core proposal: its representation principle
+  substantially overlaps HSE-PSR/PSRNN work, and the marginal state lacks a
+  universal closed update.
+- K1-B is rejected as a novel objective: it is PRD/past-future IB.
+- K1-C is rejected as a new representation: it is the established
+  PSR/causal-state quotient.
+- No K1 operator, network layer, training method, or performance claim was
+  accepted.
+- Hidden width is not a memory bound without precision, encoding, stability,
+  and regularity assumptions. Information rate, bytes, FLOPs, and latency must
+  remain distinct.
+- Pitfalls P16–P18 were added to prevent repeating the predictive-state,
+  information-bottleneck, and state-capacity errors.
+
+#### Verification and limits
+
+The focused pytest command for tests/test_k1_finite_horizon_counterexample.py
+reported 5 passed in 3.76 seconds. Running the counterexample module printed
+equal embeddings and different continuations as predicted. PyTorch emitted an
+environment warning because NumPy is not installed; the diagnostic does not
+use NumPy. No model training, benchmark, accelerator test, or performance
+experiment was run in this pass.
+
+After all repository updates, the full suite reported 48 passed in 2.31
+seconds on CPU, with the same missing-NumPy environment warning. Pyink check
+left both new Python files unchanged. Pylint rated the checked source at
+10.00/10. The first Mypy invocation listed the namespace-package diagnostic
+file both directly and through test discovery, so Mypy reported that it found
+the source under two module names. Rerunning against kskbl, tests, and
+experiments only resolved the duplicate discovery and reported no issues in
+nine source files. No broad rule suppressions were added.
+
+The repository still has no Git metadata, so commit IDs remain unavailable.
+The K1 candidate records are rejected, not deleted. No absolute originality
+claim is made.
+
+### 2026-12-04 — K2 finite-state predictive-law capacity
+
+#### Research question
+
+How many finite-precision states are necessary to uniformly preserve a
+specified family of history-conditioned future laws, and does a generic
+capacity lower bound provide a new KSKBL mechanism?
+
+#### Independent derivation
+
+For a fixed horizon m, let P_h^(m) denote the conditional law of the next m
+tokens after history h. A deterministic encoder with at most M states and a
+decoder whose total-variation error is at most epsilon for every history
+cannot map two laws separated by more than 2 epsilon to the same state: the
+triangle inequality would make their distance at most 2 epsilon. Therefore
+every pairwise-more-than-2-epsilon packing of size J requires M >= J, or at
+least log2(J) fixed state bits. This is a necessary condition only.
+
+For J point-mass future laws and M < J states, the best minimax worst-case TV
+error is exactly 1 - 1/ceil(J / M): pigeonhole forces a largest cluster of
+at least ceil(J / M) outcomes, and a uniform decoder over a balanced
+partition attains the corresponding radius. An exact-arithmetic diagnostic
+and tests for this finite witness were added at
+`research/candidates/K2/finite_state_capacity_witness.py` and
+`tests/test_k2_state_capacity.py`.
+
+#### Adversarial prior-art result
+
+The proposition is a standard metric-packing/pigeonhole argument, not a new
+theorem claim or computation rule. Finite-state universal prediction already
+studies regret as a function of state count (Meron and Feder, 2004; Dar and
+Feder, 2014). Two 2026 arXiv preprints are directly relevant to continuation
+and resource accounting: Alvarez, arXiv:2610.13881v1, analyzes update-sufficient
+memory, finite-bit ridge prediction, and kernel-attention evidence; Feng and
+Meng, arXiv:2611.13760v1, distinguish future-event queries from recursive
+generation and derive source-specific finite-state KL bounds. Song,
+arXiv:2610.08816v2, gives state/forecast-risk bounds for a specified
+algebraic-memory process and linear-state class. The precise conditions,
+overlap categories, source versions, inspected text, and access limits are
+recorded in `research/PRIOR_ART.md` and the K2 resource-bound record.
+
+These papers do not establish that every possible KSKBL mechanism is already
+known. They do make a generic finite-state capacity proposition unsuitable
+as an originality claim. The K2 record is rejected as a candidate contribution
+and retained only as a constraint on future designs.
+
+#### Scope and limits
+
+The packing bound is deterministic, worst-case, and for a fixed prediction
+horizon under total variation. It does not imply expected-risk, KL, or
+language-model performance bounds without a distribution and a proved loss
+conversion. It does not show an encoder has a closed causal update. Querying a
+future block and feeding sampled tokens recursively into a generator are
+different tasks. The local finite witness test checks exact point-mass
+arithmetic; it does not validate the general theorem or an architecture.
+
+No KSKBL core was implemented. K0 remains rejected and diagnostic-only. The
+K1 marginal predictive embedding remains rejected as a general recursive
+state. No training, benchmark, accelerator test, or performance claim was
+made in this iteration.
+
+#### Executed verification
+
+- Focused K2 tests: 9 passed in 0.02 seconds.
+- Full repository suite: 57 passed in 2.11 seconds on CPU. PyTorch emitted
+  the environment warning that NumPy is unavailable; the K2 diagnostic uses
+  only the Python standard library.
+- Pyink: both K2 Python files would remain unchanged.
+- Pylint: 10.00/10 with the repository root supplied as the source root.
+- Mypy: no issues when checking the K2 source and test in separate
+  invocations with explicit namespace-package bases.
+- Initial shell calls could not resolve the tools because the project
+  virtual environment was not on PATH. A direct Mypy invocation also found
+  the same file twice when it was listed alongside its test import. These
+  command-discovery pitfalls are recorded as P21 and P22; the corrected
+  commands above completed successfully.
+
+These checks validate the local finite witness and repository consistency.
+They do not prove the general proposition, algorithmic originality, learning
+quality, or performance.
+
+### 2026-12-04 — K1 and K2 originality adjudication
+
+#### K1 findings
+
+K1 is not one algorithm. K1-A represents a conditional finite-future law by
+its characteristic-kernel mean embedding. Injectivity follows from
+characteristicness, but predictive-state representations and Hilbert-space
+embedded PSRs already represent future-test predictions and conditional RKHS
+states; PSRNNs include learned recurrent updates. The comparison is
+substantial overlap at the representation principle, not identity with the
+complete HSE-PSR or PSRNN algorithm. The existing two-context counterexample
+still refutes universal update closure for K1-A's marginal state.
+
+K1-B's identity
+
+    H(F | Z) - H(F | H) = I(H; F | Z)
+
+holds under the stated Markov and finite-entropy assumptions. The rate
+constraint is the established predictive rate-distortion / past-future
+information bottleneck objective. Still (2014) explicitly includes recursive
+information-bottleneck dynamics; Hahn and Futrell (2019) give neural PRD
+estimation. No new update or theorem was derived in K1.
+
+K1-C is the quotient of histories by equality of every finite-future
+conditional law. This is the causal-state construction and an established
+predictive-state representation, not a new learning rule.
+
+#### K2 findings
+
+K2's fixed-horizon TV bound is valid under its stated deterministic encoder,
+uniform worst-case error, and no-extra-history decoder assumptions. Its proof
+is the generic packing/pigeonhole argument. The point-mass minimax witness is
+an exact arithmetic consequence, not an algorithm. Meron and Feder (2004)
+study finite-state predictor performance as a function of state count.
+Alvarez (2026) studies continuation-identifiable evidence, a specified
+finite-bit ridge problem, and kernel attention. Feng and Meng (2026) derive
+finite-state predictor quantization and accumulated-KL results for specified
+generation tasks. Those papers are not all the same theorem as K2; they
+establish a substantial prior-art field around the resource question.
+
+#### Decision
+
+K1-A, K1-B, K1-C, and K2 remain Rejected as originality claims. K1 has no
+single completed algorithm, and K2 is a necessary capacity lemma rather
+than a sequence operator. Local derivation and code provenance are separate
+from scholarly novelty. No candidate is approved as a KSKBL core, no
+performance claim follows, and human review remains pending. The sources and
+scope qualifications are recorded in research/PRIOR_ART.md,
+research/SIMILARITY_AUDIT.md, and the K1/K2 candidate records. This is not an
+exhaustive literature or patent search.
+
+### 2026-12-04 — NumPy environment correction
+
+The user's global Python installation had NumPy 2.5.2, but it did not contain
+PyTorch. The project runs in its isolated `.venv`, where PyTorch 2.15.0+cpu
+was installed and NumPy was absent. NumPy 2.5.5 was installed in `.venv` for
+optional PyTorch interoperability; `pyproject.toml` and the lock file were not
+changed because KSKBL code does not import NumPy. The third-party notice and
+inventory record the environment-only package. After this correction, the
+full suite reported 57 passed in 1.48 seconds with no NumPy warning.
+The updated third-party inventory parsed as valid JSON, and `pip check`
+reported no broken requirements.
+
+### 2026-12-04 — Supplemental K1/K2 originality search
+
+Reopened the primary arXiv texts for Brodu and Crutchfield's RKHS ε-machine
+work, Wang and Dai's predictive-state-preservation preprint, and Feng and
+Meng's recursive-memory preprint. The first explicitly combines causal-state
+predictive equivalence with RKHS inference. The second defines a minimal
+fixed-target predictive state, derives log-loss information accounting, and
+discusses why fixed-horizon states may not be recursively closed. The third
+uses finite-state predictor quantization and a KL chain rule for recursive
+generation. These sources strengthen the K1 rejection and provide close but
+nonidentical context for K2. A targeted search did not find an identical
+fixed-horizon TV-packing theorem; K2 remains a generic counting and triangle-
+inequality lemma, not a novel sequence mechanism. Updated PRIOR_ART.md,
+ORIGINALITY.md, SIMILARITY_AUDIT.md, and both candidate records. No code or
+tests changed; no new experiment was run. This is not an exhaustive search or
+a human originality certification.
+
+### 2026-12-05 — K2 innovation recheck
+
+Rechecked K2's exact state-count proposition and searched for fixed-horizon
+total-variation and finite-state prediction lower bounds. Reopened Meron and
+Feder (2004) via the author-affiliated university record and Dar and Feder's
+(2011) arXiv full text. Those works analyze finite-state predictor state
+counts against regret under different models and losses; neither is the exact
+K2 TV inequality. Independently rewrote K2 as the generic metric relation
+between a 2ε packing and an ε cover: the decoder outputs form an ε-cover, and
+the triangle inequality forces distinct codewords for separated predictive
+laws. No identical sequence-specific statement was located, but K2 remains
+an immediate generic corollary, not a substantive KSKBL innovation. Updated
+K2's resource record, originality decision, and similarity audit. No code or
+tests changed; no experiment was run. Search is not exhaustive.
+### 2026-12-05 — K2 adjacent-field audit
+
+Expanded the K2 search across rate-distortion/metric entropy, approximate
+information states, HMM compression, probabilistic automata minimization,
+and approximate trace equivalence. Inspected Polyanskiy and Wu's Section
+27.7; Subramanian and Mahajan's CDC paper; Wu and Noé's HMM-compression paper;
+and primary arXiv texts by Kiefer and Wachter and by Bian and Abate. Found
+substantial prior art for finite-state compression and total-variation
+prediction/model reduction, but no exact copy of K2's arbitrary-family
+packing inequality. The distinctions are recorded: K2 is a deterministic
+worst-case codebook lower bound; neighboring works use expected distortion,
+structured HMM reductions, recursive approximate information states, or
+automata-specific trace criteria. The evidence further supports low novelty
+for K2 as a standalone contribution. Updated K2, PRIOR_ART, ORIGINALITY, and
+SIMILARITY_AUDIT records. No code or tests changed; no experiment was run.
+
+### 2026-12-05 — K2 predictive-state and rate-distortion audit
+
+Checked predictive-state representations and predictive rate-distortion as
+separate prior-art categories. Inspected the NeurIPS 2001 PSR record, the full
+AAMAS 2008 approximate-PSR paper, the full JMLR 2022 approximate-information-
+state paper, and the full text of Marzen and Crutchfield's 2016 predictive
+rate-distortion paper. The latter directly formulates compression of the past
+to preserve conditional future laws, with an expected predictive distortion;
+it includes L1 law distance, equivalent to TV up to normalization. K2 shares
+the predictive target and distortion family, but its decoder law is free,
+whereas the paper's reconstructed law is conditioned on the compressed
+representation under the source joint distribution. K2 also uses a
+finite-horizon deterministic worst-case state-count guarantee instead of
+expected rate-distortion. Its state-count conclusion remains the generic
+packing/covering consequence. This is close prior art, not an exact theorem
+match or literal inclusion of feasible sets. Updated K2's resource record,
+PRIOR_ART, ORIGINALITY, and SIMILARITY_AUDIT. No code or tests changed; no
+experiment was run. Search is targeted, not exhaustive.
+### 2026-12-05 — K2 finite-state realization audit
+
+Checked state-count and finite-horizon predictive-model results separately.
+Inspected the full Cambridge paper by Lacroce et al. on one-letter weighted-
+finite-automaton approximation and the full arXiv preprint by Wieczyński on
+finite-state epsilon-machine identifiability. The former gives a structured
+state-budget/approximation tradeoff in Hankel spectral norm; the latter gives
+exact isomorphism from sufficiently long block laws under synchronization
+and predictive-separation assumptions. Neither states K2's worst-case TV
+packing proposition. They are recorded as adjacent results with explicit
+metric and model-class distinctions. Updated K2, PRIOR_ART, ORIGINALITY, and
+SIMILARITY_AUDIT. No code, tests, or experiments were run. The 2026 preprint
+is not independently reviewed here.
+
+### 2026-12-05 — K2 theorem and diagnostic consistency audit
+
+Re-derived each remaining K2 claim under an explicit fixed-time, fixed-horizon
+deterministic encoder and shared-decoder model. The packing proposition is a
+valid triangle-inequality/pigeonhole implication when all conditional laws
+are defined, epsilon is finite and nonnegative, and history-dependent side
+information is counted in the state. A fixed b-bit state then gives
+2^b >= J, hence integer b >= ceil(log2 J). A tensor shape alone gives no such
+bound without a fixed finite encoding and accounting for metadata and other
+history-dependent channels.
+
+For J distinct point masses and M states, derived the exact worst-case TV
+minimax error: a cluster of size s has optimal decoder radius 1 - 1/s;
+balanced assignment minimizes the largest cluster, yielding
+1 - 1/ceil(J/M) for 1 <= M < J, and zero for M >= J. The proof is analytic;
+the script uses exact Fraction arithmetic. Added exhaustive encoder
+assignment checks for J <= 6, which independently verify only the largest-
+cluster combinatorics, not decoder optimization or the general theorem.
+
+Made the recursive closure implication conditional on the encoder actually
+satisfying e(h concatenated with x) = U(e(h), x) for every valid input. Under
+this premise, equal states remain equal after a shared input string by
+induction. The resulting future-law collision bound follows only when both
+continued histories are valid, observational prefixes have positive
+conditional probability (or another semantics is defined), contexts match,
+and the uniform error guarantee covers the same remaining horizon after the
+prefix. This does not establish that an arbitrary encoder has a closed
+update.
+
+Verification actually run: `python -m pytest tests/test_k2_state_capacity.py
+-q` in the project virtual environment reported 15 passed in 0.04 seconds;
+Pyink check reported the two K2 Python files unchanged. No full suite, model,
+training run, benchmark, or accelerator check was performed in this pass.
+Added pitfalls P23–P24 for diagnostic-scope overclaiming and undefined
+zero-probability conditional futures.
+The findings validate specified proof steps and local diagnostics only; they
+do not establish algorithmic originality. K2 remains rejected as a novel
+contribution, with human review pending.

@@ -1,0 +1,305 @@
+# Mathematical similarity audit
+
+## K0: constant-decay accumulation
+
+- Design date: 2026-12-04.
+- Status: Rejected.
+- Mathematical relation: Substantially Equivalent at the core-filter level.
+- Human review: Pending.
+- Related commit: unavailable; Git metadata is absent.
+- Independent derivation: see candidates/K0/DERIVATION.md.
+
+### Exact mathematical relation
+
+Let the hidden width be D, the input at step t be x_t, and the state be s_t.
+K0 defines
+
+    s_t = λ ⊙ s_(t-1) + x_t,  y_t = s_t
+
+for a learned vector λ with entries in (0, 1). This is exactly the discrete
+linear time-invariant state-space model with
+
+    A = diag(λ), B = I, C = I, D = 0.
+
+Unrolling yields a causal exponentially weighted sum:
+
+    y_t = A^t s_0 + Σ_(j=1)^t A^(t-j) x_j.
+
+This is a bank of independent diagonal linear recurrences, a restricted case
+of the diagonal linear RNN family. It is also exactly related to classical
+simple exponential smoothing. Define a per-channel smoothing coefficient
+α = 1 − λ and transform the state as m_t = α ⊙ s_t. Then
+
+    m_t = α ⊙ x_t + (1 − α) ⊙ m_(t−1).
+
+Because every λ entry is strictly below one, α is nonzero and this state/output
+rescaling is invertible. K0's output s_t equals α^(-1) ⊙ m_t. Thus K0's
+one-pole history filter is not a new sequence aggregation mechanism. When λ
+approaches one, a normalized cumulative sum is also related to causal uniform
+average attention; exact λ = 1 and the time-dependent normalization are not
+part of the implemented candidate.
+
+There is also a direct neural-architecture precedent. Lei et al. (2017)
+define a first-order String Kernel NN state
+
+    c_1[t] = λ c_1[t−1] + W^(1) x_t
+
+and output h[t] = σ(c_n[t]). For n = 1, W^(1) = I, and identity activation,
+this recurrence is exactly K0, including its learned constant-decay vector.
+The paper's full n-gram kernel network is richer and is not identical to K0,
+but the implemented core recurrence is already contained in its published
+model family. See [Lei et al. (2017)](https://proceedings.mlr.press/v70/lei17a.html).
+
+There is a second direct kernel-machine relationship. Liang et al. (2019,
+Section 3.1, Eq. 9) give a linear-kernel memory update with a static input
+weight and a static forget weight. Suppressing the recurrent contribution to
+the input term and matching its input map to the identity yields K0 when its
+decay is tied to one scalar across channels. This is a subcase of their linear
+recurrent kernel machine. Their following dynamic-gate model (Eqs. 10–11) is
+LSTM-like; substituting a time-varying gate for K0's constant decay would not
+establish a distinct mechanism. The full RKM-LSTM is not identical to K0, and
+K0's channelwise decay remains a diagonal parameterization already covered by
+linear recurrence and state-space families. See [Liang et al. (2019)](https://papers.nips.cc/paper_files/paper/2019/file/7e9e346dc5fd268b49bf418523af8679-Paper.pdf).
+
+### Similarity by audit area
+
+| Area | Finding |
+| --- | --- |
+| Formula and state update | Exact instance of diagonal first-order LTI state-space recurrence. |
+| Aggregation kernel | Exponential causal kernel, a standard impulse response of the same recurrence. |
+| Parameter organization | One learned decay per channel; a restrictive diagonal parameterization. |
+| Prior-art relation | Exact restricted case of a 2017 sequence-kernel-derived recurrent module; shared-decay case also fits the linear memory update in a 2019 recurrent kernel machine. It is a diagonal LTI recurrence and, after invertible per-channel scaling, simple exponential smoothing. |
+| Parallel training | Associative affine composition is available in principle; this is a standard scan of affine maps. The reference code is sequential. |
+| Recurrent inference | Fixed vector state; standard recurrent execution. |
+| Code | Written in this repository for the audit; no third-party source copied. |
+| Name fit | The recurrence defines neither a kernel-learning contribution nor a distinct KSKBL mechanism. |
+
+### Decision
+
+Reject K0 as the project core. Do not rename it, make superficial parameter
+changes, or use its code to imply novelty. It may remain as a transparent
+reference baseline for testing state transfer, gradients, and experimental
+reproducibility. No originality or performance claim is made.
+
+## K1-A: finite-horizon characteristic-kernel future embedding
+
+- Design date: 2026-12-04.
+- Status: Rejected.
+- Mathematical relation: Substantially Equivalent at the predictive-kernel-state
+  representation level to HSE-PSR and PSRNN work.
+- Human review: Pending.
+- Related commit: unavailable; Git metadata is absent.
+- Independent derivation: see candidates/K1/DERIVATION.md.
+
+For history \(h\), let \(Q_h^{(m)}\) be the conditional law of the next
+\(m\)-observation block. A characteristic-kernel mean map
+
+    μ_h^(m) = E[φ_m(F_t^(m)) | H_t = h]
+
+is injective over the stated law family. It therefore represents that
+finite-horizon predictive law when the kernel is characteristic and the
+embedding exists. This is a valid mathematical property, but it is not a new
+representation principle: PSRs represent state with predictions of future
+tests; HSE-PSRs use conditional RKHS embeddings of future observation tests
+and kernel Bayes' rule; PSRNNs use conditional expectations of future features
+and learned recurrent updates. The finite-horizon embedding is a restricted
+view of these established objects.
+
+It also does not generally provide a closed update. The executable
+counterexample gives two histories with the same one-step embedding
+\((1/2,1/2)\), but after observing symbol 0 their correct next-symbol
+distributions are \((1,0)\) and \((0,1)\). Thus an update seeing only the
+embedding and the new token cannot update this statistic into an exact
+predictive state for both histories. HSE-PSR's conditional operator and
+kernel-Bayes update carry information beyond this marginal embedding.
+
+| Area | Finding |
+| --- | --- |
+| Formula and state semantics | Characteristic embedding of a conditional future-block law. |
+| Kernel condition | Positive-definite kernel; characteristicness is separately required for injectivity. |
+| State sufficiency | Exact for the selected finite horizon only. |
+| Recursive closure | Refuted for the unrestricted process class by an exact two-context counterexample. |
+| Prior-art relation | Predictive states, conditional kernel embeddings, HSE-PSRs, and PSRNNs directly cover the core representation principle. |
+| Complexity | No candidate operator was completed; no complexity claim follows. |
+| Code provenance | Local exact-probability diagnostic only; no third-party code copied. |
+
+## K1-B: bounded-information predictive compression
+
+- Design date: 2026-12-04.
+- Status: Rejected.
+- Mathematical relation: Objective-level equivalence to predictive
+  rate-distortion / past-future information bottleneck.
+- Human review: Pending.
+- Related commit: unavailable; Git metadata is absent.
+- Independent derivation: see candidates/K1/DERIVATION.md.
+
+For a discrete future target \(F\) with finite conditional entropies, past
+\(H\), and code \(Z\) with \(Z-H-F\), optimal log-loss prediction has excess
+loss
+
+    H(F | Z) - H(F | H) = I(H; F | Z).
+
+Constraining the retained rate \(I(H;Z)\) therefore gives the established
+predictive rate-distortion problem. Still's 2014 work also discusses
+recursive predictive information bottleneck schemes, and Hahn and Futrell's
+2019 neural PRD estimator applies neural encoders to sequence data. Adding a
+requirement for \(Z_{t+1}=U(Z_t,X_{t+1})\) without deriving a distinct update
+or theorem does not establish a new mechanism. The objective also does not
+specify a kernel operator, so it does not independently satisfy KSKBL's
+project-specific Kernel-Based definition.
+
+| Area | Finding |
+| --- | --- |
+| Research objective | Trade past information retained against future predictive information. |
+| Mathematical relation | Algebraically equivalent to PRD / past-future information bottleneck. |
+| Streaming rule | Not derived; recurrence closure remains open. |
+| Kernel role | None specified in the objective. |
+| Resource semantics | Mutual information is not a byte, FLOP, or latency bound without further assumptions. |
+| Decision | Reject the objective as a novel KSKBL contribution. |
+
+## K1-C: all-horizon predictive-equivalence quotient
+
+- Design date: 2026-12-04.
+- Status: Rejected.
+- Mathematical relation: Established predictive-state / causal-state
+  construction.
+- Human review: Pending.
+- Related commit: unavailable; Git metadata is absent.
+- Independent derivation: see candidates/K1/DERIVATION.md.
+
+Histories are equivalent if every finite future event has the same
+history-conditioned probability. The quotient preserves exact prediction and
+is the coarsest exact predictive state representation, subject to null-set
+conventions. PSRs and causal states already formalize this representation.
+The quotient may be infinite and does not provide an estimator or an
+efficient finite-precision implementation by itself.
+
+## K2: finite-state predictive-law packing bound
+
+- Design date: 2026-12-04.
+- Status: Rejected as a novel theorem or algorithm.
+- Mathematical relation: Standard metric-packing / pigeonhole lower bound.
+- Human review: Pending.
+- Related commit: unavailable; Git metadata is absent.
+- Independent derivation: see `candidates/K2/RESOURCE_BOUND.md`.
+
+For a fixed horizon, let P_h^(m) be the conditional law of the next m-token
+block. A deterministic encoder into M states with a decoder having uniform
+total-variation error at most epsilon cannot merge two laws at distance
+greater than 2 epsilon. This follows directly from the triangle inequality.
+Thus a pairwise-more-than-2-epsilon packing of size J requires at least J
+states and, for fixed bit encodings, at least log2(J) bits. The exact local
+witness uses distinct point masses and three future blocks; two states have
+minimax worst-case TV error 1/2.
+
+This argument is not mathematically equivalent to Alvarez's (2026)
+task-specific finite-bit ridge-regression theorem or to Feng and Meng's (2026)
+cumulative KL generation bounds. Those works give quantitative results for
+their respective settings, not a universal bound for all sequence models.
+K2 belongs to the established finite-state prediction and predictive-memory
+resource area. Meron and Feder (2004) already studied regret as a function of
+state count for finite-state universal predictors. The generic inequality
+has no kernel, learning objective, update rule, or empirical utility. It is
+rejected as a novelty claim and retained only as a necessary design check.
+
+The result is scoped to deterministic finite-state encoders, a fixed
+prediction horizon, a worst-case law metric, and a decoder that sees no
+additional history. Expected loss, autoregressive generation, hidden
+randomness, precision metadata, and update closure require separate models.
+No KSKBL core was implemented from this bound.
+
+| Area | Finding |
+| --- | --- |
+| State meaning | Equivalence class of histories with identical finite-future laws. |
+| Predictive property | Exact all-horizon sufficiency by definition. |
+| Prior-art relation | Direct overlap with PSR and causal-state representations. |
+| Resource result | No finite-size, stable coding, or low-compute result established. |
+| Decision | Reject as a new representation; retain as a mathematical baseline. |
+
+## Supplemental K1/K2 web audit: 2026-12-04
+
+### K1
+
+Brodu and Crutchfield's kernel ε-machine work explicitly merges causal-state
+predictive equivalence with RKHS inference. This makes a generic claim that
+K1-C plus a kernel representation is a new mechanism untenable. Their method
+has its own causal-state evolution estimator; K1-A's fixed-horizon marginal
+mean embedding is not asserted to be identical to that method.
+
+Wang and Dai's 2026 preprint defines a predictive state for a specified
+future target and states that a finite-horizon state can fail to support
+recursive updates as the target shifts. It also derives a log-loss/conditional
+mutual-information identity. This overlaps with K1-A's representation target
+and closure limitation, and with K1-B's objective identity. The paper studies
+predictive-state preservation in communication and rate-distortion, not a
+kernelized neural sequence learner. The overlap is mathematical, not a claim
+of complete architecture identity.
+
+### K2
+
+The opened Feng–Meng primary preprint confirms a related recursive-generation
+bound: a finite-state generator has a finite set of next-token laws and
+one-step quantization errors accumulate under a KL chain rule. K2 instead
+states a static fixed-horizon TV packing condition. These results are related
+but not equivalent. No exact prior copy of K2's short inequality was located
+in the targeted search. Its proof remains the generic packing/pigeonhole
+argument and does not establish an original KSKBL theorem or algorithm.
+
+All new arXiv items remain preprints in this audit. Search coverage is
+targeted, and the originality decisions remain scoped rather than global.
+
+## K2-specific recheck: 2026-12-05
+
+The state decoder's M distributions constitute an epsilon-cover of the
+realized predictive-law family. A 2-epsilon-separated packing cannot map two
+members to the same cover element by the triangle inequality. Thus K2 is the
+general metric packing/covering cardinality relation specialized to
+fixed-horizon conditional laws. This identifies the exact mathematical
+source of the result even though the search did not find an identical
+sequence-prediction theorem.
+
+Meron and Feder (2004) and Dar and Feder (2011) analyze finite-state
+prediction performance as a function of state count under other losses and
+models. They are related prior art, not exact equation-level matches. The
+current verdict is **no substantial KSKBL innovation established**; do not
+describe K2 as an original algorithm or as a novel general theorem.
+## K2 adjacent-field review: 2026-12-05
+
+| Neighboring field | Exact overlap found | Difference from K2 |
+| --- | --- | --- |
+| Metric entropy / rate-distortion | General relationship between codebook size, covering/packing numbers, and distortion is established. | Polyanskiy–Wu's cited theorem treats expected distortion; K2 gives uniform worst-case total-variation error for conditional future laws. |
+| Approximate information states | Compressed histories are evaluated through approximate next-step prediction, including total variation, with recursive state and performance guarantees. | This literature develops state constructions and approximate dynamic programs; K2 only proves a necessary code-count bound. |
+| HMM sequence compression | Finite-state stochastic sequence models are compressed using TV between finite observation-block laws. | It optimizes structured HMM reductions; it does not present K2's arbitrary-family packing inequality. |
+| Probabilistic automata / trace metrics | Bounded-error minimization and finite-horizon TV trace approximation are studied. | Results use automaton structure, transition constraints, and trace-equivalence bounds. |
+
+No exact theorem match was found in these sources. The combined evidence
+classifies K2 as a generic metric-entropy lemma applied to an established
+state-compression problem. It does not support a substantial new KSKBL
+contribution.
+
+## K2 predictive-state formulation review: 2026-12-05
+
+| Prior-art category | Relation to K2's mathematical object | Relation to K2's result | Assessment |
+| --- | --- | --- | --- |
+| Predictive rate-distortion | Compresses histories to preserve conditional future laws under a predictive distortion; TV-equivalent L1 is admissible. | Uses the source-conditioned future law given the representation, while K2 permits a free decoder law; it optimizes expected rate-distortion rather than K2's fixed-horizon worst-case hard state count. | Strong overlap in target and distortion family, but not identical feasible sets or theorem. |
+| Predictive state representations | State coordinates are probabilities of future tests; approximate variants study compact predictive states. | Establishes the predictive-state concept and update/error analysis, not K2's generic cardinality inequality. | Established representation prior art. |
+| Approximate information states | Compresses history and constrains approximate prediction of successor information states or observations under IPMs, including TV. | Provides recursive planning/performance guarantees, not an unconstrained decoder-codebook packing result. | Adjacent structured-control prior art. |
+| Metric packing and covering | Decoder output laws are ε-cover centers for the realized predictive-law family. | A >2ε packing requires distinct centers by triangle inequality. | Exact mathematical source of K2's proposition. |
+
+The checked sources do not establish an equation-level duplicate of K2's
+short proposition. They do establish that its prediction-preserving
+compression formulation and state interpretation belong to mature prior art.
+The originality verdict remains **Rejected as a substantial KSKBL
+contribution**; no global novelty conclusion is made.
+### K2 finite-state realization comparison: 2026-12-05
+
+| Work family | Shared mathematical object | Material difference from K2 | Classification |
+| --- | --- | --- | --- |
+| Finite-state epsilon-machine identifiability | Finite block laws and conditional predictive tables distinguish histories/states and identify a structured generator. | Exact equality and isomorphism under synchronization/separation assumptions; no lossy TV codebook or packing lower bound. | Close finite-horizon prediction result, not equation-level overlap. |
+| Weighted finite-automaton minimization | State count trades off against approximation of sequence behavior. | Structured automaton transitions; the checked 2024 result is unary and optimizes Hankel spectral-norm error, not conditional-law TV. | Adjacent state-compression theory; metric and model class differ. |
+| K2 | Arbitrary family of finite-horizon conditional laws with a decoder codebook. | A >2ε-separated family requires different code states under uniform TV error. | Generic metric packing statement; no realization construction. |
+
+The search found stronger context for the research question, not a matching
+K2 theorem. Exact finite-state identification and best approximate automata
+are distinct from K2's unconstrained codebook geometry. The verdict remains
+**Rejected as a substantial KSKBL contribution**.

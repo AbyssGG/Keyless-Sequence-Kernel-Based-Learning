@@ -1,0 +1,104 @@
+# Research pitfalls and recurrence controls
+
+## Purpose
+
+This file records specific reasoning errors and overlap traps found during
+KSKBL development. Review it before proposing, naming, implementing, or
+promoting a candidate. A recorded control reduces recurrence risk; it cannot
+prove global originality or guarantee that every future mistake is prevented.
+
+## Known pitfalls
+
+| ID | Pitfall | Evidence and consequence | Required control |
+| --- | --- | --- | --- |
+| P01 | Treating a simple recurrence as new because it is minimal. | K0, s_t = λ ⊙ s_(t-1) + x_t, is a restricted n = 1 case of the String Kernel NN recurrence, a diagonal linear state-space system, and a rescaled exponential smoother. | Derive the impulse response and compare exact special cases before accepting any linear recurrence. See PRIOR_ART.md and SIMILARITY_AUDIT.md. |
+| P02 | Treating a parameter restriction, variable rename, scaling, or coordinate change as a new mechanism. | K0's channelwise form is a diagonal parameterization; its scalar-decay form maps to a recurrent kernel machine subcase. State-space coordinate changes preserve the input-output system. | Check invertible state transformations, parameter tying, special cases, and transfer kernels. |
+| P03 | Assuming that adding an input-dependent gate to an LTI recurrence creates a new architecture. | Input-dependent updates are central to selective SSMs and gated recurrent models; SelectLTI specifically places lightweight modulators around an LTI core. | Compare the full gate placement, state update, parameter generation, and readout against Mamba, RKM-LSTM, and SelectLTI. A different scalar gate is insufficient. |
+| P04 | Calling an associative scan a new sequence mechanism. | Affine-map composition is associative and provides a parallel evaluation of an existing recurrence. | Separate model equations from their execution algorithm. Novelty claims must concern a distinct represented function or learning principle. |
+| P05 | Treating “keyless” or removing the key projection as an unoccupied contribution. | Keyless Attention (Gao and Xu, 2026) removes the separate key projection but retains query-conditioned pairwise softmax attention and value-space routing. | Compare the exact Q/K/V computation. Do not claim novelty from key-projection removal or the word “keyless” alone. |
+| P06 | Assuming kernel features plus fixed recurrent memory are unexplored. | Interdomain Attention (Kiyohara et al., 2026) combines kernel query/key features with SSM-compressed key/value state; Kernel Ridge Attention studies recurrent kernel regression and covariance-guided writes. | Compare feature maps, state contents, write/read equations, objectives, and implied kernel before using this combination. |
+| P07 | Rebranding online compression or orthogonal writes as a new memory rule. | Lattice (Karami et al., 2025) derives orthogonal, state-dependent memory-slot updates and chunkwise computation. | Search for online optimization, residual projection, orthogonal update, and cache-compression equivalents. |
+| P08 | Treating polynomial projection memory as a new kernel recurrence. | HiPPO-based OHSVGP interprets projections as interdomain inducing variables and updates GP kernel matrices recurrently. | Compare basis functions, projected statistics, covariance updates, and probabilistic objective. |
+| P09 | Treating global pooling followed by token priority as a new causal kernel. | Contextual Priority Attention forms a global context, scores tokens relative to it, and sparsifies aggregation. It is not K0-equivalent, but occupies the global-summary/priority design direction. | Check whether the proposed readout is a global-context summary plus token scoring, and compare its causality and normalization. |
+| P10 | Treating compact or learned memory keys as keyless sequence modeling. | MemSizer (Zhang and Cai, 2022) uses compact source projections and input-independent parametric memory keys for recurrent-style generation. | Distinguish absence of per-token key projections from absence of query-conditioned key-value retrieval; compare the memory equations. |
+| P11 | Relying on names or text similarity instead of mathematical comparison. | Different names can encode the same function; similar words can describe different algorithms. | Compare equations, invariants, state-space transforms, kernels, computational graphs, and parameter maps. Record exact equivalence separately from broad proximity. |
+| P12 | Treating mathematical overlap as proof of source-code plagiarism, or code independence as proof of algorithm novelty. | K0 was written locally, but its recurrence is mathematically equivalent to established mechanisms. These are separate audit questions. | Maintain separate code provenance and mathematical originality findings. |
+| P13 | Treating passing tests, lower FLOPs, or a benchmark win as evidence of originality. | Tests establish only the property they exercise; efficiency and novelty are independent claims. | State what each test measures. Require a separate prior-art audit and fair experiment for each claim. |
+| P14 | Treating a finite search as proof of global uniqueness. | The search omits unpublished work, patents, inaccessible papers, alternate terminology, and future publications. | Record search scope, sources, cutoff, and access limits. Use Pending Review or Potential Overlap where evidence is incomplete; never promise absolute originality. |
+| P15 | Losing provenance because work is not tied to a commit or complete citation. | This checkout has no Git metadata, so commit IDs cannot be supplied. Some sources were accessible only as abstracts or records. | Initialize repository history under the owner's process and record full bibliographic data, version, URL/DOI, inspected sections, and access status. |
+| P16 | Treating a future-law or future-feature embedding as a new state principle. | Predictive State Representations use future-test predictions; HSE-PSRs use conditional RKHS operators; PSRNNs use conditional future-feature expectations and recurrent updates. K1-A is a restricted instance of this established representation direction. | Compare the represented conditional law, feature map, state update, and conditioning operation against PSRs, HSE-PSRs, and PSRNNs. A finite feature vector is not a novelty distinction by itself. |
+| P17 | Treating predictive memory compression as a new learning objective. | Predictive rate-distortion and past-future information bottleneck already trade past-memory rate against future prediction quality; recursive predictive bottleneck work also exists. | Derive the objective from the claimed loss and compare it algebraically with PRD, past-future IB, and recursive variants before claiming a new objective. |
+| P18 | Equating fixed tensor width with bounded information or bounded hardware memory. | An unrestricted real coordinate can encode arbitrarily many discrete values; an RKHS sample expansion may scale with dataset size. Information rate, finite-precision bytes, FLOPs, and latency are different resource measures. | State precision/coding assumptions, stability and regularity constraints, state byte count, process class, and compute model. Do not infer a memory theorem from hidden dimension alone. |
+| P19 | Presenting a generic state-count or packing lower bound as a new KSKBL theorem. | Finite-state universal prediction, finite-bit recurrent prediction, and target-specific predictive-memory bounds already study state capacity and forecast error; K2's TV result is the elementary pigeonhole/metric-packing argument. | Compare the source class, horizon, loss, encoder, decoder, update semantics, and average-versus-worst-case criterion against prior finite-state prediction work. Treat a generic packing bound as a design constraint unless a genuinely new task-specific theorem is derived. |
+| P20 | Assuming a state that answers current prediction queries necessarily supports future updates or sequential generation. | Histories with the same current readout can retain evidence needed by a later update. Recent work analyzes this distinction for cumulative learning, kernel attention, hidden Markov filtering, and generation. | Define whether the target is a present readout, all future-event queries, a one-step continuation, or recursively generated output. Prove update closure and account for accumulated loss separately. |
+| P21 | Running repository quality tools from the global PATH instead of the project environment. | In this checkout, pytest, Pyink, Pylint, and Mypy were installed under .venv but were not resolvable from PowerShell's PATH. | Invoke Python with .venv/Scripts/python.exe and tools with .venv/Scripts/<tool>.exe on Windows; record the actual command and environment. |
+| P22 | Passing the same namespace-package source to Mypy directly and again through a test import. | Mypy reported the diagnostic module under both a top-level name and research.candidates.K2; an earlier K1 check encountered the same failure mode. | Check the test module with --namespace-packages --explicit-package-bases, or use one unambiguous package-discovery path. Do not list a source twice. For Pylint on research namespace packages, set --source-roots=. when required. |
+| P23 | Treating an exact-arithmetic point-mass diagnostic or exhaustive encoder assignment as proof of the general TV minimax theorem. | The K2 diagnostic computes a closed form. Exhaustive small assignments check only the minimum largest-cluster size; the decoder lower bound still depends on the analytic probability argument, and the general packing proposition depends on the triangle inequality. | State which proof step each diagnostic covers. Keep the analytic derivation explicit and do not describe these tests as validating a sequence model or the general theorem. |
+| P24 | Applying a conditional-future statement after a zero-probability prefix. | Ordinary conditional laws are undefined for zero-probability histories or continuations unless a separate conditional semantics is specified. | Restrict observational claims to valid positive-probability histories and prefixes. For controlled or counterfactual inputs, define the law semantics separately. |
+
+## Candidate review checklist
+
+Before promoting any candidate, record a response for every relevant item:
+
+- [ ] P01–P04: recurrence, state-space, smoothing, gate, and scan equivalence.
+- [ ] P05–P10: keyless attention, kernel-memory, compression, projection, and
+  global-priority overlap.
+- [ ] P16–P20: predictive-state, kernel-embedding, predictive-rate-distortion,
+  finite-state capacity, finite-precision resources, and update-closure overlap.
+- [ ] P21–P22: project-environment and static-analysis module-discovery checks.
+- [ ] P11–P12: mathematical equivalence and source-code provenance are audited
+  separately.
+- [ ] P13–P15: evidence, scope, limitations, and provenance are explicit.
+- [ ] The candidate has a dated independent derivation, an explicit problem,
+  and at least one falsifiable capability that the closest prior art lacks.
+- [ ] A human reviewer has examined the comparison before any originality
+  claim or publication.
+
+An unchecked item keeps the candidate Pending Review. Passing every item
+supports only a scoped, provisional Distinct Candidate assessment.
+
+## Sources added in the 2026-12-04 screening pass
+
+- Xin Gao and Xingming Xu. 2026. [Keyless Attention: Value-Space Routing and
+  Value-Only Caching for Efficient Transformers](https://arxiv.org/abs/2606.21848).
+- Naoki Kiyohara et al. 2026. [Interdomain Attention: Beyond Token-Level
+  Key-Value Memory](https://arxiv.org/abs/2605.24330).
+- Karim Ben Khaled and Davy Monticolo. 2025/2026. [Contextual Priority
+  Attention Enables Linear Time Sequence Modeling in
+  Transformers](https://doi.org/10.1038/s41598-025-32639-x).
+- Yizhe Zhang and Deng Cai. 2022. [Linearizing Transformer with Key-Value
+  Memory](https://aclanthology.org/2022.emnlp-main.24/).
+- Mahdi Karami, Razvan Pascanu, and Vahab Mirrokni. 2025. [Lattice: Learning
+  to Efficiently Compress the Memory](https://arxiv.org/abs/2504.05646).
+- Wenlong Chen et al. 2025. [Recurrent Memory for Online Interdomain Gaussian
+  Processes](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c402501846f9fe03e2cac015b3f0e6b1-Abstract-Conference.html).
+- Minseon Gwak, N. Benjamin Erichson, and PooGyeon Park. 2026. [Recovering
+  Selectivity with LTI State Space Operators for Portable Long-Context
+  Inference](https://openreview.net/pdf?id=sUzfGWAzOy).
+- Syed Ibrahim Omer, Ginny Y. Wong, and Xiangyu Zhao. 2026. [MaRK:
+  Markov-adapted Recurrent Kernels for Dynamic Operator Conditioning in State
+  Space Models](https://arxiv.org/abs/2610.09092).
+- Michael L. Littman, Richard S. Sutton, and Satinder Singh. 2001.
+  [Predictive Representations of State](https://proceedings.neurips.cc/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html).
+- Le Song, Jonathan Huang, Alex Smola, and Kenji Fukumizu. 2009.
+  [Hilbert Space Embeddings of Conditional Distributions with Applications
+  to Dynamical Systems](https://icml.cc/2009/papers/538.pdf).
+- Cosma Rohilla Shalizi and James P. Crutchfield. 2001.
+  [Computational Mechanics: Pattern and Prediction, Structure and
+  Simplicity](https://doi.org/10.1023/A:1010388907793).
+- Byron Boots, Geoffrey Gordon, and Arthur Gretton. 2013.
+  [Hilbert Space Embeddings of Predictive State
+  Representations](https://proceedings.mlr.press/r11/boots13a.html).
+- Carlton Downey et al. 2017. [Predictive State Recurrent Neural
+  Networks](https://proceedings.neurips.cc/paper_files/paper/2017/hash/2bb0502c80b7432eee4c5847a5fd077b-Abstract.html).
+- Susanne Still. 2014. [Information Bottleneck Approach to Predictive
+  Inference](https://doi.org/10.3390/e16020968).
+- Michael Hahn and Richard Futrell. 2019. [Estimating Predictive
+  Rate-Distortion Curves via Neural Variational
+  Inference](https://doi.org/10.3390/e21070640).
+- Shlomo Marzen and James P. Crutchfield. 2016. [Predictive Rate-Distortion
+  for Infinite-Order Markov
+  Processes](https://doi.org/10.1007/s10955-016-1520-1).
+- Ambrus Tamás and Balázs Csanád Csáji. 2024. [Recursive Estimation of
+  Conditional Kernel Mean
+  Embeddings](https://www.jmlr.org/papers/v25/23-0168.html).

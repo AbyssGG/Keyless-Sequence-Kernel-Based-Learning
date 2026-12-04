@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kskbl-research"
+version = "0.0.1"
+description = "Research records and diagnostic candidates for KSKBL."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2"]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.8",
+    "pylint>=3.0",
+    "pyink>=24.3.0",
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["kskbl*"]
+
+[tool.pyink]
+line-length = 80
+target-version = ["py310"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.pylint.main]
+py-version = "3.10"
+recursive = true
+
+[tool.pylint.format]
+max-line-length = 80
+
+[tool.mypy]
+python_version = "3.10"
+check_untyped_defs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+warn_return_any = true
+warn_unused_ignores = true
