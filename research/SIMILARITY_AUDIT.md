@@ -66,8 +66,16 @@ that kernel-state feedback, online kernel adaptation, finite support budgets,
 and stable RKHS state-space learning are individually known. A candidate that
 merely combines these components would not pass the originality gate.
 **Disposition: Do not formulate this generic combination as a KSKBL core.**
-The current screen is limited by the inaccessible full text of Fan et al. and
-is not an exhaustive search. See `PRIOR_ART.md` and P34 in `PITFALLS.md`.
+The PubMed abstract record for Fan and Song (2014) also describes a
+recurrent-gradient term, error-dependent hybrid recurrent training, and a
+data-dependent sparse update rule. The 2015 publisher-indexed introduction
+states that SRKOL changes feedback from the previous output to a kernel
+hidden-state vector and changes separately trained kernel/recurrent weights
+to joint online adaptation. This strengthens the prior-art boundary around
+these generic ingredients. It does not establish equation-level identity
+between either paper and any complete KSKBL candidate: the publisher page
+could not be opened, and its indexed method equations were truncated. The
+search is not exhaustive. See `PRIOR_ART.md` and P34/P38 in `PITFALLS.md`.
 
 ## K6 discounted continuation kernel screen: 2026-12-05
 

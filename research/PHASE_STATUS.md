@@ -13,7 +13,7 @@ completion of Phases 4–6.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted primary-source screens cover K0–K7 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, quantized-filter, recurrent kernel-state, finite-budget kernel, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, and recurrent GP-kernel work. Fan et al.'s full text was unavailable; the search remains non-exhaustive and human source review is required. |
+| 1. Prior art investigation | In progress | Targeted primary-source screens cover K0–K7 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, quantized-filter, recurrent kernel-state, finite-budget kernel, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, and recurrent GP-kernel work. The PubMed abstract record for Fan and Song (2014) and publisher-indexed abstract/introduction excerpt for Fan et al. (2015) strengthen the recurrent-kernel prior-art screen, but do not expose full update equations. The search remains non-exhaustive and human source review is required. |
 | 2. Independent mathematical research | In progress | K0–K7 have dated derivation records. Each was stopped or retained as a diagnostic after its mathematical relation or missing learning mechanism was identified. No candidate has survived. |
 | 3. Originality review | In progress | The candidate register and similarity audit classify K0–K7 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
 | 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
@@ -29,6 +29,13 @@ subsequent K7 review added documentation only and also added no code. The
 suite is limited to diagnostic implementations and regression checks; it
 does not pass the Phase 5 or Phase 6 gate for KSKBL. No new test run was made
 for the K7 documentation change.
+
+During the 2026-12-05 recurrent-kernel source recheck, the same command
+reported 67 passed in 1.66 seconds with Python 3.14.7, PyTorch 2.15.0+cpu,
+Windows 11, and CPU execution (24 PyTorch CPU threads; CUDA and XPU were
+unavailable). This rerun exercises existing diagnostic code and audit
+regressions only. It does not test an admitted KSKBL core and does not close
+the Phase 5 gate.
 
 ## Gate to continue
 
@@ -65,7 +72,10 @@ not contradict the scoped kernel claim.
 
 ## Phase 1 follow-up — 2026-12-05
 
-The prior-art screen now includes recurrent-state temporal kernels and
-learned recurrent Gaussian-process sequence kernels. They rule out generic
-state-induced or learned recurrent sequence kernels as sufficient novelty
-claims. The screen remains targeted; no candidate passed the Phase 3 gate.
+The prior-art screen now includes recurrent-state temporal kernels, learned
+recurrent Gaussian-process sequence kernels, and recurrent kernel online
+learning with output/state feedback and adaptive updates. This prevents using
+generic state-induced kernels, learned recurrent sequence kernels, or
+recurrent kernel feedback alone as novelty claims. Fan et al.'s exact update
+equations remain unavailable in the inspected sources. The screen remains
+targeted; no candidate passed the Phase 3 gate.

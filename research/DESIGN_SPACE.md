@@ -348,11 +348,15 @@ loss also overlaps differentiable HMM filtering. K7 was rejected before
 implementation. See `candidates/K7/DERIVATION.md`.
 
 A separate P1 screen covered recurrent kernel state with bounded memory.
-Kernel-hidden-state feedback with online weight adaptation, fixed-budget
-kernel dictionaries, and stable kernel-based nonlinear state-space learning
-are established components. No candidate was derived from their combination;
-combining them mechanically would repeat the composition error recorded in
-P34. See `PRIOR_ART.md` and `SIMILARITY_AUDIT.md`.
+Fan and Song (2014) describe recurrent-gradient reuse and error-dependent
+sparse kernel updates; Fan et al. (2015) describe kernel-hidden-state
+feedback and joint online adaptation. Fixed-budget kernel dictionaries and
+stable kernel-based nonlinear state-space learning are also established
+components. No candidate was derived from their combination; combining them
+mechanically would repeat the composition error recorded in P34 and P38. The
+available abstract and introduction excerpts are insufficient to assert
+equation-level identity with any KSKBL candidate. See `PRIOR_ART.md` and
+`SIMILARITY_AUDIT.md`.
 
 ## Candidate admission test
 

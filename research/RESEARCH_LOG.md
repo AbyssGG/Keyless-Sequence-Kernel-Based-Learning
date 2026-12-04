@@ -897,3 +897,28 @@ experiment was created. Updated PRIOR_ART.md, SIMILARITY_AUDIT.md,
 DESIGN_SPACE.md, ORIGINALITY.md, the KSKBL kernel-definition boundary in
 FOUNDATIONS.md, and P37 in PITFALLS.md. No tests were run because no code
 changed.
+
+### 2026-12-05 — Recurrent kernel online-learning source recheck
+
+Rechecked the recurrent-kernel direction against Fan and Song (2014),
+“A linear recurrent kernel online learning algorithm with sparse updates,”
+and Fan, Song, Yang, and Xu (2015), “Kernel online learning algorithm with
+state feedbacks.” The PubMed abstract record for the 2014 paper describes recurrent-
+gradient reuse, error-dependent hybrid recurrent training, and an adaptive
+learning rate that is set to zero when its stated convergence condition is
+violated. The publisher-indexed 2015 abstract and introduction describe
+feedback from the previous kernel hidden-state vector and joint online
+adaptation of kernel and recurrent weights; the introduction contrasts these
+choices with previous-output feedback and separate training in LRKOL.
+
+The 2015 ScienceDirect page could not be opened, and the indexed method
+excerpt truncates before the update equations. The 2014 full paper was also
+not inspected. Therefore this is mechanism-level prior art, not an
+equation-level equivalence finding. It does not change K0–K7 dispositions
+and creates no new candidate. Updated `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`,
+`DESIGN_SPACE.md`, `PHASE_STATUS.md`, and added P38 to `PITFALLS.md`. No
+core code changed. The existing suite reported 67 passed in 1.66 seconds
+with Python 3.14.7, PyTorch 2.15.0+cpu, Windows 11, CPU execution, and 24
+PyTorch CPU threads. CUDA and XPU were unavailable. This run covers only
+existing diagnostic implementations and regression checks; it does not
+satisfy Phases 4–6.
