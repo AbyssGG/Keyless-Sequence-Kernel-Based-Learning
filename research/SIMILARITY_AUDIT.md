@@ -1424,3 +1424,22 @@ mechanism overlap. No candidate was created from this screen. The paper
 assumes known smoothness, oracle prior/rank choices, and other model-specific
 conditions; its regret theorems do not prove a fixed-state neural lower
 bound. See PRIOR_ART.md and pitfall P66.
+
+## Predictive sufficiency is target-specific, not a candidate mechanism
+
+For a deterministic state `S=f(H)` and a fixed finite future block `Y`,
+strict propriety makes the state-only Bayes prediction optimal exactly when
+`P(Y|H)=P(Y|S)` almost surely. Under log loss, the excess Bayes risk is the
+expected conditional KL divergence. The statement does not imply equivalence
+for a longer horizon, a different loss, or histories outside the process
+support. An explicit separator example in
+`PREDICTIVE_SUFFICIENCY_BOUNDARY.md` distinguishes one-step and two-step
+sufficiency.
+
+This is a decision-theoretic derivation, not an originality result. Predictive
+state representations and computational-mechanics causal states already use
+future predictions or continuation laws to represent state; RKHS causal-state
+work adds kernel inference to that family. A characteristic kernel on
+predictive laws does not establish a finite recursive update or a KSKBL
+learning mechanism. No K13 candidate or code was created, and no prior
+candidate status changes. See PRIOR_ART.md and P67 in PITFALLS.md.

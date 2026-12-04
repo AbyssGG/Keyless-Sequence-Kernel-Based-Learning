@@ -47,3 +47,19 @@ This is an AI-assisted working record, not an authorship determination or a
 certification of originality. The project owner must verify citations, decide
 whether further investigation is adequate, and review any future research
 claim.
+
+## Research artifact provenance — predictive sufficiency boundary
+
+- Date: 2026-12-05.
+- Artifact: `research/PREDICTIVE_SUFFICIENCY_BOUNDARY.md`.
+- Type: AI-assisted mathematical derivation and literature-scoping note; not
+  a numbered candidate and not an originality claim.
+- Starting point: conditional Bayes risk for a state that is a deterministic
+  function of sequence history.
+- Sources: Gneiting and Raftery (2007) for strictly proper scoring rules;
+  Littman, Sutton, and Singh (2001) and Brodu and Crutchfield (2022) for
+  predictive-state and kernel causal-state prior art.
+- New source code, copied code, datasets, and experiments: none.
+- Repository tests: not run; no implementation was changed.
+- Status: requires project-owner review; candidate registry and dispositions
+  are unchanged.

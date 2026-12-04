@@ -353,3 +353,21 @@ claimed.
 Updated PRIOR_ART.md, SIMILARITY_AUDIT.md, DESIGN_SPACE.md, and PITFALLS.md.
 No K13 candidate, code, test, training, or experiment was added. Phase 1
 remains in progress; Phase 3 is open; Phases 4–6 remain incomplete.
+
+## Phase 2 follow-up — predictive sufficiency boundary, 2026-12-05
+
+Derived the conditional log-loss identity for a deterministic history
+compression and a specified finite future block. Exact zero excess risk is
+equivalent to equality of the full-history and state-conditioned laws for
+that block, almost surely. A two-symbol deterministic continuation example
+shows why one-step sufficiency does not imply longer-horizon sufficiency.
+The result is an established consequence of proper scoring rules and
+predictive-state theory; it is not a new theorem or candidate. The kernel
+causal-state and PSR literature directly occupies the all-continuation
+representation idea.
+
+Added `PREDICTIVE_SUFFICIENCY_BOUNDARY.md`, prior-art/design-space entries,
+and P67. No K13 was created; K0–K12 dispositions are unchanged. No code,
+test, benchmark, or experiment was added or run. Phases 1–3 remain in
+progress, and Phases 4–6 remain incomplete pending a candidate that passes
+Phase 3. Human originality review remains pending.

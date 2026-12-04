@@ -663,3 +663,25 @@ must distinguish that causal mechanism from an online learner's posterior
 state. Neither source supplies a fixed-size causal history state or a new
 kernel sequence operator. See PRIOR_ART.md, SIMILARITY_AUDIT.md, and
 pitfall P66.
+
+## Predictive sufficiency depends on target horizon and loss
+
+For a history `H`, compressed state `S=f(H)`, and a specified finite future
+block `Y`, log loss gives the exact excess Bayes risk
+
+`R(S) - R(H) = E[KL(P(Y|H) || P(Y|S))]`.
+
+Thus exact predictive sufficiency is target-specific: it requires equality of
+the conditional laws for the chosen future block, almost surely under the
+process. One-step sufficiency does not imply sufficiency for longer futures.
+The all-continuation predictive quotient is established PSR/computational-
+mechanics territory, and RKHS causal-state estimation is prior art. A
+positive-definite kernel does not by itself provide a recursively closed
+state, a learning rule, or a novelty gap.
+
+Research constraint: define the process class, target horizon, loss, state
+budget, and exact or approximate sufficiency criterion before deriving a
+kernel update. For approximate log-loss prediction, state the conditional-KL
+risk target. Compare any candidate to predictive-state and kernel causal-state
+methods under the same task and budget. This is a design constraint, not a
+candidate or a new theorem; see `PREDICTIVE_SUFFICIENCY_BOUNDARY.md` and P67.

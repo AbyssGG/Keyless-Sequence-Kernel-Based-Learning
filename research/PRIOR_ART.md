@@ -488,3 +488,12 @@ over the observed input history. The source constrains generic claims about
 streaming Bayesian or sparse kernel prediction without establishing complete
 model equivalence to KSKBL. See P66 in PITFALLS.md and the comparison in
 SIMILARITY_AUDIT.md.
+
+## Proper scoring rules and predictive sufficiency
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL | Access and limits |
+| --- | --- | --- | --- |
+| Tilmann Gneiting and Adrian E. Raftery, [Strictly Proper Scoring Rules, Prediction, and Estimation](https://doi.org/10.1198/016214506000001437), *Journal of the American Statistical Association* 102(477), 2007, 359–378 | Formalizes proper and strictly proper scoring rules and their associated divergence representations. Under log loss, the excess Bayes risk from predicting with a coarsened information set is expected conditional KL divergence. | This is a decision-theoretic basis for requiring a candidate to state its target horizon and loss. It is not a sequence-state update, kernel algorithm, or KSKBL candidate. Predictive-state and kernel causal-state constructions are separately documented above. | Authors' PDF inspected. The conditional-risk identity is derived in `PREDICTIVE_SUFFICIENCY_BOUNDARY.md`; no result or experiment is claimed as new. |
+
+The predictive-sufficiency consequence is established theory, not an
+originality claim. See `PREDICTIVE_SUFFICIENCY_BOUNDARY.md` and pitfall P67.

@@ -464,3 +464,18 @@ any submission.
   Section 5. Classified these as online-prediction and sparse-kernel prior
   art, not full KSKBL sequence-model equivalence. No candidate, code, test,
   training, or experiment was added; human review remains pending.
+
+### Phase 2: predictive sufficiency boundary, 2026-12-05
+
+- Used AI assistance to derive the finite-alphabet conditional log-loss
+  identity for a deterministic state compression and a specified future
+  block, and to distinguish almost-sure sufficiency from pairwise statements
+  over arbitrary continuous-history fibers.
+- Inspected Gneiting and Raftery's authors' PDF for strictly proper scoring
+  rule and divergence background, and the official NeurIPS PSR paper for its
+  sufficient-future-test definition. The RKHS causal-state primary-source
+  review is recorded in the existing audit. The two-step separator example
+  is an elementary constructed counterexample, not an experiment.
+- Classified the result as an established decision-theoretic constraint,
+  not an original theorem. No candidate, code, test, training, or empirical
+  result was created. Human review remains pending.

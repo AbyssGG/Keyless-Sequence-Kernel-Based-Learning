@@ -455,3 +455,13 @@ known group composition was established. K12 is rejected before code; this is
 not a claim of complete-model equivalence between the cited paper and every
 kernel readout. See `candidates/K12/DERIVATION.md`, `PRIOR_ART.md`, and P64 in
 `PITFALLS.md`.
+
+## Research constraints that are not candidates
+
+`PREDICTIVE_SUFFICIENCY_BOUNDARY.md` records the established conditional-risk
+identity for a specified future block and its consequence for state
+sufficiency. It is a design constraint derived from proper scoring rules,
+not a new theorem or algorithm. Predictive-state representations, causal
+states, and RKHS causal-state inference are prior art. No candidate number
+or originality status is assigned by this note; K0–K12 remain Rejected as
+KSKBL cores, and human review remains pending.

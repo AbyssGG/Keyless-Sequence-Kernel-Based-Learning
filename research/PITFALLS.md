@@ -661,3 +661,24 @@ a temporal lag or causal continuation. Classify memory and regret results
 only for their stated problem; require an order-sensitive task-level
 property before using them as a KSKBL sequence mechanism. See PRIOR_ART.md
 and SIMILARITY_AUDIT.md.
+
+### P67: treating one-step sufficiency as full predictive sufficiency
+
+**Trap.** Claiming that a state preserves the future or is a recursively
+closed sequence state after showing only that it predicts the next token
+optimally.
+
+**Evidence.** For a fixed future block `Y` and state `S=f(H)`, log-loss excess
+Bayes risk is exactly `E[KL(P(Y|H) || P(Y|S))]`. Zero excess certifies equality
+of conditional laws only for that target block, almost surely. Two histories
+can have the same deterministic next token and different second tokens, so
+they are equivalent for a one-step target but not for a two-step target. The
+all-continuation predictive quotient is established PSR and causal-state
+prior art; a kernel embedding does not itself supply a recursive update.
+
+**Control.** Name the stochastic process, prediction horizon, loss, state
+budget, and whether sufficiency is exact or approximate. Test or prove the
+claim at that horizon. Do not infer all-future equivalence from a next-token
+loss, or originality from kernelizing a known predictive quotient. See
+`PREDICTIVE_SUFFICIENCY_BOUNDARY.md`, `PRIOR_ART.md`, and
+`SIMILARITY_AUDIT.md`.
