@@ -1086,3 +1086,107 @@ re-derived in executable code, the authors' experiments were not reproduced,
 and the result is not a global novelty search or originality certification.
 No candidate status changed; Phases 1–3 remain in progress and Phases 4–6
 remain incomplete.
+
+## Kernel causal-state mechanism screen: 2026-12-05
+
+### Primary-source findings
+
+Read Brodu and Crutchfield, “Discovering causal structure with
+reproducing-kernel Hilbert space ε-machines,” Chaos 32, 023103 (2022),
+DOI 10.1063/5.0062829. Their causal states are equivalence classes of
+histories with identical conditional future laws. A characteristic-kernel
+mean embedding maps each such law into an RKHS. The paper also develops an
+estimated causal-state evolution operator and a prediction procedure.
+
+Read Jurgens and Brodu, “Inferring Kernel ε-Machines: Discovering Structure
+in Complex Systems,” Chaos 35, 033162 (2025), DOI 10.1063/5.0242981,
+arXiv:2410.01076. Its empirical estimator forms past windows \(x_i\), paired
+future windows \(y_i\), and positive-definite past/future kernels. For a
+current history \(x\), one displayed regularized estimator is
+
+\[
+\alpha(x)=(G^X+\gamma I_N)^{-1}K_X(x),\qquad
+\widehat{\sigma}_x=\sum_{i=1}^N\alpha_i(x)k^Y(y_i,\cdot).
+\]
+
+Thus the empirical path compares the current history with a stored library
+of past windows and represents the estimated future law by a weighted
+combination of stored future features. The paper develops reduced diffusion
+coordinates for the empirical causal-state set and states that inferring
+the empirical state dynamics for its reported applications is left to future
+work. The 2022 paper separately does estimate state evolution; the 2025
+scope statement must not be generalized to it.
+
+### Equivalence and limits
+
+The predictive-state semantics are already established: if a KSKBL proposal
+defines \(s_t\) as the characteristic RKHS embedding of the conditional law
+of the entire future given the full history, then equality of \(s_t\) has
+the same predictive-equivalence meaning on the kernel's characterized law
+family. A finite-horizon target alone need not remain closed when its
+prediction window shifts. Using the induced inner product as a history
+similarity is the standard feature-kernel construction. Reusing this state
+definition, causal quotient, or generic evolution/readout principle is
+direct mechanism overlap.
+
+This finding is not complete-model equivalence. The cited work addresses
+causal-state discovery, process prediction, and empirical kernel embeddings;
+it does not thereby become identical to a differentiable, supervised,
+fixed-state neural sequence layer. The empirical estimator uses a
+sample-dependent representation and query-to-window kernel evaluation, so
+it is not an O(1)-storage streaming algorithm as written. A diffusion
+embedding of empirical states does not prove exact finite-dimensional
+recurrent closure. Conversely, fixed storage or neural parameterization
+alone would not establish a new learning mechanism.
+
+The Keyless assessment is also scoped. The conceptual causal-state update
+has no Transformer-style token-addressed KV read. The empirical estimator
+does query stored training histories through a kernel Gram representation.
+That is support-sample retrieval rather than token-indexed cache retrieval,
+but its storage and read path must be described explicitly under the
+project's operational rule.
+
+### Adversarial disposition
+
+Classification: direct prior art for kernel embeddings of predictive causal
+states and their prediction/evolution; not a proof that every KSKBL model is
+equivalent. No candidate is opened, and no originality status is assigned.
+No task-specific gap, new update operator, theorem, implementation, or
+learning result follows from this screen. The next research question must fix
+a process family, allowed continuation set, state budget, objective, and
+testable capability, then compare against kernel ε-machines, predictive-state
+models, finite-state predictors, recurrent kernel filters, and sequence
+kernels before deriving an operator.
+
+The 2022 and 2025 primary full texts were inspected; their experiments were
+not reproduced. See PRIOR_ART.md, KERNEL_CAUSAL_STATE_SCREEN.md, and P58 in
+PITFALLS.md. Phase 3 remains open and Phases 4–6 remain incomplete.
+
+### Fixed-dimensional predictive filters: RFF-PSR and RPSP
+
+The AAAI 2018 Predictive State Representation with Random Fourier Features
+(RFF-PSR) paper and the ICML 2018 Recurrent Predictive State Policy (RPSP)
+paper and supplement were inspected. RFF-PSR represents a controlled process
+state through conditional future-observation features given future actions,
+and combines random Fourier features (RFFs), kernel embeddings, moment
+matching, and recursive filtering.
+RPSP employs a linear state-extension map followed by conditioning with
+kernel Bayes rule. Its filter is a differentiable recurrent computation;
+prediction error is optimized through backpropagation through time. The
+reported RFF observation/action features are reduced by PCA to a finite state
+dimension (10–30 in the paper's experiments).
+
+This is strong adjacent prior art for fixed-dimensional, kernel-based
+predictive state updates that do not query token-indexed past contents, and
+for training such a filter with a prediction objective. It means the
+combination “kernel feature state + recursive update + prediction loss +
+fixed-size storage” cannot be claimed as a KSKBL contribution by itself.
+
+The scope differs: RFF-PSR/RPSP address controlled, partially observed
+systems, condition on future actions, and use finite-horizon predictive
+states and a policy objective. The finding is therefore not complete-model
+equivalence to a generic neural next-token layer. A future candidate must
+show a task-level distinction under matched feature/state size, horizon,
+parameter count, and learning objective. Their reported experiments were
+not reproduced; no new candidate, implementation, test, or performance
+claim was made.

@@ -1394,3 +1394,56 @@ code, test, or experiment. Phases 1–3 remain in progress, no candidate has
 passed the originality gate, and Phases 4–6 remain incomplete. See
 `PRIOR_ART.md`, `DESIGN_SPACE.md`, `SIMILARITY_AUDIT.md`, and P55 in
 `PITFALLS.md` (P55–P57).
+
+### 2026-12-05 — kernel causal-state mechanism screen
+
+The primary papers by Brodu and Crutchfield (2022) and Jurgens and Brodu
+(2025) were inspected to sharpen the project's kernel and Keyless boundaries.
+The former defines predictive-equivalence causal states as RKHS embeddings of
+conditional future laws and develops state evolution and prediction. The
+latter's empirical estimator solves for weights over a stored set of past
+windows and embeds paired future windows, then uses diffusion coordinates to
+analyze predictive structure. Its stated application scope leaves inference
+of the empirical state dynamics to future work; this limitation does not
+apply to the earlier paper's evolution-operator result.
+
+This makes generic RKHS predictive-state semantics, characteristic-kernel
+future-law embeddings, and kernel similarity between such states direct prior
+art. The empirical estimator also performs query-to-training-window kernel
+lookup; this differs from a token-indexed KV cache but remains sample-support
+retrieval that must be disclosed. Neither the 2025 diffusion coordinates nor
+a finite neural parameterization prove an exact, data-independent recurrent
+state closure.
+
+No new candidate, equation, theorem, code, test, experiment, or performance
+claim was produced. The audit is a design boundary, not full-model
+equivalence or a global originality result. A task-level gap and state budget
+are still missing, so Phase 3 remains open and Phases 4–6 remain incomplete.
+See PRIOR_ART.md, SIMILARITY_AUDIT.md, KERNEL_CAUSAL_STATE_SCREEN.md, and
+P58 in PITFALLS.md.
+
+### 2026-12-05 — fixed-dimensional predictive-kernel filter screen
+
+The task-first search for support-free, fixed-size kernel predictive states
+located two close primary sources: Hefny, Downey, and Gordon's RFF-PSR
+(AAAI 2018) and Hefny et al.'s RPSP (ICML 2018). RFF-PSR uses predictive
+states for future observations conditioned on future actions, random Fourier
+features, kernel embeddings, moment matching, and recursive filtering.
+RPSP uses a linear predictive-state extension followed by kernel Bayes
+conditioning, a finite RFF/PCA representation, and backpropagation through
+time on a prediction-regularized recurrent filter.
+
+These are direct prior art for fixed-dimensional, kernel-feature,
+keyless-in-the-project's-operational-sense predictive sequence updates and
+differentiable training, in controlled partially observed settings. They do
+not establish complete-model equivalence to generic next-token modeling:
+the action-conditioned finite-horizon predictive target and policy objective
+are material scope differences. They do rule out claiming the generic
+combination of fixed state, kernel features, recurrence, and prediction loss
+as a KSKBL innovation.
+
+No K12 candidate, new equation, code, test, experiment, or performance result
+was produced. The existing Phase 3 gate remains open. Phases 4–6 remain
+incomplete because no candidate has passed originality review. See
+PRIOR_ART.md, SIMILARITY_AUDIT.md, KERNEL_CAUSAL_STATE_SCREEN.md, and P59 in
+PITFALLS.md.

@@ -445,3 +445,48 @@ separately. Record which parameters are point-estimated, variational, or
 fixed; record transformed parameter domains and constraints. Do not infer
 posterior membership or stability from naming alone. See
 `SIMILARITY_AUDIT.md`.
+
+### P58: equating a kernel predictive state with a new KSKBL mechanism
+
+**Trap.** Defining a history state as an RKHS embedding of its conditional
+future law, then treating the use of a kernel or the absence of a Transformer
+Key projection as evidence of a new sequence mechanism.
+
+**Evidence.** Brodu and Crutchfield (2022) define predictive-equivalence
+causal states in an RKHS, give causal-state evolution, and use it for
+prediction. Jurgens and Brodu (2025) give an empirical estimator that weights
+stored past windows and embeds the paired future windows. Their kernel
+similarity and prediction-state construction are direct prior art. The
+empirical estimator's sample-support lookup is distinct from token-indexed
+KV retrieval, but its read path must still be disclosed and assessed.
+
+**Control.** Specify whether the kernel state represents histories,
+conditional futures, recurrent states, or training examples. State exactly
+what is stored and what is queried at each step. Do not claim novelty from a
+new parameterization, finite-dimensional projection, neural readout, or
+implementation alone. Require a task-specific update, objective, and
+falsifiable distinction from kernel ε-machines, predictive-state models, and
+recurrent kernel filters. See KERNEL_CAUSAL_STATE_SCREEN.md.
+
+### P59: treating fixed-dimensional kernel predictive filtering as unoccupied
+
+**Trap.** Claiming novelty because a sequence state has fixed dimension,
+uses kernel features, updates recursively without token-addressed retrieval,
+or is differentiable and trained with a prediction loss.
+
+**Evidence.** Predictive State Representation with Random Fourier Features
+(RFF-PSR; Hefny, Downey, and Gordon, AAAI 2018) represents controlled-process
+predictive states with random Fourier features, kernel embeddings, moment
+matching, and a learned recursive filter. Recurrent Predictive State Policy
+(RPSP; Hefny et al., ICML 2018) uses linear state extension, kernel Bayes
+conditioning, finite RFF/principal component analysis (PCA) features, and
+backpropagation through time in a recurrent predictive-state policy. These
+are close prior art for fixed-dimensional,
+kernel-based, keyless recurrent prediction in controlled settings.
+
+**Control.** Compare the exact state meaning, action/observation inputs,
+prediction horizon, update, loss, feature budget, and storage. Do not claim
+full-model identity with generic next-token models; do not treat the
+controlled-task difference as evidence of novelty by itself. Require a
+falsifiable capability beyond RFF-PSR/RPSP and neighboring predictive-state
+and kernel-filter methods. See KERNEL_CAUSAL_STATE_SCREEN.md.

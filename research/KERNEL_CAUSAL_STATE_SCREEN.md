@@ -1,0 +1,196 @@
+# Kernel causal-state prior-art screen
+
+## Review status
+
+This is a prior-art and design-boundary audit, not a new candidate. It does
+not change the rejected status of K0–K11, establish a KSKBL algorithm, or
+certify global originality. The source review was performed on 2026-12-05.
+No source code was copied or run, and no experiment was performed.
+
+## Research question
+
+Can a causal sequence learner maintain and update a useful kernel-defined
+predictive state with fixed, data-independent storage, without retrieving
+token-indexed historical contents or querying a growing library of past
+training windows?
+
+This question is deliberately narrower than “can kernels represent sequence
+histories?” Sequence kernels, predictive-state representations, reproducing
+kernel Hilbert space (RKHS) causal states, recurrent kernel models, and kernel
+filters already answer that broad question in multiple ways. The unresolved
+part would have to identify a specific process family, permitted
+continuation set, state budget, learning objective, and measurable capability
+or approximation guarantee. Those
+items have not yet been fixed, so this is not a candidate mechanism.
+
+## Established kernel causal-state mechanism
+
+Let h denote an observed history and let P_h be its conditional law over a
+specified future variable Y. Assume that the relevant conditional laws
+exist and that the feature maps are Bochner integrable. For a
+positive-definite kernel k_Y with feature map φ_Y into an RKHS, the
+conditional mean embedding is
+
+\[
+\mu_h = \mathbb{E}_{Y\sim P_h}[\phi_Y(Y)].
+\]
+
+If k_Y is characteristic on the relevant family of future laws, equality of
+these embeddings identifies equality of those laws. The induced state
+similarity
+
+\[
+k_{\mathrm{pred}}(h,h') = \langle \mu_h,\mu_{h'}\rangle_{\mathcal{H}_Y}
+\]
+
+is positive definite by the feature inner-product construction. Brodu and
+Crutchfield define predictive-equivalence causal states and represent them
+in an RKHS this way. Their 2022 paper also develops causal-state evolution
+and prediction through an estimated evolution operator.
+
+For finite observations (x_i, y_i), their empirical estimator includes
+
+\[
+G^X_{ij}=k_X(x_i,x_j),\qquad
+\alpha(x)=(G^X+\gamma I)^{-1}K_X(x),
+\]
+
+and
+
+\[
+\widehat{\mu}_x=\sum_{i=1}^{N}\alpha_i(x)\,k_Y(y_i,\cdot).
+\]
+
+Here x_i are past windows, y_i are associated future windows, and K_X(x)
+contains the kernel comparisons between the current past x and the stored
+past windows. Thus the empirical estimate uses a sample-dependent basis and
+query-to-window kernel evaluation. It is not an O(1)-storage streaming
+algorithm as written. This observation is about the empirical estimator; it
+does not negate the conceptual causal-state representation or the
+continuous-time state-evolution model in the 2022 paper.
+
+Jurgens and Brodu's 2025 paper develops the empirical kernel causal-state
+algorithm and diffusion coordinates for predictive structure. Its stated
+scope focuses on estimating and analyzing the causal-state set; it explicitly
+leaves inference of the empirical causal-state dynamics for future work in
+the reported applications. Its finite-sample state coordinates are based on
+the empirical sequence set, so low-dimensional diffusion coordinates are
+not by themselves a proof of an exact, fixed-size recurrent closure.
+
+## Adversarial comparison with KSKBL
+
+The following are already occupied mechanisms or claims:
+
+1. Defining a state as the conditional distribution of future observations.
+2. Embedding that distribution in an RKHS with a characteristic kernel.
+3. Comparing predictive states with the induced RKHS inner product or
+   maximum mean discrepancy (MMD).
+4. Treating predictively equivalent histories as the same causal state.
+5. Evolving causal-state representations and using them for prediction.
+6. Estimating states by kernel comparisons with stored past/future samples.
+
+A candidate that sets s_t to the characteristic embedding of the conditional
+law of the entire future given H_t, updates that law by conditioning on the
+next observation and shifting the future where regular conditional laws
+exist, and reads conditional expectations from the same RKHS state has the
+established predictive-state semantics. A finite-horizon target alone does
+not guarantee this shifting closure. A finite feature approximation, neural
+parameterization, alternate notation, or PyTorch implementation does not
+alone make the state mechanism distinct.
+
+This is not a claim that the complete kernel ε-machine is identical to a
+neural next-token layer. The 2022 work is a process-discovery and causal-state
+framework with its own assumptions and estimators. A KSKBL proposal could
+differ in its learning objective, process family, online update, error
+criterion, or resource guarantee. Each such difference would need an explicit
+mathematical comparison; merely adding a trainable transition or imposing a
+fixed state budget would not establish a substantive contribution.
+
+The project-specific Keyless test also needs careful application. The
+conceptual causal-state update does not require token-addressed historical
+Key/Value retrieval. However, the empirical estimator compares a current
+history window with a stored set of training histories and constructs a
+state from associated future samples. That is sample-support retrieval, not
+the Transformer's token-indexed KV cache, but it must be disclosed and
+separately assessed under the repository's no-address rule. Calling either
+form “Keyless” without describing its read operation is insufficient. The
+empirical support-window coefficients are not a Transformer key/value (KV)
+cache, but they do constitute kernel lookup over training windows.
+
+## Adjacent fixed-dimensional kernel predictive filters
+
+Hefny, Downey, and Gordon's 2018 AAAI Conference on Artificial Intelligence
+paper, “Predictive State Representation with Random Fourier Features”
+(RFF-PSR), constructs predictive states for controlled
+dynamical systems as conditional distributions of future observations given
+future actions. It combines random Fourier features (RFFs), kernel
+embeddings, moment matching, and local optimization. Hefny et al.'s 2018
+International Conference on Machine Learning paper, “Recurrent Predictive
+State Policy” (RPSP), then uses an RFF-PSR as a recursive filter in a
+differentiable recurrent policy. Its state extension is linear,
+its state conditioning uses kernel Bayes rule, and its filter can be
+optimized through prediction error with backpropagation through time. The
+reported implementation uses a finite RFF representation followed by
+principal component analysis (PCA); the paper reports feature dimensions
+between 10 and 30 for its experiments.
+
+Under the project's operational Keyless rule, these recursive filters do
+not retrieve token-indexed historical contents by querying token addresses.
+They are direct prior art for fixed-dimensional, kernel-feature,
+predictive-state sequence computation and for training such a recurrent
+filter. A proposal that reuses predictive future features, extension and
+conditioning, and prediction-error training would have substantial
+mechanism overlap.
+
+The comparison remains scoped. These papers study controlled systems and
+partially observable reinforcement learning, condition on future actions,
+and use a finite k-step predictive target and their own feature construction.
+They are not asserted equivalent as complete models to an unconstrained
+next-token neural sequence layer. That difference defines a comparison
+requirement, not an originality claim. A KSKBL proposal must identify a
+task-level capability beyond these predictive-state filters and demonstrate
+it under matched horizon, state dimension, parameter budget, and learning
+objective.
+
+## Candidate disposition
+
+No K12 candidate is opened. This screen identifies a direct prior-art
+boundary, not a new operator. The generic direction “kernelized predictive
+state with causal state evolution” is not available as an originality claim.
+The remaining research question is to identify a constrained sequence task
+where a kernel-dependent update has a provable or measurable advantage over
+kernel ε-machines, RFF-PSR/RPSP, finite-state predictors, recurrent kernel
+filters, and existing sequence-kernel models. A fixed-dimensional state or
+support-free feature map alone is not a gap because RFF-PSR/RPSP occupy that
+mechanism family in controlled settings. No such task-level gap, operator,
+theorem, implementation, or learning result is established here.
+
+Phase 1 remains in progress. Phase 2 remains in progress. Phase 3 remains
+open. Phases 4–6 remain incomplete.
+
+## Primary sources checked
+
+- Nicolas Brodu and James P. Crutchfield, “Discovering causal structure with
+  reproducing-kernel Hilbert space ε-machines,” Chaos 32, 023103 (2022),
+  DOI: 10.1063/5.0062829. The primary full text was inspected for the
+  predictive-equivalence definition, RKHS causal-state embedding, state
+  evolution, and prediction procedure.
+- Alexandra M. Jurgens and Nicolas Brodu, “Inferring Kernel ε-Machines:
+  Discovering Structure in Complex Systems,” Chaos 35, 033162 (2025),
+  DOI: 10.1063/5.0242981; arXiv:2410.01076. The primary full text was
+  inspected for the empirical estimator, sample-window kernel lookups,
+  diffusion coordinates, and stated scope of the dynamics.
+- Ahmed Hefny, Carlton Downey, and Geoffrey J. Gordon, “An Efficient,
+  Expressive and Local Minima-Free Method for Learning Controlled Dynamical
+  Systems,” AAAI 2018, DOI: 10.1609/AAAI.V32I1.11773. The primary proceedings
+  paper and the RFF-PSR algorithm were inspected.
+- Ahmed Hefny, Zita Marinho, Wen Sun, Siddhartha Srinivasa, and Geoffrey
+  Gordon, “Recurrent Predictive State Policy Networks,” ICML 2018, PMLR
+  80:1949–1958. The primary proceedings paper and supplement were inspected
+  for the state update, kernel Bayes conditioning, RFF feature construction,
+  and differentiable training path.
+
+The papers' experiments were not reproduced. The conclusions above are
+equation- and scope-level screening findings, not a complete model
+equivalence proof and not a global novelty search. Human review remains
+pending.

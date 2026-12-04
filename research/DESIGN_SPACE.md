@@ -567,3 +567,28 @@ show a kernel-dependent keyless update with a proved or measured task-level
 difference beyond this and related prior art. That narrower problem is
 unresolved and has not yet passed a broader literature search. See
 `PRIOR_ART.md` and `SIMILARITY_AUDIT.md`.
+
+### Kernel causal states and predictive embeddings
+
+Kernel ε-machines already represent a history by an RKHS embedding of its
+conditional future law, use predictive equivalence to define causal states,
+and support prediction through causal-state evolution. Their empirical
+estimators may compare a current history to stored training windows and form
+a weighted future embedding. These mechanisms prevent generic claims of
+novelty for kernelized predictive states or causal-state kernels. At the
+same time, the empirical sample-basis estimator is not an exact,
+data-independent fixed-state streaming algorithm as written, and the
+published reduced coordinates do not prove recurrent closure. A viable
+research problem must make the process class, continuation set, loss, state
+budget, storage model, and exact or approximate update requirement explicit.
+No such candidate is currently defined. See
+KERNEL_CAUSAL_STATE_SCREEN.md.
+
+RFF-PSR and RPSP add another boundary: finite random-feature predictive
+states, recursive kernel conditioning, and differentiable prediction-trained
+filters are established for controlled partially observed systems. A
+fixed-dimensional kernel feature map or prediction-trained recurrence is
+therefore not enough by itself. Any future KSKBL mechanism must specify a
+different task-level property and compare under matched prediction horizon,
+state dimension, parameter budget, and training objective. See
+KERNEL_CAUSAL_STATE_SCREEN.md.

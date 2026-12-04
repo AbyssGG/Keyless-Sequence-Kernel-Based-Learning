@@ -408,3 +408,15 @@ structure selection as standalone novelty claims. It creates no candidate and
 does not alter prior candidate dispositions. Any future originality statement
 must identify the reviewed search scope, closest prior art, mathematical
 comparison, unresolved sources, and project-owner review status.
+
+The 2026-12-05 kernel causal-state screen further records direct prior art for
+RKHS embeddings of conditional future laws, predictive-equivalence causal
+states, and their prediction/evolution. It creates no candidate and makes no
+claim that every fixed-state neural sequence model is equivalent to a kernel
+ε-machine. See KERNEL_CAUSAL_STATE_SCREEN.md and P58 in PITFALLS.md.
+
+The same screen records RFF-PSR and RPSP as close prior art for finite
+kernel-feature predictive states, recursive kernel conditioning, and
+differentiable prediction-trained filters in controlled systems. This
+narrows the search boundary but does not establish equivalence to every
+generic sequence model or create a KSKBL candidate. See P59 in PITFALLS.md.
