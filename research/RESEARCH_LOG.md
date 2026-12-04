@@ -1716,6 +1716,21 @@ predictiveness-minus-rate objective differ only by the constant `I(H;F)`
 for matching finite-block targets. This is exact objective equivalence, not
 full-model or state-update equivalence.
 
+### Phase 0–3 follow-up — kernel-core admission clarification, 2026-12-05
+
+An audit of `FOUNDATIONS.md` found that its checklist permitted a kernel to
+appear only in the training objective, which was weaker than the project
+requirement that the core computation itself be a Keyless Sequence Kernel
+mechanism. Tightened the operational gate: a specified positive-definite
+kernel or equivalent feature map must determine or materially alter the
+inference-time causal state formation, transition, or prediction readout.
+A kernel used only in the loss, regularizer, initialization, or a diagnostic
+is auxiliary and cannot qualify the core. Updated the predictive-sufficiency
+and prequential-score constraints and clarified P69. This is a correction to
+the project's admission contract, not an algorithm or novelty claim. No
+candidate, code, test, or experiment was added; existing candidate statuses
+and the Phase 3 gate are unchanged.
+
 Updated the K1 derivation, similarity audit, originality summary, provenance,
 and prior-art screen. Added P73 to distinguish state-object equivalence from
 full-model equivalence. This is an elementary mapping to prior art, not a new

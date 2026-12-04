@@ -107,6 +107,18 @@ claim.
 - Repository tests: not run; no implementation was changed.
 - Candidate dispositions: K0–K12 unchanged; human review remains pending.
 
+## Research artifact provenance — kernel-core admission clarification
+
+- Date: 2026-12-05.
+- Artifacts: `FOUNDATIONS.md`, `PREDICTIVE_SUFFICIENCY_BOUNDARY.md`,
+  `PREQUENTIAL_KERNEL_SCORE_SCREEN.md`, and `PITFALLS.md` (P69).
+- Type: AI-assisted consistency correction to the project-specific admission
+  contract, based on the project requirement that the inference-time core be
+  a Keyless Sequence Kernel mechanism; no candidate or originality claim.
+- New/copied code, data, figures, and experiments: none.
+- Repository tests: not run; no implementation was changed.
+- Candidate dispositions: K0–K12 unchanged; human review remains pending.
+
 ## Research artifact provenance — restricted K1-A/HSE-PSR mapping
 
 - Date: 2026-12-05.

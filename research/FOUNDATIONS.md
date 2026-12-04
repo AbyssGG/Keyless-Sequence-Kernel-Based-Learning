@@ -33,12 +33,17 @@ positive-definite kernel here if it is symmetric and every finite Gram matrix
 feature map \(\phi\) into a reproducing kernel Hilbert space with
 \(k(u,v)=\langle\phi(u),\phi(v)\rangle\).
 
-Calling a KSKBL mechanism kernel-based requires a specified domain and a
+Calling a KSKBL core kernel-based requires a specified domain and a
 positive-definite kernel, or an equivalent feature map whose inner products
-define that kernel, to participate in the core learning or computation rule.
-The use of a scalar decay, an arbitrary similarity, or a function called a
-kernel does not meet this condition. If a proposed function is not positive
-definite, its actual role must be named without claiming an RKHS kernel.
+define that kernel, to determine or materially alter the inference-time causal
+sequence operator. The kernel must participate in forming or updating the
+history state, or in reading a prediction from that state. A kernel used only
+in a training loss, regularizer, initialization, or post-hoc diagnostic does
+not satisfy the core-mechanism requirement. Such uses can be auxiliary
+components. The use of a scalar decay, an arbitrary similarity, or a function
+called a kernel does not meet this condition. If a proposed function is not
+positive definite, its actual role must be named without claiming an RKHS
+kernel.
 
 For a probability law \(Q\), the mean embedding
 \(\mu_Q=\mathbb{E}_{U\sim Q}[\phi(U)]\) requires Bochner integrability, for
@@ -93,10 +98,12 @@ candidate.
 
 For KSKBL admission, “no Key projection” is not a sufficient mechanism
 definition. A candidate must specify (a) the causal history/state domain of
-its positive-definite kernel, (b) where that kernel changes the state update,
-readout, or fitted objective, and (c) how the state is updated without
-token-indexed historical addresses or query-conditioned retrieval of stored
-token contents. A kernel that only compares final outputs, or a recurrent
+its positive-definite kernel, (b) how that kernel changes inference-time
+state formation, state update, or prediction readout, and (c) how the state
+is updated without token-indexed historical addresses or query-conditioned
+retrieval of stored token contents. A kernel in the training objective may
+support learning, but it cannot substitute for a kernel-dependent causal
+sequence operator. A kernel that only compares final outputs, or a recurrent
 model with an arbitrary similarity added after the fact, does not meet the
 core-kernel condition. A finite support set or learned basis must be described
 separately from sequence-history storage and audited for address-based
@@ -174,8 +181,9 @@ with equations and a scoped comparison:
 
 1. Does the kernel's domain consist of complete causal prefixes, a specified
    causal state, or another explicitly justified history representation?
-2. Does the kernel participate in the transition, prediction/readout, or
-   training objective, rather than only a diagnostic or post-hoc similarity?
+2. Does the kernel determine or materially alter inference-time history-state
+   formation, transition, or prediction readout? A kernel in the training
+   objective alone is insufficient.
 3. Can the complete read/write computation be expressed without comparing a
    current query with token-indexed addresses for the purpose of retrieving
    stored past-token contents?
@@ -199,7 +207,7 @@ prediction/innovation correction fails this gate.
 | Property | Status | Audit meaning |
 | --- | --- | --- |
 | Causal dependence on the observed prefix | Necessary for the first-stage causal sequence task | Future inputs cannot alter earlier outputs. |
-| A specified positive-definite kernel or equivalent feature map used by the core | Necessary for the name Kernel-Based | Otherwise the project name or mechanism description must be revised. |
+| A specified positive-definite kernel or equivalent feature map that determines or materially alters the inference-time causal sequence operator | Necessary for the name Kernel-Based | A kernel used only in training is insufficient; otherwise revise the project name or mechanism description. |
 | A defined learning objective and estimation procedure | Necessary for Learning | State how parameters are fitted and what risk is minimized. |
 | No token-address lookup through query-to-key comparison | Necessary for the project-specific Keyless definition | Audit the actual computation graph, including implicit feature-space similarity. |
 | An explicit mathematical computation operator | Necessary before a candidate can be reviewed | No formula is currently accepted as the KSKBL core. |

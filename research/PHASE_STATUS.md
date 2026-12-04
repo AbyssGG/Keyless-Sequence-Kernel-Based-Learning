@@ -435,3 +435,15 @@ The same Phase 2 audit wrote K1-B's Markov-chain identity explicitly and
 confirmed exact objective equivalence to NPRD up to the process constant
 `I(H;F)` for a matched finite-block target. This does not establish
 equivalence of full encoders, decoders, or recurrent state updates.
+
+## Phase 0–3 follow-up — kernel-core admission clarification, 2026-12-05
+
+Aligned the KSKBL core admission definition with the explicit requirement
+that the inference-time causal sequence operator itself be kernel-dependent.
+The previous checklist could be read to admit a conventional sequence model
+with a kernel appearing only in the training loss. `FOUNDATIONS.md` now
+requires the specified positive-definite kernel to materially determine
+history-state formation, transition, or prediction readout; loss-only use is
+auxiliary. Updated the predictive-sufficiency and prequential-score screens
+and P69. This changes no candidate decisions; Phases 1–3 remain in progress,
+and Phases 4–6 remain incomplete.

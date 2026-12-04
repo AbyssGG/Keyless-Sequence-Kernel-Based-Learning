@@ -728,7 +728,10 @@ overlap, not full-model equivalence.
 history-state transition. Audit the entire state update for causal closure,
 fixed storage, and token-address retrieval, then compare the objective to
 path-signature and prequential scoring prior art. Do not claim the loss or
-signature kernel alone as the KSKBL contribution. See
+signature kernel alone as the KSKBL contribution. A kernel used only by a
+training loss does not make the inference-time sequence operator
+kernel-based. The kernel must determine or materially alter causal
+state formation, transition, or prediction readout. See
 `PREQUENTIAL_KERNEL_SCORE_SCREEN.md` and `PRIOR_ART.md`.
 
 ### P70: treating strict propriety as a finite-sample learning guarantee

@@ -538,3 +538,16 @@ any submission.
   Rule update are not defined by K1-A. Added P73 to document the comparison
   scope. No candidate, code, test, or experiment was created. Human review
   remains pending.
+
+### Phase 0–3: kernel-core admission audit, 2026-12-05
+
+- Used AI assistance to inspect the project foundation against the explicit
+  requirement that KSKBL's core computation be a Keyless Sequence Kernel
+  mechanism. Found that one checklist item could admit a kernel used only in
+  a training objective, despite the separate causal-state-computation gate.
+- Clarified that a valid positive-definite kernel or equivalent feature map
+  must determine or materially alter inference-time causal state formation,
+  transition, or prediction readout. A loss-only kernel is auxiliary. Updated
+  `FOUNDATIONS.md`, the predictive-sufficiency and prequential-score screens,
+  and P69. No candidate, code, tests, or experiment was added. Human review
+  remains pending.

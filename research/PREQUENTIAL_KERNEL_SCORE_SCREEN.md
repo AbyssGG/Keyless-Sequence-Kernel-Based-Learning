@@ -145,8 +145,9 @@ A future candidate must distinguish the **forecasting objective** from the
   law.
 - The kernel domain, positive-definiteness conditions, and characteristicness
   assumptions needed for the chosen score.
-- Whether the kernel acts in the loss, the state update, the readout, or more
-  than one of these locations.
+- How a valid sequence kernel determines or materially alters inference-time
+  state formation, transition, or readout. A kernel in the loss alone is not
+  a KSKBL core computation mechanism.
 - The state update, exact streaming closure, keyless computation graph, and
   separate parameter, state, and activation costs.
 - How the proposal differs from prequential kernel-score forecasting,

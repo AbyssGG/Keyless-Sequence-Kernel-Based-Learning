@@ -137,10 +137,12 @@ recursive closure is insufficient for a longer target.
    learning algorithm. A characteristic kernel can separate the represented
    laws, but it does not make the representation finite or cheaply
    updateable.
-5. A KSKBL candidate must still use its stated kernel in the transition,
-   readout, or learning objective and must satisfy the project-specific
-   Keyless computation rule. Kernelizing a known predictive-state quotient
-   is not an originality argument.
+5. A KSKBL candidate must use its stated kernel to determine or materially
+   alter the inference-time causal state formation, transition, or readout,
+   and must satisfy the project-specific Keyless computation rule. A kernel
+   used only in a training objective is insufficient for the required core
+   mechanism. Kernelizing a known predictive-state quotient is not an
+   originality argument.
 
 The exact all-continuation quotient is closely related to predictive state
 representations and causal-state constructions. Kernelized causal-state
