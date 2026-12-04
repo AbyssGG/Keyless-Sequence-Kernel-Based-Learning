@@ -170,3 +170,5 @@ any submission.
 - Assessed K3 component by component against ordered sequence kernels and
   signature concatenation. The documented result is a scoped novelty
   assessment, not certification. No tests or experiments ran in that pass.
+- Recorded K3 failure controls P27–P29 and added P23–P29 to the candidate
+  checklist; updated the historical Git-provenance note. No tests were run.

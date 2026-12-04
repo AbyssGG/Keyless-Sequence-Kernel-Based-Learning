@@ -720,3 +720,12 @@ their independent creation does not establish a new theorem or algorithm.
 No K3 component is supported as a substantial original contribution. Added
 the component table to `candidates/K3/DERIVATION.md`. No test or experiment
 was run in this documentation-only review. Human review remains pending.
+
+### 2026-12-05 — K3 pitfall and checklist update
+
+Retained P25–P26 and added P27–P29 for signature chunk composition, local
+artifacts versus originality, and discrepancies between conceptual resource
+claims and diagnostic behavior. Added explicit candidate-review checklist
+entries for P23–P29. Corrected P15's historical Git status: earlier research
+predated Git initialization, and the initial archive is not a reconstructed
+development history. This documentation-only update did not run tests.
