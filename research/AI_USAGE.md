@@ -172,3 +172,20 @@ any submission.
   assessment, not certification. No tests or experiments ran in that pass.
 - Recorded K3 failure controls P27–P29 and added P23–P29 to the candidate
   checklist; updated the historical Git-provenance note. No tests were run.
+
+### Phase 0–6 continuation: recurrent kernel prior-art recheck, 2026-12-05
+
+- Re-read the complete repository `AGENTS.md` and checked the candidate
+  register, phase gate, and existing audit records.
+- Used web search to inspect the PubMed abstract record for Fan and Song
+  (2014) and publisher-indexed abstract/introduction excerpts for Fan et al.
+  (2015). Assessed these as mechanism-level prior art only because the full
+  papers and update equations were not inspected. No new candidate or core
+  algorithm was generated.
+- Updated the prior-art, similarity, design-space, pitfalls, phase-status,
+  and research-log records. Ran the existing diagnostic suite: 67 passed in
+  1.66 seconds on Python 3.14.7 and PyTorch 2.15.0+cpu under Windows 11; the
+  run did not test an accepted KSKBL core. No model or learning experiment
+  ran.
+- Archived the research update in commit `d45a296`; no originality claim was
+  made and human review remains outstanding.
