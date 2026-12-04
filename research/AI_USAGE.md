@@ -495,3 +495,15 @@ any submission.
   no complete-model equivalence or originality claim was made. Results were
   not reproduced, and no candidate or code was generated. Human review is
   pending.
+
+### Phase 2: strict-score equivalence and path-score cost, 2026-12-05
+
+- Used AI assistance to derive that zero excess state-compression risk under
+  any strictly proper score is equivalent to preserving the target
+  conditional law; characteristic kernel scores share the same exact
+  predictive quotient, while non-characteristic kernels may collapse laws.
+- Counted ensemble terms in the inspected signature-kernel path objective
+  and separated per-kernel solver complexity from generator/backward costs.
+  Added P71. This is a standard consequence and source-specific accounting,
+  not a new theorem or a measured KSKBL result. No candidate, code, test, or
+  experiment was created. Human review remains pending.

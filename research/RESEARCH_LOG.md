@@ -1653,3 +1653,20 @@ no code, tests, model training, benchmark, or experiment was added. Updated
 the prior-art, similarity, design-space, kernel-causal-state, pitfall,
 phase-status, AI-use, and provenance records. Phase 3 remains open and Phases
 4–6 remain incomplete.
+
+### Phase 2 — strict-score quotient and path-score cost, 2026-12-05
+
+From the conditional-risk identity, derived that all strictly proper scores
+on the same target-law class have the same zero-risk history partition:
+conditional target laws must agree almost surely. A characteristic kernel
+score changes the divergence geometry but not the exact quotient; a
+non-characteristic kernel can collapse distinct laws. Different divergences
+can still rank approximate finite-state compressions differently. This is a
+standard consequence of strict propriety, not a novel state theorem.
+
+Counted the signature-kernel score's reported ensemble terms as
+`O(P M^2)` kernel evaluations per path window, and kept its conditional
+per-kernel Goursat-solver cost separate from sampling, generation, gradient,
+optimizer, and hardware costs. Added P71 to prevent treating that solver cost
+as end-to-end complexity. No candidate or implementation was opened. Phase 3
+remains open; Phases 4–6 remain incomplete.

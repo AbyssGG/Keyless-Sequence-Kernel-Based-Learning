@@ -77,3 +77,17 @@ claim.
 - New/copied code, data, figures, and reproduced experiments: none.
 - Repository tests: not run; no implementation was changed.
 - Candidate dispositions: unchanged; human review remains pending.
+
+## Research artifact provenance — strict-score quotient and score cost
+
+- Date: 2026-12-05.
+- Artifacts: additions to `PREDICTIVE_SUFFICIENCY_BOUNDARY.md`,
+  `PREQUENTIAL_KERNEL_SCORE_SCREEN.md`, and related audit records.
+- Type: AI-assisted derivation of a standard strict-propriety consequence
+  and source-specific operation-count analysis; not a candidate or novelty
+  claim.
+- Primary evidence: the inspected Gneiting–Raftery scoring-rule paper and
+  the inspected Dodson–Dutta arXiv v2 equations and complexity discussion.
+- New/copied code, data, figures, and reproduced experiments: none.
+- Repository tests: not run; no implementation was changed.
+- Status: K0–K12 dispositions unchanged; human review remains pending.

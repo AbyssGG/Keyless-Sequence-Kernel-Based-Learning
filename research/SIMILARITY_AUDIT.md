@@ -1465,3 +1465,14 @@ review establishes objective/component overlap, not full-model equivalence
 to an unspecified KSKBL architecture. The forecasters and experiments were
 not reproduced. No K13 candidate was created. See
 `PREQUENTIAL_KERNEL_SCORE_SCREEN.md`, `PRIOR_ART.md`, and P69–P70.
+
+Under any strictly proper loss on the same target-law class, zero excess risk
+from history compression requires preservation of the same conditional
+future law. A characteristic kernel score therefore changes the divergence
+geometry but not the exact predictive quotient; a non-characteristic kernel
+may fail to distinguish laws. Approximate state compression can depend on
+the selected divergence. This is a standard consequence of propriety, not a
+new state-construction result. The signature-kernel score also has
+source-reported `O(P M^2)` pairwise path-kernel terms per window before
+generation and backward costs; its per-kernel complexity is conditional on
+the solver regime. See `PREDICTIVE_SUFFICIENCY_BOUNDARY.md` and P71.

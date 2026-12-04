@@ -750,3 +750,24 @@ in `PRIOR_ART.md`.
 the score's population propriety theorem from estimator consistency,
 finite-sample generalization, optimization behavior, and recurrent-state
 closure. Support each claim with its own assumptions and evidence.
+
+### P71: counting kernel-score complexity as the whole sequence model
+
+**Trap.** Treating a favorable per-kernel asymptotic cost as the cost of
+training or evaluating the full probabilistic sequence model.
+
+**Evidence.** The signature-kernel path score in Dodson and Dutta's paper
+contains pairwise forecast-ensemble terms: direct computation uses
+`M(M-1)` forecast-pair terms and `M` forecast-to-observation terms per patch.
+The cited signature-kernel solver's `O(d*l)` regime depends on enough
+parallel threads to cover its discretization grid. It excludes path
+generation, automatic differentiation, optimizer work, patch count, and
+hardware constants. The paper also reports numerical instability in some
+kernel/high-dimensional settings. No KSKBL timing follows from these source
+complexities; its weather experiments were not reproduced.
+
+**Control.** Report the number of kernel evaluations, outcome-path length,
+path feature dimension, ensemble size, patch/window count, solver regime,
+backward cost, and memory separately. Measure the full forecaster on the
+target hardware before making latency or efficiency claims. See
+`PREQUENTIAL_KERNEL_SCORE_SCREEN.md` and `PRIOR_ART.md`.

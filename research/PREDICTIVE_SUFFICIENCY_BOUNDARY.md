@@ -62,6 +62,25 @@ induced by that loss, and it vanishes only when the conditional laws agree.
 This statement requires the loss's integrability and propriety assumptions;
 the KL formula is specific to log loss.
 
+## Exact predictive classes do not depend on the strict score
+
+Fix a process, a future target, and conditional-law versions on the history
+support. Define histories as predictively equivalent when they have the same
+conditional law for that target. For any strictly proper score whose
+assumptions hold, the Bayes risk of a state is minimized exactly when the
+state preserves that conditional law. Therefore all such scores induce the
+same zero-risk predictive equivalence classes on the stated support. The
+score's divergence can change the geometry and ranking of approximate
+compressions, but it does not change the exact zero-risk quotient.
+
+For a kernel score, characteristicness is needed to distinguish all laws in
+the declared class. A non-characteristic kernel can assign the same mean
+embedding to distinct conditional laws, so zero kernel-score excess may fail
+to imply exact predictive sufficiency. A characteristic kernel score
+restores the same exact quotient as any other strictly proper score; it does
+not define a new state partition or recursive update by itself. This is a
+direct consequence of strict propriety, not a new theorem.
+
 ## Horizon scope and recursive closure
 
 One-step sufficiency at a fixed time does not by itself imply sufficiency

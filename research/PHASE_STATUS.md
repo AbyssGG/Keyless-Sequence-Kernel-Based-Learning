@@ -388,3 +388,21 @@ does not define the fixed-size kernel-updated recurrent state sought by
 KSKBL; this is not full-model equivalence. No candidate was created. No code,
 tests, training, or experiments were added or run. Phase 1 remains in
 progress, Phase 3 remains open, and Phases 4–6 remain incomplete.
+
+## Phase 2 follow-up — score-independent exact predictive classes, 2026-12-05
+
+Derived the consequence of strict propriety for history compression: for a
+fixed process and future target, every strictly proper score yields the same
+zero-risk equivalence classes, namely equality of conditional target laws
+almost surely on the process support. A characteristic kernel score changes
+the divergence geometry but not this exact quotient; a non-characteristic
+kernel may merge distinct laws. This is a standard decision-theoretic
+consequence, not a new theorem or KSKBL state mechanism. Approximate
+finite-capacity compression can depend on the selected divergence.
+
+Also decomposed the signature-kernel score's source-reported evaluation
+count: direct ensemble scoring has `O(P M^2)` kernel terms per window, with
+per-kernel solver cost conditional on the discretization/parallelism regime.
+This excludes generator, backward, optimizer, and hardware costs, and is not
+an end-to-end benchmark. Added P71. No candidate, code, tests, or experiments
+were added. Phase 3 remains open; Phases 4–6 remain incomplete.

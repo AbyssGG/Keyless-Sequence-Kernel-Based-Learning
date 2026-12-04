@@ -49,6 +49,15 @@ This identity is standard kernel-score mathematics. It is included to make
 the mechanism comparison explicit, not as a proposed KSKBL loss or new
 result.
 
+The exact predictive quotient is also score-independent among strictly
+proper objectives: under their assumptions, every such objective has zero
+state-compression regret exactly when the state preserves the same
+conditional future law. The divergence geometry differs, so approximate
+finite-capacity compression can differ. A characteristic kernel score does
+not create a new exact predictive equivalence relation; a non-characteristic
+one may fail to distinguish some laws. See
+`PREDICTIVE_SUFFICIENCY_BOUNDARY.md`.
+
 ## Primary-source findings
 
 ### Path-valued scoring rules
@@ -89,6 +98,27 @@ causal hidden state. Its U-Net and sliding-window predictor are not claimed
 to be equivalent to a KSKBL model. The paper's stated numerical instability
 for some kernels and high-dimensional path settings is part of its scope; its
 weather results were not reproduced here.
+
+### Reported score-computation structure
+
+For ensemble size \(M\), the empirical path score contains \(M(M-1)\)
+ordered forecast-to-forecast kernel terms and \(M\) forecast-to-observation
+terms per patch. With \(P\) patches, direct evaluation therefore uses
+\(O(PM^2)\) signature-kernel evaluations per forecast window. Symmetry can
+reduce the number of distinct forecast-pair evaluations to
+\(P\binom{M}{2}\), but the direct operation count remains quadratic in
+ensemble size.
+
+The authors state that their Goursat-PDE signature-kernel evaluation costs
+\(O(d\ell)\) when available parallel threads cover the chosen
+discretization grid, while their cited alternative has at least
+\(O(d\ell^2)\) cost for path dimension \(d\) and length \(\ell\). This is
+source-reported algorithmic complexity, not measured end-to-end latency. It
+excludes forecast generation, differentiation through the score, optimizer
+work, and hardware-specific constants. Their reported training setup uses
+24 patches of dimension 256, ensemble size 3, and path lengths 2, 5, 10, and
+15; they report numerical instability for some kernel and high-dimensional
+settings. These results were not reproduced here.
 
 ## Similarity classification
 

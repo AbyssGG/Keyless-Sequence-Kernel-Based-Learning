@@ -707,3 +707,17 @@ Strict propriety identifies the true law as the unique population optimum
 when the model class contains it. It does not guarantee recovery under model
 misspecification, finite samples, or failed optimization. See P69–P70 in
 `PITFALLS.md`.
+
+For exact prediction, any strictly proper score yields the same
+history-equivalence classes: histories are merged exactly when their target
+conditional laws agree on the process support. Kernel choice changes the
+divergence geometry for approximate compression; a non-characteristic kernel
+can additionally merge distinct laws. A new exact state quotient cannot be
+claimed solely from switching among characteristic strictly proper scores.
+See `PREDICTIVE_SUFFICIENCY_BOUNDARY.md`.
+
+The signature-kernel forecaster's sample score also entails pairwise
+forecast-path comparisons. Its source-stated score evaluation count is
+quadratic in ensemble size before generator/backward costs. This is relevant
+to the project's minimal-computation objective, but it is not a KSKBL
+benchmark or a measured end-to-end speed result.

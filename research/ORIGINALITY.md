@@ -472,3 +472,10 @@ forecasting, and signature-kernel scoring of future paths. The reviewed
 models do not establish full equivalence to a fixed-size KSKBL recurrent
 state. The screen creates no candidate and prevents those objective and
 path-kernel components from being claimed as original by themselves.
+
+The score-independent exact predictive equivalence consequence and the
+path-score operation count are recorded in
+`PREDICTIVE_SUFFICIENCY_BOUNDARY.md` and
+`PREQUENTIAL_KERNEL_SCORE_SCREEN.md`. These are established theory and
+source-specific complexity accounting, respectively; neither opens a
+candidate or changes K0–K12 dispositions.
