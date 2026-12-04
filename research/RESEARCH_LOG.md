@@ -671,3 +671,18 @@ point-mass minimax, bit-count, and recursive-collision statements are
 elementary supporting consequences, and it specifies no learning mechanism
 or KSKBL architecture. K2 remains rejected as a core contribution. Human
 review and a broader literature search remain open.
+
+### 2026-12-05 — K3 ordered-pair investigation
+
+Derived a causal sum and antisymmetric ordered-pair state to test whether
+fixed-shape kernel features can separate histories that share a sum. Proved
+the pair expansion, antisymmetry, kernel positive semidefiniteness, and a
+two-token reversal separation from a sum-only representation. The closest
+prior work on ordered tensor features makes the core a fixed projection of an
+established construction. K3 is rejected as a new core, not promoted based on
+the weak sum-only separation. Full assumptions, cost, limitations and primary
+references are in `candidates/K3/DERIVATION.md`. A local PyTorch diagnostic
+and focused tests were created. No training, benchmark, or novelty proof was
+performed. The first test run passed two tests; Pyink initially requested
+formatting, which was applied. The final focused run passed 2 tests in 1.54
+seconds, and Pyink reported both Python files unchanged.

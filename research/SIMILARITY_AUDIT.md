@@ -1,5 +1,16 @@
 # Mathematical similarity audit
 
+## K3 ordered-pair review: 2026-12-05
+
+K3's pair tensor T = sum_(i<j) x_i x_j^T is an ordered second-order
+cross-moment feature. Its state A = T - T^T is a fixed antisymmetric
+projection. [Kiraly and Oberhauser (2019)](https://www.jmlr.org/papers/v20/16-314.html)
+develop ordered tensor feature maps for sequential kernels; [Lodhi et al.
+(2002)](https://www.jmlr.org/papers/v2/lodhi02a.html) study ordered string
+subsequences. K3 is rejected as a novel core on feature-level overlap, not
+claimed to be identical to either complete model. The reversed-token example
+only separates K3 from a sum-only representation. Human review is pending.
+
 ## K0: constant-decay accumulation
 
 - Design date: 2026-12-04.

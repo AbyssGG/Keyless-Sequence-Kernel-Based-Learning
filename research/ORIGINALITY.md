@@ -58,6 +58,7 @@ rejection; they do not validate a new candidate.
 | K1-B: bounded-information predictive compression | Rejected | Pending | The derived objective is predictive rate-distortion / past-future information bottleneck; recursive predictive bottleneck methods also exist. No distinct update rule or theorem was derived. |
 | K1-C: all-horizon predictive-equivalence quotient | Rejected | Pending | This is the established PSR/causal-state notion of exact predictive sufficiency, not a new learned computation rule. |
 | K2: finite-state predictive-law packing bound | Rejected | Pending | The proposition is an elementary metric-packing lower bound, not an algorithm; finite-state prediction and recent recursive-memory work already study state capacity and prediction-versus-continuation costs. Retain only as a design constraint and finite witness. |
+| K3: antisymmetric ordered-pair state | Rejected | Pending | A fixed antisymmetric projection of ordered second-order tensor features; related sequence kernels predate this candidate. Retain only as an isolated diagnostic. |
 
 ## K1 and K2 adjudication
 

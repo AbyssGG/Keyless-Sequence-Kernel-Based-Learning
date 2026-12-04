@@ -155,3 +155,10 @@ any submission.
   log records. No new code, test, model, or experiment was produced. The
   conclusion remains scoped: no substantial KSKBL innovation is established;
   a targeted search cannot prove global absence of an exact statement.
+
+### K3 ordered-pair investigation: 2026-12-05
+
+- Derived and audited a causal antisymmetric ordered-pair diagnostic, then
+  compared its tensor features with published sequentialized kernels.
+- Added an isolated PyTorch reference and two focused tests; the initial run
+  passed. K3 remains rejected as a novel core and requires human review.
