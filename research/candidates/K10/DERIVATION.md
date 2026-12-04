@@ -1,8 +1,8 @@
 # K10 screening attempt: query-free stable weighted pooling
 
-**Date:** 2026-12-05  
-**Status:** Rejected before core implementation  
-**Human review:** Pending  
+- Date: 2026-12-05
+- Status: Rejected before core implementation
+- Human review: Pending
 **Purpose:** Record a problem-first screening attempt. K10 is not an accepted
 KSKBL mechanism and must not be presented as original.
 
