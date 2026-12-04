@@ -11,7 +11,7 @@
 - Human review: Pending.
 - Implementation and tests: None. The candidate was stopped at the
   mathematical and prior-art gate.
-- Git commit: Pending; this record is in the working tree.
+- Initial record snapshot: `baf8f7e`.
 
 K5 is a failed candidate record, not an originality claim.
 

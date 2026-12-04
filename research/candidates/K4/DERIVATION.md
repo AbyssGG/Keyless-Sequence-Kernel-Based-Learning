@@ -9,7 +9,7 @@
 - Human review: Pending.
 - Implementation: None. The candidate was stopped at the mathematical and
   prior-art gate, as required by the research policy.
-- Git commit: Pending; this record is in the working tree.
+- Initial record snapshot: `baf8f7e`.
 
 This is a failed research candidate, not an algorithm originality claim.
 
