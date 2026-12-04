@@ -35,6 +35,9 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
 - K8 basis-transported kernel mean state: Rejected before core implementation;
   its update is recursive kernel mean estimation followed by projection, and
   adaptive RKHS subspace filtering is prior art.
+- K9 positive exponential-mixture history kernel: Rejected before core
+  implementation; finite exponential memory modes and fractional long-memory
+  approximations are established, and the state-induced kernel is standard.
 - Fixed-state characteristicness boundary: a scoped topological design
   constraint, not a candidate or a general impossibility result for
   fixed-state sequence prediction.

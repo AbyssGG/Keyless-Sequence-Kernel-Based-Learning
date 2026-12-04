@@ -1184,3 +1184,63 @@ Because all K0–K8 candidates remain rejected, no Intel/CPU/GPU profiling,
 baseline comparison, or ablation was run. Phase 7 and Phase 8 remain not
 started; diagnostic profiling would misrepresent rejected mechanisms as the
 KSKBL core. Updated `PHASE_STATUS.md` to track these gates explicitly.
+
+### Phase 2–3: K9 positive exponential-mixture history kernel — 2026-12-05
+
+Started from a concrete bounded-state filtering problem: approximate a
+causal power-law lag response over a stated finite horizon. The gamma
+integral gives an exact continuous positive mixture of exponentials. A
+finite positive quadrature suggests the hypothesis
+\(g(j)\approx\sum_m a_m\lambda_m^j\), realized by
+\(s_{t,m}=\lambda_m s_{t-1,m}+\sqrt{a_m}\psi_\theta(x_t)\). An explicit
+inner product over flattened recurrent mode states is a positive-definite
+kernel for any fixed feature map, by the standard Gram quadratic-form
+argument. This establishes a mathematical property of the proposed feature
+map, not an original kernel or a learning result.
+
+The anti-review found the central finite-mode power-law memory component in
+FRAC (Kobyzev et al., arXiv:2609.36314v1, full official arXiv HTML inspected).
+The K9 nonselective mode bank is a restricted component overlap; the full
+FRAC architecture is not asserted equivalent. A conditional proof was added:
+if the fixed FRAC mode bank has rates rho_m, writes kappa_m > 0, reads d_m > 0,
+and no direct path, K9 with lambda_m = rho_m, a_m = d_m kappa_m, and state
+scaling sK_m = sqrt(a_m) sF_m / kappa_m has identical outputs. This is an
+exact intersection under matched coefficients, not class-wide equivalence.
+FRACTAL (PMLR 306, ICML 2026) is adjacent fractional recurrent-memory prior
+art; only the official record and abstract were inspected. RetNet's primary
+arXiv full text was inspected and shows fixed exponential decay factors
+across retention heads. RetNet uses content-dependent key/value state and
+query reads, so this is multi-timescale component overlap rather than
+equivalence to the Keyless K9 filter. Tino's recurrent temporal feature
+kernels and Al-Shedivat et al.'s learned recurrent kernel embeddings already
+establish state-induced sequence kernels. Yau et al. (ICLR 2026) establish
+broad prefix-scan / sequential-parallel model classes. Yin et al. (2026)
+establish neuron-wise binary selective identity updates; these are a separate
+adjacent mechanism, not an equivalence claim. Lee et al. (2026) analyze the
+separation between shared recurrent storage and query-dependent read
+pathways, which informs the capacity boundary but is not a K9 algorithm.
+
+K9 lacks a finite-mode error bound, a mode-selection rule, and a demonstrated
+task capability absent from the closest methods. Its state is a diagonal
+linear system, with K0 as the one-mode case. The one-step prediction loss is
+standard and does not create a distinct learning mechanism. **Decision:
+Rejected before core implementation.** No PyTorch core, candidate correctness
+suite, performance measurements, or learning experiments were added.
+
+This review also attempted to advance the requested roadmap through Phase 8.
+Phase 7 is hardware performance engineering; Phase 8 is fair benchmarking
+and ablation. Because there is no candidate admitted by Phase 3 and no
+correctness- and learning-validated core from Phases 4–6, executing either
+phase on K9 or the rejected diagnostics would produce no valid KSKBL evidence.
+The gate review was recorded, but Phases 4–8 remain incomplete and no
+performance or comparative result is claimed.
+
+An isolated NumPy witness was added at
+research/candidates/K9/verify_fixed_bank_equivalence.py and run with Python
+3.14.7 and NumPy 2.5.5. Maximum state error was 4.44e-16, maximum output
+error was 2.22e-16, and the minimum eigenvalue of one finite prefix-feature
+Gram matrix was -7.78e-14, consistent with float64 roundoff. The script
+checks the derived coordinate identity and one numerical Gram matrix only;
+the analytic PSD proof is the feature-inner-product argument. This is not a
+general test suite, uniform approximation proof, learning result, performance
+measurement, or originality evidence.

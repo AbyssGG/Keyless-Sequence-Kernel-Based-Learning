@@ -502,3 +502,21 @@ defining the normalization as a sum of squared taper weights. This is recorded
 as a source consistency issue, not used as a KSKBL design opportunity or
 research result. No independent candidate follows from this screen. See
 `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, and P46–P47 in `PITFALLS.md`.
+
+### Positive mixtures of exponential memory modes
+
+K9 tested whether a task-derived power-law response could motivate a
+positive finite mixture of exponential modes and a positive-definite kernel
+over recurrent prefix features. The Laplace integral supplies a standard
+derivation of the response mixture; the finite-mode state is a diagonal
+linear system. FRAC directly uses finite exponential modes to approximate
+fractional long-memory dynamics; RetNet uses fixed decay factors across
+retention heads for multiple time scales; and recurrent-state kernels supply
+the feature-inner-product construction. Therefore, neither the mode bank, its
+PSD state kernel, nor affine scan execution is an independent contribution
+without a proved new approximation guarantee, state property, or task-level
+capability. K9 is rejected before core implementation. Its quadrature error
+and mode budget were never established. An isolated numeric witness checks
+one conditional state-coordinate identity and finite Gram positivity only.
+See research/candidates/K9/DERIVATION.md,
+PRIOR_ART.md, SIMILARITY_AUDIT.md, and P48–P50 in PITFALLS.md.

@@ -248,3 +248,54 @@ weight transformation. Check fixed and adaptive decay separately, then verify
 that the recurrence agrees with a direct finite-sequence computation before
 using it in an implementation. See `SIMILARITY_AUDIT.md` for the derivation
 and scope.
+
+### P48: treating a finite exponential approximation of long memory as new
+
+**Trap.** Motivating a new recurrence by a power-law lag response, then
+approximating it with a finite bank of exponential modes and claiming that
+the bank itself is a novel sequence mechanism.
+
+**Evidence.** The gamma-integral/Laplace representation of power laws is
+standard, and FRAC (Kobyzev et al., 2026) derives fractional long memory and
+uses a finite sum-of-exponentials state bank. RetNet (Sun et al., 2023) uses
+fixed exponential decays across heads for multiple retention time scales.
+FRACTAL (Li et al., ICML 2026) also integrates fractional measure theory into
+recurrent state-space memory.
+These are component-level boundaries; they do not imply that every complete
+architecture using multiple decay modes is equivalent to those works.
+
+**Control.** Specify the target task, finite-horizon approximation error,
+mode-selection rule, and a capability not supplied by the closest fractional
+memory methods. Compare state equations and readout, not just the lag-response
+plot. Do not call a quadrature identity a new learning algorithm.
+
+### P49: claiming event-selective identity updates as a new memory rule
+
+**Trap.** Using a binary gate to either retain a recurrent state exactly or
+replace it with a new nonlinear state, then treating the hold/update switch
+alone as a new mechanism.
+
+**Evidence.** suRNN (Yin et al., 2026) uses neuron-wise binary selective
+updates and exact state preservation during skipped updates. Its task and
+complete architecture need not match a future KSKBL model; the generic
+identity-preserving update rule is already prior art.
+
+**Control.** State a different mathematical objective and demonstrate a
+distinct capability under matched state, parameter, and compute budgets.
+Do not rely on renaming the gate, changing its scheduler, or adding a standard
+kernel readout.
+
+### P50: treating scanability or chunk composition as an algorithm contribution
+
+**Trap.** Claiming novelty from rewriting a recurrent computation as an
+associative scan, composing affine chunk transitions, or supporting both
+parallel training and sequential inference.
+
+**Evidence.** Prefix-scan state updates and the broader Prefix-Scannable
+Models class are characterized by Yau et al. (ICLR 2026), which unifies
+multiple state-space and linear-transformer models. A scan is a computation
+schedule unless a distinct state algebra or learning capability is proved.
+
+**Control.** Compare the state-composition operator and sequential semantics
+against the established scan model classes. Attribute scan complexity
+correctly and isolate any independent contribution from the schedule.

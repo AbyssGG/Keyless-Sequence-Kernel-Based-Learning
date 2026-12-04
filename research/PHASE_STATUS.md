@@ -3,7 +3,7 @@
 ## Summary
 
 The project has not completed Phase 6 for a KSKBL algorithm. The Phase 3
-originality gate remains open: K0–K8 have all been rejected as core
+originality gate remains open: K0–K9 have all been rejected as core
 candidates, and no human originality review has occurred. The later phases
 depend on admitting a candidate, so diagnostic code and tests do not count as
 completion of Phases 4–8.
@@ -13,11 +13,11 @@ completion of Phases 4–8.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K8 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, quantized-filter, recurrent kernel-state, finite-budget kernel, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, and adaptive forgetting under nonstationarity. The KAPS (2026) and multi-state recurrent kernel (2026-indexed/2027-issue) papers add relevant boundaries; their exact method equations were not inspected in this review. The search is non-exhaustive and human review is required. |
-| 2. Independent mathematical research | In progress | K0–K8 have dated derivation records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
-| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K8 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
-| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8 has an isolated NumPy math witness only. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
-| 5. Correctness verification | Not complete | The 67 passing tests exercise earlier diagnostic mechanisms and prior-art regressions. The K8 NumPy witness checks finite-dimensional projection identities, not a PyTorch core or accepted algorithm. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K9 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, quantized-filter, recurrent kernel-state, finite-budget kernel, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, and prefix-scannable models. The KAPS, multi-state recurrent kernel, and FRACTAL sources have access limits; the search is non-exhaustive and human review is required. |
+| 2. Independent mathematical research | In progress | K0–K9 have dated derivation records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
+| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K9 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
+| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8 and K9 have isolated NumPy math witnesses only, not core reference implementations. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
+| 5. Correctness verification | Not complete | The 67 passing tests exercise earlier diagnostic mechanisms and prior-art regressions. The K8 NumPy witness checks finite-dimensional projection identities. The K9 NumPy witness checks one fixed-bank coordinate identity and finite Gram-matrix behavior only; neither witness is a Phase 5 suite for an accepted PyTorch core. |
 | 6. Learning verification | Not complete | The one-seed K0 lag-one probe is a rejected-candidate sanity check. No learning experiment has tested an accepted KSKBL mechanism. |
 
 ## Recorded test evidence
@@ -194,8 +194,32 @@ experiment was created. Phase 3 remains open; Phases 4–6 remain incomplete.
 
 The roadmap defines Phase 7 as performance engineering and Phase 8 as fair
 comparative evaluation. Both depend on an admitted and validated KSKBL core.
-Because K0–K8 remain rejected and no candidate passed Phase 3, these phases
-were reviewed but cannot be validly executed. No latency, throughput, memory,
-hardware comparison, or ablation claim was produced. Phases 7 and 8 remain
-not started; reaching them requires a future candidate to pass the originality,
-correctness, and learning gates first.
+K0–K9 remain rejected and no candidate passed Phase 3, so these phases were
+attempted only at the prerequisite/gate-review level and cannot be validly
+executed. No latency, throughput, memory, hardware comparison, or ablation
+claim was produced. Their status remains not started; a future candidate must
+pass originality, correctness, and learning gates first.
+
+## Phase 1–3 follow-up — K9 positive exponential-mixture history kernel, 2026-12-05
+
+Defined a task-specific causal long-tail filtering hypothesis, derived the
+positive Laplace mixture of the power-law response, and expressed its finite
+mode approximation as a recurrent diagonal state-space bank. For fixed
+parameters, the proposed prefix kernel is positive definite by the ordinary
+feature inner-product argument. The derivation does not establish a finite-M
+approximation bound.
+
+Inspected the primary FRAC arXiv full text and found its finite-state
+sum-of-exponentials construction for fractional power-law memory. K9's
+unselective fixed-mode bank is a restricted component overlap; this is not
+equivalence to FRAC's full selective architecture. FRACTAL's official PMLR
+record establishes an adjacent fractional-memory direction, but its equations
+were not inspected. The recurrent state-kernel construction and generic
+prefix-scan duality are also prior art. K9 is rejected before implementation.
+No code, test, profiling run, or learning result was added.
+
+The request to attempt through Phase 8 was checked against the roadmap.
+Phase 7 needs a valid KSKBL implementation to optimize; Phase 8 needs a
+correct, learning-validated candidate and a controlled baseline protocol.
+Neither can yield evidence for KSKBL while the Phase 3 gate is open. The phase
+review is recorded, but Phases 4–8 remain incomplete.

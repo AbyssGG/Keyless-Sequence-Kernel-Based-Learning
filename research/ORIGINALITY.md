@@ -64,16 +64,18 @@ rejection; they do not validate a new candidate.
 | K6: discounted continuation kernel | Rejected | Pending | The discounted trace-behavior distance overlaps established probabilistic-process metrics; exponentiating a conditionally negative definite distance is a standard Schoenberg transform. It defines no learned sequence state or training rule. Retain only as a cited kernelization diagnostic. |
 | K7: Hellinger-quantized predictive filtering | Rejected | Pending | The recursive Bayesian filter with finite-state rounding is substantially equivalent to established quantized filtering; the Hellinger kernel changes only the quantizer geometry, with no new stability theorem, learning principle, or capability established. No implementation was made. |
 | K8: basis-transported kernel mean state | Rejected | Pending | The update is the standard recursive empirical kernel mean expressed in a supplied changing finite-rank basis; basis transport is ordinary coordinate change. The moment-derived instantiation collides on a two-token reversal, while K8 specifies no path-dependent basis update. KAPS (2026) directly occupies adaptive RKHS subspaces and online basis/filter-coefficient updates. No unmet task-level gap was established. Retain only as a failed derivation, two-token collision witness, and isolated projection-identity diagnostic. |
+| K9: positive exponential-mixture history kernel | Rejected | Pending | A positive Laplace-mixture approximation of a power-law lag response yields a finite diagonal exponential state-space bank; its one-mode case is K0. FRAC (arXiv:2609.36314, 2026) directly uses a finite sum-of-exponentials fractional-memory bank; RetNet (2023) uses fixed per-head exponential decays for multiple time scales; recurrent-state sequence kernels and prefix scans are established. A fixed-coefficient K9 filter and a matching FRAC mode bank have an exact input-output intersection under diagonal state rescaling, but this is not equivalence of the complete parameterized architectures. The explicit feature inner-product kernel is positive definite but standard. No approximation guarantee or distinct capability was established. No core implementation was made. |
 
 ## Consolidated originality finding: 2026-12-05
 
 No candidate currently meets the project's originality gate. This is the
 working research conclusion, not a claim that a global literature or patent
-search has proved nonexistence. K0–K8 remain rejected as KSKBL core
-contributions. K0–K3 code and tests are diagnostic artifacts; K4–K8 were
-rejected before a core implementation. K4–K7 have no code; K8 has only an
-isolated NumPy identity witness that is not integrated into the core. No
-candidate is approved for integration.
+search has proved nonexistence. K0–K9 remain rejected as KSKBL core
+contributions. K0–K3 code and tests are diagnostic artifacts; K4–K9 were
+rejected before a core implementation. K4–K7 have no code; K8 has an
+isolated NumPy projection witness, and K9 has a derivation plus an isolated
+NumPy equivalence witness. Neither diagnostic is integrated into the core.
+No candidate is approved for integration.
 
 The K3 recheck makes its mathematical relation more precise. Under the
 explicit convention that input tokens are increments of a piecewise-linear

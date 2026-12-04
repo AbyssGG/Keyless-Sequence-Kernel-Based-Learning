@@ -1,0 +1,176 @@
+# K9: Positive exponential-mixture history kernel
+
+## Status and provenance
+
+- Research date: 2026-12-05.
+- Status: Rejected as a KSKBL core before implementation.
+- Similarity classification: The proposed state is a finite bank of diagonal exponential modes. The power-law target is represented by a positive Laplace mixture and then discretized as a sum of exponentials. This is established fractional-memory / state-space construction; its one-mode case is K0. The explicit history kernel is an ordinary inner product of recurrent features.
+- Human review: Pending.
+- Core implementation and candidate correctness suite: None. An isolated numerical identity witness is recorded below; the candidate failed the Phase 3 originality gate.
+- Prior-art sources inspected: FRAC and RetNet arXiv full texts, the FRACTAL PMLR record, suRNN arXiv full text, PSM ICLR proceedings page, *How Linear Attention Remembers*, Tino's JMLR article, and Al-Shedivat et al.'s JMLR article. Exact access limits are stated below.
+
+This record preserves a task-derived but rejected hypothesis. It is not an approved algorithm or an originality claim.
+
+## Problem and hypothesis
+
+Consider a causal scalar or vector target whose contribution from an input at lag j is proportional to a long-tail weight g(j) = (1 + j)^(-alpha), with alpha > 0. This isolates a concrete memory-law problem: a single exponential kernel assigns one characteristic timescale, while a power-law response retains contributions across a wider lag range. The target is a controlled long-tail filtering / prediction task, not a claim that this response law is suitable for all language or sequence tasks.
+
+Required properties were:
+
+1. Causal output from the observed prefix.
+2. A positive-definite history kernel used by the readout.
+3. Bounded-size streaming state for fixed mode count M.
+4. An explicit finite-horizon approximation tolerance before claiming a power-law response.
+5. No token-indexed address vectors or query-to-address retrieval.
+6. A next-step prediction objective that learns the feature map and readout.
+
+The hypothesis was that a positive mixture of exponential modes could realize a finite-state approximation while defining an explicit RKHS feature map over prefixes.
+
+## Independent mathematical derivation
+
+Let u_t = psi_theta(x_t) in R^D be a learned token feature. For alpha > 0, the gamma-integral identity gives
+
+    (1 + j)^(-alpha)
+      = 1 / Gamma(alpha) * integral_0^infinity r^(alpha - 1) exp(-(j + 1) r) dr.
+
+The measure in this Laplace representation is nonnegative. On a chosen finite lag interval, a positive quadrature rule with nodes r_m > 0 and weights q_m > 0 gives
+
+    g(j) approximately sum_(m=1)^M a_m lambda_m^j,
+    lambda_m = exp(-r_m) in (0, 1),
+
+where the positive a_m absorb q_m and exp(-r_m). This derivation follows from the target lag response; it does not establish a new approximation theorem or a useful error bound for a selected M.
+
+Define one state per mode:
+
+    s_(t,m) = lambda_m s_(t-1,m) + sqrt(a_m) u_t,
+    s_(0,m) = 0.
+
+A fixed linear readout with coefficients c_m then produces
+
+    y_t = sum_(m=1)^M c_m s_(t,m)
+        = sum_(j=0)^(t-1) [sum_m c_m sqrt(a_m) lambda_m^j] u_(t-j).
+
+The bracketed coefficient is a finite sum-of-exponentials approximation to a lag response. The update is causal and exactly streamable. For a chunk, each mode's affine state map composes associatively; this is the ordinary affine-map scan used for linear recurrences.
+
+To realize the proposed lag approximation exactly at the filter output, choose
+\(c_m=\sqrt{a_m}\). A different fixed readout \(c_m\) gives another
+exponential-sum filter with coefficients \(c_m\sqrt{a_m}\). The
+positive-quadrature motivation alone does not determine or validate a useful
+finite-horizon approximation.
+
+To realize the proposed lag approximation exactly at the filter output, choose
+\(c_m=\sqrt{a_m}\). More generally, a different fixed readout \(c_m\) gives
+another exponential-sum filter with coefficients \(c_m\sqrt{a_m}\). The
+positive-quadrature motivation alone does not determine or validate a useful
+finite-horizon approximation.
+
+For a fixed fitted theta, define the prefix feature
+
+    Phi_theta(H_t) = (s_(t,1), ..., s_(t,M)).
+
+Then
+
+    K_theta(H_t, H'_s) = <Phi_theta(H_t), Phi_theta(H'_s)>
+
+is positive definite: every Gram quadratic form is the squared norm of a linear combination of the Phi features. A linear or kernel readout can minimize the next-token or scalar prediction loss, for example
+
+    L(theta, W) = sum_t cross_entropy(softmax(W Phi_theta(H_t)), x_(t+1))
+                  + beta ||W||_F^2.
+
+This kernel definition proves positive definiteness for a fixed parameter setting. It does not make the feature map, update, or learning objective new.
+
+## State, complexity, and limits
+
+Let B be batch size, N sequence length, D token-feature width, M number of exponential modes, and L number of layers. The memory interaction work is O(B N M D L); input projections and output layers add their own costs. A sequential step uses O(B M D L) state values. Naive training that retains every mode state uses O(B N M D L) activation values. The trainable mode parameters and readout are separate from this state and activation cost. A parallel scan can reduce sequential depth but does not reduce the total arithmetic below the stated recurrence work.
+
+The exact recurrent and chunked forms agree because each mode update is affine. This is standard state-space algebra. Finite M gives only an approximation to the target long-tail kernel, and the approximation error depends on the lag interval, quadrature, mode locations, and coefficients. K9 did not derive or verify a bound for a chosen mode bank. The state also compresses input history into D times M real values and cannot preserve arbitrary event identities or arbitrary future-query recall.
+
+## Adversarial prior-art comparison
+
+### Fractional state-space memory
+
+Kobyzev et al., *Fractional State Space Transition for Long Sequence Modeling* (arXiv:2609.36314v1, 2026), derive a fractional-dynamics impulse response with a power-law tail, express it through a continuous mixture of exponential modes, approximate it with a finite log-spaced bank, and use a recurrent mode update. Their FRAC mechanism additionally makes transition and read/write quantities selective. With fixed alpha and lambda and nonselective mode coefficients, its memory bank reduces to the same finite exponential-mode mechanism used by K9. This is a restricted-component relation, not identity with the full selective FRAC architecture.
+
+The operator overlap can be stated conditionally. Freeze a FRAC mode bank so
+that its discrete dynamics are
+
+    s^F_(t,m) = rho_m s^F_(t-1,m) + kappa_m u_t,
+    h^F_t = sum_m d_m s^F_(t,m),
+
+with zero initial state, positive kappa_m and d_m, and no direct feedthrough.
+For a matching set of K9 parameters, set lambda_m = rho_m,
+a_m = d_m kappa_m, and
+s^K_(t,m) = sqrt(a_m) s^F_(t,m) / kappa_m. Then
+
+    s^K_(t,m) = lambda_m s^K_(t-1,m) + sqrt(a_m) u_t,
+    sum_m sqrt(a_m) s^K_(t,m) = h^F_t.
+
+The equalities follow by substituting the state-coordinate scaling into the
+FRAC recurrence. Thus fixed-coefficient mode-bank filters have an exact
+input-output intersection when their mode factors and positive write/read
+products match. This is not equality of the complete parameterized model
+classes: FRAC ties rates and coefficients to a fractional kernel and a
+geometric bank, while K9 leaves its quadrature and readout unspecified.
+FRAC's token-selective controls, learned mode routing, convolutional
+surrounding block, and optional direct path are not represented by this
+fixed K9 filter. The proof concerns the filter operator, not novelty of
+K9's additional standard feature-inner-product kernel.
+
+Li et al., *FRACTAL: State Space Model with Fractional Recurrent Architecture for Computational Temporal Analysis of Long Sequences* (ICML 2026), also develop a fractional measure for recurrent state-space memory. The reviewed PMLR record establishes the direction and its claimed operator family, but the full method equations were not inspected here; no equation-level equivalence is claimed.
+
+### Recurrent kernels and state-induced history kernels
+
+The K9 kernel is the direct-sum inner product of recurrent history features. Tino (2020) studies sequence kernels induced by linear reservoir states, and Al-Shedivat et al. (2017) learn recurrent sequence embeddings inside kernel methods. A state-induced positive-definite kernel is therefore an established construction. K9 does not identify a distinct estimator, objective, or capability beyond the finite-mode state.
+
+### Adjacent update and scan mechanisms
+
+Yin et al., *Efficient Sparse Selective-Update RNNs for Long-Range Sequence Modeling* (arXiv:2603.02226v2, 2026), use neuron-wise binary updates to preserve exact identity across selected time steps. This is not K9's recurrence, but it closes off generic event-selective identity updates as a novelty claim.
+
+Sun et al.'s RetNet uses distinct fixed exponential decay factors across retention heads to cover multiple time scales. Its recurrent state contains content-dependent key/value writes and query-dependent reads, so this is prior art for multi-timescale exponential retention, not equivalence to K9's keyless scalar filter.
+
+Yau et al., *Sequential-Parallel Duality in Prefix-Scannable Models* (ICLR 2026), characterize a broad class of sequentially decoded / parallelly evaluated models, including associative state updates, and extend it to prefix-scannable aggregation functions. Therefore, affine scan composition, chunking, or parallel/sequential duality alone is not a K9 contribution.
+
+Lee et al., *How Linear Attention Remembers* (arXiv:2609.33093v1, 2026), analyze shared recurrent state, content-dependent writes, and query-time read paths in GLA and GDN. Their read paths use queries and thus do not meet KSKBL's operational Keyless definition, but the study is relevant evidence that fixed-state storage and selective access are separate questions. It is not a K9 algorithm and is not asserted equivalent to one.
+
+### Exact overlap and disposition
+
+K9's central update is a diagonal linear state-space system with M modes. Setting M = 1 gives the K0 one-pole recurrence. The power-law motivation and finite exponential-mode approximation are directly occupied by FRAC's fractional memory construction; the state-induced kernel is a standard recurrent-feature kernel. PSM prior art also occupies the generic parallel-scan/chunking axis. K9 specifies no operator property, approximation guarantee, objective, or task capability that is not supplied by these established components.
+
+**Decision: Rejected as a KSKBL core before implementation.** This finding concerns the proposed memory mechanism, not identity of the complete K9 sketch with every cited architecture. No PyTorch core, candidate correctness suite, benchmark, or learning experiment was created. An isolated NumPy witness checks only the conditional state-coordinate identity and finite Gram-matrix behavior; it is not evidence of originality or general algorithm correctness. No result is claimed.
+
+## Known limitations and next research constraint
+
+- No finite-mode quadrature, M-selection rule, or bound was derived for an application horizon.
+- No distribution family or empirical failure of a resource-matched baseline was established.
+- The kernel readout is a standard feature inner product; it gives no independent learning mechanism.
+- A query-conditioned read over individual mode contents would move toward content-addressed retrieval and violate the project-specific Keyless definition unless the interface were carefully specified.
+- A later candidate must derive a task-specific learning operator whose contribution is not just a new lag profile, multi-timescale state bank, state-induced kernel, or scan schedule.
+
+## Isolated numerical witness
+
+The script verify_fixed_bank_equivalence.py uses NumPy 2.5.5 under Python
+3.14.7. It checks the derived state rescaling for a fixed positive mode bank
+and computes a Gram matrix from explicit K9 prefix features. The command
+
+    .venv\Scripts\python.exe research\candidates\K9\verify_fixed_bank_equivalence.py
+
+reported a maximum state error of \(4.44\times10^{-16}\), a maximum
+input-output error of \(2.22\times10^{-16}\), and a minimum Gram eigenvalue
+of \(-7.78\times10^{-14}\). The small negative eigenvalue is consistent with
+floating-point roundoff at this scale. The analytic PSD argument remains the
+feature-inner-product proof above. This finite diagnostic neither establishes
+a uniform approximation bound nor tests learning, performance, or originality.
+
+## References and access record
+
+- Kobyzev et al. (2026), [Fractional State Space Transition for Long Sequence Modeling](https://arxiv.org/html/2609.36314), arXiv:2609.36314v1. Full official HTML inspected, including the nonnegative diffusive representation, finite sum-of-exponentials approximation theorem, discretized mode recurrence, and selective read/write equations.
+- Li et al. (2026), [FRACTAL](https://proceedings.mlr.press/v306/li26cx.html), PMLR 306. Official proceedings record and abstract inspected; equations were not reviewed.
+- Sun et al. (2023), [Retentive Network](https://arxiv.org/html/2307.08621), arXiv:2307.08621v4. Full official HTML inspected, including recurrent retention and multi-scale decay.
+- Yin et al. (2026), [Efficient Sparse Selective-Update RNNs](https://arxiv.org/html/2603.02226), arXiv:2603.02226v2. Full official HTML inspected, including the binary identity-carry update.
+- Yau et al. (2026), [Sequential Parallel Duality in Prefix Scannable Models](https://proceedings.iclr.cc/paper_files/paper/2026/hash/4fef2f009c960581664363987fbe34d5-Abstract-Conference.html), ICLR 2026. Official proceedings abstract inspected.
+- Lee et al. (2026), [How Linear Attention Remembers](https://arxiv.org/html/2609.33093), arXiv:2609.33093v1. Full official HTML inspected for the analytical state decomposition and causal read/write study.
+- Tino (2020), [Dynamical Systems as Temporal Feature Spaces](https://jmlr.org/papers/v21/19-589.html), JMLR 21(44). Official full text inspected for recurrent state-induced sequence kernels.
+- Al-Shedivat et al. (2017), [Learning Scalable Deep Kernels with Recurrent Structure](https://jmlr.org/papers/v18/16-498.html), JMLR 18(82). Official full text inspected for learned recurrent embeddings in kernel methods.
+
+Searches were targeted at the identified mechanism and do not establish
+global novelty. Reported paper results were not reproduced.

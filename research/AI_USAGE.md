@@ -292,3 +292,24 @@ any submission.
 - Reviewed Phase 7 and Phase 8 prerequisites in `AGENTS.md`. No performance or
   comparative experiment was run because no candidate passed Phase 3 or Phases
   4–6. Human review and a valid candidate remain outstanding.
+
+### Phase 2–3 and Phase 7–8 gate review: K9 fractional-memory hypothesis, 2026-12-05
+
+- Used AI assistance to derive the Laplace-mixture identity for a power-law
+  lag response and to express a finite positive mixture as a diagonal
+  recurrent state bank. The derivation is recorded as a rejected hypothesis,
+  not as an original algorithm.
+- Inspected the primary FRAC and RetNet arXiv full texts, the FRACTAL PMLR record,
+  suRNN's primary arXiv full text, the ICLR PSM record, and How Linear
+  Attention Remembers. Recorded the exact access limits and classified
+  overlaps by component rather than claiming complete-architecture identity.
+- Rejected K9 before core implementation because its central finite
+  exponential fractional-memory mechanism, recurrent state-kernel
+  construction, and scan schedule have established prior art. Added and ran
+  only an isolated NumPy witness of the fixed-bank coordinate identity and a
+  finite Gram matrix; no core, candidate test suite, profiling, or learning
+  experiment was created.
+- Reviewed P7/P8 prerequisites. With no candidate admitted through P3 and no
+  validated core from P4–P6, the requested performance/comparison stages
+  cannot be executed as KSKBL evaluations. Recorded the blocked gate without
+  turning it into a performance claim.

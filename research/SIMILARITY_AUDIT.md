@@ -697,3 +697,88 @@ No task-level gap or independently derived operator was identified in this
 direction, so no K9 candidate was created. Access details and the bounded
 comparison are in `PRIOR_ART.md`; the research constraint is P46–P47 in
 `PITFALLS.md`. This targeted screen is not a global originality certification.
+
+## K9 positive exponential-mixture history kernel: 2026-12-05
+
+K9 started from a bounded-state approximation problem for a causal
+power-law lag response. For alpha greater than zero, the gamma-integral identity gives
+
+\[
+(1+j)^{-\alpha}=
+\frac{1}{\Gamma(\alpha)}\int_0^\infty r^{\alpha-1}e^{-(j+1)r}\,dr.
+\]
+
+A positive finite quadrature motivates a finite response
+\(g(j)\approx\sum_{m=1}^M a_m\lambda_m^j\), with
+\(0<\lambda_m<1\), and recurrent states
+
+\[
+s_{t,m}=\lambda_m s_{t-1,m}+\sqrt{a_m}\,\psi_\theta(x_t).
+\]
+
+For any fixed parameter setting, flattening the mode states into
+\(\Phi_\theta(H_t)\) and taking
+\(K_\theta(H_t,H'_s)=\langle\Phi_\theta(H_t),\Phi_\theta(H'_s)\rangle\)
+is positive definite by the standard feature-map Gram argument. This proves
+only the stated kernel property. It does not prove novelty, a useful
+finite-mode approximation bound, or learning ability.
+
+The mode update is a diagonal linear state-space system; the single-mode
+case reduces to the rejected K0 recurrence. More importantly, Kobyzev et al.'s
+FRAC work explicitly derives fractional power-law memory and realizes a
+bounded-horizon approximation with a finite log-spaced exponential state
+bank. K9's fixed, nonselective bank is a restricted component overlap, not
+an equation-level identity with FRAC's entire selective architecture.
+FRACTAL independently establishes an adjacent fractional recurrent
+state-space direction; only the official record and abstract were inspected,
+so no equation-level relation is asserted. Recurrent-state feature kernels
+and scan-based sequential/parallel execution are established constructions.
+RetNet also assigns fixed exponential decay factors across retention heads
+to cover multiple timescales. Its content-dependent key/value writes and
+query reads are outside K9's Keyless filter, so this is a timescale-component
+overlap rather than equality of the sequence operators.
+
+For an explicit conditional operator comparison, write a fixed-coefficient
+FRAC mode bank as
+
+\[
+s^F_{t,m}=\rho_m s^F_{t-1,m}+\kappa_m u_t,
+\qquad h^F_t=\sum_m d_m s^F_{t,m},
+\]
+
+with zero initial state, positive \(\kappa_m,d_m\), and no direct
+feedthrough. Let a matching K9 instance use
+\(\lambda_m=\rho_m\), \(a_m=d_m\kappa_m\), and
+\(s^K_{t,m}=\sqrt{a_m}s^F_{t,m}/\kappa_m\). Substitution gives
+
+\[
+s^K_{t,m}=\lambda_m s^K_{t-1,m}+\sqrt{a_m}u_t,
+\qquad
+\sum_m\sqrt{a_m}s^K_{t,m}=h^F_t.
+\]
+
+This is an exact state-coordinate rescaling and input-output equality for
+matching fixed coefficients. It proves an intersection between the two
+filter families, not equality of their full parameterized model classes:
+FRAC ties modes and coefficients to a fractional kernel and a geometric
+timescale bank, while K9 leaves quadrature nodes and weights unspecified.
+FRAC's token-selective routing and surrounding layer are outside this
+restricted comparison. The fixed mode-bank result is sufficient to reject
+the mode recurrence itself as an independent K9 contribution.
+
+| Dimension | Finding for K9 |
+| --- | --- |
+| State/update | Standard diagonal linear state-space mode bank; one mode is K0. FRAC occupies the finite exponential fractional-memory component. |
+| Kernel | Positive definite because it is an explicit feature inner product; the argument is standard and supplies no new kernel construction. |
+| Learning | A next-step loss is specified, but no distinct estimator, objective property, or capability is established. |
+| Approximation | The Laplace representation is exact; finite quadrature error, horizon, mode-selection rule, and useful bound remain unspecified. |
+| Parallelism | Affine mode updates compose associatively; scan and chunk composition are covered by existing recurrent/PSM methods. |
+| Resource claim | The recurrence has O(BNMDL) interaction work and O(BMDL) recurrent state values per step. No profiling or resource-matched comparison was run. |
+
+**Decision: Rejected before core implementation.** The rejection concerns
+the proposed mechanism's lack of a distinct contribution, not equivalence
+between the complete K9 sketch and the full FRAC, FRACTAL, or PSM methods.
+No PyTorch core, test, benchmark, or learning experiment was made. Full
+derivation and limitations are in research/candidates/K9/DERIVATION.md. The relevant
+prior-art records and access limits are in PRIOR_ART.md; P48–P50 record the
+resulting design constraints.
