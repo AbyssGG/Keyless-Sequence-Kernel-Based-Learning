@@ -771,3 +771,26 @@ path feature dimension, ensemble size, patch/window count, solver regime,
 backward cost, and memory separately. Measure the full forecaster on the
 target hardware before making latency or efficiency claims. See
 `PREQUENTIAL_KERNEL_SCORE_SCREEN.md` and `PRIOR_ART.md`.
+
+### P72: treating kernel predictive states or predictive compression as a new core
+
+**Trap.** Claiming a new KSKBL mechanism from embedding a conditional future
+law in an RKHS, recursively conditioning that embedding on each observation,
+or optimizing a finite-memory past-to-future information bottleneck.
+
+**Evidence.** HSE-PSR defines a future-test conditional embedding operator as
+its state and updates it by action conditioning followed by kernel Bayes'
+rule. Its Gram-matrix implementation recursively updates coefficients over
+training histories. NPRD optimizes `I(Z; future) - λ I(past; Z)` and uses
+recurrent encoder and decoder networks. These are direct state-mechanism
+and objective-level prior art, respectively. Neither source is asserted
+equivalent as a complete model to every KSKBL architecture.
+
+**Control.** Separate predictive-state semantics from the concrete update,
+and separate the compression objective from the sequence kernel. Name the
+process, horizon, state budget, support policy, and kernel role. Compare the
+full update against HSE-PSR, RFF-PSR/RPSP, recurrent kernel machines, kernel
+causal-state models, and predictive rate-distortion under matched settings.
+Do not infer novelty from omitting Transformer key projection or from using
+a finite-dimensional approximation. See
+`PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md`.

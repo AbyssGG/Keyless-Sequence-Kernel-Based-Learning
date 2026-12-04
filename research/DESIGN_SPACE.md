@@ -721,3 +721,14 @@ forecast-path comparisons. Its source-stated score evaluation count is
 quadratic in ensemble size before generator/backward costs. This is relevant
 to the project's minimal-computation objective, but it is not a KSKBL
 benchmark or a measured end-to-end speed result.
+
+## Predictive-state and compression boundary
+
+Kernel-embedded predictive states with observation-conditioned recursive
+updates are established in HSE-PSR. Past-to-future compression under an
+information-rate penalty is established in predictive rate-distortion and
+NPRD. These sources are not full-model equivalents to an unspecified KSKBL
+architecture, but they occupy the generic semantics and objective. A new
+direction must identify a process family and budget where a distinct
+sequence-kernel update gives a falsifiable capability beyond those methods.
+See `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md`.

@@ -248,3 +248,24 @@ objective as a KSKBL originality claim. Any surviving candidate must
 distinguish its causal state computation from these works and from the
 recurrent-kernel and predictive-state prior art already listed here. Details
 and equation-level scope are in `PREQUENTIAL_KERNEL_SCORE_SCREEN.md`.
+
+## HSE-PSR equation-level follow-up
+
+Boots, Gordon, and Gretton's HSE-PSR directly defines a predictive state as
+the conditional embedding operator
+`S(h_t) = C_(T_O,T_A|h_t) C_(T_A,T_A|h_t)^(-1)` (Eq. 17). It extends the
+test embeddings using the current action and applies kernel Bayes' rule to
+condition on the current observation (Eqs. 20–22). In the infinite-RKHS
+Gram-matrix implementation, the state is represented by coefficients over
+training histories; Eqs. 56–57 recursively update these coefficients and
+the represented state. The source also describes finite, low-dimensional
+RKHS realizations, so the sample-growing storage caveat applies to the
+empirical infinite-RKHS representation, not universally to every variant.
+
+This closes the generic claim “kernel-embedded predictive state with a
+causal observation update” as a novelty argument. The paper's controlled
+system setting and operator estimation are not asserted equivalent to a
+general KSKBL next-token model. Its Gram support is sample-history lookup,
+which differs from Transformer token-addressed KV retrieval and must be
+reported separately. See `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md` for
+equations, scope, and comparison limits.

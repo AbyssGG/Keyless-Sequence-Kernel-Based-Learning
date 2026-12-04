@@ -91,3 +91,18 @@ claim.
 - New/copied code, data, figures, and reproduced experiments: none.
 - Repository tests: not run; no implementation was changed.
 - Status: K0–K12 dispositions unchanged; human review remains pending.
+
+## Research artifact provenance — predictive-state and compression screen
+
+- Date: 2026-12-05.
+- Artifact: `research/PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md` and
+  updates to the prior-art and originality audit records.
+- Type: AI-assisted Phase 1 source review and Phase 2 design constraint; no
+  candidate and no originality claim.
+- Primary sources: Boots, Gordon, and Gretton (UAI 2013), including the
+  author-hosted full text and Eqs. 17, 20–22, and 56–57; Hahn and Futrell
+  (Entropy 2019), including the predictive rate-distortion objective and
+  recurrent encoder/decoder equations.
+- New/copied code, data, figures, and reproduced experiments: none.
+- Repository tests: not run; no implementation was changed.
+- Candidate dispositions: K0–K12 unchanged; human review remains pending.

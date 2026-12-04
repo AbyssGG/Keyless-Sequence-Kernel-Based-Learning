@@ -406,3 +406,16 @@ per-kernel solver cost conditional on the discretization/parallelism regime.
 This excludes generator, backward, optimizer, and hardware costs, and is not
 an end-to-end benchmark. Added P71. No candidate, code, tests, or experiments
 were added. Phase 3 remains open; Phases 4–6 remain incomplete.
+
+## Phase 1–2 follow-up — predictive-state and compression screen, 2026-12-05
+
+Primary-source equations for HSE-PSR confirm direct prior art for an RKHS
+future-test state updated by action conditioning and kernel Bayes' rule.
+Its empirical infinite-RKHS state uses weights over training histories;
+finite low-dimensional realizations are also discussed. NPRD's recurrent
+encoder/decoder optimizes the predictive rate-distortion objective already
+identified for K1-B. The findings are mechanism-level and objective-level
+overlap, respectively, not complete-model equivalence to KSKBL. Added a
+standalone source screen and P72. No candidate, code, tests, or experiment
+was added. K0–K12 remain rejected as cores; no candidate passed Phase 3.
+Phases 4–6 remain incomplete, human review pending.

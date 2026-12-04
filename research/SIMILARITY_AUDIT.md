@@ -1476,3 +1476,28 @@ new state-construction result. The signature-kernel score also has
 source-reported `O(P M^2)` pairwise path-kernel terms per window before
 generation and backward costs; its per-kernel complexity is conditional on
 the solver regime. See `PREDICTIVE_SUFFICIENCY_BOUNDARY.md` and P71.
+
+## Predictive-state and predictive-compression overlap
+
+The source equations add two scoped prior-art findings. HSE-PSR's state is a
+conditional RKHS operator over future observation/action tests; its causal
+update extends the tests with the current action and applies kernel Bayes'
+rule to the observed outcome. This is direct mechanism-level overlap with a
+candidate whose core is a kernel predictive state and observation update.
+Its empirical infinite-RKHS Gram form uses a training-history support, while
+the paper separately allows finite low-dimensional RKHSs. It is not claimed
+to be a complete-model equivalent of a general KSKBL layer.
+
+NPRD's objective `I(Z; future) - λ I(past; Z)` under the past-to-code-to-
+future Markov condition is the predictive information bottleneck already
+identified in K1-B. Its recurrent neural encoder/decoder are an established
+implementation of that objective, not a kernel transition. This is direct
+objective overlap, not full-model equivalence.
+
+Thus generic predictive future embeddings, kernel conditioning, and
+predictive memory compression are not available novelty claims. Any later
+candidate needs a distinct sequence-kernel state transition, a specified
+process and budget, and a falsifiable task-level distinction against these
+methods and the recurrent kernel/predictive-state methods already screened.
+No candidate was admitted by this review. See
+`PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md` and P72.

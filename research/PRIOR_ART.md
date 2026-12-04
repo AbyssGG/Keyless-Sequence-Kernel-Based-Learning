@@ -511,3 +511,16 @@ objective are established components. A proposal using any of them needs an
 independent state-computation contribution and a matched task-level
 comparison. See `PREQUENTIAL_KERNEL_SCORE_SCREEN.md` and P69–P70 in
 `PITFALLS.md`.
+
+## Predictive-state and compression follow-up
+
+| Work | Contribution and mechanism | Relation to KSKBL | Classification and access |
+| --- | --- | --- | --- |
+| Byron Boots, Geoffrey Gordon, and Arthur Gretton, [Hilbert Space Embeddings of Predictive State Representations](https://proceedings.mlr.press/r11/boots13a.html), UAI 2013, PMLR R11:45–54; [arXiv:1309.6819](https://arxiv.org/abs/1309.6819) | Defines a predictive state as a conditional RKHS embedding operator for future tests given action tests. The state update conditions extended test embeddings on the current action and then uses kernel Bayes' rule for the current observation (Eqs. 17, 20–22). The Gram-matrix form updates weights over training histories (Eqs. 56–57). | Direct mechanism-level prior art for kernel predictive states and recursive observation-conditioned updates without Transformer token-address retrieval. The empirical infinite-RKHS form uses a sample-dependent history support; the paper also discusses finite low-dimensional RKHSs. The controlled-system setting is not asserted identical to an unconstrained next-token neural layer. | Primary PMLR record and author-hosted full text inspected. Equations and representation scope were checked. No code or results were reproduced. |
+| Michael Hahn and Richard Futrell, [Estimating Predictive Rate–Distortion Curves via Neural Variational Inference](https://doi.org/10.3390/e21070640), *Entropy* 21(7), 640 (2019) | Optimizes the predictive information-bottleneck objective `I(Z; future) - λ I(past; Z)` under `Z ⟂ future | past`. A recurrent encoder parameterizes a stochastic code and a recurrent decoder predicts the future autoregressively. | Direct objective-level prior art for K1-B's predictive compression formulation and for recurrent learning under that objective. It is not a sequence-kernel state transition or a complete-model equivalence to KSKBL. | Primary full text inspected for Eqs. 7, 18, and 23–24 and the finite-context setup. Code, data, and results were not reproduced. |
+
+The generic predictive-state embedding and predictive-compression objective
+are already occupied. A surviving candidate must specify a narrower task,
+derive a sequence-kernel transition that adds a testable property, and
+compare at matched state and compute budgets. See
+`PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md` and pitfall P72.

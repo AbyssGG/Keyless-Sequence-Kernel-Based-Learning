@@ -507,3 +507,18 @@ any submission.
   Added P71. This is a standard consequence and source-specific accounting,
   not a new theorem or a measured KSKBL result. No candidate, code, test, or
   experiment was created. Human review remains pending.
+
+### Phase 1: predictive-state and compression prior-art screen, 2026-12-05
+
+- Used AI assistance to inspect the primary PMLR record and author-hosted
+  full paper for HSE-PSR, including its conditional predictive-state
+  operator, action/outcome update using kernel Bayes' rule, and
+  Gram-matrix state weights over training histories.
+- Inspected Hahn and Futrell's primary full text for NPRD's
+  `I(Z; future) - λ I(past; Z)` objective, finite-context setup, and
+  recurrent encoder/decoder equations. This confirms established overlap
+  with the objective already rejected for K1-B.
+- Classified the HSE-PSR relation as mechanism-level prior art and NPRD as
+  objective-level prior art; neither was declared fully equivalent to a
+  general KSKBL architecture. No code, tests, training, or experiments were
+  added. No candidate status changed. Human review remains pending.

@@ -1670,3 +1670,29 @@ per-kernel Goursat-solver cost separate from sampling, generation, gradient,
 optimizer, and hardware costs. Added P71 to prevent treating that solver cost
 as end-to-end complexity. No candidate or implementation was opened. Phase 3
 remains open; Phases 4–6 remain incomplete.
+
+### Phase 1–2 follow-up — predictive-state and compression screen, 2026-12-05
+
+Inspected the primary HSE-PSR source and checked its state definition and
+recursive update equations. The state is a conditional RKHS embedding
+operator over future observation/action tests; the update conditions
+extended tests on the selected action and applies kernel Bayes' rule to the
+new observation. The infinite-RKHS Gram realization stores coefficients
+over training histories, while the source also describes finite,
+low-dimensional RKHS variants. This is direct mechanism-level prior art for
+kernel predictive states, not full-model equivalence to an unspecified KSKBL
+layer.
+
+Also inspected the NPRD primary source. Its `I(Z; future) - λ I(past; Z)`
+objective is the predictive information bottleneck already identified in
+K1-B, and the paper uses recurrent encoder/decoder networks with finite
+context blocks. This is direct objective-level overlap; NPRD is not a
+sequence-kernel state transition.
+
+Added `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md` and updated the related
+prior-art, design-space, originality, similarity, provenance, AI-use, and
+pitfall records. Added P72 to prevent generic predictive-kernel-state or
+predictive-compression claims. No K13 candidate, implementation, test,
+benchmark, or experiment was created or run. K0–K12 dispositions remain
+unchanged. Phase 1–3 remain open; Phases 4–6 remain incomplete. Human review
+is pending.

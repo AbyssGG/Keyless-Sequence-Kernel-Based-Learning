@@ -479,3 +479,12 @@ path-score operation count are recorded in
 `PREQUENTIAL_KERNEL_SCORE_SCREEN.md`. These are established theory and
 source-specific complexity accounting, respectively; neither opens a
 candidate or changes K0–K12 dispositions.
+
+The additional HSE-PSR and NPRD source review strengthens the rejection of
+generic predictive-state and predictive-compression novelty claims. HSE-PSR
+is direct prior art for an RKHS predictive state with recursive kernel
+Bayes conditioning; NPRD directly instantiates the predictive
+rate-distortion objective already identified for K1-B. These findings do
+not establish equivalence to a complete KSKBL architecture. K0–K12 remain
+Rejected as core candidates; no new candidate was opened and human review
+remains pending. See `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md`.
