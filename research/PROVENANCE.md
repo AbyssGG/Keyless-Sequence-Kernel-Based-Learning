@@ -124,7 +124,7 @@ claim.
 - Repository tests: not run; no implementation was changed.
 - Candidate disposition: K13 rejected before implementation. K0–K13 remain
   rejected as cores; human review remains pending.
-- Git commit: to be filled after the research-record commit.
+- Git commit: `f03520c` (candidate derivation and audit records).
 
 ## Research artifact provenance — kernel-core admission clarification
 
