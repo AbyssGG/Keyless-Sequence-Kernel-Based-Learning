@@ -368,3 +368,19 @@ any submission.
 - Updated the prior-art, foundations, design-space, similarity, phase, and
   pitfall records. No new candidate, code, test, training run, or benchmark
   was created. Human review remains pending.
+
+### Phase 1: recurrent kernel sequence-model screen, 2026-12-05
+
+- Used AI assistance to locate and inspect Liang et al.'s official NeurIPS
+  2019 proceedings record and full paper PDF. Read the recurrent-kernel
+  construction, memory-cell equations, Mercer-kernel condition, feedback and
+  gated variants, and the reported Penn Treebank and WikiText-2 evaluation.
+- Classified the RKM as direct prior art for keyless recurrent kernel
+  sequence learning under this repository's operational Keyless definition.
+  This is an inference from the paper's equations and the project's
+  definition, not terminology claimed by the paper. The screen does not
+  establish complete-model equivalence to an unspecified KSKBL architecture.
+- Updated the prior-art, similarity, foundations/design-space, phase,
+  originality, pitfall, and research-log records. No candidate, code, test,
+  benchmark, or experiment was produced; the paper's experiments were not
+  reproduced. Human review remains pending.

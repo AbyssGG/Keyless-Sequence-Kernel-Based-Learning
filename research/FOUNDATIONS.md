@@ -65,6 +65,19 @@ establish equivalence to every possible KSKBL architecture. The released
 implementation parameterizes its learned decay in the interval \([0,1]\).
 See the equation-level audit in `SIMILARITY_AUDIT.md`.
 
+Liang et al. ([NeurIPS 2019](https://proceedings.neurips.cc/paper/2019/hash/7e9e346dc5fd268b49bf418523af8679-Abstract.html)) derive a recurrent kernel machine
+with memory state `c_t = X̃ x_t + q_θ(c_{t−1})`, feature output
+`h′_t = q_θ(c_t)`,
+and learned readout `y_t = A h′_t`. They impose Mercer conditions on the
+kernel construction. Under the operational Keyless criterion below, this
+is direct prior art: the model carries a recurrent state rather than
+retrieving token-indexed historical values through token-address queries.
+This classification follows from the paper's equations; it is not the
+paper's own use of the term “Keyless.” The paper occupies the broad category
+of keyless recurrent kernel sequence learning, without establishing full
+model equivalence to any unspecified KSKBL architecture. See
+`KERNEL_CAUSAL_STATE_SCREEN.md` and `PRIOR_ART.md`.
+
 ## Keyless
 
 For this project, Keyless means that the core does not store token-indexed
