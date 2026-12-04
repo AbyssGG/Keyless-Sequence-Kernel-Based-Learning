@@ -5,8 +5,9 @@
 This is a targeted prior-art screen, not a KSKBL candidate. It does not alter
 the rejected status of K0–K11 or establish global originality. The source
 review was performed on 2026-12-05. No paper source code was copied or
-executed, and no model or benchmark experiment was reproduced. A separate
-finite symbolic check of the cache update was run; its scope is recorded below.
+executed, and no model or benchmark experiment was reproduced. A separately
+authored symbolic audit is stored in `research/diagnostics/` and described
+below.
 
 ## Research question
 
@@ -74,8 +75,8 @@ significant occupied root. This preserves the paper's MSB-to-LSB
 parenthesization and adds at most one aggregation per insertion, while the
 carry merges remain amortized constant. This is a mathematical repair to the
 operation accounting, not a KSKBL mechanism, and it is not described in the
-paper's pseudocode inspected here. No repository implementation or benchmark
-was run; a finite symbolic consistency check is reported below.
+paper's pseudocode inspected here. No KSKBL core implementation or hardware
+benchmark was run; a finite symbolic consistency check is reported below.
 
 More explicitly, let `r_k` denote an occupied root at level `k`, and cache
 `P_k`, the left fold of all occupied roots from the most-significant level
@@ -87,18 +88,29 @@ emitted prefix. This invariant follows directly from the MSB-to-LSB fold
 order and requires one new aggregation per insertion.
 
 The discrepancy is recorded as a pseudocode/accounting gap, not as proof that
-the paper's complexity result is false: the cached-prefix augmentation
-reduces the aggregation-call count to `O(R)` with `O(log R)` stored roots and
-prefixes. Locating the nearest higher occupied level is a separate operation;
-constant-time total lookup requires an explicit model such as a word-RAM bit
-scan over a root mask that fits in one word. The paper's displayed loop does
-not include this cache.
+the paper's PSM complexity claim is false. The cached-prefix augmentation
+uses `O(R)` `Agg_θ` calls and `O(log R)` root and prefix values. Its simple
+array lookup also makes `O(R)` total slot inspections over a stream. To see
+this, after inserting `m` chunks let `d` be the gap between the positions of
+the lowest and second-lowest set bits of `m`; a power of two has zero probes.
+For `R = 2^L`, exactly `2^(L-d) - 1` prefixes have gap `d`, for
+`1 ≤ d < L`. Thus total probes are
 
-An ephemeral symbolic diagnostic compared exact parenthesized outputs for
-every prefix through `R = 512`. They matched. At `R = 512`, the printed
-uncached procedure used 2,816 `Agg_θ` calls, including calls with the identity;
-the cache update used 1,013. These counts are a finite consistency check, not
-a benchmark or a proof of runtime on a particular device.
+\[
+\sum_{d=1}^{L-1} d(2^{L-d}-1) < 2R.
+\]
+
+For arbitrary `R`, comparison with the next power of two gives a bound below
+`4R`. This is an amortized bound on root-array inspections under unit-cost
+slot access; it is not a hardware latency result. The paper's displayed loop
+does not include the cached-prefix augmentation.
+
+The standalone diagnostic
+`research/diagnostics/psm_prefix_cache_audit.py` compares exact symbolic
+parenthesizations for every prefix through `R = 512`. It reports 2,816
+`Agg_θ` calls for the printed procedure, 1,013 for the cached update, and
+968 root-level inspections. This finite check validates the transition
+implementation and operation counts, not the general proof or device runtime.
 
 For associative `Agg_θ`, the tree prefixes equal the ordinary left-to-right
 recurrence. For a non-associative operator, the tree parenthesization defines

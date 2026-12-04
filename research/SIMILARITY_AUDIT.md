@@ -1262,18 +1262,23 @@ calls with `O(log R)` memory while preserving the same MSB-to-LSB fold. The
 cache at level `k` stops at that root; when a carry creates a new root at `k`,
 the nearest occupied higher-level cache remains unchanged and supplies the
 prefix for one new aggregation. This invariant is not shown in the inspected
-algorithm. Locating the nearest higher root has a separate bit-operation cost
-that must be specified in an implementation. The cache is a correction to
-the displayed pseudocode's operation accounting, not a refutation of the
-paper's theorem. A transient symbolic check matched the exact tree-prefix
-parenthesization through 512 chunks; no repository test or benchmark was
-added. See P62 and P63 in `PITFALLS.md`.
+algorithm. With an array scan, root-level inspections sum to `O(R)` over a
+stream: for `R = 2^L`, a gap of `d` between the lowest two set bits occurs
+`2^(L-d) - 1` times, giving total probes
+`Σ_{d=1}^{L-1} d(2^(L-d)-1) < 2R`; arbitrary `R` is bounded by the next power
+of two. This is a unit-cost slot-access argument, not a device benchmark. The
+cache is a correction to the displayed pseudocode's operation accounting,
+not a refutation of the paper's PSM complexity claim. The standalone
+diagnostic `research/diagnostics/psm_prefix_cache_audit.py` matched exact
+tree-prefix parenthesization through 512 chunks and counted 2,816 printed
+procedure calls, 1,013 cached calls, and 968 root-level inspections. It is a
+finite check, not a runtime benchmark. See P62 and P63 in `PITFALLS.md`.
 
 **Classification:** computational-family overlap and a design constraint;
 not equation-level equivalence between PSMs and the complete RKM family, and
 not equivalence to any unspecified KSKBL candidate. No K12 candidate, new
-operator, repository implementation or test, model experiment, or performance
-claim was produced. A finite symbolic consistency check is documented above. The
+operator, KSKBL implementation, model test or experiment, or performance
+claim was produced. A standalone audit diagnostic is documented above. The
 official ICLR 2026 full text was inspected, including Definition 3.1,
 Lemma 3.4, Theorem 3.5, Corollary 3.6, and the complexity appendix. The
 paper's experiments were not reproduced. See `PREFIX_SCAN_SCREEN.md`,

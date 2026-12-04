@@ -287,17 +287,19 @@ differ from a left-fold recurrence, and the general non-associative online
 state grows logarithmically with chunk count. The PSM framework does not
 itself require a positive-definite kernel or KSKBL-Keyless reads. A simple
 non-associativity witness and the full scope are recorded in
-`research/PREFIX_SCAN_SCREEN.md`. No candidate, repository implementation or
-test was created, and no model experiment was run. The finite symbolic check
-is recorded below. Phase 3 remains open; Phases 4–6 remain incomplete.
+`research/PREFIX_SCAN_SCREEN.md`. No candidate or KSKBL implementation was
+created, and no model experiment was run. A standalone symbolic audit script
+and its operation counts are recorded below. Phase 3 remains open; Phases 4–6
+remain incomplete.
 
 A subsequent operation-count audit found that Algorithm 2's displayed
 per-prefix fold costs `popcount(m)` aggregation calls for a prefix of `m`
 chunks, which sums to `Θ(R log R)` over `R` chunks if recomputed for every
 output. A cached prefix fold can preserve the same tree with `O(log R)` memory
-and at most one additional aggregation per insertion. An ephemeral symbolic
-check matched exact parenthesized outputs through 512 chunks. Root lookup
-still needs a stated bit-operation model. This apparent pseudocode/accounting
-gap is recorded without claiming the paper's complexity result is false. No
-repository code or test was added. See P62 and P63 in
+and at most one additional aggregation per insertion. A gap-count argument
+bounds the linear root-slot lookup scan by `O(R)` over `R` prefixes. The
+standalone diagnostic matched exact parenthesized outputs through 512 chunks
+and recorded its counts. This apparent pseudocode/accounting gap is recorded
+without claiming the paper's PSM complexity claim is false. No KSKBL code or
+model test was added. See P62 and P63 in
 `research/PITFALLS.md`.

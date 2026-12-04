@@ -406,7 +406,9 @@ any submission.
   pseudocode folds the occupied roots for every emitted prefix. Derived a
   cached-prefix update with `O(log R)` storage and at most one additional
   aggregation per insertion, where `R` is the number of chunks. A transient
-  symbolic check matched exact parenthesized outputs through 512 chunks; it is
-  not a benchmark. Root lookup still needs an explicit bit-operation model.
-  This is an accounting caveat, not a refutation of the paper's result. No
-  repository code or test was added.
+  standalone diagnostic at `research/diagnostics/psm_prefix_cache_audit.py`
+  matched exact parenthesized outputs through 512 chunks; it is not a
+  benchmark. A bit-gap count bounds root-level inspections by `O(R)` across
+  `R` prefixes under unit-cost array-slot access. This is an accounting
+  caveat, not a refutation of the paper's result. No KSKBL implementation or
+  model test was added.

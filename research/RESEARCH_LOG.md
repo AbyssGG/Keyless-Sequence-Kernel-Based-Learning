@@ -1497,10 +1497,10 @@ sequential/parallel consistency under tree semantics. The framework does not
 require a Mercer kernel or the project's Keyless read path. Its general
 non-associative state grows logarithmically with chunk count; fixed-state
 affine scans are also an established family. No complete PSM/RKM equivalence
-is claimed. No new K12 candidate, operator, repository implementation, test,
-model experiment, or performance claim was produced. A finite symbolic
-consistency check is recorded below. Phase 3 remains open and Phases 4–6
-remain incomplete. See `PREFIX_SCAN_SCREEN.md`, `PRIOR_ART.md`,
+is claimed. No new K12 candidate, operator, KSKBL implementation, model test,
+experiment, or performance claim was produced. A finite symbolic consistency
+check is recorded below. Phase 3 remains open and Phases 4–6 remain
+incomplete. See `PREFIX_SCAN_SCREEN.md`, `PRIOR_ART.md`,
 `SIMILARITY_AUDIT.md`, `DESIGN_SPACE.md`, and P61 in `PITFALLS.md`.
 
 ### 2026-12-05 — PSM emitted-prefix operation count
@@ -1520,13 +1520,18 @@ root and excludes lower levels. When a carry creates a root at `k`, the
 nearest occupied higher level `j` and its cache are unchanged; set
 `P_k = Agg(P_j, carry)`, or use the carry directly if no such `j` exists.
 This preserves the MSB-to-LSB fold and adds at most one aggregation per
-insertion, while carry merges remain amortized constant. The update count is
-for `Agg` calls; locating `j` needs a separately stated bit-operation model.
+insertion, while carry merges remain amortized constant. The number of root
+array slots inspected while locating `j` is also `O(R)` over a stream: for
+`R = 2^L`, prefixes whose lowest two set bits are separated by `d` positions
+occur `2^(L-d) - 1` times, so total probes are
+`Σ_{d=1}^{L-1} d(2^(L-d)-1) < 2R`; arbitrary `R` is bounded by the next
+power of two. This is a unit-cost slot-access bound, not a hardware claim.
 
-An ephemeral symbolic diagnostic checked exact parenthesized equality for
-every prefix through 512 chunks. At 512 chunks it counted 2,816 calls for the
-printed procedure and 1,013 for the cached update. This finite check is not a
-benchmark, does not prove device runtime, and was not added as a repository
-test. The cache is an accounting repair, not a new algorithm or a refutation
-of the PSM result. See `PREFIX_SCAN_SCREEN.md`, `SIMILARITY_AUDIT.md`, and P62
-in `PITFALLS.md`.
+The standalone diagnostic `research/diagnostics/psm_prefix_cache_audit.py`
+checked exact parenthesized equality for every prefix through 512 chunks. At
+512 chunks it counted 2,816 calls for the printed procedure, 1,013 for the
+cached update, and 968 root-level inspections. This finite check validates
+the transition implementation and counts, not the general proof or device
+runtime. The cache is an accounting repair, not a new algorithm or a
+refutation of the PSM result. See `PREFIX_SCAN_SCREEN.md`,
+`SIMILARITY_AUDIT.md`, and P62 in `PITFALLS.md`.

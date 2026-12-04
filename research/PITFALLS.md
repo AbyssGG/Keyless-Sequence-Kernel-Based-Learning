@@ -548,15 +548,19 @@ merges sum to `O(R)`, but the emitted-prefix loops over `R` chunks sum to
 `Σ_{m=1}^R popcount(m) = Θ(R log R)`. A cached fold for occupied roots can
 reduce the output update to one additional aggregation while preserving the
 tree order and `O(log R)` memory, but this cache is not shown in the inspected
-pseudocode. This is an operation-accounting gap, not proof that the paper's
-claimed complexity is false.
+pseudocode. The cache's nearest-higher-root array scan has `O(R)` total slot
+inspections: for `R = 2^L`, a gap of `d` between the lowest two set bits
+occurs `2^(L-d)-1` times, and
+`Σ_{d=1}^{L-1} d(2^(L-d)-1) < 2R`; arbitrary `R` is bounded by the next
+power of two. This is an operation-accounting gap, not proof that the paper's
+PSM complexity claim is false.
 
 **Control.** Count state updates and prefix-output computation separately.
 If using a cached fold, define the cache at level `k` as the fold ending at
 that occupied root, excluding lower roots. Prove the carry update against
 that invariant and separately account for locating the next occupied level.
-The symbolic check through 512 chunks is recorded in
-`PREFIX_SCAN_SCREEN.md`; it is finite verification, not a runtime benchmark.
+The reproducible finite check is `research/diagnostics/psm_prefix_cache_audit.py`;
+it verifies every prefix through 512 chunks but is not a runtime benchmark.
 
 ### P63: misreading a prefix-cache invariant during review
 
@@ -569,7 +573,8 @@ occupied root through `k`. A carry at level `k` clears lower roots and
 replaces the root at `k`; caches for occupied levels above `k` remain
 unchanged because they exclude all lower levels. If `j` is the nearest
 occupied level above `k`, the new cache is `P_k = Agg(P_j, carry)`; if no such
-level exists, it is the carry. A transient symbolic check confirmed exact
+level exists, it is the carry. The standalone diagnostic
+`research/diagnostics/psm_prefix_cache_audit.py` confirmed exact
 parenthesized equality through 512 chunks. An earlier review objection that
 all higher caches became stale was incorrect.
 
