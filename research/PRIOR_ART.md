@@ -326,3 +326,19 @@ not KSKBL derivations.
 | Work | Contribution | Relation to the finite-rank constraint | Access |
 | --- | --- | --- | --- |
 | Lyudmila Grigoryeva and Juan-Pablo Ortega, [Universal discrete-time reservoir computers with stochastic inputs and linear readouts using non-homogeneous state-affine systems](https://www.jmlr.org/papers/v19/18-020.html), *Journal of Machine Learning Research* 19 (2018):1–40 | Proves universality results for families of causal fading-memory reservoir systems. The paper covers reservoir families with nonlinear readouts and a restricted non-homogeneous state-affine family with linear readouts; state dimension N varies across the family. | This is not a counterexample to the finite-rank constraint: universality is a property of a family with varying dimension (and, in one result, nonlinear readouts), not one fixed finite-dimensional linear feature map. It is a relevant prior result against overgeneralizing the constraint to all finite-state neural architectures. | Official JMLR full text inspected. Results not reproduced. |
+
+
+## Dynamic kernels induced by recurrent feature states
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL design space | Classification and access |
+| --- | --- | --- | --- |
+| Peter Tino, [Dynamical Systems as Temporal Feature Spaces](https://jmlr.org/papers/v21/19-589.html), *Journal of Machine Learning Research* 21(44):1–42 (2020) | For a contractive linear reservoir x_t = W x_(t−1) + w u_t, represents a finite input history by φ(u) = Σ_i u_i W^(i−1)w and defines its temporal kernel as K(u,v) = ⟨φ(u), φ(v)⟩. It analyzes kernel-memory motifs for random, symmetric, and cycle couplings and bounds dependence on the initial state. | Direct prior art for interpreting a recurrent causal state as a positive-definite sequence feature map and using its inner product as a kernel. The reservoir transition is fixed in the analyzed construction; it is not identical to a learned KSKBL core. | Official JMLR full text inspected, including the state feature map and kernel definition. No results were reproduced. |
+| Maruan Al-Shedivat, Andrew Gordon Wilson, Yunus Saatchi, Zhiting Hu, and Eric P. Xing, [Learning Scalable Deep Kernels with Recurrent Structure](https://jmlr.org/papers/v18/16-498.html), *Journal of Machine Learning Research* 18(82):1–37 (2017) | Defines a sequence kernel by pulling a base kernel back through a recurrent sequence embedding: k_tilde(x,x') = k(φ_W(x), φ_W(x')). The recurrent map can be an LSTM; training jointly optimizes recurrent weights and kernel hyperparameters under Gaussian-process negative log marginal likelihood. The paper develops semi-stochastic optimization and scalable GP structure. | Direct prior art for a learned recurrent sequence representation participating in a positive-definite kernel and explicit kernel-based learning objective. It uses a sample-level Gaussian process and does not establish equivalence to a fixed-state KSKBL implementation. | Official JMLR full text inspected, including the kernel pullback and joint marginal-likelihood objective. Reported experiments were not reproduced. |
+
+These sources mean that neither “the recurrent state is a sequence feature” nor
+“take an inner product or base kernel over learned recurrent sequence
+features” is a sufficient KSKBL contribution. The constructions differ in
+their state, estimator, objective, and resource profile; they are not
+asserted to be identical to a complete KSKBL architecture. Any future
+candidate must identify its own learning problem and demonstrate a
+falsifiable property outside these established mechanisms.

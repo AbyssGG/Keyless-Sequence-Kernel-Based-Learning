@@ -416,3 +416,17 @@ of reservoir systems whose dimension can vary; their results include
 nonlinear readout families and a restricted linear-readout family. This
 does not contradict the fixed-H finite-rank kernel argument, and it rules
 out extending that argument to every finite-state neural architecture.
+
+
+### Recurrent-state kernel boundary
+
+A causal state map φ(h) induces a positive-definite kernel on histories by
+k(h,h′) = ⟨φ(h), φ(h′)⟩. This is a valid kernel construction, but not an
+originality result. Tino (2020) studies this construction for contractive
+linear reservoirs and analyzes the temporal motifs encoded by the dynamics.
+Al-Shedivat et al. (2017) use a learned recurrent embedding inside a
+base-kernel pullback and train it with a GP marginal-likelihood objective.
+Therefore, any candidate using state-induced similarity must compare both
+the actual history kernel and its estimator to these mechanisms. No
+candidate formula was derived from this screen. See PRIOR_ART.md and
+PITFALLS.md.

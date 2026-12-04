@@ -45,6 +45,13 @@ For a probability law \(Q\), the mean embedding
 example \(\mathbb{E}[\sqrt{k(U,U)}]<\infty\). A kernel is characteristic on a
 specified family of laws if this map is injective on that family. Positive
 definiteness alone does not imply characteristicness.
+A common construction maps each history to a causal state feature φ(H_t)
+and defines k(H_t,H_s) = ⟨φ(H_t), φ(H_s)⟩. This is positive definite
+when the feature map is defined, but it is an established kernel pattern,
+not evidence of an original sequence operator. Temporal reservoir kernels
+and recurrent Gaussian-process kernels are prior-art examples. Candidates
+must specify whether the kernel acts on histories, recurrent states, or
+training examples, and account for estimator storage and computation.
 
 ## Keyless
 

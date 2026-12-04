@@ -480,3 +480,18 @@ varying across members and include nonlinear readouts. They do not establish
 universality for one fixed-H linear kernel feature map and do prevent
 generalizing the no-go to every finite-state neural architecture. See
 PRIOR_ART.md and DESIGN_SPACE.md.
+
+
+## Recurrent-state kernel direction screen: 2026-12-05
+
+Tino (2020) explicitly treats a contractive linear reservoir state as a
+temporal feature map and its inner product as a sequence kernel, then
+analyzes memory motifs as the coupling matrix changes. Al-Shedivat et al.
+(2017) define a positive-definite sequence kernel by composing a base kernel
+with a recurrent LSTM embedding and jointly train the embedding and kernel
+under a GP marginal-likelihood objective. These are direct prior art for the
+generic ideas “recurrent state induces a sequence kernel” and “learn a
+recurrent sequence kernel.” Their model classes and estimators are not
+identical to a complete KSKBL architecture, and no such identity is claimed.
+This search created no K8 candidate or code. Full-paper checks and limits are
+recorded in PRIOR_ART.md and PITFALLS.md.

@@ -62,10 +62,10 @@ Before promoting any candidate, record a response for every relevant item:
   Chen's identity, and provide collisions and a predictive-sufficiency test.
 - [ ] P28–P29: distinguish local artifacts from research novelty, and check
   implemented shapes, empty-input gradients, and unmeasured resource claims.
-- [ ] P30–P36: distinguish behavioral metrics and kernelizations from learned
+- [ ] P30–P37: distinguish behavioral metrics and kernelizations from learned
   mechanisms; compare finite-state filters, recurrent kernel states, budgeted
-  dictionaries, recursive high-order kernels, and finite-rank universality limits;
-  prove metric-specific stability claims instead of assuming global contraction.
+  dictionaries, recursive high-order kernels, finite-rank limits, temporal
+  reservoir kernels, and recurrent GP kernels.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited
   separately.
 - [ ] P13–P15: evidence, scope, limitations, and provenance are explicit.
@@ -161,3 +161,22 @@ finite-state neural architecture.
 families of reservoir systems with varying state dimension, including
 families with nonlinear readouts. Do not generalize the finite-rank kernel
 argument to all finite-state neural architectures.
+
+
+### P37: treating a recurrent-state inner product as a new sequence kernel
+
+**Trap.** Calling the inner product of causal recurrent states, or a base
+kernel applied to learned recurrent sequence embeddings, a new mechanism
+without comparing the induced sequence kernel and its learning objective.
+
+**Evidence.** Tino (2020) analyzes temporal kernels induced by linear
+reservoir states. Al-Shedivat et al. (2017) learn recurrently structured
+Gaussian-process kernels using an LSTM sequence embedding and marginal
+likelihood. Sequence kernels over ordered data are also established in
+Kiraly and Oberhauser (2019).
+
+**Control.** Derive the induced kernel over complete histories, then compare
+its feature map, update, objective, support/sample storage, and complexity
+against temporal reservoir kernels, recurrent Gaussian processes, and
+sequentialized kernels. Do not infer exact equivalence to a whole model from
+shared feature-map construction.

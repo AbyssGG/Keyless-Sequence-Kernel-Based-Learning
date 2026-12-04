@@ -879,3 +879,21 @@ readout families as well as a restricted linear-readout family. This is
 consistent with the finite-H linear-RKHS no-go and prevents extending it to
 all fixed-state neural architectures. Recorded the scope in PRIOR_ART.md,
 DESIGN_SPACE.md, and PITFALLS.md. No algorithm candidate or code was added.
+
+
+### 2026-12-05 — Recurrent-state kernel prior-art screen
+
+Inspected the official JMLR full text for Tino (2020), which defines a
+temporal kernel as the inner product of contractive linear-reservoir
+representations of finite histories and analyzes memory motifs and
+initial-state dependence. Inspected Al-Shedivat et al. (2017), which define
+a recurrent sequence kernel by composing a base kernel with an LSTM
+embedding and jointly optimize the recurrent weights and kernel
+hyperparameters under a Gaussian-process marginal-likelihood objective.
+These works occupy recurrent-state feature kernels and learned recurrent
+sequence kernels, but their state and estimator are not identical to a
+complete KSKBL architecture. No K8 candidate, formula, code, test, or
+experiment was created. Updated PRIOR_ART.md, SIMILARITY_AUDIT.md,
+DESIGN_SPACE.md, ORIGINALITY.md, the KSKBL kernel-definition boundary in
+FOUNDATIONS.md, and P37 in PITFALLS.md. No tests were run because no code
+changed.

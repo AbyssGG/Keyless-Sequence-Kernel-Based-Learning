@@ -338,3 +338,14 @@ screen, so no originality status is assigned. A finite-state implementation
 or trainable parameterization would need an independently derived objective,
 operator, and capability; those surface changes alone are insufficient.
 Human review remains pending.
+
+
+### Recurrent-state kernel direction screen: 2026-12-05
+
+The temporal reservoir kernel of Tino (2020) and the learned recurrent GP
+kernels of Al-Shedivat et al. (2017) establish strong prior art for
+state-induced and learned recurrent sequence kernels. They do not prove
+identity with a complete KSKBL architecture, but generic recurrent feature
+kernels are not an open novelty claim. No new candidate was defined, so no
+candidate status is assigned. Any later proposal needs a distinct objective,
+operator, and falsifiable capability. Human review remains pending.
