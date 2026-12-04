@@ -387,3 +387,19 @@ standalone KSKBL novelty claims. The paper addresses online kernel adaptive
 filtering rather than an asserted identical neural sequence architecture;
 its full equations were not inspected. No new candidate was created and no
 K0–K7 status changed.
+
+## Scope of any originality statement
+
+The current audit does not establish global or complete originality. A finite,
+targeted search cannot prove that no equivalent mechanism exists in all
+published, unpublished, proprietary, or differently named work. K0–K8 are
+rejected as KSKBL core candidates. No candidate currently has a Distinct Candidate status, and no KSKBL core
+has passed the Phase 3 gate. In particular,
+an implementation, a passing test, or a new name cannot close that gate.
+
+The adaptive-forgetting screen added on 2026-12-05 rules out generic forgetting
+adaptation, expert switching among transformed predictors, and online kernel
+structure selection as standalone novelty claims. It creates no candidate and
+does not alter prior candidate dispositions. Any future originality statement
+must identify the reviewed search scope, closest prior art, mathematical
+comparison, unresolved sources, and project-owner review status.

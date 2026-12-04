@@ -668,3 +668,32 @@ algorithm, or new state-capacity result. Alvarez's paper studies specified
 cumulative-learning and kernel-attention computations; it does not define
 the induced characteristic history kernel used in the note. The preprint
 was inspected but not independently reproduced.
+
+## Nonstationary adaptation direction screen: 2026-12-05
+
+The search considered whether adaptive forgetting could supply a fresh
+sequence-learning mechanism. The primary sources show established methods for
+(a) weighted-majority selection among transformed online predictors in
+NonSTOP, (b) adaptive forgetting-factor periodograms and Whittle estimation
+for time-varying spectra, and (c) sparse online RKHS prediction with adaptive
+kernel dictionaries and covariance structure. These methods address different
+prediction and estimation tasks, so the review does not classify them as
+equivalent to a complete KSKBL neural sequence layer. They do make generic
+forgetting-rate adaptation, expert switching, and online kernel-structure
+adaptation insufficient standalone novelty claims.
+
+An equation consistency check of Kazi et al. (2026) found that the adaptive
+normalizer is defined as `C_T = Σ_t h_t²`, while the published Eq. (9) gives
+`C_(T+1) = λ_T C_T + 1`. From the stated taper, each previous weight is
+multiplied by `λ_T`; therefore the sum of squared weights must update as
+`C_(T+1) = λ_T² C_T + 1`. For `λ_T = 1/2` and `C_T = 1`, the definition gives
+`5/4`, whereas the printed equation gives `3/2`. The same equation appears in
+the arXiv v1 and publisher PDF inspected for this review. This source-level
+inconsistency is not a KSKBL contribution, and this review does not infer that
+the paper's empirical results are invalid. The fixed-factor equations used in
+the comparison do not have this issue.
+
+No task-level gap or independently derived operator was identified in this
+direction, so no K9 candidate was created. Access details and the bounded
+comparison are in `PRIOR_ART.md`; the research constraint is P46–P47 in
+`PITFALLS.md`. This targeted screen is not a global originality certification.

@@ -212,3 +212,39 @@ Inspect the exact assumptions and task-specific results in Alvarez's paper
 before making a memory-capacity claim.
 Do not use the obstruction to rule out task-specific models. See
 `research/FIXED_STATE_CHARACTERISTICNESS.md` for the assumptions and proof.
+
+### P46: treating adaptive forgetting as a new sequence mechanism
+
+**Trap.** Claiming input-adaptive or loss-adaptive forgetting, expert selection
+among transformed predictors, or adaptive kernel dictionaries as a standalone
+KSKBL novelty claim.
+
+**Evidence.** NonSTOP (Xie et al., 2018) uses weighted-majority selection over
+transformed online predictors. Kazi et al. (2026) adapt a forgetting factor for
+online spectral estimation using a Whittle-likelihood objective. Guo et al.
+(2022) study sparse online RKHS prediction with adaptive kernel structure and
+kernel dictionaries. These works address distinct tasks and are not asserted
+to be equivalent to a full KSKBL architecture.
+
+**Control.** State the target sequence task and its unmet limitation before
+defining an update. Compare the state, objective, and capability to these
+task-specific methods. A neural reparameterization or mechanical combination
+does not establish originality.
+
+### P47: forgetting a square in a weighted-state normalization
+
+**Trap.** Updating a sum of squared history weights with the unsquared decay
+factor.
+
+**Evidence.** If every old weight is multiplied by `λ` and the new weight is
+one, then `C_new = Σ(old weights × λ)² + 1 = λ² C_old + 1`. The published
+adaptive forgetting-factor spectral estimator by Kazi et al. (2026) defines
+its normalizer as a sum of squared taper weights but prints an unsquared factor
+in Eq. (9). The discrepancy is directly visible in the paper's own definitions;
+it is recorded as a source-level inconsistency, not as an originality claim.
+
+**Control.** Derive every normalization update from its defining sum after each
+weight transformation. Check fixed and adaptive decay separately, then verify
+that the recurrence agrees with a direct finite-sequence computation before
+using it in an implementation. See `SIMILARITY_AUDIT.md` for the derivation
+and scope.

@@ -278,3 +278,17 @@ any submission.
   invariance-of-domain dimension-bound method, not as a new theoretical
   contribution. Updated the prior-art, similarity, phase, and research-log
   records; no algorithm or experiment was added.
+
+### Phase 1 and Phase 7–8 gate review: adaptive forgetting, 2026-12-05
+
+- Used web search to locate and inspect primary arXiv and publisher sources for
+  NonSTOP, online spectral density estimation, and adaptive RKHS prediction.
+- Independently derived the squared-weight normalization recurrence from the
+  published taper definition and checked the paper's printed equation against
+  that definition. Recorded the discrepancy as a source consistency note,
+  without adopting the source mechanism or making claims about its experiments.
+- Screened generic adaptive forgetting, expert switching, and adaptive kernel
+  structure as standalone novelty claims. No candidate or code was generated.
+- Reviewed Phase 7 and Phase 8 prerequisites in `AGENTS.md`. No performance or
+  comparative experiment was run because no candidate passed Phase 3 or Phases
+  4–6. Human review and a valid candidate remain outstanding.

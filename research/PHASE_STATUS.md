@@ -1,4 +1,4 @@
-# Phase 0–6 status
+# Phase 0–8 status
 
 ## Summary
 
@@ -6,14 +6,14 @@ The project has not completed Phase 6 for a KSKBL algorithm. The Phase 3
 originality gate remains open: K0–K8 have all been rejected as core
 candidates, and no human originality review has occurred. The later phases
 depend on admitting a candidate, so diagnostic code and tests do not count as
-completion of Phases 4–6.
+completion of Phases 4–8.
 
 ## Phase status
 
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K8 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, quantized-filter, recurrent kernel-state, finite-budget kernel, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, and adaptive RKHS subspace filtering. The KAPS (2026) and multi-state recurrent kernel (2026-indexed/2027-issue) papers add relevant boundaries; their exact method equations were not inspected in this review. The search is non-exhaustive and human review is required. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K8 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, quantized-filter, recurrent kernel-state, finite-budget kernel, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, and adaptive forgetting under nonstationarity. The KAPS (2026) and multi-state recurrent kernel (2026-indexed/2027-issue) papers add relevant boundaries; their exact method equations were not inspected in this review. The search is non-exhaustive and human review is required. |
 | 2. Independent mathematical research | In progress | K0–K8 have dated derivation records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
 | 3. Originality review | In progress | The candidate register and similarity audit classify K0–K8 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
 | 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8 has an isolated NumPy math witness only. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
@@ -164,3 +164,38 @@ Appendix A.1, already use the same invariance-of-domain dimension obstruction
 for continuous encoders of open, continuation-distinguishable history
 families. The characteristic-kernel argument is therefore recorded as a
 narrow application of established theory, not as a new dimension result.
+
+## Phase 7–8 status
+
+| Phase | Status | Evidence and remaining condition |
+| --- | --- | --- |
+| 7. Performance engineering | Not started; upstream gate open | No Phase 3 candidate has passed, and no accepted reference implementation or learning result exists. Profiling rejected diagnostics would not measure KSKBL performance. |
+| 8. Comparative evaluation | Not started; upstream gate open | A fair comparison requires an admitted, correct, learning-validated core and a task/budget protocol. Comparing rejected candidates would not provide KSKBL evidence. |
+
+Phases 7 and 8 were checked against the roadmap in `AGENTS.md`. Neither
+can produce valid KSKBL performance evidence while the Phase 3 gate is open
+and Phases 4–6 have no accepted algorithm to exercise. No latency,
+throughput, memory, hardware comparison, or ablation claim was produced.
+
+## Phase 1 follow-up — adaptive forgetting and nonstationarity, 2026-12-05
+
+Inspected the primary arXiv full text for NonSTOP and both the arXiv and
+publisher full texts for Kazi et al.'s *Online Spectral Density Estimation*.
+Also recorded Guo et al.'s IEEE publication metadata and primary arXiv
+abstract; its method equations were not reviewed. These sources close off
+generic expert switching, adaptive forgetting, and adaptive online kernel
+structure as standalone novelty claims. A direct derivation from the stated
+spectral taper found that its squared-weight normalizer must use `λ²`; the
+published adaptive Eq. (9) prints `λ`. This is recorded as a source consistency
+issue, not a KSKBL result. No candidate, code, correctness suite, or learning
+experiment was created. Phase 3 remains open; Phases 4–6 remain incomplete.
+
+## Phase 7–8 gate review — 2026-12-05
+
+The roadmap defines Phase 7 as performance engineering and Phase 8 as fair
+comparative evaluation. Both depend on an admitted and validated KSKBL core.
+Because K0–K8 remain rejected and no candidate passed Phase 3, these phases
+were reviewed but cannot be validly executed. No latency, throughput, memory,
+hardware comparison, or ablation claim was produced. Phases 7 and 8 remain
+not started; reaching them requires a future candidate to pass the originality,
+correctness, and learning gates first.

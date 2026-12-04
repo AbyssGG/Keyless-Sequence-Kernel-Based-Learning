@@ -38,7 +38,7 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
 - Fixed-state characteristicness boundary: a scoped topological design
   constraint, not a candidate or a general impossibility result for
   fixed-state sequence prediction.
-- Phase 0–6 gate status: see research/PHASE_STATUS.md. Phases 4–6 are not
+- Phase 0–8 gate status: see research/PHASE_STATUS.md. Phases 4–8 are not
   complete for an accepted KSKBL core because no candidate passed Phase 3.
 - Working mathematical definition: research/FOUNDATIONS.md.
 - Human originality review: Pending.

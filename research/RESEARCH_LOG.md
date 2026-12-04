@@ -1137,3 +1137,50 @@ Updated the Alvarez prior-art entry, the similarity audit, the fixed-state
 constraint note, P45, and phase status. This strengthens the rejection of
 the dimension argument as any potential originality claim. It does not
 produce a KSKBL candidate or change the P3–P6 gates.
+
+### 2026-12-05 — Adaptive forgetting prior-art screen and equation check
+
+Continued the candidate search from the problem of temporal change in online
+sequence prediction. Inspected Xie, Bijral, and Lavista Ferres, *NonSTOP: A
+NonSTationary Online Prediction Method for Time Series* (arXiv:1611.02365v4),
+including its weighted-majority expert construction. This establishes prior
+art for switching among transformed online predictors. Inspected the primary
+arXiv and publisher full texts of Kazi, Adams, and Cohen, *Online Spectral
+Density Estimation*, *Journal of Computational and Graphical Statistics*
+35(3) (2026): 1166–1176, DOI 10.1080/10618600.2025.2603582. The paper uses a
+fixed finite grid of exponentially weighted Fourier accumulators, an online
+Whittle estimator, and an adaptively tuned forgetting factor. The spectral
+state and objective are task-specific; they do not supply a generic neural
+sequence-layer candidate. Inspected the primary arXiv abstract and published
+bibliographic link for Guo et al. (2021 preprint; IEEE publication, 2022), DOI
+10.1109/TSP.2022.3175014; full method equations were not reviewed.
+
+The adaptive spectral paper defines `h_t` as a product of forgetting factors
+and `C_T = Σ_t h_t²`, but its published Eq. (9) states
+`C_(T+1) = λ_T C_T + 1`. From the definition, old weights at the next step
+are multiplied by `λ_T`, so direct substitution gives
+`C_(T+1) = λ_T² C_T + 1`. At `λ_T = 1/2` and `C_T = 1`, the defining sum is
+`5/4`, while the printed update is `3/2`. The same printed equation appears
+in the arXiv v1 and publisher PDF inspected here. This is a source-level
+consistency observation, not an Isvik-Team result, and no conclusion is drawn
+about the paper's experiments. The fixed-factor recurrence is internally
+consistent. No K9 mechanism was inferred from this discrepancy.
+
+The screen rejected adaptive forgetting, expert switching, and adaptive kernel
+structure as standalone novelty directions. It did not establish full-model
+equivalence to KSKBL, and it did not identify a task-level gap from which a
+distinct operator could be derived. No candidate, implementation, test,
+benchmark, or learning experiment was created. Added the scope and citations
+to `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, and `DESIGN_SPACE.md`; added P46–P47
+to `PITFALLS.md`; updated originality limits and phase status. This leaves
+Phase 3 open and Phases 4–6 incomplete.
+
+### 2026-12-05 — Phase 7–8 execution gate
+
+Read the roadmap definitions in `AGENTS.md`: Phase 7 is performance
+engineering and Phase 8 is comparative evaluation. Neither can yield valid
+KSKBL evidence without a Phase 3-admitted mechanism that passes Phases 4–6.
+Because all K0–K8 candidates remain rejected, no Intel/CPU/GPU profiling,
+baseline comparison, or ablation was run. Phase 7 and Phase 8 remain not
+started; diagnostic profiling would misrepresent rejected mechanisms as the
+KSKBL core. Updated `PHASE_STATUS.md` to track these gates explicitly.

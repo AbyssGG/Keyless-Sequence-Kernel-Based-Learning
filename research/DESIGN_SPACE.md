@@ -482,3 +482,23 @@ bookkeeping addresses an unmet task-level limitation in existing methods.
 Its isolated NumPy script checks the projection identities only. K8 was
 rejected before core implementation. See
 `candidates/K8/DERIVATION.md` and `PITFALLS.md`.
+
+### Nonstationary adaptation and forgetting
+
+Nonstationary online prediction is already addressed through expert
+aggregation over transformed predictors (NonSTOP), adaptive forgetting in
+streaming spectral estimation, and adaptive kernel dictionaries and kernel
+structure in online RKHS prediction. These works occupy the general ideas of
+temporal adaptation, forgetting-rate selection, and online kernel-structure
+selection. Merely moving one of these mechanisms into a neural block, replacing
+the prediction loss, or combining it with a recurrent state would not establish
+a new KSKBL contribution.
+
+The spectral estimator has a task-specific finite-frequency state. With a
+fixed forgetting factor, its Fourier accumulator and squared-weight
+normalization obey distinct recurrences; the latter has a squared decay factor.
+The published adaptive-factor Eq. (9) prints an unsquared factor despite
+defining the normalization as a sum of squared taper weights. This is recorded
+as a source consistency issue, not used as a KSKBL design opportunity or
+research result. No independent candidate follows from this screen. See
+`PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, and P46–P47 in `PITFALLS.md`.
