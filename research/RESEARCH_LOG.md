@@ -1354,17 +1354,36 @@ Phases 4–6 remain incomplete.
 The targeted prior-art search located Tóth, Adachi, Osborne, and Oberhauser,
 “Learning to Forget: Bayesian Time Series Forecasting using Recurrent Sparse
 Spectrum Signature Gaussian Processes,” AISTATS 2025, PMLR 258:4654–4662.
-The official PMLR abstract describes Random Fourier Decayed Signature
-Features (RFDSF), a data-driven forgetting mechanism over random Fourier
-signature features, with variational Gaussian-process prediction and a
-one-pass recurrent sequence transform.
+The published paper defines Random Fourier Decayed Signature Features
+(RFDSF), a data-driven forgetting mechanism over random Fourier signature
+features, with variational Gaussian-process prediction and a one-pass
+recurrent sequence transform.
 
 This closes a generic “signature feature state plus learned/adaptive decay”
 direction as a standalone novelty claim. It does not prove equivalence to an
-unspecified KSKBL architecture. The official full-text PDF was inaccessible
-to the web inspection tool, so the detailed equations, assumptions, and
-experiments were not audited or reproduced. The existing signature-kernel
-and kernel causal-state records remain relevant additional prior art.
+unspecified KSKBL architecture. In the paper, each signature-level feature
+weights each increment by its age and a channel-wise exponential decay; its
+state recurrence multiplies the previous level by \(\lambda^{\odot m}\) and
+adds products of lower-level states with current lifted increments. The
+paper learns random Fourier feature distributions and a Bayesian linear
+readout using variational inference. Under this repository's definition, its
+feature state is keyless and its random Fourier signature kernel participates
+in learning, making it close architectural prior art. Reusing the same
+feature map and recurrence would be a substantially equivalent core
+operator. The full RS\(^3\)GP objective is not asserted equivalent to every
+possible KSKBL learner.
+
+Inspected the official PMLR proceedings PDF pages for Eqs. 13–19 and 25–29,
+Algorithms 1–2, and the arXiv HTML. Read the authors' public
+`tgcsaba/rs3gp/src/_s3gp_model/_feature.py` implementation without copying or
+running it; it registers `raw_decay` as a trainable parameter constrained to
+\([0,1]\). The listed variational posterior covers readout, frequencies, and
+phases, but not decay. The authors state work complexity
+\(O((M+W)MLD+MLDd)\), linear in sequence length when other design dimensions
+are fixed. Neither the implementation nor experiments were executed or
+independently reproduced.
+The existing signature-kernel and kernel causal-state records remain
+relevant additional prior art.
 
 The remaining question is not yet a candidate: specify a process family,
 continuation probes, objective, and state budget where the positive-definite
@@ -1374,4 +1393,4 @@ problem before writing an equation. This pass produced no operator, theorem,
 code, test, or experiment. Phases 1–3 remain in progress, no candidate has
 passed the originality gate, and Phases 4–6 remain incomplete. See
 `PRIOR_ART.md`, `DESIGN_SPACE.md`, `SIMILARITY_AUDIT.md`, and P55 in
-`PITFALLS.md`.
+`PITFALLS.md` (P55–P57).

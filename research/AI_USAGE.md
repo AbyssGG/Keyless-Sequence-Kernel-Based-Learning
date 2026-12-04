@@ -352,14 +352,19 @@ any submission.
 ### Phase 1–3: recurrent decayed signature-feature screen, 2026-12-05
 
 - Used AI assistance to search official proceedings and inspect the PMLR
-  record for Tóth et al.'s AISTATS 2025 RFDSF work. The abstract directly
-  describes data-driven forgetting over random Fourier signature features
-  and one-pass recurrent Gaussian-process processing.
+  record, full-text equations, and arXiv HTML for Tóth et al.'s AISTATS 2025
+  RFDSF work. Inspected the random Fourier signature feature definition,
+  decayed feature equation, level-wise recurrence, variational GP setup,
+  objective, and stated complexity.
+- Read the authors' public implementation at
+  `tgcsaba/rs3gp/src/_s3gp_model/_feature.py` without copying or running it.
+  Confirmed that `raw_decay` is trainable and constrained to `[0, 1]`; the
+  main-text variational factorization does not include a posterior for decay.
 - Treated this as a prior-art boundary against a generic adaptive-decayed
-  signature feature candidate. Did not claim whole-architecture equivalence
-  or originality. The linked full paper was inaccessible to the web
-  inspection tool; equations and experimental claims were not independently
-  checked or reproduced.
+  signature feature candidate. The same state definition and recurrence are
+  substantially equivalent at the core-operator level; the paper's full
+  Bayesian learner is not claimed equivalent to every KSKBL architecture.
+  No code or experiments were independently reproduced.
 - Updated the prior-art, foundations, design-space, similarity, phase, and
   pitfall records. No new candidate, code, test, training run, or benchmark
   was created. Human review remains pending.

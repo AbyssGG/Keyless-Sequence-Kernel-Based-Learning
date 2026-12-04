@@ -54,12 +54,16 @@ must specify whether the kernel acts on histories, recurrent states, or
 training examples, and account for estimator storage and computation.
 
 Recurrent signature-feature Gaussian processes are another established
-sequence-kernel family. Tóth et al. (AISTATS 2025) report a recurrent,
-data-driven forgetting mechanism over random Fourier signature features
-(RFDSF). Therefore, adding recurrence or adaptive forgetting to a signature
-feature kernel is not by itself a KSKBL contribution. The paper's method
-equations were not accessible in the latest screen; see `PRIOR_ART.md` for
-the access limit and scope.
+sequence-kernel family. Tóth et al. (AISTATS 2025) define recurrent,
+data-driven exponential forgetting over random Fourier signature features
+(RFDSF), with a variational Gaussian-process learner. Its feature state uses
+ordered higher-order interactions and, as described, does not retrieve
+token-indexed historical values by query; it is therefore close to KSKBL's
+operational Keyless and Kernel-Based criteria. The same decayed-signature
+state recurrence is not available as a KSKBL novelty claim. This does not
+establish equivalence to every possible KSKBL architecture. The released
+implementation parameterizes its learned decay in the interval \([0,1]\).
+See the equation-level audit in `SIMILARITY_AUDIT.md`.
 
 ## Keyless
 

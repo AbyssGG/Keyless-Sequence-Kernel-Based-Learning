@@ -1013,43 +1013,76 @@ status was not verified. See `PRIOR_ART.md`, the K2 record, and P54 in
 
 ### Prior-art result
 
-The targeted search located Tóth, Adachi, Osborne, and Oberhauser,
-“Learning to Forget: Bayesian Time Series Forecasting using Recurrent Sparse
-Spectrum Signature Gaussian Processes,” published in AISTATS 2025 (PMLR
-258:4654–4662). Its official abstract describes Random Fourier Decayed
-Signature Features (RFDSF), a data-driven forgetting mechanism for random
-Fourier signature features, and a variational Gaussian-process procedure
-that processes a sequence in one pass using recurrence.
+The primary result is Tóth, Adachi, Osborne, and Oberhauser, “Learning to
+Forget: Bayesian Time Series Forecasting using Recurrent Sparse Spectrum
+Signature Gaussian Processes,” AISTATS 2025 (PMLR 258:4654–4662).
+The inspected paper defines random Fourier signature features (RFSF) and
+adds channel-wise exponential age weighting to each signature increment.
+For signature level \(m\), its RFDSF state has the form
 
-This is a direct mechanism-family overlap with any future proposal whose
-central contribution is “signature features + adaptive forgetting + a
-recurrent kernel predictor.” It is not evidence that an unspecified KSKBL
-architecture is equivalent to RFDSF. A complete comparison would require
-the candidate's exact state, feature map, learning objective, parameter
-constraints, and resource model.
+\[
+\Phi_m(x_{0:l}) = \sqrt{2^m/D}\sum_{i\in\Delta_m(K)}\frac{1}{i!}
+\bigodot_{p=1}^{m}\lambda^{\odot(l-i_p)}\odot
+\delta\varphi^{(p)}(x_{i_p}).
+\]
+
+The paper gives the recursive update
+
+\[
+\Phi_m(l)=\lambda^{\odot m}\odot\Phi_m(l-1)
++\sum_{p=1}^{m}\frac{1}{p!}\lambda^{\odot(m-p)}\odot\Phi_{m-p}(l-1)
+\odot\bigodot_{q=m-p+1}^{m}\delta\varphi^{(q)}(x_l),
+\]
+
+with \(\lambda\in\mathbb{R}^D\), feature levels through truncation order
+\(M\), and \(\Phi_0=1\). The full method also learns a Bayesian linear
+readout and random Fourier feature distributions using variational
+inference; its objective is a modified predictive-GP objective with a
+latent-variance penalty. The authors describe the level recurrence as
+parallelizable by scan. They state work complexity
+\(O((M+W)MLD+MLDd)\), where \(W\) is the fractional-differencing window;
+for fixed \(M,W,D,d\), this is linear in sequence length \(L\). A parallel
+scan's depth is not a sublinear-work guarantee.
+
+The main variational factorization lists distributions for the readout,
+frequencies, and phases, not for \(\lambda\). The authors' public PyTorch
+implementation resolves the parameter treatment: `_feature.py` registers
+`raw_decay` as a trainable parameter and constrains its transformed value to
+\([0,1]\). This is a deterministic learned decay parameter, not a variational
+random variable in the listed posterior. The code was inspected read-only;
+none of it was copied or executed. See `PRIOR_ART.md` for the source link.
+
+Under KSKBL's operational definition, the RFDSF feature update is Keyless:
+it recursively updates level/channel features and does not query token-indexed
+past addresses to retrieve their values. It is also genuinely kernel-based:
+the random Fourier signature features approximate a signature kernel and
+participate in the Gaussian-process learning rule. This makes RFDSF a close
+prior-art architecture for KSKBL's stated mechanism family, beyond a mere
+analogy to deleting a Transformer Key projection.
 
 ### Adversarial result and remaining question
 
-The tempting proposal to derive a path-sensitive feature state from a
-signature and then add trainable decay is not admitted as a new candidate:
-signature kernels and recurrent signature features are established, and
-RFDSF explicitly occupies the adaptive-forgetting extension. Merely changing
-the random-feature map, decay parameterization, or neural readout would not
-establish a distinct core mechanism.
+Any proposal using the same level-wise decayed-signature feature definition
+and recurrence is substantially equivalent at the core-operator level and
+must be rejected as a new KSKBL core. A different posterior, output head,
+feature sampler, decay constraint, or PyTorch implementation does not change
+that verdict. The paper's full RS\(^3\)GP objective and posterior also create
+direct overlap for a candidate adopting those learning components. This is
+not a claim that all possible KSKBL neural architectures are identical to
+RS\(^3\)GP; such a judgment requires a concrete candidate and comparison.
 
-The remaining research question is task-specific rather than formula-first:
-is there a declared sequence-prediction problem and resource regime for
-which a positive-definite kernel must alter a keyless state transition or
-learning objective, and can that operator yield a falsifiable capability or
-error bound not implied by recurrent signature GPs, predictive kernel
-states, RKHS filters, or finite-state prediction results? No such task,
-operator, theorem, or empirical result is established here. The next screen
-must define a process class, continuation family, loss, and state budget
-before proposing an equation.
+No KSKBL candidate was created from this source. A remaining research
+question must specify a process family, continuation probes, objective, and
+state budget where a positive-definite kernel changes a genuinely keyless
+state transition or learning rule, then establish a falsifiable capability
+or error result not implied by recurrent signature GPs, predictive kernel
+states, RKHS filters, or finite-state prediction results. No such task,
+operator, theorem, or empirical result is established here. Do not propose
+an equation until the task and resource assumptions are fixed.
 
-The official PMLR record and abstract were inspected. Its linked full-text
-PDF was inaccessible to the inspection tool in this pass, so detailed
-equations, assumptions, and empirical claims were not checked or reproduced.
-This is a targeted AI-assisted prior-art update, not a global novelty search
-or originality certification. No candidate status changed; Phases 1–3 remain
-in progress and Phases 4–6 remain incomplete.
+The official PMLR paper pages for Eqs. 13–19 and 25–29, Algorithms 1–2, and
+the arXiv HTML were inspected. The equations were not independently
+re-derived in executable code, the authors' experiments were not reproduced,
+and the result is not a global novelty search or originality certification.
+No candidate status changed; Phases 1–3 remain in progress and Phases 4–6
+remain incomplete.

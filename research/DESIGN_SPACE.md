@@ -545,11 +545,25 @@ data-driven forgetting mechanism over random Fourier signature features
 inside a recurrent Gaussian-process forecaster. This rules out generic
 “signature state plus learned decay” as a standalone KSKBL contribution.
 
-The exact RFDSF equations were not reviewed because the official linked PDF
-was inaccessible in this pass. Do not infer a complete-architecture
-equivalence from its abstract. Any remaining proposal must begin with a
-specified process class, continuation probes, loss, and state budget; it
-must then make the positive-definite kernel alter the keyless state update
-or fitted objective in a way with a proved or measured task-level difference.
-That narrower problem is unresolved and has not yet passed a broader
-literature search. See `PRIOR_ART.md` and `SIMILARITY_AUDIT.md`.
+The paper's level-wise state recurrence is an exact overlap for any candidate
+that reuses its decayed-signature feature definition; a changed readout or
+implementation does not distinguish that core operator. Under KSKBL's
+operational definition, RFDSF's described sequence state is itself keyless
+and its approximate signature kernel participates in a variational GP
+learning rule. This is therefore close prior art for the intended KSKBL
+mechanism, not an example of Transformer Key removal. It does not establish
+that every possible KSKBL architecture is equivalent to RS\(^3\)GP.
+
+The authors' public implementation constrains the trainable decay parameters
+to \([0,1]\); it does not treat them as variables in the main stated
+variational posterior. This source-code inspection was read-only and no code
+was copied. See `PRIOR_ART.md` and `SIMILARITY_AUDIT.md`.
+
+The equations and objective were inspected in the official proceedings PDF
+and arXiv HTML, but not independently re-derived in executable code or
+reproduced experimentally. Any remaining proposal must begin with a
+specified process class, continuation probes, loss, and state budget, then
+show a kernel-dependent keyless update with a proved or measured task-level
+difference beyond this and related prior art. That narrower problem is
+unresolved and has not yet passed a broader literature search. See
+`PRIOR_ART.md` and `SIMILARITY_AUDIT.md`.

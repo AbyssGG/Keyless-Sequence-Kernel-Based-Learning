@@ -51,6 +51,13 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
   updates. The attention result uses token keys and values and is not a
   Keyless KSKBL core; its assumptions do not establish a universal bound for
   other sequence models.
+- Recurrent signature kernels with forgetting: the [Tóth et al. AISTATS 2025
+  paper](https://proceedings.mlr.press/v258/toth25b.html) presents RFDSF, a
+  close keyless sequence-kernel learner with an ordered decayed-signature
+  state recurrence. Reusing that core update would be substantially
+  equivalent at the operator level. This does not establish equivalence
+  between the full RS³GP method and every possible KSKBL model. See
+  `research/SIMILARITY_AUDIT.md`.
 - Fixed-state characteristicness boundary: a scoped topological design
   constraint, not a candidate or a general impossibility result for
   fixed-state sequence prediction.

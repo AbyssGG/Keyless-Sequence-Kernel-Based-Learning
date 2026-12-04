@@ -396,8 +396,12 @@ Random Fourier Decayed Signature Features (RFDSF), a data-driven forgetting
 mechanism for random Fourier signature features, used in a recurrent
 variational Gaussian-process forecaster. This is mechanism-family prior art,
 not proof of equivalence to a complete, separately specified KSKBL model.
-The official abstract was inspected; the linked full paper was inaccessible
-in this pass, so detailed equations were not checked.
+Their feature definition weights each signature increment by its age and a
+channel-wise exponential decay, and their level-wise recurrence computes
+those features without token-address lookup. The published equations and
+objective were inspected. The authors' public implementation registers the
+decay as a trainable parameter constrained to \([0,1]\); it was only inspected
+read-only and was not copied or executed.
 
 **Control.** Treat signature kernels, recurrent signature features, and
 adaptive forgetting as established components. Define a task and resource
@@ -405,3 +409,39 @@ regime first, then show that a kernel-dependent keyless update has a
 falsifiable capability beyond RFDSF, recurrent kernel models, predictive
 kernel states, and RKHS filters. Do not vary only the feature approximation,
 decay, or output head. See the 2026-12-05 entry in `SIMILARITY_AUDIT.md`.
+
+### P56: confusing scan depth with sublinear total work
+
+**Trap.** Describing a parallelizable recurrence or associative scan as
+sublinear computational work without counting all updates and feature
+operations.
+
+**Evidence.** Tóth et al. (AISTATS 2025) state RFDSF work complexity
+\(O((M+W)MLD+MLDd)\), where \(L\) is sequence length and the other symbols
+are fixed design dimensions. This is linear in \(L\) under that assumption.
+A scan can reduce parallel depth while still performing work proportional
+to the number of sequence positions.
+
+**Control.** Report work, span/depth, memory, and hardware runtime separately.
+State which dimensions are held fixed, and do not infer practical speedup
+from scanability alone. See the equation-level RFDSF audit in
+`SIMILARITY_AUDIT.md`.
+
+### P57: assuming decay parameters are variational random variables
+
+**Trap.** Assuming every learned hyperparameter in a variational Gaussian
+process belongs to its variational posterior, or claiming a decay constraint
+from the paper's notation alone.
+
+**Evidence.** The RS\(^3\)GP main-text variational factorization lists the
+readout weights, random Fourier frequencies, and phases, while the authors'
+released implementation registers `raw_decay` as a trainable parameter and
+constrains its transformed value to \([0,1]\). The decay is deterministic in
+that implementation, even though other model variables use variational
+inference.
+
+**Control.** Check the mathematical paper and official implementation
+separately. Record which parameters are point-estimated, variational, or
+fixed; record transformed parameter domains and constraints. Do not infer
+posterior membership or stability from naming alone. See
+`SIMILARITY_AUDIT.md`.
