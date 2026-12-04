@@ -630,3 +630,44 @@ zero-probability conditional futures.
 The findings validate specified proof steps and local diagnostics only; they
 do not establish algorithmic originality. K2 remains rejected as a novel
 contribution, with human review pending.
+
+### 2026-12-05 — K2 innovation adjudication and source correction
+
+Re-expressed K2 as a metric-entropy statement. Let S be the realized
+fixed-horizon predictive-law set and let the decoder outputs be M cover
+centers. Uniform TV error epsilon makes them an epsilon-cover. A pairwise
+strictly greater than 2 epsilon packing cannot share a center, by the
+triangle inequality, so its cardinality is at most M. This is the standard
+packing/covering relation specialized to conditional future laws. The exact
+wording was not located in the targeted search; that non-match does not
+establish novelty.
+
+Reopened the full 2016 Marzen and Crutchfield paper. Its predictive
+rate-distortion formulation compares P(future | past) with P(future | R),
+then minimizes I(R; past) under expected distortion. The inspected paper
+defines a general distortion between those laws and proves a result for
+f-divergences; the full text did not explicitly name L1 or TV. On a finite
+alphabet, TV is an f-divergence with f(u) = |u - 1|/2, so saying that the
+framework permits TV is a mathematical instantiation, not a reported
+example. Earlier K2 audit wording that said the paper explicitly includes
+L1/TV was too strong and has been corrected in PRIOR_ART, ORIGINALITY,
+SIMILARITY_AUDIT, and the K2 resource record. The actual distinction remains:
+expected distortion and a source-induced decoder in predictive rate-distortion
+versus K2's uniform fixed-horizon guarantee and free decoder codebook.
+
+The [Cambridge metric-entropy chapter](https://www.cambridge.org/highereducation/books/information-theory/CFF2F02ED54398148B7D8AA26E55B2BC/metric-entropy/C4BB7BCC904D20FCCB7803FEA14CF2E7)
+explicitly treats deterministic worst-case quantization through covering
+and packing numbers. The [JMLR approximate-information-state
+work](https://jmlr.org/papers/v23/20-1165.html) studies recursively updated
+history compression with approximate successor prediction, and [Wu and
+Noe](https://doi.org/10.1137/090774161) study HMM compression under total-
+variation probability distances. [Marzen and Crutchfield's
+paper](https://doi.org/10.1007/s10955-016-1520-1) defines predictive
+distortion between conditional future laws. These sources are related
+foundations or structured precedents, not exact copies of K2's arbitrary-
+family proposition. The central judgment is unchanged: K2 has no
+substantial mathematical or algorithmic innovation established; its
+point-mass minimax, bit-count, and recursive-collision statements are
+elementary supporting consequences, and it specifies no learning mechanism
+or KSKBL architecture. K2 remains rejected as a core contribution. Human
+review and a broader literature search remain open.

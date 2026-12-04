@@ -8,7 +8,7 @@
 - Core implementation: None.
 - Diagnostic: `finite_state_capacity_witness.py`.
 - Test: `tests/test_k2_state_capacity.py`.
-- Commit: Unavailable; this checkout has no Git metadata.
+- Archive commit: [198c863](https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning/commit/198c863374f3126f5909e1807f8fc7aa96e602b3), the initial repository snapshot. K2's research predates Git history; this is not a contemporaneous development commit.
 
 This record derives a necessary capacity condition for a finite-state
 predictor. The argument is an elementary metric-packing bound. It is retained
@@ -358,10 +358,13 @@ the packing proof, is already a studied problem.
    predictive distortion by comparing the true conditional future law
    P(future | past) with the decoder law P(future | R). Their objective
    minimizes the information rate I(R; past) subject to an expected
-   predictive-distortion constraint. The paper explicitly includes an L1
-   distance between future laws among admissible distortions; on a finite
-   alphabet this is total variation up to the conventional factor of two.
-   The distortion object and predictive purpose therefore closely match K2.
+   predictive-distortion constraint. The full text defines a general
+   distortion between these conditional laws and later treats f-divergences.
+   It does not explicitly name L1 or total variation in the inspected text.
+   On a finite alphabet, TV is an f-divergence with f(u) = 0.5 * abs(u - 1),
+   so TV is a mathematical instantiation of that general class; this mapping
+   is ours, not a reported TV example from the paper. The predictive target
+   therefore closely overlaps K2.
    There is a decoder detail: the rate-distortion paper's reconstruction law
    P(future | R) is induced by the source distribution and representation,
    whereas K2 permits an arbitrary decoder law q_z for each state. K2 also
@@ -448,3 +451,47 @@ Additional sources inspected:
   automata](https://doi.org/10.1017/S0960129524000276), *Mathematical
   Structures in Computer Science*, 2024. The publisher full text was
   inspected.
+
+## K2 innovation assessment: 2026-12-05
+
+The proposition can be written without sequence-specific notation. Let
+S = {P_h^(m)} be the realized set of predictive laws and let
+C = {q_1, ..., q_M} be the decoder outputs. The uniform guarantee says that
+C is an epsilon-cover of S in TV. If two points assigned to one center had
+distance greater than 2 epsilon, the triangle inequality would be violated.
+Therefore every strict 2 epsilon-packing requires distinct centers and
+N_pack(2 epsilon; S) <= M. This is the standard metric packing/covering
+relation, applied to a set of conditional future distributions.
+
+The novelty assessment separates the layers:
+
+- **Exact wording:** the targeted search did not locate a paper stating this
+  exact arbitrary-family, fixed-horizon, worst-case-TV proposition. That is
+  an open search result, not evidence that the statement is globally new.
+- **Mathematical core:** no new inequality is derived; it is the generic
+  packing/covering consequence above. Metric entropy already treats
+  deterministic worst-case covering and packing numbers ([Polyanskiy and
+  Wu, Chapter 27](https://www.cambridge.org/highereducation/books/information-theory/CFF2F02ED54398148B7D8AA26E55B2BC/metric-entropy/C4BB7BCC904D20FCCB7803FEA14CF2E7)).
+- **Problem formulation:** compressing histories to preserve predictive
+  distributions is established in predictive rate-distortion and predictive
+  state work ([Marzen and Crutchfield, 2016](https://doi.org/10.1007/s10955-016-1520-1)). That formulation differs from K2: they use
+  expected distortion and a source-induced reconstruction law; K2 fixes a
+  horizon, uses uniform worst-case error, and permits an arbitrary decoder.
+  The relationship is close, not exact equivalence.
+- **Other K2 lemmas:** the point-mass minimax formula follows from a simplex
+  probability bound and balanced partitioning; the bit claim is finite-set
+  counting; the recursive collision statement follows by induction from an
+  assumed deterministic update. These are valid supporting facts, but do not
+  add a learning mechanism.
+- **Algorithmic contribution:** K2 specifies no kernel, learned parameter,
+  encoder construction, state update, training rule, or sequence-model
+  implementation. It is a capacity diagnostic, not a KSKBL architecture.
+
+**Judgment: no substantial mathematical or algorithmic innovation is
+established.** The most defensible description is a predictive-law-specific
+restatement of a generic metric-entropy lower bound, with a useful finite
+witness. Keep K2 rejected as a KSKBL contribution. A future result would
+need a nontrivial process-class-specific bound, a matching construction, or
+an update-sufficient learning mechanism whose value is not just this generic
+packing argument. Human review remains pending; the literature search is
+targeted, not exhaustive.

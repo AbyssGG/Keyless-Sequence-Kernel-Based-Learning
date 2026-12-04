@@ -219,17 +219,18 @@ has been established**; retain K2 as a design constraint, not a core result.
 The targeted search now includes predictive rate-distortion, predictive state
 representations, approximate predictive state representations, and
 approximate information states. Marzen and Crutchfield's predictive
-rate-distortion formulation compresses the past to preserve its conditional
-future law, using a decoder conditioned on a compressed representation and
-an expected distortion constraint. Their admissible predictive distortions
-include L1 distance between future laws, which is total variation up to
-normalization. Their reconstruction law is the source conditional future
-distribution given the compressed representation; K2 allows an arbitrary
-decoder law per state. K2 also replaces expected rate-distortion with a
-fixed-horizon, deterministic, worst-case finite-codebook guarantee. This is
-close overlap in the predictive target and distortion family, not an
-identical optimization problem or literal feasible-set inclusion. K2's
-packing statement remains the generic metric packing/covering consequence.
+rate-distortion formulation compares the conditional future law given the
+past with the law given a compressed representation, then minimizes
+information rate under expected distortion. The inspected full text defines
+the distortion generally and treats f-divergences; it does not explicitly
+name L1 or total variation. On a finite alphabet, TV is an f-divergence, so
+its inclusion follows by mathematical instantiation, not by an explicitly
+reported example. Their reconstruction law is induced by the source and
+representation; K2 permits an arbitrary decoder law per state. K2 also uses
+a fixed-horizon, deterministic, worst-case finite-codebook guarantee rather
+than expected rate-distortion. This is close overlap in predictive target,
+not an identical optimization problem. K2's packing statement remains the
+generic metric packing/covering consequence.
 
 PSRs and approximate PSRs also establish prediction-based states and compact
 approximate state updates. Approximate information-state work adds recursive
@@ -241,6 +242,29 @@ review does not establish global absence of an identical proposition.
 remains a general capacity diagnostic; do not present it as an original
 algorithm or novel predictive-compression objective. Human review remains
 pending.
+
+### K2 innovation assessment: 2026-12-05
+
+For the realized predictive-law set S, the decoder outputs form an
+epsilon-cover in total variation. A strict 2 epsilon-packing must use
+distinct cover centers by the triangle inequality. K2's central proposition
+is therefore a direct metric-entropy packing/covering corollary, specialized
+to finite-horizon predictive laws. The targeted search did not find the exact
+same sequence-specific wording, but this does not establish global novelty.
+
+The point-mass minimax expression, fixed-bit count, and recursive collision
+claim are elementary consequences of probability normalization, finite
+cardinality, and an assumed deterministic state update. K2 provides no new
+kernel, learned encoder, state transition, optimization rule, training
+procedure, or sequence architecture. The predictive-law compression
+problem itself is established prior art; predictive rate-distortion has a
+different expected-risk and source-induced-decoder formulation, so it is
+close precedent rather than an exact theorem match.
+
+**Finding: no substantial mathematical or algorithmic innovation is
+established.** K2 may be retained as a clearly cited design lemma or
+diagnostic, not as an original KSKBL contribution. This is a scoped judgment,
+not a claim that every wording or application has an exact prior match.
 ### K2 finite-horizon automata and state-budget audit: 2026-12-05
 
 A further search checked exact finite-state generator identifiability and
