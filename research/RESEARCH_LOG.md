@@ -980,3 +980,89 @@ prove that no lawful open copy exists elsewhere. No paper text was obtained
 from the third party; no equations were inferred, and no candidate or code
 was added. Updated the access limits in `PRIOR_ART.md` and
 `SIMILARITY_AUDIT.md`.
+
+### 2026-12-05 — Adaptive RKHS principal-subspace screen
+
+Screened Kan Li and José C. Príncipe, “Online filtering in kernel adaptive
+principal subspace” (DOI 10.1016/j.sigpro.2026.110552), from the ScienceDirect
+publisher-indexed article. The indexed abstract and introduction describe
+KAPS: an explicit low-dimensional RKHS representation using dominant kernel
+operator eigenfunctions; iSPEED incrementally updates the Gram eigensystem
+with a rank-one update and transports filter coefficients to preserve the
+represented filter; siSPEED uses a novelty criterion for dictionary control;
+LMS and RLS are downstream adaptive filters.
+
+This is direct prior art for generic adaptive kernel principal subspaces,
+online kernel eigenspace updates, basis transport, and novelty-selected
+kernel dictionaries in online filtering. It is not asserted identical to a
+vector-valued neural sequence architecture. ScienceDirect lists the paper in
+the August 2026 issue; its method equations were not inspected, so no
+equation-level equivalence, complexity verification, or experiment
+reproduction is claimed. No candidate, code, tests, or experiments were
+created. Updated `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `DESIGN_SPACE.md`,
+`ORIGINALITY.md`, `PHASE_STATUS.md`, and P41 in `PITFALLS.md`.
+
+### 2026-12-05 — K8 basis-transported kernel mean derivation and rejection
+
+Defined the problem as preserving a causal RKHS statistic when a finite-rank
+feature basis changes. From the standard recursive empirical kernel mean
+\(\mu_{t+1}=\tfrac{t}{t+1}\mu_t+\tfrac{1}{t+1}\phi(x_{t+1})\), an
+orthonormal basis \(U_t\), and projector \(P_t=U_tU_t^*\), derived the
+coordinate update
+
+\[
+z_{t+1}=\frac{t}{t+1}U_{t+1}^*U_tz_t+
+\frac{1}{t+1}U_{t+1}^*\phi(x_{t+1}).
+\]
+
+For the recursive approximation, define \(e_t=U_tz_t-\mu_t\) and
+\(\rho_t=\|(I-P_t)\mu_t\|_{\mathcal H}\). Direct substitution gives
+\[
+e_{t+1}=\frac{t}{t+1}P_{t+1}e_t-(I-P_{t+1})\mu_{t+1}.
+\]
+The terms are orthogonal, yielding
+\[
+\|e_n\|_{\mathcal H}^2\leq \frac{\|e_1\|_{\mathcal H}^2}{n^2}
++\sum_{s=2}^{n}\left(\frac{s}{n}\right)^2\rho_s^2.
+\]
+The coordinate error relative to the oracle projection is
+\(z_{t+1}-U_{t+1}^*\mu_{t+1}=\frac{t}{t+1}U_{t+1}^*e_t\). The commonly
+written one-step residual formula
+\(-\frac{t}{t+1}U_{t+1}^*(I-P_t)\mu_t\) applies only when the update is
+started from the oracle state at time t; it is not the general recursive
+rollout error. An initial audit draft conflated these comparisons; the
+derivation and audit were corrected before archival. Orthogonal basis
+rotation remains ordinary coordinate invariance. For a moment-derived basis,
+the feature-mean state gives the same result for two-token reversals
+\((a,b)\) and \((b,a)\), failing general order-sensitive sequence modeling.
+
+Ran the isolated NumPy witness at
+`research/candidates/K8/projection_error_witness.py` with Python 3.14.7,
+NumPy 2.5.5, seed 20261205, 24 unit-norm features in R^7, and rank-3
+orthonormal subspaces using the linear kernel restricted to the unit sphere.
+The recursive error identity, orthogonal decomposition, coordinate identity,
+oracle-reset local formula, cumulative residual bound, and moment collision
+all passed. Maximum recursive-identity error was 1.25e-16; maximum
+coordinate-identity error was 8.78e-17; maximum cumulative-bound violation
+was zero. This is one deterministic finite-dimensional numerical check, not
+a K8 learning experiment, benchmark, PyTorch implementation, or pytest suite.
+
+The repository suite was rerun with
+`.venv\Scripts\python.exe -m pytest -q`; 67 tests passed in 1.58 seconds.
+Invoking the `pytest.exe` console entry point directly first failed
+collection because the repository root was absent from the import path. The
+documented module invocation passed without source changes. These tests cover
+existing diagnostics and regressions, not an admitted KSKBL core.
+
+The adversarial comparison found that the ambient recursion is the standard
+kernel mean update, recursive KME estimation is prior art, and KAPS (2026)
+occupies online adaptive RKHS eigenspaces and filter-coefficient transport.
+The motivating record did not demonstrate that existing methods fail at a
+task-level objective; the stated difficulty was coordinate bookkeeping
+created by basis changes.
+The KAPS exact equations were not inspected, so no equation-level identity with
+that complete algorithm is asserted. K8 is rejected as a KSKBL core before
+implementation. Added `candidates/K8/DERIVATION.md`, updated the originality,
+similarity, provenance, phase, and design-space records, and added P42–P44 to
+`PITFALLS.md`. Added the isolated diagnostic script; no PyTorch core
+implementation, K8 pytest suite, or learning experiment was added.

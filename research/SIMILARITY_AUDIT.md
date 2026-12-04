@@ -568,3 +568,88 @@ the abstract and a paid article-delivery offer, not the paper. The access
 search does not establish that no public copy exists elsewhere. This screen
 creates no K8 candidate or code. See `PRIOR_ART.md` and P40 in
 `PITFALLS.md`.
+
+## Adaptive RKHS subspaces for online filtering: direction screen, 2026-12-05
+
+Li and Príncipe's KAPS paper describes a compact Euclidean representation of
+an RKHS formed from dominant eigenfunctions of the kernel operator. Its
+iSPEED algorithm incrementally updates the kernel eigenspace from each new
+sample using a rank-one Gram eigendecomposition update and transports filter
+coefficients to keep the represented filter consistent. siSPEED adds a
+novelty criterion to control the dictionary; the resulting features are used
+with LMS or RLS filtering.
+
+This is direct prior art for proposals centered on a data-adaptive kernel
+principal subspace, online eigenbasis evolution, novelty-selected support
+sets, or this generic combination in a bounded-cost online kernel learner.
+It is not an exact-equivalence finding for a vector-valued neural sequence
+architecture: the stated task is online kernel adaptive filtering, and the
+exact update equations were not inspected. The publisher record is for an
+August 2026 issue and its indexed abstract/introduction were inspected; the
+paper's exact equations, full error analysis, and experiments were not
+independently reviewed or reproduced. No K8 candidate or code was created.
+See `PRIOR_ART.md` and P41 in `PITFALLS.md`.
+
+## K8 basis-transported kernel mean state: 2026-12-05
+
+K8 asks how to keep a causal kernel-feature statistic coherent when its
+finite-rank reproducing kernel Hilbert space (RKHS) basis changes online.
+Let \(\mu_t=t^{-1}\sum_{i=1}^t\phi(x_i)\), let \(U_t\) be an isometry into the
+RKHS, and let \(P_t=U_tU_t^*\). The oracle coordinates are
+\(z_t^{\mathrm{oracle}}=U_t^*\mu_t\). They cannot generally be updated from
+the previous oracle coordinates alone, because projection discards
+\((I-P_t)\mu_t\). K8 instead defines a recursive approximation from
+\(z_1=U_1^*\phi(x_1)\), reconstruction \(\widehat{\mu}_t=U_tz_t\), and update
+
+\[
+z_{t+1}=U_{t+1}^*\left[\frac{t}{t+1}U_tz_t+
+\frac{1}{t+1}\phi(x_{t+1})\right].
+\]
+
+For reconstruction error \(e_t=\widehat{\mu}_t-\mu_t\), the exact recursion is
+
+\[
+e_{t+1}=\frac{t}{t+1}P_{t+1}e_t-
+(I-P_{t+1})\mu_{t+1}.
+\]
+
+The two terms are orthogonal, so, for
+\(\rho_{t+1}=\|(I-P_{t+1})\mu_{t+1}\|_{\mathcal H}\),
+
+\[
+\|e_{t+1}\|_{\mathcal H}^2=
+\left(\frac{t}{t+1}\right)^2\|P_{t+1}e_t\|_{\mathcal H}^2+
+\rho_{t+1}^2
+\leq\left(\frac{t}{t+1}\right)^2\|e_t\|_{\mathcal H}^2+
+\rho_{t+1}^2.
+\]
+
+The coordinate error relative to the oracle projection is
+\(z_{t+1}-z_{t+1}^{\mathrm{oracle}}=\frac{t}{t+1}U_{t+1}^*e_t\).
+Unrolling the ambient error recursion gives
+
+\[
+\|e_n\|_{\mathcal H}^2\leq\frac{\|e_1\|_{\mathcal H}^2}{n^2}
++\sum_{s=2}^{n}\left(\frac{s}{n}\right)^2\rho_s^2.
+\]
+
+This is a deterministic cumulative bound, but it provides no useful uniform
+accuracy guarantee unless the projection residuals are controlled. The
+expression \(-\frac{t}{t+1}U_{t+1}^*(I-P_t)\mu_t\) is only the one-step error
+when the input state is reset to the oracle coordinates; it is not the
+general error after a recursive rollout. Orthogonal basis changes preserve
+a linear readout by ordinary inverse coordinate transformation.
+
+For a moment-derived basis, the prefixes \((a,b)\) and \((b,a)\) have
+identical empirical means and moment-derived subspaces, hence identical
+states. A path-dependent basis could encode order, but K8 specifies no such
+basis update. KAPS already occupies adaptive RKHS principal subspaces,
+incremental eigenspace updates, coefficient transport, and novelty-selected
+dictionaries for online kernel filtering. Recursive kernel mean embedding
+work occupies the ambient statistic itself. These are mechanism overlaps,
+not an assertion that K8 is equation-level equivalent to the complete KAPS
+algorithm. K8 also gives no objective or task-level evidence that the
+coordinate-change issue is an unmet research problem.
+**Decision: Rejected** as a KSKBL core. Full derivation is in
+`candidates/K8/DERIVATION.md`. The NumPy script is an isolated
+mathematical diagnostic; no KSKBL implementation or pytest suite was made.

@@ -32,12 +32,13 @@ metadata with its measured loss values. Its raw output is
 results/lag_one_cpu.json.
 
 The latest full test run was executed on 2026-12-05 with
-`.venv\Scripts\python.exe -m pytest -q`. Pytest reported 67 passed in 1.56
+`.venv\Scripts\python.exe -m pytest -q`. Pytest reported 67 passed in 1.58
 seconds, using Python 3.14.7 and PyTorch 2.15.0+cpu. The suite covers K0–K3
 diagnostics, their stated mathematical witnesses, and prior-art regression
-checks. K4–K6 have no implementations. No accepted KSKBL core exists, so this
-run does not complete Phase 5 for a KSKBL algorithm or establish originality.
-No K6 code or tests were added.
+checks. K4–K8 have no core implementations; K8 has a separate NumPy identity
+witness. No accepted KSKBL core exists, so this run does not complete Phase 5
+for a KSKBL algorithm or establish originality. No core code or tests were
+added for K8.
 Earlier formatting and static-analysis results are historical checks and
 were not rerun in this pass.
 

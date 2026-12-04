@@ -290,6 +290,12 @@ targeted. The Fan et al. records support mechanism-level prior-art findings,
 not equation-level identity claims; their full texts and update equations
 were not inspected in this pass.
 
+## Adaptive kernel subspaces and online eigenspace updates
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL design space | Classification and access |
+| --- | --- | --- | --- |
+| Kan Li and José C. Príncipe, [Online filtering in kernel adaptive principal subspace](https://doi.org/10.1016/j.sigpro.2026.110552), *Signal Processing* 245, article 110552 (2026) | The publisher abstract and introduction describe KAPS, which represents RKHS functions with a compact Euclidean subspace based on dominant kernel-operator eigenfunctions. Its iSPEED procedure incrementally updates the eigenbasis after new samples using a rank-one Gram-matrix eigendecomposition update while keeping filter coefficients consistent; siSPEED adds a novelty-selected compact dictionary. The subspace features feed classical LMS or RLS filtering. | Direct prior art against claiming adaptive RKHS principal subspaces, online eigenspace/kernel-feature updates, novelty-selected kernel dictionaries, or their generic use in online filtering as a KSKBL contribution. KAPS addresses online scalar kernel adaptive filtering and is not asserted identical to a differentiable vector-valued neural sequence architecture. | ScienceDirect publisher-indexed abstract and introduction inspected on 2026-12-05. The issue is dated August 2026. The method equations were not inspected in this review, so no equation-level equivalence or independent complexity verification is claimed. |
+
 ## Volterra and next-generation reservoir kernels
 
 | Work | Contribution and mathematical mechanism | Relation to KSKBL design space | Classification and access |

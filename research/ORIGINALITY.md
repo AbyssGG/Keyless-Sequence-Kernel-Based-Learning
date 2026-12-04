@@ -63,15 +63,17 @@ rejection; they do not validate a new candidate.
 | K5: Hankel-rank predictive realization | Rejected | Pending | The minimal state and symbol update are established weighted-automaton and spectral-PSR realization results; no positive-definite kernel is specified. Retain as a state-realization baseline only. |
 | K6: discounted continuation kernel | Rejected | Pending | The discounted trace-behavior distance overlaps established probabilistic-process metrics; exponentiating a conditionally negative definite distance is a standard Schoenberg transform. It defines no learned sequence state or training rule. Retain only as a cited kernelization diagnostic. |
 | K7: Hellinger-quantized predictive filtering | Rejected | Pending | The recursive Bayesian filter with finite-state rounding is substantially equivalent to established quantized filtering; the Hellinger kernel changes only the quantizer geometry, with no new stability theorem, learning principle, or capability established. No implementation was made. |
+| K8: basis-transported kernel mean state | Rejected | Pending | The update is the standard recursive empirical kernel mean expressed in a supplied changing finite-rank basis; basis transport is ordinary coordinate change. The moment-derived instantiation collides on a two-token reversal, while K8 specifies no path-dependent basis update. KAPS (2026) directly occupies adaptive RKHS subspaces and online basis/filter-coefficient updates. No unmet task-level gap was established. Retain only as a failed derivation, two-token collision witness, and isolated projection-identity diagnostic. |
 
 ## Consolidated originality finding: 2026-12-05
 
 No candidate currently meets the project's originality gate. This is the
 working research conclusion, not a claim that a global literature or patent
-search has proved nonexistence. K0–K3 remain rejected as KSKBL core
-contributions; their code and tests are diagnostic artifacts. K4–K7 were
-rejected before implementation and have no code. No candidate is approved
-for integration into the core.
+search has proved nonexistence. K0–K8 remain rejected as KSKBL core
+contributions. K0–K3 code and tests are diagnostic artifacts; K4–K8 were
+rejected before a core implementation. K4–K7 have no code; K8 has only an
+isolated NumPy identity witness that is not integrated into the core. No
+candidate is approved for integration.
 
 The K3 recheck makes its mathematical relation more precise. Under the
 explicit convention that input tokens are increments of a piecewise-linear
@@ -374,3 +376,14 @@ is listed in a February 2027 issue, its explicit online-publication date was
 not available, and its full equations were not inspected. No new candidate
 was created. The conclusion remains that none of K0–K7 passed the core
 originality gate and that no human originality certification has occurred.
+
+### Adaptive kernel subspace boundary: 2026-12-05
+
+Li and Príncipe's 2026 KAPS paper occupies online construction and updating
+of a compact RKHS principal subspace, coefficient transport across incremental
+eigenbasis changes, novelty-selected kernel dictionaries, and LMS/RLS
+filtering. This blocks those components or their generic combination as
+standalone KSKBL novelty claims. The paper addresses online kernel adaptive
+filtering rather than an asserted identical neural sequence architecture;
+its full equations were not inspected. No new candidate was created and no
+K0–K7 status changed.

@@ -3,7 +3,7 @@
 ## Summary
 
 The project has not completed Phase 6 for a KSKBL algorithm. The Phase 3
-originality gate remains open: K0–K7 have all been rejected as core
+originality gate remains open: K0–K8 have all been rejected as core
 candidates, and no human originality review has occurred. The later phases
 depend on admitting a candidate, so diagnostic code and tests do not count as
 completion of Phases 4–6.
@@ -13,11 +13,11 @@ completion of Phases 4–6.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K7 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, quantized-filter, recurrent kernel-state, finite-budget kernel, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, and online recurrent kernel-adaptive filtering work. The 2024 RFF multiple-feedback filter and a 2026-indexed/2027-issue multi-state recurrent kernel learner add relevant prior-art boundaries; both remain short of full-paper equation review. The search is non-exhaustive and human review is required. |
-| 2. Independent mathematical research | In progress | K0–K7 have dated derivation records. Each was stopped or retained as a diagnostic after its mathematical relation or missing learning mechanism was identified. No candidate has survived. |
-| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K7 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
-| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
-| 5. Correctness verification | Not complete | The 67 passing tests exercise diagnostic mechanisms and prior-art regressions. They do not verify an accepted KSKBL core. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K8 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, quantized-filter, recurrent kernel-state, finite-budget kernel, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, and adaptive RKHS subspace filtering. The KAPS (2026) and multi-state recurrent kernel (2026-indexed/2027-issue) papers add relevant boundaries; their exact method equations were not inspected in this review. The search is non-exhaustive and human review is required. |
+| 2. Independent mathematical research | In progress | K0–K8 have dated derivation records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
+| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K8 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
+| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8 has an isolated NumPy math witness only. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
+| 5. Correctness verification | Not complete | The 67 passing tests exercise earlier diagnostic mechanisms and prior-art regressions. The K8 NumPy witness checks finite-dimensional projection identities, not a PyTorch core or accepted algorithm. |
 | 6. Learning verification | Not complete | The one-seed K0 lag-one probe is a rejected-candidate sanity check. No learning experiment has tested an accepted KSKBL mechanism. |
 
 ## Recorded test evidence
@@ -36,6 +36,14 @@ Windows 11, and CPU execution (24 PyTorch CPU threads; CUDA and XPU were
 unavailable). This rerun exercises existing diagnostic code and audit
 regressions only. It does not test an admitted KSKBL core and does not close
 the Phase 5 gate.
+
+On 2026-12-05, the documented command
+`.venv\Scripts\python.exe -m pytest -q` reported 67 passed in 1.58 seconds
+on Python 3.14.7 with PyTorch 2.15.0+cpu. The standalone
+`pytest.exe -q` entry point first failed collection because the repository
+root was not on the import path for the `research` namespace; the documented
+module invocation passed without source changes. The K8 NumPy witness was
+run separately and is not part of these 67 tests.
 
 ## Gate to continue
 
@@ -102,3 +110,36 @@ with a complete KSKBL architecture. Added the source to `PRIOR_ART.md`, the
 scope analysis to `SIMILARITY_AUDIT.md`, and P40 to `PITFALLS.md`. No candidate
 or code was created. Phases 4–6 remain incomplete because no candidate passed
 the Phase 3 gate.
+
+## Phase 1 follow-up — 2026-12-05
+
+Added Li and Príncipe's KAPS paper (Signal Processing 245, article 110552,
+2026) to the prior-art screen. The publisher-indexed abstract/introduction
+describe dominant RKHS eigenfunction features, incremental rank-one kernel
+eigenspace updates with filter-coefficient transport, novelty-selected
+dictionaries, and LMS/RLS filtering. This closes off the generic adaptive
+kernel-subspace direction as a novelty claim while leaving the model-class
+relation to a full KSKBL neural sequence layer unresolved. The exact update
+equations were not inspected, so this is not an equation-level equivalence result. No
+candidate or code was created; Phases 4–6 remain incomplete.
+
+## Phase 2–3 follow-up — 2026-12-05
+
+Derived K8 from the requirement that a history statistic retain its meaning
+when a finite RKHS basis changes. The transported empirical kernel mean is
+the standard recursive KME projected into a supplied changing subspace. Its
+rollout error obeys an exact recurrence and a residual-weighted cumulative
+bound; the one-step discarded-residual formula applies only when reset to
+oracle coordinates. A moment-derived basis and mean make the state
+permutation invariant, with the explicit collision
+`(a, b)` versus `(b, a)`. K8 specifies no path-dependent basis
+update, and it defines no construction or learning rule for U_t. KAPS and
+recursive KME prior art also occupy the component mechanisms. No unmet
+task-level gap was shown; the motivating issue was coordinate bookkeeping.
+K8 is rejected before core implementation. Added its derivation, the isolated
+NumPy witness, and its reproducibility record. No K8 pytest suite or learning
+experiment was added. Added the disposition to
+`candidates/K8/DERIVATION.md`, `ORIGINALITY.md`,
+`SIMILARITY_AUDIT.md`, and `PROVENANCE.md`; added P42–P44 to
+`PITFALLS.md`. The NumPy witness is diagnostic evidence only. Phases
+4–6 remain incomplete.

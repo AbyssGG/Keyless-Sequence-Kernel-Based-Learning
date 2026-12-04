@@ -224,3 +224,36 @@ any submission.
   and a paid delivery offer. Recorded this as limited evidence, not proof that
   no lawful open copy exists. Updated the access notes in PRIOR_ART.md,
   SIMILARITY_AUDIT.md, and RESEARCH_LOG.md.
+
+### Phase 1 follow-up: adaptive kernel subspace prior art, 2026-12-05
+
+- Screened Li and Príncipe's ScienceDirect record for KAPS (DOI
+  10.1016/j.sigpro.2026.110552), including its indexed abstract and
+  introduction.
+- Recorded the described eigenfunction subspace, iSPEED rank-one eigenspace
+  updates and coefficient transport, siSPEED novelty dictionary, and LMS/RLS
+  filtering. Classified this as mechanism-level prior art, not equation-level
+  equivalence to a full KSKBL sequence architecture.
+- The full update equations and experiments were not accessed or reproduced.
+  Updated PRIOR_ART.md, SIMILARITY_AUDIT.md, DESIGN_SPACE.md, ORIGINALITY.md,
+  PHASE_STATUS.md, and PITFALLS.md. No candidate, code, or test was added.
+
+### Phase 2–3 follow-up: K8 basis-transported kernel mean, 2026-12-05
+
+- Derived a coordinate update from the requirement that a bounded RKHS
+  statistic retain its meaning as the feature basis changes. The update
+  reduces to recursive empirical kernel mean estimation plus projection.
+- Derived the recursive ambient error identity, its residual-weighted
+  cumulative bound, the oracle-reset one-step residual, and orthogonal-basis
+  readout invariance. Corrected an initial conflation of oracle-reset and
+  recursively deployed state errors. Checked permutation behavior and found
+  a two-token reversal collision for the moment-derived basis.
+- Compared with recursive kernel mean embedding and KAPS prior art. Rejected
+  K8 before core implementation because its central rule is a standard recursion
+  under a basis change, it fails general order sensitivity, and no unmet
+  task-level gap was established.
+- Added research/candidates/K8/DERIVATION.md and an isolated NumPy identity
+  witness. Updated research review, provenance, status, and pitfalls records,
+  including P43 for representation-created research problems and P44 for
+  recursive-error accounting. No PyTorch core code, pytest suite, or learning
+  experiment was added.

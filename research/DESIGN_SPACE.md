@@ -451,3 +451,34 @@ problem class, state/update semantics, learning objective, and falsifiable
 capability. Because the method equations were not available in the inspected
 record, no equation-level equivalence is claimed. See `PRIOR_ART.md` and
 `SIMILARITY_AUDIT.md`.
+
+### Adaptive kernel principal subspaces
+
+KAPS uses dominant eigenfunctions of the kernel operator to form an explicit
+low-dimensional RKHS representation, updates that basis incrementally from
+new samples, transports online filter coefficients across basis changes, and
+uses novelty selection to limit its dictionary. These are established
+mechanisms for online kernel adaptive filtering. A KSKBL proposal cannot claim
+adaptive eigenspaces, online kernel-basis transport, or novelty-selected
+kernel dictionaries alone as new. A neural sequence-layer distinction would
+need a different objective and operator with a falsifiable capability; the
+KAPS update equations were not inspected here, so exact equivalence is not claimed.
+See `PRIOR_ART.md` and `SIMILARITY_AUDIT.md`.
+
+### Basis-transported kernel mean state
+
+K8 derived the coordinate update obtained by projecting the recursive
+empirical kernel mean into a changing RKHS subspace. The update is an
+algebraic restatement of recursive kernel mean estimation plus projection;
+the recursive reconstruction error includes all prior projection residuals
+and obeys the exact recurrence and residual-weighted bound in the candidate
+record. The one-step discarded-subspace residual formula applies only when
+the input state is reset to oracle coordinates. If the basis changes only by
+an orthogonal rotation, the readout transform is ordinary coordinate
+invariance. With a moment-derived basis, the state maps token permutations to
+the same value, so it fails general order-sensitive sequence modeling. K8
+specifies no path-dependent basis update and did not establish that basis-change
+bookkeeping addresses an unmet task-level limitation in existing methods.
+Its isolated NumPy script checks the projection identities only. K8 was
+rejected before core implementation. See
+`candidates/K8/DERIVATION.md` and `PITFALLS.md`.
