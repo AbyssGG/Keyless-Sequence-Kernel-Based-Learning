@@ -1,8 +1,9 @@
 """Audits the PSM binary-counter prefix-cache operation count.
 
-This standalone diagnostic compares the printed occupied-root fold with a
-cached fold that ends at each occupied root. It does not implement a KSKBL
-candidate, benchmark a device, or reproduce the ICLR paper's experiments.
+This standalone diagnostic compares the printed occupied-root fold, a cached
+fold ending at each occupied root, and a separately constructed static
+Blelloch scan. It does not implement a KSKBL candidate, benchmark a device, or
+reproduce the ICLR paper's experiments.
 
 The audited algorithm is described in Yau et al., "Sequential Parallel
 Duality in Prefix Scannable Models," ICLR 2026:
@@ -17,7 +18,7 @@ from dataclasses import dataclass
 IDENTITY = object()
 
 
-@dataclass(frozen=True)
+@dataclass
 class AuditResult:
     """Operation counts from a finite symbolic prefix check.
 
@@ -28,14 +29,14 @@ class AuditResult:
         cached_aggregation_calls: Calls made by carry merges and cache
             updates.
         root_levels_inspected: Root-array entries inspected while locating
-            the nearest occupied higher level. This diagnostic uses a linear
-            scan and does not claim constant-time root lookup.
+            the nearest occupied higher level. The implementation uses a
+            linear scan and counts its probes.
     """
 
     chunks_checked: int
-    uncached_aggregation_calls: int
-    cached_aggregation_calls: int
-    root_levels_inspected: int
+    uncached_aggregation_calls: int = 0
+    cached_aggregation_calls: int = 0
+    root_levels_inspected: int = 0
 
 
 def _aggregate(left: object, right: object) -> object:
@@ -49,6 +50,38 @@ def _aggregate(left: object, right: object) -> object:
     if right is IDENTITY:
         return left
     return (left, right)
+
+
+def _static_blelloch_prefixes(tokens: list[object]) -> list[object]:
+    """Computes exclusive prefixes with a Blelloch tree.
+
+    Pads non-power-of-two inputs with identity leaves.
+    """
+    tree_size = 1
+    while tree_size < len(tokens):
+        tree_size *= 2
+
+    tree: list[object] = [IDENTITY] * (2 * tree_size)
+    for token_index, token in enumerate(tokens):
+        tree[tree_size + token_index] = token
+
+    for node in range(tree_size - 1, 0, -1):
+        tree[node] = _aggregate(tree[2 * node], tree[2 * node + 1])
+
+    prefix_tree: list[object] = [IDENTITY] * (2 * tree_size)
+    for node in range(1, tree_size):
+        prefix_tree[2 * node] = prefix_tree[node]
+        prefix_tree[2 * node + 1] = _aggregate(
+            prefix_tree[node], tree[2 * node]
+        )
+
+    prefixes = [IDENTITY]
+    for prefix_length in range(1, len(tokens) + 1):
+        if prefix_length == tree_size:
+            prefixes.append(tree[1])
+        else:
+            prefixes.append(prefix_tree[tree_size + prefix_length])
+    return prefixes
 
 
 def _insert_chunk(
@@ -122,8 +155,35 @@ def _verify_probe_formula(chunk_count: int, root_levels_inspected: int) -> None:
         )
 
 
+def _advance_one_chunk(
+    token_index: int,
+    roots: list[object],
+    prefix_cache: list[object],
+    result: AuditResult,
+) -> object:
+    """Advances both online algorithms and checks this prefix."""
+    carry, level, merge_calls = _insert_chunk(roots, prefix_cache, token_index)
+    result.uncached_aggregation_calls += merge_calls
+    result.cached_aggregation_calls += merge_calls
+
+    prefix_calls, inspections = _cache_prefix(roots, prefix_cache, carry, level)
+    result.cached_aggregation_calls += prefix_calls
+    result.root_levels_inspected += inspections
+
+    direct_prefix, direct_calls = _fold_roots(roots)
+    result.uncached_aggregation_calls += direct_calls
+    if direct_prefix != prefix_cache[level]:
+        raise AssertionError(
+            "Prefix cache changed parenthesization at chunk "
+            f"{token_index + 1}"
+        )
+
+    _verify_probe_formula(token_index + 1, result.root_levels_inspected)
+    return prefix_cache[level]
+
+
 def audit_prefix_cache(chunk_count: int) -> AuditResult:
-    """Checks cached prefix values against the direct occupied-root fold.
+    """Checks cached prefixes against root folds and a static tree scan.
 
     Args:
         chunk_count: Positive number of symbolic chunks to process.
@@ -133,47 +193,29 @@ def audit_prefix_cache(chunk_count: int) -> AuditResult:
 
     Raises:
         ValueError: If `chunk_count` is less than one.
-        AssertionError: If any cached output changes the exact expression
-            tree produced by the direct root fold.
+        AssertionError: If cached outputs disagree with the direct fold, the
+            static Blelloch scan, or the probe-count formula.
     """
     if chunk_count < 1:
         raise ValueError("chunk_count must be positive")
 
     roots: list[object] = []
     prefix_cache: list[object] = []
-    uncached_calls = 0
-    cached_calls = 0
-    root_levels_inspected = 0
+    cached_outputs: list[object] = []
+    result = AuditResult(chunks_checked=chunk_count)
 
     for token_index in range(chunk_count):
-        carry, level, merge_calls = _insert_chunk(
-            roots, prefix_cache, token_index
+        cached_outputs.append(
+            _advance_one_chunk(token_index, roots, prefix_cache, result)
         )
-        uncached_calls += merge_calls
-        cached_calls += merge_calls
 
-        prefix_calls, inspections = _cache_prefix(
-            roots, prefix_cache, carry, level
+    static_outputs = _static_blelloch_prefixes(list(range(chunk_count)))[1:]
+    if cached_outputs != static_outputs:
+        raise AssertionError(
+            "Online prefixes differ from the static Blelloch scan"
         )
-        cached_calls += prefix_calls
-        root_levels_inspected += inspections
 
-        direct_prefix, direct_calls = _fold_roots(roots)
-        uncached_calls += direct_calls
-
-        if direct_prefix != prefix_cache[level]:
-            raise AssertionError(
-                "Prefix cache changed parenthesization at chunk "
-                f"{token_index + 1}"
-            )
-        _verify_probe_formula(token_index + 1, root_levels_inspected)
-
-    return AuditResult(
-        chunks_checked=chunk_count,
-        uncached_aggregation_calls=uncached_calls,
-        cached_aggregation_calls=cached_calls,
-        root_levels_inspected=root_levels_inspected,
-    )
+    return result
 
 
 def main() -> None:

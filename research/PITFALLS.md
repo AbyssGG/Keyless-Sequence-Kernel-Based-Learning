@@ -545,8 +545,8 @@ prefix summary.
 most-significant to least-significant bit to emit `p`. For a prefix of `m`
 chunks, that loop makes `popcount(m)` aggregation calls as written. The carry
 merges sum to `O(R)`, but the emitted-prefix loops over `R` chunks sum to
-`Σ_{m=1}^R popcount(m) = Θ(R log R)`. A cached fold for occupied roots can
-reduce the output update to one additional aggregation while preserving the
+`Σ_{m=1}^R popcount(m) = Θ(R log R)`. A cached fold for occupied roots reduces
+the output update to at most one additional aggregation while preserving the
 tree order and `O(log R)` memory, but this cache is not shown in the inspected
 pseudocode. The cache's nearest-higher-root array scan has `O(R)` total slot
 inspections: for `R = 2^L`, a gap of `d` between the lowest two set bits
@@ -559,8 +559,10 @@ PSM complexity claim is false.
 If using a cached fold, define the cache at level `k` as the fold ending at
 that occupied root, excluding lower roots. Prove the carry update against
 that invariant and separately account for locating the next occupied level.
-The reproducible finite check is `research/diagnostics/psm_prefix_cache_audit.py`;
-it verifies every prefix through 512 chunks but is not a runtime benchmark.
+The reproducible finite check is
+`research/diagnostics/psm_prefix_cache_audit.py`; it compares cached prefixes
+against the direct fold and static Blelloch scan through 512 chunks, but it is
+not a runtime benchmark.
 
 ### P63: misreading a prefix-cache invariant during review
 
@@ -575,8 +577,9 @@ unchanged because they exclude all lower levels. If `j` is the nearest
 occupied level above `k`, the new cache is `P_k = Agg(P_j, carry)`; if no such
 level exists, it is the carry. The standalone diagnostic
 `research/diagnostics/psm_prefix_cache_audit.py` confirmed exact
-parenthesized equality through 512 chunks. An earlier review objection that
-all higher caches became stale was incorrect.
+parenthesized equality with both the direct fold and static Blelloch scan
+through 512 chunks. An earlier review objection that all higher caches became
+stale was incorrect.
 
 **Control.** Write the cache invariant with its index boundary before
 assessing invalidation. Check the transition for (a) no carry, (b) a carry

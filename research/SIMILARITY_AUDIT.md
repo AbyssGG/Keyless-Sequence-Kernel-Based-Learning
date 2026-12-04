@@ -1270,9 +1270,11 @@ of two. This is a unit-cost slot-access argument, not a device benchmark. The
 cache is a correction to the displayed pseudocode's operation accounting,
 not a refutation of the paper's PSM complexity claim. The standalone
 diagnostic `research/diagnostics/psm_prefix_cache_audit.py` matched exact
-tree-prefix parenthesization through 512 chunks and counted 2,816 printed
-procedure calls, 1,013 cached calls, and 968 root-level inspections. It is a
-finite check, not a runtime benchmark. See P62 and P63 in `PITFALLS.md`.
+parenthesizations against a static Blelloch scan through 512 chunks and at
+non-power-of-two boundaries padded with identity leaves. It counted 2,816
+printed-procedure calls, 1,013 cached calls, and 968 root-level inspections
+at 512 chunks. It is a finite
+check, not a runtime benchmark. See P62 and P63 in `PITFALLS.md`.
 
 **Classification:** computational-family overlap and a design constraint;
 not equation-level equivalence between PSMs and the complete RKM family, and

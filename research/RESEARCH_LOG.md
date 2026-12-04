@@ -1514,7 +1514,7 @@ displayed pseudocode does not itself show the claimed amortized `O(1)` total
 work per output prefix. Appendix E's work argument counts carry merges, while
 the displayed work argument does not mention this fold.
 
-An `O(log R)` cache of prefix folds appears sufficient: keep the MSB-to-current
+An `O(log R)` cache of prefix folds is sufficient: keep the MSB-to-current
 root fold for each occupied level, where a cache at level `k` stops at that
 root and excludes lower levels. When a carry creates a root at `k`, the
 nearest occupied higher level `j` and its cache are unchanged; set
@@ -1528,8 +1528,11 @@ occur `2^(L-d) - 1` times, so total probes are
 power of two. This is a unit-cost slot-access bound, not a hardware claim.
 
 The standalone diagnostic `research/diagnostics/psm_prefix_cache_audit.py`
-checked exact parenthesized equality for every prefix through 512 chunks. At
-512 chunks it counted 2,816 calls for the printed procedure, 1,013 for the
+matched exact parenthesizations for the printed root fold, the cached update,
+and an independently constructed static Blelloch scan. It checked every
+prefix through 512 chunks and non-power-of-two lengths 3, 7, 17, 37, and 255
+with right-padding by identity leaves.
+At 512 chunks it counted 2,816 calls for the printed procedure, 1,013 for the
 cached update, and 968 root-level inspections. This finite check validates
 the transition implementation and counts, not the general proof or device
 runtime. The cache is an accounting repair, not a new algorithm or a

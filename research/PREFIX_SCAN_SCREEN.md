@@ -66,7 +66,7 @@ loops therefore make
 aggregation calls, not `O(R)`. Appendix E's amortized constant claim counts
 the carry merges but does not account for the displayed per-prefix fold.
 
-An `O(log R)`-space cache can remove this repeated fold: store, alongside
+An `O(log R)`-space cache removes this repeated fold: store, alongside
 each occupied root, its left fold with all more-significant occupied roots.
 When a carry replaces lower roots at level `k`, the higher roots remain
 unchanged; combine their cached prefix once with the new carry to set the
@@ -107,10 +107,14 @@ does not include the cached-prefix augmentation.
 
 The standalone diagnostic
 `research/diagnostics/psm_prefix_cache_audit.py` compares exact symbolic
-parenthesizations for every prefix through `R = 512`. It reports 2,816
-`Agg_θ` calls for the printed procedure, 1,013 for the cached update, and
-968 root-level inspections. This finite check validates the transition
-implementation and operation counts, not the general proof or device runtime.
+parenthesizations from the printed root fold, cached update, and an
+independently constructed static Blelloch scan. Every prefix through
+`R = 512` matched. Non-power-of-two lengths 3, 7, 17, 37, and 255 also
+matched after right-padding with identity leaves to the next power of two.
+At `R = 512`, it reports 2,816 `Agg_θ` calls for the printed procedure,
+1,013 for the cached update, and 968 root-level inspections. This finite check
+validates the transition implementation and operation counts, not the general
+proof or device runtime.
 
 For associative `Agg_θ`, the tree prefixes equal the ordinary left-to-right
 recurrence. For a non-associative operator, the tree parenthesization defines

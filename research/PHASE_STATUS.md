@@ -298,8 +298,8 @@ chunks, which sums to `Θ(R log R)` over `R` chunks if recomputed for every
 output. A cached prefix fold can preserve the same tree with `O(log R)` memory
 and at most one additional aggregation per insertion. A gap-count argument
 bounds the linear root-slot lookup scan by `O(R)` over `R` prefixes. The
-standalone diagnostic matched exact parenthesized outputs through 512 chunks
-and recorded its counts. This apparent pseudocode/accounting gap is recorded
-without claiming the paper's PSM complexity claim is false. No KSKBL code or
-model test was added. See P62 and P63 in
+standalone diagnostic matched exact parenthesized outputs against a static
+Blelloch scan through 512 chunks and recorded its counts. This apparent
+pseudocode/accounting gap is recorded without claiming the paper's PSM
+complexity claim is false. No KSKBL code or model test was added. See P62 and P63 in
 `research/PITFALLS.md`.
