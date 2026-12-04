@@ -968,3 +968,15 @@ experiment were created. Updated `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`,
 `DESIGN_SPACE.md`, `ORIGINALITY.md`, `PHASE_STATUS.md`, and P40 in
 `PITFALLS.md`. Phases 4–6 remain incomplete because K0–K7 are rejected and
 no candidate has passed Phase 3.
+
+### 2026-12-05 — Full-text access follow-up
+
+After the publisher-indexed method snippets proved insufficient for an
+equation-level comparison, ran a targeted exact-title and PDF search for an
+open author copy of the MSRKGMC paper. No author-hosted or institutional PDF
+was located in those results. A EurekaMag record exposed the abstract and a
+paid article-delivery offer, not the full paper. This limited search does not
+prove that no lawful open copy exists elsewhere. No paper text was obtained
+from the third party; no equations were inferred, and no candidate or code
+was added. Updated the access limits in `PRIOR_ART.md` and
+`SIMILARITY_AUDIT.md`.

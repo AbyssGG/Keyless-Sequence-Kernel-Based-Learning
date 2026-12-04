@@ -562,5 +562,9 @@ explicit online date was not available in the inspected record. Although
 the publisher-indexed abstract and method-section snippets were accessible,
 the full equations were not. Therefore this audit does not claim
 equation-level identity between MSRKGMC and any complete KSKBL architecture.
-It does not assess the reported experiments, and it creates no K8 candidate
-or code. See `PRIOR_ART.md` and P40 in `PITFALLS.md`.
+It does not assess the reported experiments. A targeted exact-title/PDF
+search found no open author copy; the third-party EurekaMag record exposes
+the abstract and a paid article-delivery offer, not the paper. The access
+search does not establish that no public copy exists elsewhere. This screen
+creates no K8 candidate or code. See `PRIOR_ART.md` and P40 in
+`PITFALLS.md`.

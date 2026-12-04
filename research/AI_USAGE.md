@@ -219,3 +219,8 @@ any submission.
 - Updated PRIOR_ART.md, SIMILARITY_AUDIT.md, DESIGN_SPACE.md, ORIGINALITY.md,
   PHASE_STATUS.md, and PITFALLS.md. No candidate, code, test, or experiment
   was created.
+- Ran a targeted exact-title/PDF search for an open author copy. No open PDF
+  appeared in those results; the third-party record exposed only the abstract
+  and a paid delivery offer. Recorded this as limited evidence, not proof that
+  no lawful open copy exists. Updated the access notes in PRIOR_ART.md,
+  SIMILARITY_AUDIT.md, and RESEARCH_LOG.md.
