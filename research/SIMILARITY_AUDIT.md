@@ -1285,3 +1285,52 @@ official ICLR 2026 full text was inspected, including Definition 3.1,
 Lemma 3.4, Theorem 3.5, Corollary 3.6, and the complexity appendix. The
 paper's experiments were not reproduced. See `PREFIX_SCAN_SCREEN.md`,
 `PRIOR_ART.md`, and P61 in `PITFALLS.md`.
+
+## K12: group-product state with a kernel readout — 2026-12-05
+
+Let \(G\) be a finite group and let \(w=(x_1,\ldots,x_n)\in G^n\). The
+screened state and sequence map are
+
+\[
+g_0=e,\qquad g_t=g_{t-1}x_t,\qquad
+\Pi(w)=x_1\cdots x_n.
+\]
+
+For a feature map \(\psi:G\to\mathcal H\), set
+\(k_G(g,h)=\langle\psi(g),\psi(h)\rangle\) and
+\(K(w,v)=k_G(\Pi(w),\Pi(v))\). For any finite histories \(w_i\) and real
+coefficients \(c_i\),
+
+\[
+\sum_{i,j}c_i c_j K(w_i,w_j)
+=\left\|\sum_i c_i\psi(\Pi(w_i))\right\|^2\geq 0.
+\]
+
+This proves PSD under the stated feature-map assumption. It is the standard
+pullback-kernel construction. Fukumizu et al. (NeurIPS 2008) establish
+positive-definite group kernels of the form \(\phi(h^{-1}g)\); Marchetti et
+al. (ICML 2026) directly study the finite-group cumulative-product sequence
+task and report recurrent and parallel associative solutions. The latter
+source's official abstract was inspected; its linked PDF was inaccessible in
+this pass, so no equation-level complete-network equivalence is claimed.
+
+For noncommuting \(a=(12)\), \(b=(23)\) in \(S_3\), the recurrence is
+order-sensitive since \(ab=(123)\ne(132)=ba\). For chunks \(u,v\),
+\(\Pi(uv)=\Pi(u)\Pi(v)\), giving standard associative chunk composition.
+Neither property distinguishes the update from the analyzed group task.
+
+The map \(\Pi\) is many-to-one. For example,
+\(\Pi((a,b))=ab=\Pi((ab,e))\), yet the last tokens differ. Any deterministic
+readout that sees only \(g_n\), including any kernel on \(g_n\), gives the
+same result for these histories. Therefore the update cannot represent every
+causal sequence target; it is sufficient only for targets constant on the
+fibers of \(\Pi\), including cumulative-product prediction itself.
+
+**Classification:** the group-product state component is **Substantially
+Equivalent** to the published finite-group composition mechanism. The PSD
+kernel component is established group-kernel / pullback machinery. This is
+not a finding that every full architecture with a kernel readout is
+equivalent to the cited paper. K12 is **Rejected** as a KSKBL core because no
+distinct task, learning rule, or matched-budget capability was specified.
+The review did not implement code or run experiments. See
+`candidates/K12/DERIVATION.md`, `PRIOR_ART.md`, and P64 in `PITFALLS.md`.

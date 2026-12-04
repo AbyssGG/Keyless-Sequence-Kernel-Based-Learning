@@ -433,3 +433,16 @@ they prevent that state-update pattern from being claimed as a new KSKBL core
 without an independent task, objective, and distinguishing theorem or
 matched-budget capability. See the rejected K11 screen in
 `candidates/K11/DERIVATION.md` and `SIMILARITY_AUDIT.md`.
+
+## Finite-group composition and kernels on groups
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL | Access and limits |
+| --- | --- | --- | --- |
+| Giovanni Luca Marchetti, Daniel Kunin, Adele Myers, Francisco Acosta, and Nina Miolane, [Sequential Group Composition: A Window into the Mechanics of Deep Learning](https://proceedings.mlr.press/v306/marchetti26a.html), ICML 2026, PMLR 306:86714–86738 | Defines a sequence task whose inputs are finite-group elements and whose target is their cumulative product. The abstract reports recurrent composition in \(k\) sequential steps and a multilayer construction composing adjacent pairs in \(\log k\) layers by associativity. | Direct prior art for the cumulative group-product state, order-sensitive group composition, and sequential/parallel composition used in K12. This does not establish complete-model equivalence for an added kernel readout or for a general KSKBL model. | Official PMLR record and abstract inspected. The linked full-text PDF was inaccessible in this pass; detailed architecture equations and experiments were not reviewed or reproduced. |
+| Kenji Fukumizu, Bharath K. Sriperumbudur, Arthur Gretton, and Bernhard Schölkopf, [Characteristic Kernels on Groups and Semigroups](https://proceedings.neurips.cc/paper/2008/hash/d07e70efcfab08731a97e7b91be644de-Abstract.html), NeurIPS 2008 | Defines group shift-invariant positive-definite functions through \(k(x,y)=\phi(y^{-1}x)\), extends Fourier characterizations to groups, and gives sufficient characteristic-kernel conditions for compact non-Abelian groups. | Prior art for the proposed positive-definite kernel on a group-valued sequence state. The candidate's history kernel is also the standard pullback of a state kernel through the cumulative-product map. | Official NeurIPS full paper inspected, including the group-kernel definition and compact-group Fourier treatment. No sequence-learning experiments were reproduced. |
+
+Together these sources occupy the group-product update and the group-kernel
+readout components of K12. Their combination as a pullback kernel is
+mathematically valid, but no distinct learning objective or sequence-learning
+capability was established. See `candidates/K12/DERIVATION.md` and the
+equation-level scope in `SIMILARITY_AUDIT.md`.

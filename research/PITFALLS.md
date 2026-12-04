@@ -564,6 +564,29 @@ The reproducible finite check is
 against the direct fold and static Blelloch scan through 512 chunks, but it is
 not a runtime benchmark.
 
+### P64: treating noncommutative accumulation plus a kernel as a new sequence mechanism
+
+**Trap.** Claiming a new keyless sequence learner from an associative,
+order-sensitive state update on a non-Abelian group followed by a positive
+definite kernel readout.
+
+**Evidence.** The update \(g_t=g_{t-1}x_t\) computes the finite-group
+cumulative-product task. Marchetti et al. (ICML 2026) analyze that task and
+give recurrent sequential composition and adjacent-pair parallel composition.
+For any PSD state kernel \(k_G\),
+\(K(w,v)=k_G(\Pi(w),\Pi(v))\) is the standard pullback through the product
+map. It cannot distinguish histories in the same fiber of \(\Pi\), even if
+their next-token targets differ. Group kernels based on positive-definite
+functions are established by Fukumizu et al. (NeurIPS 2008). See
+`candidates/K12/DERIVATION.md` and `PRIOR_ART.md`.
+
+**Control.** Specify the target before choosing the state quotient. Test
+whether histories with the same proposed state can have different target
+continuations. Separate a known state recurrence from the novelty of its
+kernel and learning objective. Count representation-specific arithmetic and
+kernel-readout storage; an abstract finite-state bit count is not an
+autodifferentiable PyTorch cost.
+
 ### P63: misreading a prefix-cache invariant during review
 
 **Trap.** Declaring a cached prefix invalid because a binary carry changes

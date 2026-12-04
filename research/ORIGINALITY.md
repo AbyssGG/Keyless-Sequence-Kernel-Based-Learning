@@ -67,13 +67,14 @@ rejection; they do not validate a new candidate.
 | K9: positive exponential-mixture history kernel | Rejected | Pending | A positive Laplace-mixture approximation of a power-law lag response yields a finite diagonal exponential state-space bank; its one-mode case is K0. FRAC (arXiv:2609.36314, 2026) directly uses a finite sum-of-exponentials fractional-memory bank; RetNet (2023) uses fixed per-head exponential decays for multiple time scales; recurrent-state sequence kernels and prefix scans are established. A fixed-coefficient K9 filter and a matching FRAC mode bank have an exact input-output intersection under diagonal state rescaling, but this is not equivalence of the complete parameterized architectures. The explicit feature inner-product kernel is positive definite but standard. No approximation guarantee or distinct capability was established. No core implementation was made. |
 | K10: query-free stable weighted pooling | Rejected | Pending | The itemwise softmax-weighted sum is established Keyless Attention pooling (Long et al., 2018; Liu et al., 2024). Its stable running maximum and normalizer follow online softmax (Milakov and Gimelshein, 2018); weighted-value accumulation and chunking are used in FlashAttention (Dao et al., 2022). The terminal itemwise pool is permutation invariant and does not use a positive-definite kernel in its learning rule. An isolated NumPy witness checks algebraic identities only. |
 | K11: RKHS prediction and innovation correction | Rejected | Pending | The proposed generic kernel-state prediction plus feature-residual correction is equation-level component overlap with the Kernel Kalman Rule (Gebhardt et al., 2019), including its finite-subspace variant; conditional kernel filtering and latent RKHS transfer operators are also established. This is not a finding of full-model equivalence to a neural token predictor. No task-level gap was specified, so no implementation or experiment was warranted. See `candidates/K11/DERIVATION.md`. |
+| K12: finite-group product state with kernel readout | Rejected | Pending | The recurrent cumulative-product state, its order-sensitive finite-group task, and associativity-based parallel composition are directly covered by Marchetti et al. (ICML 2026). The state kernel is a standard PSD pullback, and the quotient loses histories that share a product. No distinct learning objective or capability was established. See `candidates/K12/DERIVATION.md`. |
 
 ## Consolidated originality finding: 2026-12-05
 
 No candidate currently meets the project's originality gate. This is the
 working research conclusion, not a claim that a global literature or patent
-search has proved nonexistence. K0–K11 remain rejected as KSKBL core
-contributions. K0–K3 code and tests are diagnostic artifacts; K4–K11 were
+search has proved nonexistence. K0–K12 remain rejected as KSKBL core
+contributions. K0–K3 code and tests are diagnostic artifacts; K4–K12 were
 rejected before a core implementation. K4–K7 have no code; K8 has an
 isolated NumPy projection witness, K9 has a derivation plus an isolated NumPy
 equivalence witness, and K10 has an isolated NumPy pooling-identity witness.
@@ -397,7 +398,7 @@ K0–K7 status changed.
 
 The current audit does not establish global or complete originality. A finite,
 targeted search cannot prove that no equivalent mechanism exists in all
-published, unpublished, proprietary, or differently named work. K0–K11 are
+published, unpublished, proprietary, or differently named work. K0–K12 are
 rejected as KSKBL core candidates. No candidate currently has a Distinct Candidate status, and no KSKBL core
 has passed the Phase 3 gate. In particular,
 an implementation, a passing test, or a new name cannot close that gate.
@@ -425,7 +426,8 @@ The equation-level NeurIPS 2019 screen records recurrent kernel machines as
 direct prior art for keyless recurrent kernel sequence modeling and
 next-word prediction. This occupies the broad intended mechanism category,
 but it is not a proof of complete-model equivalence to every possible KSKBL
-architecture. No K12 candidate is opened; K0–K11 dispositions are unchanged.
+architecture. At the time of this screen, no K12 candidate had been opened;
+K0–K11 dispositions were unchanged.
 See KERNEL_CAUSAL_STATE_SCREEN.md, SIMILARITY_AUDIT.md, and P60 in
 PITFALLS.md.
 
@@ -437,4 +439,18 @@ state. The framework does not require a Mercer kernel or the project's
 Keyless property, and no equivalence to any unspecified KSKBL model is
 claimed. No K12 candidate was created and K0–K11 dispositions are unchanged.
 See `PREFIX_SCAN_SCREEN.md`, `SIMILARITY_AUDIT.md`, and P61 in
+`PITFALLS.md`.
+
+### K12: group-product state with a kernel readout, 2026-12-05
+
+The finite-group recurrence \(g_t=g_{t-1}x_t\) is the cumulative-product
+sequence computation analyzed by Marchetti et al. (ICML 2026), including
+recurrent and associativity-based parallel composition. A positive-definite
+kernel on the group state pulls back to a PSD kernel on histories, but this is
+standard kernel composition and factors every history through its group
+product. Distinct histories with the same product therefore receive identical
+state features. No learning objective or task-specific capability beyond
+known group composition was established. K12 is rejected before code; this is
+not a claim of complete-model equivalence between the cited paper and every
+kernel readout. See `candidates/K12/DERIVATION.md`, `PRIOR_ART.md`, and P64 in
 `PITFALLS.md`.

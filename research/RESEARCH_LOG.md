@@ -1538,3 +1538,26 @@ the transition implementation and counts, not the general proof or device
 runtime. The cache is an accounting repair, not a new algorithm or a
 refutation of the PSM result. See `PREFIX_SCAN_SCREEN.md`,
 `SIMILARITY_AUDIT.md`, and P62 in `PITFALLS.md`.
+
+### 2026-12-05 — K12 finite-group product state and kernel readout
+
+Derived a candidate from the requirement that a fixed causal state retain
+order without token-address lookup: compose finite-group elements and place a
+PSD kernel on the resulting group state. The sequence kernel is PSD by a
+feature-map pullback proof. The update is the cumulative-product task studied
+by Marchetti et al. (ICML 2026); their official abstract reports recurrent
+composition and associative parallel composition. Fukumizu et al. (NeurIPS
+2008) establish the relevant positive-definite group-kernel theory. The ICML
+full-text PDF was inaccessible in this pass, so the comparison is scoped to
+the abstract's stated task and constructions.
+
+The group state loses all distinctions within the same product fiber. In
+\(S_3\), histories \((a,b)\) and \((ab,e)\) have the same product but
+different final tokens, which gives an exact counterexample for a
+last-token-dependent next-token target. The proposal also specifies no
+trainable map from continuous inputs to group elements and no distinct
+learning objective. Rejected K12 before implementation; this is component
+overlap, not a claim of complete-model equivalence to every kernel readout.
+Updated its derivation, prior-art, similarity, originality, provenance,
+pitfall, and phase records. No code, tests, training, or experiments were
+created. Phase 3 remains open; Phases 4–6 remain incomplete.

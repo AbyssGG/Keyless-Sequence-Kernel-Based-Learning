@@ -412,3 +412,23 @@ any submission.
   inspections by `O(R)` across `R` prefixes under unit-cost array-slot access.
   This is an accounting caveat, not a refutation of the paper's result. No
   KSKBL implementation or model test was added.
+
+### Phase 1–3: finite-group state and kernel screen, 2026-12-05
+
+- Used AI assistance to formulate a group-valued state hypothesis from
+  associativity and order preservation, then screen it against primary
+  sources. Inspected the official ICML 2026 PMLR record/abstract for
+  cumulative finite-group sequence composition and the NeurIPS 2008 paper
+  *Characteristic Kernels on Groups and Semigroups* for group positive-
+  definite kernels.
+- Proved directly that a PSD kernel pulled back through the cumulative
+  product map is PSD. Derived the fiber-collision counterexample in \(S_3\)
+  and compared the update with the known recurrent and parallel composition
+  task. The ICML paper's linked PDF was inaccessible; no equation-level
+  complete-model equivalence is claimed.
+- Rejected K12 before implementation because its state update is known, the
+  kernel is generic pullback machinery, and no separate objective or task
+  capability was established. Added the candidate record, prior-art and
+  similarity analysis, provenance, pitfall, phase status, and research log.
+  No code, test, model training, or experiment was produced. Human review
+  remains pending.

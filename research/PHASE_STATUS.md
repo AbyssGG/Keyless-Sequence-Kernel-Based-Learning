@@ -3,7 +3,7 @@
 ## Summary
 
 The project has not completed Phase 6 for a KSKBL algorithm. The Phase 3
-originality gate remains open: K0–K11 have all been rejected as core
+originality gate remains open: K0–K12 have all been rejected as core
 candidates, and no human originality review has occurred. The later phases
 depend on admitting a candidate, so diagnostic code and tests do not count as
 completion of Phases 4–8.
@@ -13,11 +13,11 @@ completion of Phases 4–8.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K11 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, and online softmax. The KAPS, multi-state recurrent kernel, and FRACTAL sources have access limits; RFDSF equations, objective, implementation's decay constraint, and stated complexity were inspected but not independently executed or reproduced. The 2022 and 2025 kernel epsilon-machine primary papers were inspected for predictive-state embeddings and empirical estimators, but their experiments were not reproduced. The search is non-exhaustive and human review is required. |
-| 2. Independent mathematical research | In progress | K0–K11 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
-| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K11 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
-| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11 has no code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
-| 5. Correctness verification | Not complete | The 67 passing tests exercise earlier diagnostic mechanisms and prior-art regressions. K8–K10 NumPy witnesses check limited mathematical identities only; K11 has no implementation. None is a Phase 5 suite for an accepted PyTorch core. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K12 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, and group kernels. The KAPS, multi-state recurrent kernel, FRACTAL, and ICML 2026 group-composition full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
+| 2. Independent mathematical research | In progress | K0–K12 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
+| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K12 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
+| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11 and K12 have no code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
+| 5. Correctness verification | Not complete | The 67 passing tests exercise earlier diagnostic mechanisms and prior-art regressions. K8–K10 NumPy witnesses check limited mathematical identities only; K11 and K12 have no implementation. None is a Phase 5 suite for an accepted PyTorch core. |
 | 6. Learning verification | Not complete | The one-seed K0 lag-one probe is a rejected-candidate sanity check. No learning experiment has tested an accepted KSKBL mechanism. |
 
 ## Recorded test evidence
@@ -274,8 +274,9 @@ Inspected the primary NeurIPS 2019 paper by Liang et al. for its recurrent
 kernel memory equation, Mercer-kernel construction, feedback, gated variants,
 and language-modeling scope. This establishes direct prior art for the broad
 keyless recurrent kernel sequence-learning category. It is not full-model
-equivalence to an unspecified KSKBL architecture. K0–K11 remain rejected;
-no K12 candidate or new implementation was created. Phase 3 remains open and
+equivalence to an unspecified KSKBL architecture. At this earlier screening
+point, K0–K11 remained rejected; no K12 candidate or new implementation had
+been created. Phase 3 remained open and
 Phases 4–6 remain incomplete.
 
 ## Phase 1–2 follow-up — prefix-scan semantics, 2026-12-05
@@ -303,3 +304,19 @@ Blelloch scan through 512 chunks and recorded its counts. This apparent
 pseudocode/accounting gap is recorded without claiming the paper's PSM
 complexity claim is false. No KSKBL code or model test was added. See P62 and P63 in
 `research/PITFALLS.md`.
+
+## Phase 1–3 follow-up — K12 group-product screen, 2026-12-05
+
+The group-valued state hypothesis was derived from closure and order
+preservation: update by finite-group multiplication and use a PSD kernel on
+the product state. The PSD history kernel is a standard pullback, and the
+state factors histories through their cumulative product. Marchetti et al.'s
+ICML 2026 abstract directly studies the finite-group cumulative-product task,
+including recurrent sequential and associative parallel composition; the
+linked full text was inaccessible in this pass. Fukumizu et al.'s NeurIPS
+2008 full paper establishes the group-kernel background. The state component
+is classified as substantially equivalent to the group-composition task;
+the combined K12 proposal is rejected before implementation because no
+separate learning rule or task-level capability was established. No code,
+test, training, or experiment was produced. K0–K12 remain rejected. Phase 3
+is still open, and Phases 4–6 remain incomplete.
