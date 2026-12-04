@@ -324,6 +324,15 @@ kernel-Bayes update carry information beyond this marginal embedding.
 | Complexity | No candidate operator was completed; no complexity claim follows. |
 | Code provenance | Local exact-probability diagnostic only; no third-party code copied. |
 
+The HSE-PSR relation has an exact restricted state mapping: with a singleton
+action feature equal to one, a matching length-\(m\) future-test feature map,
+and population conditional operators, \(W_{Y\mid A,h}1 =
+\mathbb{E}[\phi_m(Y)\mid H=h]\), which is K1-A's state. This is
+representation-level equivalence in that specialization. It is not
+full-algorithm equivalence: HSE-PSR also defines test-extension operators
+and a Kernel Bayes' Rule update, while K1-A has no generally closed update.
+See `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md`.
+
 ## K1-B: bounded-information predictive compression
 
 - Design date: 2026-12-04.

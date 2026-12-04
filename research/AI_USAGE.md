@@ -522,3 +522,19 @@ any submission.
   objective-level prior art; neither was declared fully equivalent to a
   general KSKBL architecture. No code, tests, training, or experiments were
   added. No candidate status changed. Human review remains pending.
+
+### Phase 1–3: restricted K1-A/HSE-PSR state mapping, 2026-12-05
+
+- Used AI assistance to specialize HSE-PSR Eq. 17 to a singleton action with
+  constant feature one and a matching finite future-test feature map.
+  Under population conditional operators, direct operator evaluation gives
+  K1-A's conditional kernel mean embedding.
+- Rewrote K1-B's objective using the `Z-H-F` Markov condition to show that
+  it equals NPRD's finite-block predictive information-bottleneck objective
+  up to the constant `I(H; F)`. This is objective-level, not full-model,
+  equivalence.
+- Classified this as exact restricted representation-level equivalence, not
+  full-algorithm equivalence; the HSE-PSR test-extension and Kernel Bayes'
+  Rule update are not defined by K1-A. Added P73 to document the comparison
+  scope. No candidate, code, test, or experiment was created. Human review
+  remains pending.

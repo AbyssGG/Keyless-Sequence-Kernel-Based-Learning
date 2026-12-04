@@ -419,3 +419,19 @@ overlap, respectively, not complete-model equivalence to KSKBL. Added a
 standalone source screen and P72. No candidate, code, tests, or experiment
 was added. K0–K12 remain rejected as cores; no candidate passed Phase 3.
 Phases 4–6 remain incomplete, human review pending.
+
+## Phase 1–3 follow-up — restricted K1-A/HSE-PSR mapping, 2026-12-05
+
+Derived an exact state-representation mapping in a restricted setting:
+singleton action with constant feature one, matching finite future-test
+feature map, and population conditional operators reduce the HSE-PSR state
+evaluation to K1-A's conditional kernel mean embedding. This is not
+complete-algorithm equivalence; HSE-PSR additionally specifies test
+extension and kernel-Bayes state filtering, while K1-A lacks general
+recursive closure. Added P73 to enforce object-level precision. No candidate
+or code was admitted; K0–K12 remain rejected and Phases 4–6 remain incomplete.
+
+The same Phase 2 audit wrote K1-B's Markov-chain identity explicitly and
+confirmed exact objective equivalence to NPRD up to the process constant
+`I(H;F)` for a matched finite-block target. This does not establish
+equivalence of full encoders, decoders, or recurrent state updates.

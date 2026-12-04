@@ -81,6 +81,40 @@ form does use kernel comparisons and coefficients over a training-history
 support. That is sample-support dependence, not Transformer attention, and
 must be stated separately from any support-free fixed-state requirement.
 
+## Exact restricted mapping to K1-A
+
+The representation-level relation can be made exact under a restricted
+setting. Let the controlled action space contain a single action \(a_*\)
+with feature \(\phi_A(a_*)=1\). Let the HSE-PSR core observation test be the
+length-\(m\) future block \(Y=X_{t+1:t+m}\), and choose its test-observation
+feature map to be K1-A's \(\phi_m\). At a fixed history \(h\), the
+population conditional operators reduce to
+
+\[
+C_{Y,A\mid h}=\mathbb{E}[\phi_m(Y)\otimes 1\mid H=h],
+\qquad
+C_{A,A\mid h}=\mathbb{E}[1\otimes 1\mid H=h]=1.
+\]
+
+Because the action feature space is one-dimensional, applying the HSE-PSR
+conditional operator to \(1\) gives
+
+\[
+W_{Y\mid A,h}1
+=C_{Y,A\mid h}C_{A,A\mid h}^{-1}1
+=\mathbb{E}[\phi_m(Y)\mid H=h]
+=\mu_h^{(m)}.
+\]
+
+Thus K1-A's state is exactly a singleton-action, fixed-test, population
+state slice of HSE-PSR when the horizon and feature kernel match. This is a
+restricted representation-level equivalence, not equivalence of complete
+algorithms. HSE-PSR also learns operators that extend core tests and updates
+the state by action conditioning and kernel Bayes' rule; K1-A defines only
+the marginal block embedding and its unrestricted recursive closure is
+refuted by the recorded counterexample. Empirical regularization can also
+make a finite-sample estimator differ from this population identity.
+
 ## NPRD: predictive rate-distortion objective
 
 Hahn and Futrell study a stationary process with finite past and future
@@ -96,8 +130,12 @@ rate-distortion objective includes
 \]
 
 over codes satisfying that Markov condition. This is the predictive
-information bottleneck form already reached by K1-B; the objective is not a
-new KSKBL learning principle. NPRD uses a recurrent neural network encoder
+information bottleneck form already reached by K1-B. The relation is an
+exact objective identity under the same finite-block target and Markov
+assumption: \(I(H;F\mid Z)=I(H;F)-I(Z;F)\), so minimizing K1-B's
+\(I(H;F\mid Z)+\lambda I(H;Z)\) differs from maximizing
+\(I(Z;F)-\lambda I(H;Z)\) only by the constant \(I(H;F)\). The objective is
+not a new KSKBL learning principle. NPRD uses a recurrent neural network encoder
 to parameterize a Gaussian code from the past and a second recurrent decoder
 to predict future observations autoregressively. The paper uses finite
 context blocks in its estimation method and optimizes a variational objective

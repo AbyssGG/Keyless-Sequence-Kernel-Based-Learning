@@ -794,3 +794,25 @@ causal-state models, and predictive rate-distortion under matched settings.
 Do not infer novelty from omitting Transformer key projection or from using
 a finite-dimensional approximation. See
 `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md`.
+
+### P73: confusing restricted state equivalence with full-model equivalence
+
+**Trap.** Calling two complete algorithms equivalent because one state
+representation is a restricted instance of the other's state object, or
+calling a restricted representation relation merely thematic similarity.
+
+**Evidence.** In the singleton-action case with action feature \(1\), matching
+future-test horizon and feature map, and population conditional operators,
+the HSE-PSR conditional operator evaluated at \(1\) equals K1-A's conditional
+kernel mean embedding. HSE-PSR additionally defines test-extension operators
+and a Kernel Bayes' Rule state update, which K1-A does not. The K1-A marginal
+state also fails recursive closure for unrestricted processes. Separately,
+K1-B's mutual-information objective is algebraically identical to NPRD's
+predictive-information-bottleneck objective up to a constant under the same
+finite-block and Markov assumptions; this does not equate their full models.
+
+**Control.** State the exact object being compared (representation, update,
+readout, objective, or full algorithm), list the parameter and process
+restrictions, and prove the mapping in the direction claimed. Prove a reverse
+mapping only when claiming mutual equivalence. See
+`PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md` and the K1 derivation.

@@ -1696,3 +1696,28 @@ predictive-compression claims. No K13 candidate, implementation, test,
 benchmark, or experiment was created or run. K0–K12 dispositions remain
 unchanged. Phase 1–3 remain open; Phases 4–6 remain incomplete. Human review
 is pending.
+
+### Phase 1–3 follow-up — restricted HSE-PSR mapping for K1-A, 2026-12-05
+
+Sharpened the K1-A comparison using the primary HSE-PSR equations. For an
+uncontrolled process represented with a singleton action and constant feature
+one, and with a matching finite future-test feature map, the population
+conditional covariance operators reduce to `C_(Y,A|h)=E[φ_m(Y)⊗1|h]` and
+`C_(A,A|h)=1`. Evaluating the HSE-PSR conditional operator at the singleton
+action gives exactly `E[φ_m(Y)|h]`, K1-A's state. This proves a restricted
+representation-level specialization; it does not map HSE-PSR's complete
+algorithm to K1-A. HSE-PSR additionally has test-extension operators and a
+kernel-Bayes filtering update, while K1-A's fixed marginal state is not
+recursively closed for unrestricted processes.
+
+The same audit made the K1-B/NPRD relation explicit: from `Z-H-F`,
+`I(H;F|Z)=I(H;F)-I(Z;F)`, so the compression objective and NPRD's
+predictiveness-minus-rate objective differ only by the constant `I(H;F)`
+for matching finite-block targets. This is exact objective equivalence, not
+full-model or state-update equivalence.
+
+Updated the K1 derivation, similarity audit, originality summary, provenance,
+and prior-art screen. Added P73 to distinguish state-object equivalence from
+full-model equivalence. This is an elementary mapping to prior art, not a new
+theorem or candidate. No code or tests were added or run. Candidate statuses
+are unchanged; Phase 3 remains open and Phases 4–6 remain incomplete.

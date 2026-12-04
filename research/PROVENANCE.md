@@ -26,7 +26,7 @@
 | Candidate | Date | Independent starting point | Related work and disposition | Commit |
 | --- | --- | --- | --- | --- |
 | K0: constant-decay accumulation | 2026-12-04 | Minimize per-token arithmetic while retaining a fixed-size state and a causal linear recurrence. | Restricted n = 1 case of the 2017 String Kernel NN recurrence with a learned decay vector; shared-decay subcase of the 2019 recurrent kernel-machine linear memory update; diagonal LTI system; invertibly rescaled simple exponential smoother. Its normalized λ = 1 boundary overlaps Average Attention. Rejected as a KSKBL core; retained as a diagnostic implementation. | No contemporaneous commit; predates Git initialization. |
-| K1-A: finite-horizon characteristic-kernel future embedding | 2026-12-04 | Preserve the conditional law of a finite future block under a characteristic positive-definite kernel. | Substantially overlaps HSE-PSR and PSRNN predictive-kernel-state representations; the marginal state is not recursively closed in general. Rejected as a KSKBL core. An exact finite-distribution counterexample was written locally and tested. | No contemporaneous commit; predates Git initialization. |
+| K1-A: finite-horizon characteristic-kernel future embedding | 2026-12-04 | Preserve the conditional law of a finite future block under a characteristic positive-definite kernel. | Exact restricted state-representation specialization of HSE-PSR under singleton action, matching finite test horizon/kernel, and population conditional operators; not full-algorithm equivalence. PSRNNs also cover predictive feature states and learned updates. The marginal state is not recursively closed in general. Rejected as a KSKBL core. An exact finite-distribution counterexample was written locally and tested. | No contemporaneous commit; predates Git initialization. |
 | K1-B: bounded-information predictive compression | 2026-12-04 | Derive a state objective from a memory-rate constraint and predictive log loss. | Algebraically reduces to predictive rate-distortion / past-future information bottleneck. Rejected as a novel objective; no state transition was derived. | No contemporaneous commit; predates Git initialization. |
 | K1-C: all-horizon predictive-equivalence quotient | 2026-12-04 | Preserve every finite-horizon conditional future law with the coarsest exact history partition. | Established PSR and causal-state representation. Rejected as a new mechanism; retained as a baseline definition of exact sufficiency. | No contemporaneous commit; predates Git initialization. |
 | K2: finite-state predictive-law packing bound | 2026-12-04 | Quantify the minimum number of finite states needed to uniformly decode a separated family of finite-horizon conditional laws. | Derived the triangle-inequality packing bound and an exact point-mass witness. Rejected as a novel theorem or algorithm because the result is elementary and finite-state prediction / recursive-memory capacity have direct prior art. The exact-arithmetic script and tests check the point-mass formula; exhaustive assignments through six laws check only the combinatorial largest-cluster term. They do not prove the analytic TV minimax result, the general packing theorem, or a sequence model. | No contemporaneous commit; predates Git initialization. |
@@ -104,5 +104,19 @@ claim.
   (Entropy 2019), including the predictive rate-distortion objective and
   recurrent encoder/decoder equations.
 - New/copied code, data, figures, and reproduced experiments: none.
+- Repository tests: not run; no implementation was changed.
+- Candidate dispositions: K0–K12 unchanged; human review remains pending.
+
+## Research artifact provenance — restricted K1-A/HSE-PSR mapping
+
+- Date: 2026-12-05.
+- Artifacts: `candidates/K1/DERIVATION.md`,
+  `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md`, and audit-log updates.
+- Type: AI-assisted algebraic comparison of state representations; standard
+  operator reduction, not a new theorem, candidate, or originality claim.
+- Source: Boots, Gordon, and Gretton (UAI 2013), HSE-PSR Eq. 17 and its
+  singleton-action specialization; source record and full text are linked in
+  the screen.
+- New/copied code, data, figures, and experiments: none.
 - Repository tests: not run; no implementation was changed.
 - Candidate dispositions: K0–K12 unchanged; human review remains pending.

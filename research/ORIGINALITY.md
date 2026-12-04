@@ -54,7 +54,7 @@ rejection; they do not validate a new candidate.
 | Candidate | Status | Human review | Decision |
 | --- | --- | --- | --- |
 | K0: constant-decay accumulation | Rejected | Pending | Exact restricted case of a 2017 sequence-kernel-derived recurrent module with a learned decay vector; also a diagonal LTI recurrence and a rescaled simple exponential smoother. Retain only as a diagnostic baseline. |
-| K1-A: finite-horizon characteristic-kernel future embedding | Rejected | Pending | Predictive-kernel-state principle is substantially equivalent to HSE-PSR and PSRNN representations; a marginal finite-horizon embedding is not recursively closed in general. Retain only as a documented hypothesis and counterexample. |
+| K1-A: finite-horizon characteristic-kernel future embedding | Rejected | Pending | Its state is an exact restricted HSE-PSR representation specialization under singleton action, matching finite test horizon/kernel, and population operators; this is not full-algorithm equivalence. The marginal finite-horizon embedding is not recursively closed in general. Retain as a documented hypothesis and counterexample. |
 | K1-B: bounded-information predictive compression | Rejected | Pending | The derived objective is predictive rate-distortion / past-future information bottleneck; recursive predictive bottleneck methods also exist. No distinct update rule or theorem was derived. |
 | K1-C: all-horizon predictive-equivalence quotient | Rejected | Pending | This is the established PSR/causal-state notion of exact predictive sufficiency, not a new learned computation rule. |
 | K2: finite-state predictive-law packing bound | Rejected | Pending | The proposition is an elementary metric-packing lower bound, not an algorithm; finite-state prediction and recent recursive-memory work already study state capacity and prediction-versus-continuation costs. Retain only as a design constraint and finite witness. |
@@ -124,11 +124,13 @@ each hypothesis has a different established predecessor:
   `E[phi(F) | H=h]` is a kernel mean embedding of a conditional future law.
   Characteristicness gives injectivity, but the representation principle is
   already covered by predictive-state representations and Hilbert-space
-  embedded PSRs; PSRNNs add learned recurrent predictive-state updates.
-  K1-A is substantially equivalent at the representation level, though it is
-  not identical to the complete HSE-PSR or PSRNN algorithms. Its marginal
-  finite-horizon state also fails recursive closure for unrestricted
-  processes. See [Boots et al. (2013)](https://proceedings.mlr.press/r11/boots13a.html)
+  embedded PSRs; PSRNNs add learned recurrent predictive-state updates. Under
+  a singleton action feature equal to one, matching finite test horizon and
+  feature map, and population operators, K1-A is exactly the state obtained
+  by evaluating the HSE-PSR conditional operator on that action feature.
+  This is restricted representation-level equivalence, not complete-model
+  equivalence. Its marginal finite-horizon state also fails recursive
+  closure for unrestricted processes. See [Boots et al. (2013)](https://proceedings.mlr.press/r11/boots13a.html)
   and [Downey et al. (2017)](https://proceedings.neurips.cc/paper_files/paper/2017/hash/2bb0502c80b7432eee4c5847a5fd077b-Abstract.html).
 - **K1-B, bounded predictive compression:**
   Under the recorded Markov and finite-entropy assumptions, the excess

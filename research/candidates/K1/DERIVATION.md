@@ -155,10 +155,39 @@ the full conditional operator with a feature vector is a restriction, not a
 new principle. Adding a finite feature approximation would introduce an
 additional approximation choice but would not resolve this overlap.
 
+### Exact restricted mapping to HSE-PSR
+
+The state-level relationship is exact under a precise specialization. Treat
+an uncontrolled process as a controlled one with singleton action
+\(a_*\), set \(\phi_A(a_*)=1\), and choose the HSE-PSR observation test to be
+the same length-\(m\) future block with the same feature map \(\phi_m\).
+Then its population conditional covariance operators satisfy
+
+    C_(Y,A|h) = E[φ_m(Y) ⊗ 1 | H=h]
+    C_(A,A|h) = E[1 ⊗ 1 | H=h] = 1.
+
+Consequently, evaluating the HSE-PSR state operator on the only action
+feature gives
+
+    W_(Y|A,h) 1
+      = C_(Y,A|h) C_(A,A|h)^(-1) 1
+      = E[φ_m(Y) | H=h]
+      = μ_h^(m).
+
+This is a restricted representation-level equivalence, not full algorithm
+equivalence. HSE-PSR additionally learns test-extension operators and applies
+kernel Bayes' rule to update the state after each observed action and
+outcome. K1-A supplies only the marginal finite-block embedding, which the
+counterexample above shows is not recursively closed in general. The identity
+is for population operators; regularized empirical estimators need not be
+exactly equal. The derivation and source equations are recorded in
+`../../PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md`.
+
 **Decision for K1-A:** Rejected as an original KSKBL mechanism. The
-representation principle is substantially equivalent to established kernel
-predictive-state work, and the proposed marginal state is not recursively
-closed in general.
+state is an exact restricted specialization of the HSE-PSR representation
+under the conditions above, and the proposed marginal state is not
+recursively closed in general. This does not establish complete-algorithm
+equivalence.
 
 ## K1-B: bounded-memory predictive compression
 
@@ -199,6 +228,17 @@ information, and also develops recursive schemes. Hahn and Futrell's 2019
 Neural PRD estimates this trade-off from sequence data using neural encoders
 and predictors. In the zero-distortion limit, the relation to causal states
 is also established.
+
+The objective identity can be written directly. Since \(Z-H-F\) is a
+Markov chain, \(I(Z;F\mid H)=0\), and the chain rule gives
+
+    I(H; F | Z) = I(H; F) - I(Z; F).
+
+Therefore minimizing \(I(H;F\mid Z)+\beta I(H;Z)\) is equivalent, up to the
+constant \(I(H;F)\), to maximizing \(I(Z;F)-\beta I(H;Z)\). This is the
+predictive rate-distortion / information-bottleneck objective used by NPRD
+under a matching finite-block target. It is an objective equivalence, not
+equivalence of the recurrent models or sequence-state update rules.
 
 The objective is therefore not a new KSKBL contribution. Constraining an
 already-known objective to use a streaming neural state may be an engineering
