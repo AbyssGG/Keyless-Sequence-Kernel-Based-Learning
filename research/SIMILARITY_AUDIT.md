@@ -1334,3 +1334,40 @@ equivalent to the cited paper. K12 is **Rejected** as a KSKBL core because no
 distinct task, learning rule, or matched-budget capability was specified.
 The review did not implement code or run experiments. See
 `candidates/K12/DERIVATION.md`, `PRIOR_ART.md`, and P64 in `PITFALLS.md`.
+
+## Infinite-memory logistic prediction and online Newton state — 2026-12-05
+
+Aggarwal (2026) defines a source class with exogenous independent sign
+inputs and binary marks whose conditional log-odds are
+$\sum_{j=1}^{t}\theta_j U_{t+1-j}$, subject to $|\theta_j|\leq r_j$ and
+$\sum_j r_j\leq B$. For each lag, the number of affected prediction rounds
+is $n_{T,j}=(T-j+1)_+$. The paper's minimax excess log-loss scale is
+$\Gamma_T(r)=\sum_{j\leq T}\log(1+n_{T,j}r_j^2)$, up to its stated
+constants. This is a source-specific information/regret result, not a
+theorem about arbitrary neural sequence models.
+
+Its known-horizon online Newton construction retains
+$S_T=\{j\leq T:n_{T,j}r_j^2\geq1\}$, uses explicit envelope-scaled lag
+coordinates, and updates a dense curvature matrix. The paper counts
+$O(m^2)$ curvature work per round and $O(m^2+\max S_T)$ storage for
+$m=|S_T|$. For any fixed lag with positive envelope radius, the active
+condition eventually holds as $T$ increases. Thus, with infinitely many
+positive radii, this construction's active dimension is not bounded
+independently of horizon. For nonincreasing exponential and polynomial
+envelopes, the threshold implies logarithmic and $T^{1/(2s)}$-scale active
+windows, respectively, in the regimes analyzed in the source.
+
+The curvature matrix summarizes online parameter adaptation, and the input
+buffer holds recent exogenous observations. Neither should be conflated with
+a neural architecture's fixed-size learned history state. The source does
+not use a Mercer kernel: it is a logistic lag-feature predictor trained with
+online Newton steps. We classify it as direct prior art for the stated
+long-memory source class and regret objective, but not as a complete-model
+equivalence to KSKBL. The predictor uses an established ONS update, so it
+cannot supply a novel core mechanism by itself. The regret theorem does not
+prove a fixed-state lower bound for neural models. See P65 in
+`PITFALLS.md` and `PRIOR_ART.md`.
+
+No K13 candidate, kernel operator, implementation, test, or experiment was
+created from this screen. Its role is to sharpen task and state-budget
+requirements for a future independent derivation.

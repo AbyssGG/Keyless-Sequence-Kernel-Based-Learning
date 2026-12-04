@@ -1561,3 +1561,24 @@ overlap, not a claim of complete-model equivalence to every kernel readout.
 Updated its derivation, prior-art, similarity, originality, provenance,
 pitfall, and phase records. No code, tests, training, or experiments were
 created. Phase 3 remains open; Phases 4–6 remain incomplete.
+
+### Phase 1–2 follow-up — infinite-memory logistic prediction, 2026-12-05
+
+Inspected the official arXiv v3 HTML and abstract for Aggarwal's logistic
+source model, minimax regret theorem, horizon-specific active set, ONS
+update, and stated computation/storage. Independently checked the active-set
+growth implication: for each fixed lag j with r_j > 0, n_{T,j}r_j^2
+eventually exceeds one as T increases. Thus an infinite-support envelope
+makes the ONS active set unbounded with horizon; for nonincreasing
+exponential and polynomial envelopes, the threshold yields logarithmic and
+$T^{1/(2s)}$ scales in the regimes described in the paper.
+
+This online learner maintains parameter/covariance state and an input
+buffer. Those resources are distinct from a neural layer's history state.
+The source is direct task-level prior art for its bounded-coefficient
+infinite-lag logistic prediction objective, but it is neither a Mercer
+kernel learner nor a fixed-state KSKBL architecture. Its ONS update is
+established machinery, and no candidate was inferred from it. Updated the
+prior-art, similarity, design-space, pitfall, and phase records. No code,
+test, benchmark, or model experiment was added. Phase 3 remains open and
+Phases 4–6 remain incomplete.

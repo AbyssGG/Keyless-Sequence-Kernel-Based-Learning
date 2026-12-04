@@ -446,3 +446,28 @@ readout components of K12. Their combination as a pullback kernel is
 mathematically valid, but no distinct learning objective or sequence-learning
 capability was established. See `candidates/K12/DERIVATION.md` and the
 equation-level scope in `SIMILARITY_AUDIT.md`.
+
+## Infinite-memory logistic prediction and horizon-dependent online state
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL | Classification and access |
+| --- | --- | --- | --- |
+| Vaneet Aggarwal, [Sharp Minimax Regret for Infinite-Memory Logistic Prediction](https://arxiv.org/abs/2608.26515), arXiv:2608.26515v3 (2026) | Studies binary logistic marks driven by independent Rademacher inputs, with lag coefficients bounded by a known summable envelope $r_j$. For horizon $T$, define $n_{T,j}=(T-j+1)_+$ and $\Gamma_T(r)=\sum_{j\leq T}\log(1+n_{T,j}r_j^2)$. The paper bounds the minimax cumulative excess log-loss above and below by constant multiples of $\Gamma_T$, with stated dependence on $B$ when $\sum_j r_j\leq B$. It also gives a known-horizon online Newton predictor using scaled lag features and active set $S_T=\{j:n_{T,j}r_j^2\geq1\}$. | Direct task-level prior art for minimax learning of a specified infinite-lag logistic source and for envelope-scaled online lag regression. It is not presented as a Mercer/RKHS sequence-kernel mechanism or a fixed-size neural recurrent layer. Its learner curvature matrix and input buffer have horizon-dependent storage for infinite-support envelopes. This constrains generic long-memory prediction and regret claims, but it does not establish full-model equivalence to an unspecified KSKBL architecture. | Official arXiv v3 HTML and abstract inspected, including the source model, regret theorem, active-lag rule, online Newton update, and computation/storage discussion. The online Newton computation is an established ONS procedure applied to this task. No equations were independently reimplemented, and no paper experiments were reproduced. |
+
+For the computation claim, the paper gives $O(m^2)$ rank-one curvature updates
+and $O(m^2+\max S_T)$ storage for $m=|S_T|$, under its real-arithmetic
+accounting. Each fixed lag with $r_j>0$ eventually satisfies the active-set
+threshold as $T$ grows, so an infinite-support envelope does not yield a
+time-independent active state. If the envelope is nonincreasing, the active
+set is an initial window. For $r_j=Ae^{-\alpha j}$, the threshold gives
+active lag scale $O(\log T)$; for $r_j=Aj^{-s}$, $s>1$, it gives scale
+$O(T^{1/(2s)})$ in the regime treated by the paper. These are learner- and
+horizon-specific storage facts, not a general lower bound for neural hidden
+states.
+
+The source's online learner uses scaled explicit lag features and an ONS
+curvature matrix; this is a standard online-convex-optimization mechanism,
+not a kernel-induced learning operator. The paper therefore rules out using
+its regret result as evidence that a new KSKBL state has fixed size, but it
+does not rule out distinct kernel sequence learners. See P65 in
+`PITFALLS.md` and the scoped mathematical comparison in
+`SIMILARITY_AUDIT.md`.

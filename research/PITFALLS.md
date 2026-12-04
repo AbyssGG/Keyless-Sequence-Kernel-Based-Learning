@@ -564,6 +564,29 @@ The reproducible finite check is
 against the direct fold and static Blelloch scan through 512 chunks, but it is
 not a runtime benchmark.
 
+### P63: misreading a prefix-cache invariant during review
+
+**Trap.** Declaring a cached prefix invalid because a binary carry changes
+lower roots, without first specifying which roots each cache includes.
+
+**Evidence.** In the PSM binary-counter state, define `P_k` only for an
+occupied root at level `k`, as the left fold from the most-significant
+occupied root through `k`. A carry at level `k` clears lower roots and
+replaces the root at `k`; caches for occupied levels above `k` remain
+unchanged because they exclude all lower levels. If `j` is the nearest
+occupied level above `k`, the new cache is `P_k = Agg(P_j, carry)`; if no such
+level exists, it is the carry. The standalone diagnostic
+`research/diagnostics/psm_prefix_cache_audit.py` confirmed exact
+parenthesized equality with both the direct fold and static Blelloch scan
+through 512 chunks. An earlier review objection that all higher caches became
+stale was incorrect.
+
+**Control.** Write the cache invariant with its index boundary before
+assessing invalidation. Check the transition for (a) no carry, (b) a carry
+with a higher occupied root, and (c) a carry with no higher root. Keep the
+finite check separate from the algebraic proof and from a full runtime
+complexity claim. See `PREFIX_SCAN_SCREEN.md` and P62.
+
 ### P64: treating noncommutative accumulation plus a kernel as a new sequence mechanism
 
 **Trap.** Claiming a new keyless sequence learner from an associative,
@@ -587,25 +610,30 @@ kernel and learning objective. Count representation-specific arithmetic and
 kernel-readout storage; an abstract finite-state bit count is not an
 autodifferentiable PyTorch cost.
 
-### P63: misreading a prefix-cache invariant during review
+### P65: confusing online learner state with fixed recurrent history state
 
-**Trap.** Declaring a cached prefix invalid because a binary carry changes
-lower roots, without first specifying which roots each cache includes.
+**Trap.** Treating a regret-bounded online predictor as evidence for a
+fixed-size recurrent sequence representation because it processes examples
+one at a time or uses a finite lag window at each chosen horizon.
 
-**Evidence.** In the PSM binary-counter state, define `P_k` only for an
-occupied root at level `k`, as the left fold from the most-significant
-occupied root through `k`. A carry at level `k` clears lower roots and
-replaces the root at `k`; caches for occupied levels above `k` remain
-unchanged because they exclude all lower levels. If `j` is the nearest
-occupied level above `k`, the new cache is `P_k = Agg(P_j, carry)`; if no such
-level exists, it is the carry. The standalone diagnostic
-`research/diagnostics/psm_prefix_cache_audit.py` confirmed exact
-parenthesized equality with both the direct fold and static Blelloch scan
-through 512 chunks. An earlier review objection that all higher caches became
-stale was incorrect.
+**Evidence.** Aggarwal's infinite-memory logistic-prediction result uses the
+horizon-dependent set
+\(S_T=\{j\leq T:(T-j+1)r_j^2\geq1\}\). Its online Newton learner
+maintains an \(|S_T|\times|S_T|\) curvature matrix and stores the most recent
+\(\max S_T\) exogenous inputs, for total storage
+\(O(|S_T|^2+\max S_T)\) in its real-arithmetic accounting. For every fixed
+positive lag radius, that lag eventually enters \(S_T\) as \(T\) grows.
+Thus an infinite-support envelope yields a horizon-growing state; the
+paper's minimax regret guarantee does not imply a time-independent
+fixed-size recurrent state. A fixed finite-support envelope gives bounded
+lag count but assumes a finite-memory source class. The matrix belongs to the
+online learner's parameter/covariance state, while the lag buffer stores
+recent inputs; these have different meanings from a neural layer's learned
+history representation.
 
-**Control.** Write the cache invariant with its index boundary before
-assessing invalidation. Check the transition for (a) no carry, (b) a carry
-with a higher occupied root, and (c) a carry with no higher root. Keep the
-finite check separate from the algebraic proof and from a full runtime
-complexity claim. See `PREFIX_SCAN_SCREEN.md` and P62.
+**Control.** For any online or streaming reference, report separately (a)
+the predictor's parameter and optimizer state, (b) the raw-input/history
+buffer, and (c) the model's recurrent representation. State whether each
+dimension depends on the horizon, envelope support, precision, or task class.
+Do not infer a Mercer-kernel mechanism or a KSKBL core from an online regret
+bound. See PRIOR_ART.md and SIMILARITY_AUDIT.md.

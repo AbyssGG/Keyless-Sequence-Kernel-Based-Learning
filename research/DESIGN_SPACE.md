@@ -609,3 +609,31 @@ therefore not enough by itself. Any future KSKBL mechanism must specify a
 different task-level property and compare under matched prediction horizon,
 state dimension, parameter budget, and training objective. See
 KERNEL_CAUSAL_STATE_SCREEN.md.
+
+## Finite-horizon minimax regret for infinite-memory prediction
+
+Aggarwal (2026) gives a precise regret benchmark for a particular source
+class: independent sign inputs, binary logistic marks, summable bounds on
+lag coefficients, and cumulative excess log loss. Its per-lag quantity
+$n_{T,j}r_j^2$ combines the coefficient envelope with how many prediction
+rounds can observe lag $j$. The minimax scale is
+$\Gamma_T(r)=\sum_{j\leq T}\log(1+n_{T,j}r_j^2)$, up to the theorem's
+constants.
+
+The matching known-horizon online predictor is an ONS procedure over
+explicit scaled lag coordinates. Its active set depends on $T$ and its
+curvature matrix costs quadratic storage in the active-lag count. With an
+infinite-support envelope, every fixed positive lag eventually becomes
+active, so this construction does not provide a fixed-dimensional recurrent
+state independent of horizon. This is not a lower bound against all neural
+state representations: it describes the particular predictor's online
+parameter and input-buffer storage.
+
+Research constraint: define the source/process class and prediction loss
+before making long-memory claims; account separately for parameter-learning
+state, input history buffer, and model hidden state. A valid future KSKBL
+candidate must additionally define a positive-definite kernel if it claims
+Kernel-Based learning, and cannot inherit novelty from this ONS bound or
+from replacing its explicit lag window with a different parameterization.
+No candidate is proposed by this screen; see PRIOR_ART.md,
+SIMILARITY_AUDIT.md, and pitfall P65.

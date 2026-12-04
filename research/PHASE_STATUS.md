@@ -13,7 +13,7 @@ completion of Phases 4–8.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K12 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, and group kernels. The KAPS, multi-state recurrent kernel, FRACTAL, and ICML 2026 group-composition full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K12 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, and infinite-memory logistic minimax prediction. The KAPS, multi-state recurrent kernel, FRACTAL, and ICML 2026 group-composition full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
 | 2. Independent mathematical research | In progress | K0–K12 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
 | 3. Originality review | In progress | The candidate register and similarity audit classify K0–K12 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
 | 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11 and K12 have no code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
@@ -320,3 +320,20 @@ the combined K12 proposal is rejected before implementation because no
 separate learning rule or task-level capability was established. No code,
 test, training, or experiment was produced. K0–K12 remain rejected. Phase 3
 is still open, and Phases 4–6 remain incomplete.
+
+## Phase 1 follow-up — infinite-memory logistic prediction, 2026-12-05
+
+Inspected Aggarwal's arXiv v3 full text and abstract for the source class,
+minimax excess log-loss theorem, active-lag threshold, online Newton update,
+and computation/storage accounting. The lag-dependent regret scale
+$\Gamma_T(r)=\sum_{j\leq T}\log(1+n_{T,j}r_j^2)$ is specific to independent
+sign inputs and bounded logistic lag coefficients. The paper's known-horizon
+ONS predictor uses an active set whose size grows with horizon for an
+infinite-support envelope; its curvature matrix and input buffer are not a
+time-independent recurrent state. This result supplies a task-level
+benchmark, not a kernel mechanism or an accepted KSKBL candidate.
+
+Updated PRIOR_ART.md, SIMILARITY_AUDIT.md, DESIGN_SPACE.md, and PITFALLS.md.
+No K13 candidate or implementation was created, and no tests, training, or
+experiments were run. Phase 1 remains in progress; Phase 3 is open; Phases
+4–6 remain incomplete. Human review remains pending.

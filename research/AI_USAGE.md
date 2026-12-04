@@ -432,3 +432,19 @@ any submission.
   similarity analysis, provenance, pitfall, phase status, and research log.
   No code, test, model training, or experiment was produced. Human review
   remains pending.
+
+### Phase 1–2: infinite-memory logistic prediction screen, 2026-12-05
+
+- Used AI assistance to inspect Aggarwal's official arXiv v3 HTML and
+  abstract, including the bounded-lag-coefficient source class, minimax
+  cumulative excess log-loss, active-lag threshold, ONS update, and
+  real-arithmetic storage accounting.
+- Derived the monotone-in-horizon active-set fact for each fixed positive
+  lag and checked the asymptotic active scales stated for nonincreasing
+  exponential and polynomial envelopes. Distinguished online parameter and
+  covariance state from the input buffer and from a neural history state.
+- Classified the paper as direct task-level prior art, not as a Mercer-kernel
+  sequence mechanism or a complete KSKBL architecture. No K13 candidate was
+  proposed; no code, tests, model training, or experiments were produced.
+  Updated the prior-art, similarity, design-space, pitfall, phase, and
+  research-log records. Human review remains pending.
