@@ -1445,3 +1445,23 @@ work adds kernel inference to that family. A characteristic kernel on
 predictive laws does not establish a finite recursive update or a KSKBL
 learning mechanism. No K13 candidate or code was created, and no prior
 candidate status changes. See PRIOR_ART.md and P67 in PITFALLS.md.
+
+## Kernel scoring of future paths and prequential training
+
+The kernel-score formula for a forecast law `P` and target `y` is
+`E[k(X,X')] - 2 E[k(X,y)]`. Under the true law `Q`, its expectation equals
+`MMD_k^2(P,Q) - ||mu_Q||^2`, so the minimizer is the true law only when the
+embedding is injective on the stated law class. This is a standard scoring
+rule identity, not a new KSKBL objective.
+
+Primary-source review found three relevant layers of prior art: Bonnier and
+Oberhauser's signature-feature scoring rules on paths; Pacchiardi et al.'s
+prequential scoring-rule training of generative neural forecasters, including
+kernel scores; and Dodson and Dutta's signature-kernel score on full future
+paths with sliding-window prequential training of a multi-step generative
+U-Net. The last work's score acts on generated and observed output paths; its
+reported U-Net is not a kernel-updated fixed recurrent hidden state. The
+review establishes objective/component overlap, not full-model equivalence
+to an unspecified KSKBL architecture. The forecasters and experiments were
+not reproduced. No K13 candidate was created. See
+`PREQUENTIAL_KERNEL_SCORE_SCREEN.md`, `PRIOR_ART.md`, and P69–P70.

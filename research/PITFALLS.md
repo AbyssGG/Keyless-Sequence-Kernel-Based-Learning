@@ -707,3 +707,46 @@ these conditions; the corrected derivation is in
 prove recursive closure, while exact one-step sufficiency plus closed update
 does imply finite-horizon sufficiency. State the quantifiers over reachable
 prefixes and record whether the claim is exact, approximate, or empirical.
+
+### P69: treating a kernel score on future paths as a new sequence architecture
+
+**Trap.** Claiming a new KSKBL core from using an RKHS/MMD score, signature
+kernel score, or prequential sum of proper scores to train a sequence
+forecaster.
+
+**Evidence.** Proper kernel scores for distributions are established. Bonnier
+and Oberhauser develop scoring rules on path spaces using signature features.
+Pacchiardi et al. train generative neural forecasters with prequential
+scoring rules, including kernel scores. Dodson and Dutta define a
+signature-kernel score over complete future paths and use it with sliding-
+window prequential training of a multi-step U-Net forecaster. These works
+occupy objective-level and path-kernel components; their reviewed models do
+not establish a fixed-size recurrent KSKBL state update. This is component
+overlap, not full-model equivalence.
+
+**Control.** Separate the outcome kernel and scoring objective from the
+history-state transition. Audit the entire state update for causal closure,
+fixed storage, and token-address retrieval, then compare the objective to
+path-signature and prequential scoring prior art. Do not claim the loss or
+signature kernel alone as the KSKBL contribution. See
+`PREQUENTIAL_KERNEL_SCORE_SCREEN.md` and `PRIOR_ART.md`.
+
+### P70: treating strict propriety as a finite-sample learning guarantee
+
+**Trap.** Inferring that a strictly proper score guarantees a finite model
+will recover the true sequence law or a useful recurrent state after
+optimization on finite data.
+
+**Evidence.** Strict propriety gives a unique population minimizer at the
+true distribution when the score's assumptions hold and the candidate model
+can represent that distribution. Pacchiardi et al. explicitly distinguish
+the well-specified case from the case where no model parameter induces the
+true law; propriety alone then does not characterize the number or quality
+of constrained minima. Finite samples and optimization introduce further
+gaps. See `PREQUENTIAL_KERNEL_SCORE_SCREEN.md` and the official JMLR source
+in `PRIOR_ART.md`.
+
+**Control.** State the realizability assumption and function class. Separate
+the score's population propriety theorem from estimator consistency,
+finite-sample generalization, optimization behavior, and recurrent-state
+closure. Support each claim with its own assumptions and evidence.

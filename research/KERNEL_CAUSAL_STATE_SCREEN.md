@@ -233,3 +233,18 @@ The papers' experiments were not reproduced. The conclusions above are
 equation- and scope-level screening findings, not a complete model
 equivalence proof and not a global novelty search. Human review remains
 pending.
+
+## Additional boundary: kernel scoring of output paths
+
+The broader objective axis is also occupied. Path-space scoring rules based
+on signature features, prequential scoring-rule training of generative
+forecasters, and signature-kernel scores over full future paths have direct
+primary-source precedents. The reviewed signature-kernel forecaster uses a
+sliding observation window and a generative U-Net; its score is applied to
+future output paths rather than a fixed-size causal hidden-state update.
+This is direct objective/path-kernel overlap, not complete-model equivalence.
+It rules out using only a signature-kernel path loss or prequential sequence
+objective as a KSKBL originality claim. Any surviving candidate must
+distinguish its causal state computation from these works and from the
+recurrent-kernel and predictive-state prior art already listed here. Details
+and equation-level scope are in `PREQUENTIAL_KERNEL_SCORE_SCREEN.md`.

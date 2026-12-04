@@ -482,3 +482,16 @@ any submission.
   exact one-step sufficiency at every reachable prefix plus exact update
   closure implies all finite-horizon sufficiency. Human review remains
   pending.
+
+### Phase 1: path-kernel scores and prequential sequence training, 2026-12-05
+
+- Used AI assistance to inspect the official arXiv HTML for Bonnier and
+  Oberhauser's path-space scoring rules and signature features, the official
+  JMLR PDF for Pacchiardi et al.'s prequential objective and kernel-score
+  estimator, and Dodson and Dutta's arXiv v2 full text for signature-kernel
+  path-score and sliding-window multi-step training equations.
+- Classified the overlap as objective/path-kernel component prior art. The
+  reviewed weather U-Net is not a fixed-size recurrent kernel-state update;
+  no complete-model equivalence or originality claim was made. Results were
+  not reproduced, and no candidate or code was generated. Human review is
+  pending.

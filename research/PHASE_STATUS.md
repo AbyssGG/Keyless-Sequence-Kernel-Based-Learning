@@ -13,7 +13,7 @@ completion of Phases 4–8.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K12 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, and infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, and sparse variational GP. The KAPS, multi-state recurrent kernel, FRACTAL, and ICML 2026 group-composition full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K12 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, and signature-kernel path scores. The KAPS, multi-state recurrent kernel, FRACTAL, and ICML 2026 group-composition full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
 | 2. Independent mathematical research | In progress | K0–K12 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
 | 3. Originality review | In progress | The candidate register and similarity audit classify K0–K12 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
 | 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11 and K12 have no code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
@@ -376,3 +376,15 @@ prefixes. No K13 was created; K0–K12 dispositions are unchanged. No code,
 test, benchmark, or experiment was added or run. Phases 1–3 remain in
 progress, and Phases 4–6 remain incomplete pending a candidate that passes
 Phase 3. Human originality review remains pending.
+
+## Phase 1 follow-up — path-kernel scoring and prequential objectives, 2026-12-05
+
+Inspected primary sources for proper scores on path spaces, prequential
+scoring-rule training of generative neural forecasters, and a signature-kernel
+score over future paths used to train a multi-step sliding-window U-Net. The
+review found direct objective/component overlap for kernel scores on
+sequential outcomes and prequential sequence learning. The U-Net forecaster
+does not define the fixed-size kernel-updated recurrent state sought by
+KSKBL; this is not full-model equivalence. No candidate was created. No code,
+tests, training, or experiments were added or run. Phase 1 remains in
+progress, Phase 3 remains open, and Phases 4–6 remain incomplete.

@@ -63,3 +63,17 @@ claim.
 - Repository tests: not run; no implementation was changed.
 - Status: requires project-owner review; candidate registry and dispositions
   are unchanged.
+
+## Research artifact provenance — prequential kernel-score screen
+
+- Date: 2026-12-05.
+- Artifact: `research/PREQUENTIAL_KERNEL_SCORE_SCREEN.md`.
+- Type: AI-assisted Phase 1 prior-art and Phase 2 design-boundary screen; no
+  numbered candidate and no originality claim.
+- Sources: Bonnier and Oberhauser (arXiv:2111.06314); Pacchiardi et al.
+  (JMLR 25, 2024); Dodson and Dutta (arXiv:2510.19110v2).
+- Primary source materials inspected: official arXiv HTML, official JMLR
+  full-text PDF, and official arXiv v2 HTML, respectively.
+- New/copied code, data, figures, and reproduced experiments: none.
+- Repository tests: not run; no implementation was changed.
+- Candidate dispositions: unchanged; human review remains pending.

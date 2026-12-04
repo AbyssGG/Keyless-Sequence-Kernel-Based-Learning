@@ -1633,3 +1633,23 @@ constraint and P67–P68 to prevent both overclaims and an overbroad no-go
 reading. No numbered
 candidate, implementation, test, training run, or experiment was made. Phase
 3 remains open and Phases 4–6 remain incomplete.
+
+### Phase 1 — path-kernel scoring and prequential objectives, 2026-12-05
+
+Inspected Bonnier and Oberhauser's arXiv full text on scoring rules over
+paths and signature features; Pacchiardi et al.'s JMLR paper on prequential
+scoring-rule training and its consistency conditions; and Dodson and Dutta's
+arXiv v2 full text defining a signature-kernel score over future paths and
+training a sliding-window generative U-Net with a prequential objective.
+The latter gives pairwise kernel evaluations among forecast samples and
+forecast-to-observation path terms. The paper reports numerical instability
+for some kernels/high-dimensional settings; its weather experiments were not
+reproduced.
+
+This screen blocks originality claims based only on a kernel score, path
+signature score, or prequential sequence objective. It does not show full
+equivalence to a KSKBL fixed-state recurrent architecture. No K13 was opened;
+no code, tests, model training, benchmark, or experiment was added. Updated
+the prior-art, similarity, design-space, kernel-causal-state, pitfall,
+phase-status, AI-use, and provenance records. Phase 3 remains open and Phases
+4–6 remain incomplete.

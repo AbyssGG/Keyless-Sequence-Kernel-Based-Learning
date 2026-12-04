@@ -497,3 +497,17 @@ SIMILARITY_AUDIT.md.
 
 The predictive-sufficiency consequence is established theory, not an
 originality claim. See `PREDICTIVE_SUFFICIENCY_BOUNDARY.md` and pitfall P67.
+
+## Kernel scores on paths and prequential sequence training
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL | Access and limits |
+| --- | --- | --- | --- |
+| Patric Bonnier and Harald Oberhauser, [Proper Scoring Rules, Gradients, Divergences, and Entropies for Paths and Time Series](https://arxiv.org/abs/2111.06314), arXiv:2111.06314 (2021) | Develops scoring rules and divergences for probability laws on path/track spaces using iterated-integral signature features and the algebra of path concatenation and reversal. | Prior art for signature-feature-based proper scoring of sequential outcomes. It does not define a fixed-size recurrent KSKBL state or a language-model architecture. | Official arXiv HTML inspected for the path feature map, Hopf-algebra operations, and scoring-rule construction. No experiments were reproduced. |
+| Lorenzo Pacchiardi, Rilwan A. Adewoyin, Peter Dueben, and Ritabrata Dutta, [Probabilistic Forecasting with Generative Networks via Scoring Rule Minimization](https://jmlr.org/papers/v25/23-0038.html), *Journal of Machine Learning Research* 25(45) (2024), 1–64 | Trains generative neural forecasters by summing scoring-rule losses across conditional predictions in a recorded temporal sequence. Proves consistency of the prequential objective under stated stationarity and mixing conditions and describes kernel-score estimators. | Direct prior art for scoring-rule-based probabilistic sequence learning and for using kernel scores as trainable forecasting objectives. It does not specify a kernel-defined recurrent hidden-state update. | Official JMLR full text inspected for the prequential objective, kernel-score formula, conditional sampling estimator, and assumptions. Results were not reproduced. |
+| Archer Dodson and Ritabrata Dutta, [Signature Kernel Scoring Rule: A Spatio-Temporal Diagnostic for Probabilistic Weather Forecasting](https://arxiv.org/abs/2510.19110), arXiv:2510.19110v2 (2026) | Defines a signature-kernel score over complete forecast paths, states strict-propriety assumptions using path-identifying augmentations, and trains a multi-step generative U-Net with a sliding-window prequential objective. Its sampled ensemble estimate uses pairwise forecast-path kernel evaluations and forecast-to-observation path evaluations. | Direct component prior art for kernel scoring of future sequences and multi-step probabilistic sequence training. The score acts on forecast paths, not as the transition kernel of a fixed-size causal state. The reported model is a finite-window U-Net; no complete-model equivalence to KSKBL is claimed. | Official arXiv v2 HTML inspected, including score equations, training objective, context window, numerical-stability discussion, and reported task scope. Weather data, model, and results were not reproduced. |
+
+The kernel-score identity, path signature features, and prequential training
+objective are established components. A proposal using any of them needs an
+independent state-computation contribution and a matched task-level
+comparison. See `PREQUENTIAL_KERNEL_SCORE_SCREEN.md` and P69–P70 in
+`PITFALLS.md`.

@@ -465,3 +465,10 @@ not a new theorem or algorithm. Predictive-state representations, causal
 states, and RKHS causal-state inference are prior art. No candidate number
 or originality status is assigned by this note; K0–K12 remain Rejected as
 KSKBL cores, and human review remains pending.
+
+`PREQUENTIAL_KERNEL_SCORE_SCREEN.md` records established prior art for
+signature-feature scoring on paths, kernel scores in prequential generative
+forecasting, and signature-kernel scoring of future paths. The reviewed
+models do not establish full equivalence to a fixed-size KSKBL recurrent
+state. The screen creates no candidate and prevents those objective and
+path-kernel components from being claimed as original by themselves.

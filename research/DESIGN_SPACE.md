@@ -687,3 +687,23 @@ kernel update. For approximate log-loss prediction, state the conditional-KL
 risk target. Compare any candidate to predictive-state and kernel causal-state
 methods under the same task and budget. This is a design constraint, not a
 candidate or a new theorem; see `PREDICTIVE_SUFFICIENCY_BOUNDARY.md` and P67.
+
+## Kernel scoring objectives for future paths
+
+The generic kernel score is a proper distributional objective when its
+feature embedding distinguishes the target laws. For a path kernel, this can
+train or evaluate a distribution over future sequences. Path-signature scores
+and prequential scoring-rule training of generative sequence forecasters are
+already documented in `PREQUENTIAL_KERNEL_SCORE_SCREEN.md` and `PRIOR_ART.md`.
+They occupy the objective and path-kernel components, while the reviewed
+models do not provide the KSKBL fixed-size recurrent state update. This is a
+scope distinction, not a novelty claim.
+
+Research constraint: do not treat a kernel in the loss as evidence for a new
+kernel state mechanism. Specify whether the kernel acts on history, state,
+transition, or future outcome; establish strict propriety only on the stated
+law class; and separate objective overlap from state-transition differences.
+Strict propriety identifies the true law as the unique population optimum
+when the model class contains it. It does not guarantee recovery under model
+misspecification, finite samples, or failed optimization. See P69–P70 in
+`PITFALLS.md`.
