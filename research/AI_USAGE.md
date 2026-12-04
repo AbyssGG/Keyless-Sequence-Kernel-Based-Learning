@@ -166,3 +166,7 @@ any submission.
 - Follow-up audit checked the exact ordered-feature mapping, chunk closure,
   collision counterexamples and empty-input autograd. Four focused tests
   passed and Pyink check passed; no model or performance experiment ran.
+
+- Assessed K3 component by component against ordered sequence kernels and
+  signature concatenation. The documented result is a scoped novelty
+  assessment, not certification. No tests or experiments ran in that pass.

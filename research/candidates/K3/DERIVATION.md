@@ -139,3 +139,29 @@ they do not establish novelty, practical efficiency, or model quality.
 Future exploration must specify a process and budget where a genuinely
 different update gives a provable advantage over ordered tensor features,
 and must account for recursive closure, finite precision and numerical growth.
+
+## Component-level innovation assessment: 2026-12-05
+
+| Component | Mathematical relationship | Assessment |
+| --- | --- | --- |
+| Ordered tensor T and causal update | T is the degree-two strict-subsequence feature in Remark 4.10(i) of Kiraly and Oberhauser for a linear token kernel. The incremental update follows by splitting the ordered pairs at the last token. | Established feature and immediate recurrence; no new core mechanism established. |
+| Antisymmetric state A | A=T-T^T is twice the antisymmetric projection of T. For the piecewise-linear path with token increments, A=S2-S2^T, twice signed area under the half-area convention. | Exact feature-level relation to existing signature/area mathematics. This does not assert that the whole model or scalar kernel is identical. |
+| Sequence kernel | K is a weighted inner product of first-order and antisymmetric second-order features. Its positive semidefiniteness follows by the standard feature-map argument. | A specific restricted feature kernel; no new kernel theory or substantive novelty established. |
+| Chunk combination | The stated formula follows from concatenating first and second signature levels and taking the antisymmetric part. | A specialized form of Chen's concatenation identity, not a new parallel algorithm. No scan implementation is provided. |
+| Reversal and collision examples | Direct finite examples separate one pair from sum-only state, and another process shows failure of predictive sufficiency. | Concrete local diagnostic and explanation; their independence from all prior examples has not been established. They are not evidence of a new algorithm or theorem. |
+| PyTorch diagnostic | Locally implemented reference with focused tests. | Engineering artifact for reproducibility; no claimed algorithmic originality or demonstrated performance advantage. |
+
+The closest defensible project-specific result is the explicit combination of
+the above assumptions, formulas, counterexamples, and executable diagnostic
+for KSKBL review. It is useful as a local research record, but is not a
+verified original scientific contribution. No component currently meets the
+threshold for a positive originality claim. A distinct KSKBL result would
+require a new mechanism or nontrivial theorem with a precise comparison to
+these closest features and a separate adversarial literature audit.
+
+Sources: Kiraly and Oberhauser, [Kernels for Sequentially Ordered
+Data](https://www.jmlr.org/papers/v20/16-314.html), Remark 4.10(i); Chevyrev
+and Kormilitzin, [A Primer on the Signature Method in Machine
+Learning](https://arxiv.org/abs/1603.03788), sections on signed area and
+Chen's identity. The latter was checked through its publisher chapter and
+preprint record; this search is targeted, not exhaustive.

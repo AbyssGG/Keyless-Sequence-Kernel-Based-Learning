@@ -707,3 +707,16 @@ Added tests for chunk composition, a feature collision, and empty-input
 autograd behavior. Focused pytest: 4 passed in 1.48 seconds; Pyink check:
 2 files unchanged. No model training, performance experiment, or exhaustive
 literature search was performed. K3 remains rejected as an original core.
+
+### 2026-12-05 — K3 component-level innovation assessment
+
+Separately classified the ordered tensor, antisymmetric state, feature kernel,
+chunk composition, examples, and implementation. Verified Kiraly and
+Oberhauser's Remark 4.10(i) and consulted Chevyrev and Kormilitzin's
+signature primer for signed area and Chen's concatenation identity. The chunk
+formula is the corresponding first- and antisymmetric-second-level identity.
+The examples and reference implementation are useful local audit artifacts;
+their independent creation does not establish a new theorem or algorithm.
+No K3 component is supported as a substantial original contribution. Added
+the component table to `candidates/K3/DERIVATION.md`. No test or experiment
+was run in this documentation-only review. Human review remains pending.
