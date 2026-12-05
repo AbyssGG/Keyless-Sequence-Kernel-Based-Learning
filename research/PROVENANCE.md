@@ -230,7 +230,7 @@ claim.
 - Repository tests: not run; no core implementation changed.
 - Candidate disposition: K0–K13 unchanged; human originality review remains
   pending. Phases 4–6 remain incomplete.
-- Git commit: pending.
+- Git commit: 0643f1e (RFSF audit); this provenance update follows.
 
 ## Research artifact provenance — KAPS-related eigenfunction-filter audit
 
