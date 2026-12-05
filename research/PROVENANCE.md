@@ -718,3 +718,32 @@ claim.
   review remains pending. Phase 1 remains in progress; Phase 3 remains open;
   Phases 4–6 remain incomplete.
 - Git commit: `af204c0` (artifact commit).
+
+
+## Research artifact provenance — SPARE prior-art screen
+
+- Date: 2026-12-05.
+- Artifact: `SPARE_PRIOR_ART_SCREEN.md`, with updates to the prior-art
+  register, similarity audit, design space, foundations, phase status,
+  pitfalls, research log, AI usage, README, and white paper.
+- Type: AI-assisted primary-source research and scoped mathematical
+  mechanism comparison. No candidate, implementation, test, reproduction,
+  or originality claim was created.
+- Source: Ke Wan, Zaiyi Zheng, and Chen Chen, “SPARE: State-Aware Recurrent
+  Memory Compression for Efficient Hybrid Language Models,” arXiv:2611.07552
+  version 3, dated 2026-11-30. The complete v3 PDF was inspected, including
+  the state projection objective, Mamba-2 and Gated DeltaNet recurrences,
+  invariant-subspace exactness condition, calibration/rank allocation, and
+  reported evaluation setup. No reported result was reproduced.
+- Mathematical scope: SPARE is direct prior art for fixed-subspace
+  compression of recurrent matrix states and includes a Mamba-2 path without
+  token-addressed retrieval. It does not define a positive-definite kernel on
+  sequence histories or a kernel-based learning objective. The exactness
+  condition is conditional on representable initialization and invariant
+  write directions; it is not lossless for arbitrary trajectories.
+- Repository checks: `git diff --cached --check` passed. Tests were not run
+  because this change contains research documentation only.
+- Candidate disposition: K0–K13 remain rejected; no K14 was opened. Human
+  review remains pending. Phase 1 remains in progress; Phase 3 remains open;
+  Phases 4–6 remain incomplete.
+- Git commit: `b0ce185` (artifact commit).
