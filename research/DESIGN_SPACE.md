@@ -1536,9 +1536,11 @@ data-dependent rotations through a complex SSM, and a rank-R MIMO recurrence
 with chunked SSD training. Treat these as established component-level prior
 art when screening a decayed update with a previous-input tap, rotating
 state, matrix-valued state, or chunked recurrence. Its SSD parallel form
-identifies C and B with query and key factors, but that mapping alone does
-not decide operational Keyless status. The inspected paper defines no
-Mercer sequence kernel or kernel-dependent learning rule, so it is not a
+identifies C and B with query and key factors, and its exact SSD equation
+weights historical values through those factors. It therefore fails the
+project's strict function-level Keyless gate, though recurrent inference
+does not materialize a token-indexed key cache. The inspected paper defines
+no Mercer sequence kernel or kernel-dependent learning rule, so it is not a
 complete KSKBL equivalent. Do not open a candidate by changing the SSM's
 input taps, rotation parameterization, rank, or chunk size; a candidate must
 derive an operative sequence kernel and a measurable property beyond these

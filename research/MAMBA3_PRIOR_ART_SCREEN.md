@@ -68,11 +68,22 @@ Mamba-3 is an SSM sequence architecture. The inspected method does not define
 a positive-semidefinite Mercer kernel on sequence histories or make such a
 kernel the operative object in its state update or learning rule. The paper's
 SSD view maps \(C\) and \(B\) to the query and key factors, respectively,
-for a parallel matrix representation. That factorization is a useful
-algebraic comparison, but it does not establish that the recurrent
-implementation stores a token-addressed key table or is fully equivalent to
-attention. Keyless status must be decided from the operational read/write
-semantics, not from naming alone.
+for a parallel matrix representation. Together with the equivalent SSD
+equation \(Y=(L\odot CB^\top)X\), this gives a query/key-weighted sum over
+historical values. At the scalar-channel level, the same relation is
+\[
+y_t=\sum_{s\le t}L_{t,s}(C_t^\top B_s)x_s.
+\]
+Thus the historical value \(x_s\) is weighted by a score between the current
+read factor \(C_t\) and the token-dependent write factor \(B_s\). Under the
+project's function-level operational Keyless definition in
+`FOUNDATIONS.md`, the Mamba-3 SSM mixer does not pass the Keyless gate: its
+exact read is query-conditioned through historical \(B_s\) factors. This
+does not mean recurrent inference materializes a token-indexed key cache or
+a dense attention matrix. Nor does it make the complete Mamba-3 architecture
+equivalent to standard softmax attention. Keyless status must be decided from
+the full read/write function, not from variable names or cache
+materialization alone.
 
 For K9, the overlap is limited to fixed-state decayed recurrence and
 finite-mode filtering as computational families. K9's positive finite
@@ -91,7 +102,7 @@ other KSKBL candidate.
 | “A complex recurrent state or learned rotation is new for sequence modeling.” | Rejected as a broad novelty claim: Mamba-3 gives a complex SSM and a data-dependent rotation equivalence. |
 | “Matrix state with multiple input/output channels plus chunked scans is new.” | Rejected as a broad novelty claim: Mamba-3 derives and implements this SSM family. |
 | “Mamba-3 is mathematically equivalent to a KSKBL kernel learner.” | Not established. The paper does not define the required Mercer sequence kernel or a kernel-dependent learning rule. |
-| “Mamba-3 is or is not Keyless solely because its recurrent block has no named Transformer K tensor.” | Not established by naming. Inspect the actual history read and the parallel SSD factorization before applying KSKBL's operational definition. |
+| “Mamba-3 is Keyless because its recurrent block does not materialize a Transformer-named K cache.” | Rejected under the repository's function-level rule: the exact SSD form weights historical values by C/Q–B/K interactions. This does not claim that recurrent inference stores a K cache. |
 
 ## Disposition
 

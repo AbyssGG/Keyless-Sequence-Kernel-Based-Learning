@@ -1502,7 +1502,8 @@ claim was generated. See FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md and P168.
 
 AI assistance was used to inspect the primary arXiv HTML for Mamba-3 and
 compare its exponential-trapezoidal write, complex-state rotation, MIMO
-recurrence, and SSD/chunk formulation with existing KSKBL records. The
+recurrence, and SSD/chunk formulation with existing KSKBL records. The exact
+parallel expression was expanded to its query/key-weighted history sum. The
 review classified overlap at the component level and did not infer
 complete-model equivalence or KSKBL originality. Mathematical expressions
 needed for comparison were attributed to the paper; no prose, code, data, or

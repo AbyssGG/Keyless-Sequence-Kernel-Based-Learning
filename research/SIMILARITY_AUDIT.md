@@ -3045,10 +3045,13 @@ form uses data-dependent two-dimensional rotations, and a rank-R MIMO state
 update with chunked SSD computation. These are direct prior art for those
 individual recurrence, rotation, and multi-input/output components. The
 paper's parallel SSD form identifies C with Q and B with K; this is an
-algebraic factorization, not by itself evidence that its recurrent execution
-stores token-addressed keys or that it is a complete attention equivalent.
-The inspected method does not define a Mercer sequence kernel or use one as
-its learning mechanism. Therefore the source narrows K9 and related state
-recurrence directions but does not establish full-model equivalence to a
-KSKBL candidate. No candidate status changed. See
+algebraic factorization whose exact parallel expression weights historical
+values by C/Q–B/K interactions. It therefore fails the repository's strict
+function-level Keyless rule, although the recurrent execution does not
+materialize a token-indexed key cache. This does not make the full model
+equivalent to standard softmax attention. The inspected method does not
+define a Mercer sequence kernel or use one as its learning mechanism.
+Therefore the source narrows K9 and related state-recurrence directions but
+does not establish full-model equivalence to a KSKBL candidate. No candidate
+status changed. See
 `MAMBA3_PRIOR_ART_SCREEN.md` and `PRIOR_ART.md`.

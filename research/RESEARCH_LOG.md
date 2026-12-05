@@ -3827,11 +3827,14 @@ Sequence Modeling using State Space Principles” (arXiv:2603.15569; ICLR
 equivalences, SSD representation, MIMO equations, and chunked computation.
 The paper supplies direct component prior art for a previous/current-input
 write, data-dependent state rotations, matrix-valued MIMO recurrence, and
-chunked scans. Its SSD view factors C and B as Q/K, but this correspondence
-alone does not establish how the recurrent model stores or retrieves its
-history. The paper does not define a Mercer sequence kernel or make one the
-learning mechanism. No exact complete-model equivalence to a KSKBL candidate
-was found; no candidate was opened and no status changed. Added
+chunked scans. Its SSD view factors C and B as Q/K, and the exact SSD
+expression weights historical values through those factors.
+Under the repository's function-level operational rule, the Mamba-3 SSM
+mixer fails the strict Keyless gate even though recurrent inference does not
+materialize a token-indexed K cache. The paper does not define a Mercer
+sequence kernel or make one the learning mechanism. No complete-model
+equivalence to a KSKBL candidate was found; no candidate was opened and no
+status changed. Added
 `MAMBA3_PRIOR_ART_SCREEN.md`, updated the prior-art/originality/similarity and
 design-space records, and added P169 to preserve the operational Keyless
 audit lesson. No code, tests, training, or benchmark were run. K0–K16 remain
