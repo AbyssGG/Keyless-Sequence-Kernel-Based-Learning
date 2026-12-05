@@ -310,16 +310,17 @@ complexity claim is false. No KSKBL code or model test was added. See P62 and P6
 The group-valued state hypothesis was derived from closure and order
 preservation: update by finite-group multiplication and use a PSD kernel on
 the product state. The PSD history kernel is a standard pullback, and the
-state factors histories through their cumulative product. Marchetti et al.'s
-ICML 2026 abstract directly studies the finite-group cumulative-product task,
-including recurrent sequential and associative parallel composition; the
-linked full text was inaccessible in this pass. Fukumizu et al.'s NeurIPS
-2008 full paper establishes the group-kernel background. The state component
-is classified as substantially equivalent to the group-composition task;
-the combined K12 proposal is rejected before implementation because no
-separate learning rule or task-level capability was established. No code,
-test, training, or experiment was produced. K0–K12 remain rejected. Phase 3
-is still open, and Phases 4–6 remain incomplete.
+state factors histories through their cumulative product. In addition to the
+official ICML 2026 record, the review inspected the authors' arXiv v2 full
+HTML: Eqs. 19–21 construct a quadratic RNN with decoded prefix-product
+outputs and fixed width in sequence length; Eqs. 22–26 construct a balanced
+parallel composition. These establish direct task/computed-map overlap, not
+identity of K12's direct group state with the paper's hidden representation,
+and not optimizer convergence. Fukumizu et al.'s NeurIPS 2008 full paper
+establishes the group-kernel background. K12 remains rejected before
+implementation because no separate learning rule or task-level capability
+was established. No code, test, training, or experiment was produced. K0–K13
+remain rejected. Phase 3 is still open, and Phases 4–6 remain incomplete.
 
 ## Phase 1 follow-up — infinite-memory logistic prediction, 2026-12-05
 

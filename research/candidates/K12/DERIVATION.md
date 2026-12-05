@@ -70,7 +70,13 @@ do not commute. For \(S_3\), let \(a=(12)\) and \(b=(23)\); then
 the composition is associative and can be evaluated by a balanced tree. These
 properties are mathematically valid but are also the defining structure of
 the established sequential group-composition task and its recurrent/parallel
-solutions (Marchetti et al., ICML 2026).
+solutions (Marchetti et al., ICML 2026). The full text makes the overlap more
+specific than the abstract alone: its Eqs. 19–21 construct a quadratic Elman
+RNN for which the decoded output at each step equals the encoding of the
+corresponding prefix product. The constructed width is independent of sequence
+length. This is functional overlap in the task and prefix computation, not an
+identity between that paper's nonlinear hidden representation and K12's direct
+group-element state.
 
 ## Equivalence and adversarial review
 
@@ -105,8 +111,12 @@ solutions (Marchetti et al., ICML 2026).
    this missing distinction.
 
 The literature comparison supports **Substantially Equivalent** for the
-cumulative-group-product state component. It does not prove complete-model
-equivalence for every possible kernel readout. The combined K12 proposal is
+cumulative-group-product sequence computation and its prefix-product semantics.
+The cited paper's constructed RNN has a different hidden-state parameterization;
+the comparison is about the computed group composition, not equality of internal
+state tensors or all model equations. The result is constructive and does not
+prove that gradient-based training finds the solution. It does not prove
+complete-model equivalence for every possible kernel readout. The combined K12 proposal is
 **Rejected** because its only specified sequence operator is already the
 known group-composition mechanism, while the kernel layer is a standard
 pullback and no independent task-level contribution is established.
@@ -146,7 +156,9 @@ accounting statements, not measured performance claims.
   group-composition model, recurrent sequence kernels, or group-kernel theory.
 
 No code or experiment was warranted after the originality gate failed. The
-official ICML 2026 proceedings page/abstract and NeurIPS 2008 full paper were
-inspected; the ICML PDF link was not accessible in this review. Reported
-experiments were not reproduced. This is a scoped prior-art screen, not a
-global novelty certification; owner review remains pending.
+official ICML 2026 proceedings record, authors' arXiv v2 full HTML (including
+Eqs. 19–26), and NeurIPS 2008 full paper were inspected. The ICML-linked PDF
+itself was not opened; the available full-text source was the authors' arXiv
+HTML. Reported experiments and software were not reproduced or run. This is a
+scoped prior-art screen, not a global novelty certification; owner review
+remains pending.

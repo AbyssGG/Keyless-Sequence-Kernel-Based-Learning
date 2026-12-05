@@ -1317,11 +1317,15 @@ coefficients \(c_i\),
 
 This proves PSD under the stated feature-map assumption. It is the standard
 pullback-kernel construction. Fukumizu et al. (NeurIPS 2008) establish
-positive-definite group kernels of the form \(\phi(h^{-1}g)\); Marchetti et
-al. (ICML 2026) directly study the finite-group cumulative-product sequence
-task and report recurrent and parallel associative solutions. The latter
-source's official abstract was inspected; its linked PDF was inaccessible in
-this pass, so no equation-level complete-network equivalence is claimed.
+positive-definite group kernels of the form \(\phi(h^{-1}g)\). Marchetti et
+al. (ICML 2026) study the finite-group cumulative-product sequence task. Their
+Eqs. 19–21 construct a quadratic RNN with a nonlinear hidden state but decoded
+prefix outputs equal to the encodings of the cumulative products; the hidden
+width is independent of sequence length. Eqs. 22–26 give a balanced
+associativity-based parallel construction. Thus the task and computed prefix
+map overlap directly, but K12's explicit group-element state is not the same
+internal parameterization as the paper's constructed RNN, and the paper does
+not analyze whether gradient descent converges to its construction.
 
 For noncommuting \(a=(12)\), \(b=(23)\) in \(S_3\), the recurrence is
 order-sensitive since \(ab=(123)\ne(132)=ba\). For chunks \(u,v\),
@@ -1335,14 +1339,17 @@ same result for these histories. Therefore the update cannot represent every
 causal sequence target; it is sufficient only for targets constant on the
 fibers of \(\Pi\), including cumulative-product prediction itself.
 
-**Classification:** the group-product state component is **Substantially
-Equivalent** to the published finite-group composition mechanism. The PSD
-kernel component is established group-kernel / pullback machinery. This is
-not a finding that every full architecture with a kernel readout is
-equivalent to the cited paper. K12 is **Rejected** as a KSKBL core because no
-distinct task, learning rule, or matched-budget capability was specified.
-The review did not implement code or run experiments. See
-`candidates/K12/DERIVATION.md`, `PRIOR_ART.md`, and P64 in `PITFALLS.md`.
+**Classification:** the group-product sequence computation and its decoded
+prefix semantics are **Substantially Equivalent** to the published finite-group
+composition mechanism. The internal state parameterizations are not asserted to
+be identical. The PSD kernel component is established group-kernel / pullback
+machinery. This is not a finding that every full architecture with a kernel
+readout is equivalent to the cited paper. K12 is **Rejected** as a KSKBL core
+because no distinct task, learning rule, or matched-budget capability was
+specified. The review did not implement code or run experiments. The inspected
+primary full text was the authors' arXiv v2 HTML, cross-checked against the
+official PMLR proceedings record; the experiments were not reproduced. See
+`candidates/K12/DERIVATION.md`, `PRIOR_ART.md`, and P64/P77 in `PITFALLS.md`.
 
 ## Infinite-memory logistic prediction and online Newton state — 2026-12-05
 

@@ -610,6 +610,28 @@ kernel and learning objective. Count representation-specific arithmetic and
 kernel-readout storage; an abstract finite-state bit count is not an
 autodifferentiable PyTorch cost.
 
+### P77: conflating computed group products, hidden-state identity, and training convergence
+
+**Trap.** After finding a recurrent group-composition construction, describing
+it as the exact same internal state representation as an abstract
+group-element recurrence, or claiming that gradient descent learns the
+constructed solution.
+
+**Evidence.** Marchetti et al. (ICML 2026), Eqs. 19–21, construct a quadratic
+Elman RNN whose decoded output at each step equals the encoding of the prefix
+group product. This establishes computed-task and decoded-prefix overlap with
+K12, while the RNN's internal hidden state is a real vector and is not
+identical by definition to K12's group element. The paper describes the
+recurrent construction as constructive and does not analyze convergence of
+gradient descent to it; it reports partial empirical evidence separately.
+The authors' arXiv v2 full HTML was inspected and cross-checked against the
+official PMLR record. See candidates/K12/DERIVATION.md and PRIOR_ART.md.
+
+**Control.** State whether a comparison concerns the target function, decoded
+outputs, latent-state representation, or training dynamics. Use the paper's
+construction only for claims it proves, and distinguish its experiments from
+an optimization guarantee.
+
 ### P65: confusing online learner state with fixed recurrent history state
 
 **Trap.** Treating a regret-bounded online predictor as evidence for a

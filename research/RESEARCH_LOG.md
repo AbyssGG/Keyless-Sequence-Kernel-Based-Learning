@@ -1545,11 +1545,15 @@ Derived a candidate from the requirement that a fixed causal state retain
 order without token-address lookup: compose finite-group elements and place a
 PSD kernel on the resulting group state. The sequence kernel is PSD by a
 feature-map pullback proof. The update is the cumulative-product task studied
-by Marchetti et al. (ICML 2026); their official abstract reports recurrent
-composition and associative parallel composition. Fukumizu et al. (NeurIPS
-2008) establish the relevant positive-definite group-kernel theory. The ICML
-full-text PDF was inaccessible in this pass, so the comparison is scoped to
-the abstract's stated task and constructions.
+by Marchetti et al. (ICML 2026). The review inspected the authors' arXiv v2
+full HTML, including Eqs. 19–21: they construct a quadratic RNN whose decoded
+output at each step is the encoding of the prefix product, with hidden width
+independent of sequence length. Eqs. 22–26 give a balanced parallel
+construction. This is overlap in computed task and prefix semantics, not an
+identity between the paper's nonlinear hidden state and K12's direct abstract
+group state; the paper also states that its construction does not analyze
+whether gradient descent finds it. Fukumizu et al. (NeurIPS 2008) establish
+the relevant positive-definite group-kernel theory.
 
 The group state loses all distinctions within the same product fiber. In
 \(S_3\), histories \((a,b)\) and \((ab,e)\) have the same product but
@@ -1777,3 +1781,23 @@ unresolved. Classified this as Potential Overlap at the broad component
 level; no candidate was opened and no originality conclusion was assigned.
 Updated `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `PHASE_STATUS.md`, and P76. No
 code, tests, experiments, or reproduction were added.
+
+## 2026-12-05 — K12 full-text equation-level review
+
+Continued the K12 prior-art audit after locating the authors' arXiv v2 full
+HTML and confirming the ICML 2026 proceedings record. Eqs. 19–21 construct a
+quadratic Elman RNN whose decoded output is the encoded cumulative product at
+each prefix, with hidden width independent of sequence length. Eqs. 22–26
+construct balanced parallel composition. The equations establish direct
+overlap in task and computed prefix map, not identity between the nonlinear
+RNN hidden state and K12's abstract group state. The paper explicitly frames
+these as constructive solutions, not a gradient-descent convergence analysis.
+The reported experiments and code were not reproduced or run.
+
+K12 remains rejected before implementation: its kernel is a standard PSD
+pullback, no distinct learning objective or target capability is specified,
+and the product state merges histories that some causal targets distinguish.
+Added P77 to record the distinction between computed-function overlap, latent
+state identity, and training convergence. Updated the candidate, prior-art,
+similarity, originality, provenance, and phase records. No tests were run
+because no code changed; Phases 4–6 remain incomplete.
