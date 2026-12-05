@@ -1680,3 +1680,21 @@ used. No candidate, implementation, or test was created. See
   implementation, test, experiment, or performance claim was added.
 - Scope: targeted literature screen, not an exhaustive search, code audit,
   experiment reproduction, or human originality certification.
+
+## Research artifact provenance — LRKOL/SRKOL coverage recheck
+
+- Artifacts: P170, plus entries in `RESEARCH_LOG.md` and `AI_USAGE.md`.
+- Sources: Fan and Song, “A Linear Recurrent Kernel Online Learning
+  Algorithm with Sparse Updates,” *Neural Networks* 50 (2014),
+  [DOI 10.1016/j.neunet.2013.11.011](https://doi.org/10.1016/j.neunet.2013.11.011);
+  Fan et al., “Kernel Online Learning Algorithm with State Feedbacks,”
+  *Knowledge-Based Systems* 89 (2015),
+  [DOI 10.1016/j.knosys.2015.07.001](https://doi.org/10.1016/j.knosys.2015.07.001).
+- Work performed: searched exact-title/DOI results and checked the existing
+  prior-art, research-log, and pitfall records. The LRKOL PubMed record and
+  publisher-indexed SRKOL preview did not provide complete equations in the
+  returned material.
+- Result: the check confirmed existing mechanism-level prior art and access
+  limits; it did not change candidate status or support an originality claim.
+- Scope: coverage recheck only. No equations were inferred from snippets,
+  and no code, tests, data, or experiments were copied or reproduced.

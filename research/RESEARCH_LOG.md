@@ -3839,3 +3839,18 @@ status changed. Added
 design-space records, and added P169 to preserve the operational Keyless
 audit lesson. No code, tests, training, or benchmark were run. K0–K16 remain
 rejected; Phase 1 remains in progress and Phases 4–6 remain incomplete.
+
+## Phase 1 source-coverage recheck — LRKOL/SRKOL — 2026-12-05
+
+A targeted external search for recurrent kernel state feedback returned Fan
+and Song's 2014 LRKOL paper and Fan et al.'s 2015 SRKOL paper. A repository
+search then confirmed that both sources, their access limitations, and the
+mechanism-family boundary were already recorded in `PRIOR_ART.md`, with
+controls P34 and P38. The official PubMed record for LRKOL provides an
+abstract and DOI but not its full equations in the available source; the
+ScienceDirect SRKOL preview again exposed only partial indexed text. No
+equation-level comparison, candidate classification, or Phase status
+changed. This check exposed a process error: the repository index should be
+searched before launching an external family-level search. Added P170 to
+prevent duplicate literature work. No code, tests, or experiments were
+added.

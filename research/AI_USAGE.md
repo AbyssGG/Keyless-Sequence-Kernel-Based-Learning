@@ -1510,3 +1510,12 @@ needed for comparison were attributed to the paper; no prose, code, data, or
 experiment results were copied. No candidate, implementation, test, or
 benchmark was generated. See
 MAMBA3_PRIOR_ART_SCREEN.md and P169.
+
+## LRKOL/SRKOL source-coverage recheck — 2026-12-05
+
+AI assistance was used for a targeted web search and a repository-index
+cross-check on the 2014 LRKOL and 2015 SRKOL papers. The repository already
+contained the source records and P34/P38; the current indexed sources did
+not expose new full equations. The search changed no candidate or originality
+status. P170 records the process correction to inspect local coverage before
+starting a broad external source search.

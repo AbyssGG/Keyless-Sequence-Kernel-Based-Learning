@@ -2905,3 +2905,23 @@ recurrence compresses those contributions and no per-token cache is stored.
 Analyze parallel Q/K-like factorizations without equating them automatically
 to standard softmax attention. Do not use variable names as proof of
 novelty, keylessness, or complete model equivalence.
+
+### P170: treating an indexed source as an uncovered prior-art gap
+
+**Trap.** Starting a broad external literature search before checking the
+repository's prior-art and pitfall indexes, then treating a returned title
+or abstract as a newly discovered source that needs a duplicate record.
+
+**Evidence.** This turn's search for recurrent kernel online learning
+retrieved Fan and Song's 2014 LRKOL paper and Fan et al.'s 2015 SRKOL paper.
+Both were already recorded in `PRIOR_ART.md`, `RESEARCH_LOG.md`, and the
+recurrent-kernel controls P34/P38. The publisher-indexed material returned
+no complete LRKOL equations, so it did not change the existing access limit
+or mathematical classification.
+
+**Control.** Search the repository's source index, candidate records, and
+pitfalls before launching a family-level web search. Use external search to
+fill an identified citation, access, or equation gap. Update the audit only
+when primary-source evidence changes the mathematical comparison, access
+status, or provenance; otherwise record that the check confirmed existing
+coverage without opening another candidate.
