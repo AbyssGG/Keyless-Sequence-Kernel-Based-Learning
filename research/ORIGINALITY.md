@@ -911,3 +911,16 @@ memory and computation for fixed hidden width n. This screen constrains claims
 about eligibility filtering and online credit assignment, but does not establish
 complete-model equivalence to KSKBL. See KERNL_PRIOR_ART_SCREEN.md,
 PRIOR_ART.md, and P141.
+
+## Lattice orthogonal state recurrence — 2026-12-05
+
+No KSKBL candidate was opened. Lattice (Karami, Pascanu, and Mirrokni,
+arXiv:2504.05646v2) is direct prior art for normalized per-slot orthogonal
+residual updates derived from an online reconstruction objective, as well as
+fixed-slot sequence-memory compression. Its complete mechanism retains a
+learned key code and query/retrieval read and does not define a positive-
+definite sequence kernel that is load-bearing at inference. This is not
+complete-model equivalence to KSKBL. It does mean that per-slot orthogonal
+state updates, by themselves, cannot be claimed as a KSKBL novelty. No global
+novelty conclusion is made; human review remains pending. See P142 and
+`ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md`.

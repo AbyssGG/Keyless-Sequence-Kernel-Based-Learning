@@ -2266,3 +2266,24 @@ pairwise Mercer kernel. Check symmetry and finite-Gram positive
 semidefiniteness, then trace the object through the inference graph. If it only
 filters a learning signal, record it as a training mechanism rather than a
 kernel-based sequence core. See KERNL_PRIOR_ART_SCREEN.md.
+
+### P142: equating per-slot orthogonality with globally nonredundant memory
+
+**Trap.** Treating a projected update for each memory slot as proof that the
+new information is orthogonal to every existing slot or that cross-slot
+interference is eliminated.
+
+**Evidence.** In Lattice's Orthogonal State Recurrence, the per-slot projector
+is $P_i=I-s_i s_i^\top/\|s_i\|^2$, so $s_i^\top P_i h=0$. For a different
+slot $s_j$, however,
+$s_j^\top P_i h=s_j^\top h-(s_j^\top s_i)(s_i^\top h)/\|s_i\|^2$,
+which need not be zero. The equation guarantees a tangent update relative to
+one column, not projection away from the full memory span. Lattice also uses
+key codes and query/retrieval reads, and does not provide a Mercer sequence
+kernel inference operator under the KSKBL definition.
+
+**Control.** State the subspace relative to which orthogonality is proved.
+Check cross-slot inner products and whether retraction preserves the desired
+property. Compare the full write and read equations against Lattice before
+proposing orthogonalized memory updates as a contribution. See
+`ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md`.

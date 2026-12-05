@@ -3279,3 +3279,20 @@ foundations, design-space, similarity, originality, phase, provenance, AI-use,
 and pitfall records. No candidate, implementation, test, benchmark, or
 experiment was added. Phase 3 remains open; Phases 4–6 remain incomplete. See
 KERNL_PRIOR_ART_SCREEN.md and P141.
+
+## Phase 1 follow-up — Lattice orthogonal state recurrence, 2026-12-05
+
+Inspected the arXiv v2 full text of Karami, Pascanu, and Mirrokni's Lattice.
+The method differentiates a normalized-column reconstruction loss and updates
+each state slot along the projected error direction
+\(P_i e_t\), where
+\(P_i=I-s_i s_i^\top/\|s_i\|^2\); the actual per-column gradient also
+contains the latent code coordinate and normalization factor. This projection
+is tangent to the individual slot but is not generally orthogonal to the span
+of all state slots, so it does not by itself prove globally nonredundant
+memory. The overall method uses a learned key code and query/retrieval read;
+the paper does not define a load-bearing Mercer sequence kernel. It is direct
+prior art for orthogonal fixed-slot updates, not complete-model equivalence
+to an admitted KSKBL core. No candidate, implementation, test, or experiment
+was added. Phase 3 remains open and Phases 4–6 remain incomplete. See
+`ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md` and P142.

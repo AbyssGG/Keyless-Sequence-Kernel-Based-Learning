@@ -1269,3 +1269,18 @@ recurrent learning and fixed-in-stream credit assignment. It is not a Mercer
 sequence kernel under the project definition because the one-sided lag weighting
 is not specified as a symmetric pairwise PSD function and does not participate
 in inference. See KERNL_PRIOR_ART_SCREEN.md and P141.
+
+## Orthogonal state-slot updates
+
+Lattice derives per-slot projected residual updates by differentiating a
+normalized-column reconstruction decoder. This occupies state-conditioned,
+fixed-slot memory compression with online reconstruction-gradient updates.
+The projection is orthogonal to the current slot vector only; it does not
+generally project onto the complement of the full slot span. Lattice also
+retains a learned key code and query/retrieval read, and its paper does not
+define a Mercer sequence kernel that changes the inference operator. Therefore
+this family is adjacent prior art, not a qualifying KSKBL core. Do not treat
+orthogonal slot writes or their normalization as novelty. Any future candidate
+must state a different independently derived problem and operator, and must
+compare complete write/read equations. See
+`ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md` and P142.

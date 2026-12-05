@@ -1233,3 +1233,19 @@ affects inference. No code, data, or figures were used; reported experiments
 were not reproduced. This is adjacent prior art for a training rule, not a KSKBL
 forward-core equivalence or originality certification. See
 KERNL_PRIOR_ART_SCREEN.md.
+
+## Lattice orthogonal state recurrence screen: 2026-12-05
+
+AI-assisted web research reopened the arXiv v2 full text of Mahdi Karami,
+Razvan Pascanu, and Vahab Mirrokni's *Lattice: Learning to Efficiently
+Compress the Memory* (arXiv:2504.05646). I inspected the normalized decoder,
+online reconstruction-gradient update, per-column orthogonal projector,
+normalization, query read, and the appendix's Delta-rule relation. I derived
+the cross-slot inner-product expression to delimit what the projector proves,
+and compared the main-text and appendix gradients: the former omits the factor
+2 for a squared loss, which is absorbed by the scalar step size; the appendix
+includes it. No third-party code, dataset, figure, or experimental result was
+reproduced. This is a targeted prior-art screen, not complete-model
+equivalence or an originality certification. No KSKBL candidate,
+implementation, test, benchmark, or experiment was created. See
+`ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md` and P142.

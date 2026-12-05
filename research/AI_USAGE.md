@@ -1194,3 +1194,16 @@ screen records KeRNL as adjacent RTRL-approximation prior art, not as a KSKBL
 sequence kernel. No code, data, figures, tests, benchmarks, or experiments were
 added or reproduced. No candidate or originality certification was produced. See
 KERNL_PRIOR_ART_SCREEN.md.
+
+## Lattice orthogonal state recurrence screen: 2026-12-05
+
+AI-assisted browsing reopened the arXiv v2 HTML full text of Karami, Pascanu,
+and Mirrokni's *Lattice: Learning to Efficiently Compress the Memory*. I
+reviewed its normalized reconstruction decoder, projected online gradient
+update, fixed-slot state, query read, and appendix relation to the Delta rule.
+I independently expanded the per-slot projector inner product against a
+different slot to check the scope of the orthogonality claim. The screen is
+limited to this mechanism family; it does not establish full-model equivalence
+or KSKBL originality. No code, data, figures, tests, benchmarks, or
+experiments were used or added. See
+`ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md` and P142.

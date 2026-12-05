@@ -2619,3 +2619,19 @@ with O(n²) memory and compute for hidden width n. This is adjacent learning-rul
 prior art, not complete-model equivalence to a KSKBL core. The original paper
 reports that KeRNL did not perform well on Penn Treebank next-word prediction;
 no results were reproduced. See KERNL_PRIOR_ART_SCREEN.md and P141.
+
+## Orthogonal state recurrence — 2026-12-05
+
+Karami, Pascanu, and Mirrokni's Lattice (arXiv:2504.05646v2) derives a
+normalized-column memory update from online reconstruction loss. Its gradient
+uses the projector $I-s_i s_i^\top/\|s_i\|^2$ for each slot, and its sequence
+computation also uses a latent key code and query/retrieval read. This is
+direct prior art for per-slot orthogonal residual updates and fixed-slot
+compression. The same equation does not guarantee orthogonality to the joint
+slot span: for another slot $s_j$, the inner product with the projected
+update is generally nonzero. The paper does not specify a Mercer sequence
+kernel as an inference operator, and it does not meet the repository's strict
+Keyless criterion. This is mechanism-family overlap for those components,
+not complete-model equivalence to an admitted KSKBL candidate; no such
+candidate exists. No KSKBL candidate or originality certification is created.
+See `ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md` and P142.

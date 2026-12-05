@@ -1343,3 +1343,17 @@ and fixed-in-stream gradient state, not complete-model equivalence to a KSKBL
 core. No candidate or code was added; no experiments were reproduced. Phase 3
 remains open and Phases 4–6 remain incomplete. See KERNL_PRIOR_ART_SCREEN.md and
 P141.
+
+## Phase 1 follow-up — orthogonal fixed-slot memory updates, 2026-12-05
+
+Screened Karami, Pascanu, and Mirrokni's Lattice arXiv v2 at equation level.
+Its normalized-column reconstruction loss produces a per-slot tangent
+projection update; its state compresses key-value memory and is read with a
+query/retrieval vector. This is prior art against novelty claims for
+orthogonal residual writes and fixed-slot online reconstruction updates. The
+projector is orthogonal to one slot vector, not generally to the span of all
+slots. Lattice is not a strict Keyless, kernel-based inference mechanism under
+the project's definition, and no complete-model equivalence to a KSKBL core
+is asserted. No candidate, code, test, or experiment was added. Phase 3
+remains open; Phases 4–6 remain incomplete. See
+`ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md` and P142.

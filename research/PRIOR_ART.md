@@ -1436,3 +1436,21 @@ width n. Their peer-reviewed analysis was also inspected: [A Unified Framework
 of Online Learning Algorithms for Training Recurrent Neural
 Networks](https://jmlr.org/papers/volume21/19-562/19-562.pdf). See
 KERNL_PRIOR_ART_SCREEN.md and P141.
+
+## Orthogonal fixed-slot memory updates
+
+Mahdi Karami, Razvan Pascanu, and Vahab Mirrokni, [*Lattice: Learning to
+Efficiently Compress the Memory*](https://arxiv.org/abs/2504.05646), arXiv
+preprint 2504.05646, version 2 (2025). The paper derives an online gradient
+update for a normalized-column decoder over a fixed-size state matrix. Its
+per-column gradient projects a reconstruction residual onto the tangent space
+orthogonal to that column, and the model reads memory using a query/retrieval
+vector. The authors frame the state as compressed key-value memory and form a
+latent code with a learned key projection. This is direct prior art for
+orthogonal state-slot updates and online reconstruction-gradient memory, but
+not a strict Keyless mechanism or a positive-definite sequence-kernel
+inference operator. Its equation does not by itself imply orthogonality to the
+joint span of all memory slots. No complete-model equivalence to a KSKBL core
+is asserted. The arXiv v2 full text was inspected; results were not
+independently reproduced. See
+`ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md` and P142.
