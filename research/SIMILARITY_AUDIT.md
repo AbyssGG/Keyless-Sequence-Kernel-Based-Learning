@@ -2956,3 +2956,15 @@ kernel evaluation. This is direct family-level overlap for kernelized online
 operator learning, not exact equivalence to an unspecified KSKBL architecture
 or proof about its originality. No results were reproduced. See
 `KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163.
+
+## Finite-window history shift-append
+
+HS-FNO (Shikhman, arXiv:2605.09523v2, 2026) defines a history-space state
+for delay PDEs and computes one step by learning a new future slice and
+exactly shifting the previously observed slices. This is direct prior art
+for explicit finite-window shift-append evolution. It uses a Fourier neural
+operator predictor, not a specified Mercer kernel on sequence prefixes; its
+window size depends on the history horizon and discretization. Therefore it
+is not complete-model equivalent to a fixed-state KSKBL kernel learner, but
+shift-append itself cannot be claimed as a new core mechanism. See
+`HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164.

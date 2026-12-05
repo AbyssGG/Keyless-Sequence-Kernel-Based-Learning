@@ -43,6 +43,13 @@ dictionary cap. It is not a fixed-width state learner for arbitrary token
 histories. No KSKBL candidate was opened; Phases 4–6 remain incomplete. See
 `KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163.
 
+An adjacent Phase 1 screen reviewed Shikhman's HS-FNO arXiv v2. Its explicit
+finite history window, learned future slice, and exact shift-append transport
+are prior art for finite-window history evolution. It specifies neither a
+Mercer sequence kernel nor a fixed-size state for arbitrary token prefixes.
+No candidate was opened; Phases 4–6 remain incomplete. See
+`HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164.
+
 ## Phase status
 
 | Phase | Status | Evidence and remaining condition |
@@ -1662,3 +1669,15 @@ layer. No candidate or code was created; no tests, training runs, or
 experiments were run. K0–K16 remain Rejected; Phase 1 remains in progress,
 Phase 3 remains open, and Phases 4–6 remain incomplete. See
 `KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163.
+
+## Phase 1 follow-up — history-space shift-append, 2026-12-05
+
+Reviewed HS-FNO’s official arXiv v2 full text and documented its explicit
+history segment, exact deterministic transport of known slices, learned
+prediction of newly exposed slices, and scoped output-dimension saving.
+This is direct prior art for finite-window shift-append, not an operative
+Mercer sequence kernel or a fixed-size arbitrary-prefix learner. No
+candidate, code, test, or experiment was added. K0–K16 remain Rejected;
+Phase 1 is in progress, Phase 3 remains open, and Phases 4–6 remain
+incomplete. Human review remains pending. See
+`HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164.

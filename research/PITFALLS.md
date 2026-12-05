@@ -2768,3 +2768,25 @@ guarantee. Separate an adaptive support dictionary from a fixed recurrent
 state bound. Do not claim exact equivalence to a general neural sequence
 architecture from this source alone; do not claim novelty for online
 kernelized operator learning or thresholded support pruning alone.
+
+### P164: claiming finite-window shift-append as a new sequence mechanism
+
+**Trap.** Defining the state as an explicit history window, shifting already
+observed slices, and learning only the newly exposed slice, then claiming
+that this update pattern is a new KSKBL mechanism.
+
+**Evidence.** HS-FNO defines a delay-PDE history state and the update
+`S(h_0, ..., h_M) = (h_1, ..., h_M, Phi(h))`; its predictor learns the new
+slice while exact shift-append transports the known history. This is direct
+prior art for the finite-window transport pattern. HS-FNO does not specify a
+Mercer kernel on sequence prefixes or a fixed-size state for arbitrary
+token histories. See
+`HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md`.
+
+**Control.** Treat explicit history storage and deterministic shift-append
+as established components. If a proposal claims a different KSKBL core,
+specify and prove its operative PSD sequence kernel, fixed-state resource
+bound, learning objective, and falsifiable capability. Do not infer a
+full-model latency improvement from the reduced number of predicted
+coordinates alone, and do not claim novelty by replacing the HS-FNO
+predictor with a kernel regressor.

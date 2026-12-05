@@ -1433,3 +1433,13 @@ fixed-size token-history state were checked against those sources. No source
 code, data, figure, or experimental result was copied or reproduced. No
 KSKBL candidate or originality conclusion was generated. See
 `KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163.
+
+## History-space shift-append prior-art screen — 2026-12-05
+
+AI assistance was used to locate and inspect the official arXiv v2 full text
+for Shikhman’s HS-FNO paper. Its history-state equations, exact shift-append
+rule, predictor, supervised objective, resource claim, and scope were
+compared with KSKBL’s fixed-state and operative-kernel requirements. No
+source code, data, figures, or experimental results were copied or
+reproduced. No candidate or originality conclusion was generated. See
+`HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164.

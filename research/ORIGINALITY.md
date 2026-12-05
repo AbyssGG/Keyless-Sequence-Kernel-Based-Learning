@@ -1122,3 +1122,14 @@ specified KSKBL candidate: it assumes a physical Markov state and its
 adaptive support has no hard fixed-size cap. No KSKBL candidate status
 changed; no originality conclusion is made. Human review remains pending.
 See `KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163.
+
+## History-space shift-append — 2026-12-05
+
+HS-FNO is prior art for finite-window state evolution by exact transport of
+known history slices plus prediction of a new slice. Its published
+specification does not define a Mercer sequence kernel or a fixed-size
+arbitrary-prefix state, so it is not a complete-model equivalent to a
+KSKBL candidate. Generic novelty claims to explicit shift-append history
+updates are narrowed. No candidate was opened and no originality disposition
+changed. Human review remains pending. See
+`HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164.

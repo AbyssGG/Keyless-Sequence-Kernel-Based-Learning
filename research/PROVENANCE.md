@@ -1573,3 +1573,22 @@ used. No candidate, implementation, or test was created. See
 - Scope: this records prior art, not a KSKBL algorithm, full-model
   equivalence, or global originality conclusion. No code, data, figures,
   tests, or experiments were copied, added, or run.
+
+## Research artifact provenance — history-space shift-append screen
+
+- Artifacts: `research/HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md`, P164,
+  and updates to `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `DESIGN_SPACE.md`,
+  `PHASE_STATUS.md`, `PITFALLS.md`, `ORIGINALITY.md`, `RESEARCH_LOG.md`, and
+  `AI_USAGE.md`.
+- Source: Lennon J. Shikhman, “HS-FNO: History-Space Fourier Neural Operator
+  for Non-Markovian Partial Differential Equations,”
+  [arXiv:2605.09523v2](https://arxiv.org/abs/2605.09523), submitted
+  2026-05-10 and last revised 2026-05-12.
+- Work performed: inspected the official v2 full text for the history-state
+  definition, shift-append equation, learned slice predictor, training
+  objective, complexity statement, finite-dimensional analysis, and stated
+  limitations. Compared its explicit finite-window state with KSKBL’s
+  operative sequence-kernel and fixed-state requirements.
+- Scope: this is a targeted prior-art screen, not a candidate, complete-model
+  equivalence finding, or originality certification. No source code, data,
+  figures, tests, or experimental results were copied or reproduced.

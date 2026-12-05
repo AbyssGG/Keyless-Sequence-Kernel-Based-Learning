@@ -1479,3 +1479,14 @@ a fixed-size causal state for arbitrary token histories. A new mechanism
 must compare its objective, state semantics, support-addressing behavior, and
 memory bound directly; “online,” “kernel,” or “sparse” alone is not a
 distinction. See `KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163.
+
+## Explicit history-window transport
+
+HS-FNO uses a finite history segment as state, predicts only a newly exposed
+slice, and transports known slices by exact shift-append. This closes off
+generic novelty claims to explicit finite-window history movement or to
+learning only the unknown slice. It does not supply the operative Mercer
+sequence kernel or fixed-size token-history state required by the KSKBL
+contract. A KSKBL proposal must distinguish both its kernel computation and
+its resource semantics; changing only the predictor is insufficient. See
+`HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164.

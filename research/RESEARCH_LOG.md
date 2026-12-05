@@ -3705,3 +3705,20 @@ overlap, not exact equivalence to a KSKBL candidate. Added
 `ORIGINALITY.md`, `PROVENANCE.md`, and `AI_USAGE.md`. No candidate, code,
 test, training run, benchmark, or experiment was added. Phase 1 remains in
 progress; Phase 3 remains open; Phases 4–6 remain incomplete.
+
+## Phase 1 follow-up — history-space shift-append prior art — 2026-12-05
+
+Screened Lennon J. Shikhman’s official arXiv v2 full text for HS-FNO. Its
+state is a delay-PDE history segment; the update predicts the newly exposed
+future slice and transports known slices exactly by shift-append. This is
+direct prior art for explicit finite-window history evolution. HS-FNO does
+not specify a positive-definite Mercer kernel on sequence prefixes or a
+fixed-size state for arbitrary token histories, so it is not a
+complete-model equivalent to an unspecified KSKBL candidate. Its output
+dimension claim does not establish an end-to-end latency advantage, and its
+experiments were not reproduced. Added
+`HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164, and cross-linked
+the prior-art, similarity, design-space, originality, phase-status,
+provenance, and AI-use records. No candidate, code, test, training run,
+benchmark, or experiment was added. K0–K16 remain rejected; Phase 1 remains
+in progress, Phase 3 remains open, and Phases 4–6 remain incomplete.

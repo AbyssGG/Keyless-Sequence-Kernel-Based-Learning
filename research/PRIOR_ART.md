@@ -1675,3 +1675,17 @@ or algorithm. See `KERNEL_OPERATIONALITY_GATE.md` and P160.
 | Source | Mechanism | KSKBL relation | Inspection scope |
 | --- | --- | --- | --- |
 | Boya Hou, Sina Sanjari, Nathan Dahlin, Alec Koppel, and Subhonmesh Bose, [Nonparametric Sparse Online Learning of the Koopman Operator](https://arxiv.org/abs/2405.07432v4), arXiv:2405.07432v4 (last revised 2026-04-15). The lead author's page lists it as to appear in SICON 2026. | Learns a Koopman/conditional-mean-embedding operator from successive samples of a Markov trajectory using stochastic operator gradient descent. Each iterate has a double support expansion \(U_t=\sum_{i,j\in\mathcal I_t} W_t^{ij}\phi(x_i^+)\otimes\phi(x_j)\). Online sparsification projects against the retained tensor-product dictionary and adds a sample pair when the projection error exceeds a threshold. | Direct prior art for kernel-based online dynamics-operator learning, sparse sample-centered RKHS operators, and trajectory-stream training. It learns an operator on a supplied physical Markov state rather than a fixed-size summary of arbitrary token history. The adaptive dictionary has no hard size cap; query evaluation is a kernel expansion over support states. This is mechanism-family overlap, not full-model equivalence to a KSKBL candidate. | Official arXiv v4 full HTML inspected, including Sections 1–7, the sparse update, and convergence assumptions. The lead author's page was checked for venue status. Numerical results were not reproduced. See `KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163. |
+
+## History-space shift-append prediction — 2026-12-05
+
+Lennon J. Shikhman's [HS-FNO: History-Space Fourier Neural Operator for
+Non-Markovian Partial Differential Equations](https://arxiv.org/abs/2605.09523)
+(arXiv v2, 2026) represents a delay-PDE state as a finite history segment,
+predicts only the newly exposed future slice with a Fourier neural operator,
+and shifts the known history exactly. This is direct prior art for
+finite-window history transport and adjacent prior art for non-Markovian
+sequence prediction. The paper does not define an RKHS Mercer sequence
+kernel or a fixed-size state for arbitrary token prefixes. Its result does
+not establish exact complete-model equivalence to a KSKBL candidate, and no
+reported experiment was reproduced. See
+`HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164.
