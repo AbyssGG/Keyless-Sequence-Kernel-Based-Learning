@@ -1466,3 +1466,22 @@ used. No candidate, implementation, or test was created. See
   not prove an impossibility for arbitrary nonlinear finite states or a
   novelty claim. No third-party code, data, or experiments were used. No
   KSKBL candidate was admitted or implemented.
+
+## Research artifact provenance — associative kernel-state composition boundary
+
+- Artifacts: `research/ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md`,
+  `research/diagnostics/verify_quadratic_composition_degree.py`, P157, and
+  scoped additions to phase status, research log, prior-art, originality,
+  similarity, design-space, AI-use, and prefix-scan records.
+- Sources: Liang et al. (NeurIPS 2019), <https://proceedings.neurips.cc/paper/2019/hash/7e9e346dc5fd268b49bf418523af8679-Abstract.html>;
+  Bloch et al. (2026), <https://arxiv.org/abs/2603.19198>;
+  Hager et al. (2026), <https://arxiv.org/abs/2603.04525>; and Tóth et al.
+  (2025), DOI <https://doi.org/10.1137/23M1620478>.
+- Independent work: derived the exact summary/action conditions and the
+  degree-doubling induction for the specified scalar transition. The
+  diagnostic uses independently written standard-library exact-integer
+  polynomial arithmetic.
+- Scope: this is a representation-specific closure boundary. It neither
+  proves general scan impossibility nor establishes a KSKBL candidate or
+  originality claim. No third-party code, data, figures, or results were
+  copied or reproduced. The cited experiments were not reproduced.

@@ -1056,3 +1056,14 @@ status, which is based on kernel hazard-estimation prior art. This scoped
 result is not an originality claim or global novelty finding. See
 `K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md` and the Micchelli (1986) primary
 source recorded there.
+
+## Associative kernel-state composition boundary — 2026-12-05
+
+No K17 candidate was opened and no originality disposition changed. RKM,
+EWS, Volterra signatures, and RFSF occupy closely related recurrent-kernel,
+path-kernel, and fixed-state sequence-feature mechanisms, with different
+formal objectives and state constructions. A degree-growth proof for one
+scalar RKM recurrence is a representation-specific constraint, not an
+original KSKBL theorem or a general impossibility result. No Distinct
+Candidate status is claimed; global originality remains unassessed and human
+review remains pending. See `ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md` and P157.

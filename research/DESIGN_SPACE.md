@@ -1429,3 +1429,15 @@ fixed-cost scalar arithmetic. The slot count is independent of `n`; the bit
 width is not. This is a scoped kernel-capacity and resource constraint, not a
 new theorem or KSKBL contribution. See
 `K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md`.
+
+## Exact scan closure for nonlinear recurrent kernels
+
+Associativity of transition-function composition is not sufficient for an
+efficient exact scan. A candidate must give a fixed summary monoid and an
+exact action on recurrent states. For the RKM-compatible scalar transition
+(T_x(c)=x+c^2), composed polynomial degree grows as (2^n); this excludes
+only fixed-maximum-degree polynomial summaries. It does not prove that all
+fixed-dimensional summaries are impossible. Broad keyless sequence-kernel
+features with scan or streaming are already constrained by RKM, EWS,
+Volterra signatures, and RFSF. This is a design constraint and not a KSKBL
+candidate. See `ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md` and P157.

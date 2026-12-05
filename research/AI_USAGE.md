@@ -1369,3 +1369,15 @@ was produced from this review. The result is limited to exact feature-map
 rank for the specified Gaussian kernel. P155 records its scope; P156 records
 the counter bit-width caveat. This does not establish global originality.
 Human review remains pending.
+
+## Associative kernel-state composition boundary — 2026-12-05
+
+AI assistance was used to search official proceedings and arXiv records,
+locate primary texts, and check the scope of the comparison against RKM, EWS,
+Volterra signatures, and RFSF. The summary-monoid conditions and the
+quadratic degree-doubling proof were independently checked against the
+definitions, and a separate exact-integer diagnostic was run. AI assistance
+did not establish novelty. No candidate model, training code, dataset, or
+learning experiment was created. The finding is restricted to bounded-degree
+polynomial summaries for the specified recurrence; human review remains
+pending. See `ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md` and P157.

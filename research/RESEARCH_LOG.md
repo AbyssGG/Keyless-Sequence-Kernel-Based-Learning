@@ -3571,3 +3571,29 @@ records. Inspected Micchelli's 1986 primary paper, DOI
 experiment was added. The existing suite had passed 68 tests earlier in this
 turn; those tests do not validate the derivation or an accepted core. Phases
 3–6 remain incomplete, and human originality review is pending.
+
+## Phase 2 follow-up — associative kernel-state composition boundary, 2026-12-05
+
+Reframed the scan question as an exact representation-closure requirement,
+not a claimed novelty gap. For token maps `T_x`, chunk summaries must form a
+monoid homomorphism and act on the state exactly; associativity of function
+composition alone does not imply a compact summary. For the RKM-compatible
+scalar polynomial kernel `k(u,v)=(uv)^2`, the transition
+`T_x(c)=x+c^2` produces a monic composed polynomial of degree `2^n`.
+This rules out a polynomial summary with a fixed maximum degree for that
+family only. It does not rule out other encodings or all fixed-dimensional
+summaries.
+
+Adversarial prior-art comparison added EWS (causal weighted signatures with
+finite truncation and a modified Chen scan identity), Volterra signatures
+(kernel-weighted path features, Volterra–Chen composition and an induced path
+kernel), RFSF (fixed-truncation streaming kernel features), and the existing
+RKM recurrence. These occupy the broad mechanism intersection; no distinct
+KSKBL contribution was identified. No candidate or model was created.
+Executed `research/diagnostics/verify_quadratic_composition_degree.py` with
+exact integer coefficients for 0–8 updates; it reported degrees
+1, 2, 4, 8, 16, 32, 64, 128, 256 and leading coefficient 1 each time. This
+finite diagnostic agrees with the induction proof but is not a model test,
+learning experiment, or originality proof. No KSKBL core code was changed.
+Phase 2 and 3 remain open; Phases 4–6 remain incomplete. See
+`ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md` and P157.

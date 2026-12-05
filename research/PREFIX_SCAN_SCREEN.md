@@ -218,3 +218,14 @@ Phases 4–6 remain incomplete.
 The paper experiments were not reproduced. This is a targeted mechanism
 screen, not a complete literature or patent search. Human review remains
 pending.
+
+## Follow-up: kernel-state summary closure
+
+`ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md` adds a representation-specific
+counterexample: for the RKM-compatible scalar transition
+`T_x(c) = x + c^2`, composed-map polynomial degree doubles with each token.
+This excludes bounded-degree polynomial summaries for that transition family,
+not all fixed-size encodings or parallel algorithms. The follow-up also
+records EWS, Volterra signatures, and RFSF as direct prior-art constraints on
+broad kernel/state/scan claims. It does not open a KSKBL candidate or establish
+a novelty gap; P157 records the scope pitfall.

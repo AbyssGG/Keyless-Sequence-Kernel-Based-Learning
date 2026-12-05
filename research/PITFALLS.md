@@ -2614,3 +2614,26 @@ constant-bit storage as the sample count grows.
 bytes, or bits. Give the word-width assumption and maximum count. Include
 numeric precision in exact-arithmetic cost claims. See
 `K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md` and the K16 derivation.
+
+### P157: treating associative function composition as compact scan closure
+
+**Trap.** Assuming that because chunk transition functions compose
+associatively, they can be represented by fixed-size summaries and evaluated
+by an exact prefix scan.
+
+**Evidence.** Function composition is associative, but exact scan summaries
+also need a compact representation closed under composition and an action
+that reproduces each chunk map. In the scalar recurrent-kernel transition
+`T_x(c) = x + c^2`, the composed map after `n` tokens is a polynomial of
+degree `2^n`. This excludes a polynomial summary with a fixed maximum degree
+for that family; it does not exclude non-polynomial encodings, other fixed
+dimensional summaries, restricted inputs, or approximate scans. EWS and
+Volterra signatures have established associative composition identities and
+must be screened before any scan/kernel combination claim. See
+`ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md`.
+
+**Control.** State the exact transition semantics and summary representation.
+Prove closure and the summary action, count summary precision and bit cost,
+and compare with established composition laws including EWS and Volterra
+signatures. Keep representation-specific lower bounds separate from general
+parallelization impossibility claims.

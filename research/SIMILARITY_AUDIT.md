@@ -2873,3 +2873,21 @@ is standard bookkeeping and yields no novel mechanism. K16 remains Rejected
 for the independently documented kernel-hazard prior-art overlap. See
 `K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md`; primary source: Micchelli
 (1986), DOI 10.1007/BF01893414.
+
+## Associative kernel-state composition boundary — 2026-12-05
+
+No candidate was opened. RKM is direct prior art for a causal, keyless
+recurrent kernel memory. EWS supplies finite-truncation causal weighted path
+features with a modified Chen identity supporting scans and an induced PSD
+feature kernel. Volterra signatures supply kernel-weighted ordered path
+features, a Volterra–Chen concatenation identity, and an induced path kernel.
+RFSF supplies finite-truncation streaming sequence-kernel features. These
+are mechanism-family overlaps; no complete-model equivalence among them or
+with a hypothetical KSKBL model is asserted. The broad combination
+“keyless sequence state + kernel features + finite truncation + scan” is
+established mechanism-family prior art, not a KSKBL contribution by itself.
+The separate scalar recurrence
+(T_x(c)=x+c^2) has composed-map degree (2^n), which only rejects bounded-
+degree polynomial summaries for that family. It is not a general lower bound
+or an originality finding. K0–K16 remain Rejected, and human review remains
+pending. See `ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md` and P157.

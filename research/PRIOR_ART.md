@@ -1613,3 +1613,18 @@ implies unbounded exact feature rank on distinct ages; this constrains exact
 finite-feature compression but does not rule out nonlinear encoders or
 approximation. A capped age domain has an exact per-age count-table
 realization. See `K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md`.
+
+## Associative kernel-state composition boundary — 2026-12-05
+
+Liang et al. (NeurIPS 2019) define a fixed-width recurrent kernel memory
+whose nonlinear recurrence is sequential as written. Bloch et al. (2026)
+define exponentially weighted path signatures with finite tensor truncation
+and a modified Chen identity enabling parallel scans; their feature map
+induces a PSD sequence kernel. Hager et al. (2026) define Volterra signatures
+with kernel-weighted ordered path interactions, a Volterra–Chen identity,
+and an induced path kernel. Tóth et al. (2025) define random Fourier
+signature features with fixed-truncation causal streaming updates and
+PSD feature inner products. These are direct component/mechanism-family
+constraints on any broad keyless kernel-state/scan claim, not proof of
+complete-model equivalence or global novelty. See
+`ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md`.
