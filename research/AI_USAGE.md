@@ -796,3 +796,19 @@ any submission.
   remains pending; Phases 4–6 remain incomplete.
 - Sources: [official SIAM record](https://doi.org/10.1137/21M144983X),
   [arXiv preprint and full manuscript](https://arxiv.org/abs/2109.09703).
+
+
+### Phase 1: SPARE recurrent-state compression screen, 2026-12-05
+
+- Inspected the full arXiv v3 PDF, including its state-PCA construction,
+  rank allocation, Gated DeltaNet and Mamba-2 projected recurrences,
+  conditional subspace exactness, implementation, and evaluation sections.
+- Classified SPARE as direct prior art for low-rank fixed-subspace recurrent
+  state compression. The Mamba-2 branch meets the project's no-token-address
+  criterion, but the method does not define a kernel on sequence histories or
+  a kernel-based learning objective. Its reported experiments were not
+  reproduced.
+- Added a source screen, P102, and cross-references. No candidate,
+  implementation, test, or experiment was created. Human review remains
+  pending; Phases 4–6 remain incomplete.
+- Source: [arXiv:2611.07552v3, full PDF](https://arxiv.org/pdf/2611.07552v3).

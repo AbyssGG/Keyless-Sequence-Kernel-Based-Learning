@@ -949,3 +949,12 @@ separate learned latent state summarizing a token prefix. A KSKBL proposal
 must distinguish its sequence domain and state evolution, not only its
 streaming cost. See
 `STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`.
+
+SPARE (Wan et al., 2026) adds direct prior art for low-rank, fixed-subspace
+representations of recurrent matrix states. Its Mamba-2 application has no
+token-address lookup, but the method is post-training state compression and
+does not define a sequence kernel or a kernel-based learning objective.
+Therefore a different projected state, rank schedule, or compact read/write
+equation is not sufficient novelty evidence. A KSKBL mechanism must show
+what the kernel acts on and how it changes the learned causal operator. See
+`SPARE_PRIOR_ART_SCREEN.md`.

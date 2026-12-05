@@ -76,6 +76,11 @@ update, readout, learning rule, and inference-time memory. See the screens in
 `research/KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`,
 `research/KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md`, and
 `research/STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`.
+SPARE (Wan et al., 2026) provides adjacent prior art for low-rank compression
+of recurrent states, including Mamba-2 states that do not use token-addressed
+retrieval. It is a post-training state-compression method, not a
+sequence-kernel learner. Its reported experiments have not been reproduced;
+see `research/SPARE_PRIOR_ART_SCREEN.md`.
 
 Inui et al. (2026) apply a kernel mean embedding to the empirical occupation
 measure of oscillatory recurrent hidden states and classify complete

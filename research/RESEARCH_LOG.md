@@ -2332,3 +2332,31 @@ run. Phase 1 remains in progress, Phase 3 remains open, Phases 4–6 remain
 incomplete, and human review is pending. Primary sources: [SIAM record and
 DOI](https://doi.org/10.1137/21M144983X), [arXiv preprint](https://arxiv.org/abs/2109.09703),
 [full technical draft](https://tropp.caltech.edu/drafts/GHTW21-Learning-Forecast-draft.pdf).
+
+
+## 2026-12-05 — SPARE recurrent-state compression screen
+
+Inspected the complete v3 PDF of Wan, Zheng, and Chen's “SPARE:
+State-Aware Recurrent Memory Compression for Efficient Hybrid Language
+Models” (arXiv:2611.07552v3, 2026-11-30). SPARE estimates fixed low-rank
+right subspaces from calibration recurrent states, allocates ranks across
+layers and heads, and executes recurrent writes and reads in compact state
+coordinates. The manuscript covers both Gated DeltaNet and Mamba-2. The
+Mamba-2 branch has no token-addressed key retrieval, while the Gated DeltaNet
+branch retains query/key retrieval.
+
+The reported exactness condition is subspace invariance: if the initial
+matrix state is representable and every write direction lies in the fixed
+subspace, the projected recurrence agrees with the original. This does not
+give lossless compression for arbitrary trajectories. SPARE is prior art for
+compact recurrent matrix states, including a keyless state-space instance;
+it does not define a positive-definite kernel on histories or a kernel-based
+learning objective. The authors report 4x state compression and up to 2.00x
+peak decoding throughput on OLMo Hybrid 7B and Granite 4.0 H-Small using A100
+GPUs; these results were not reproduced. No candidate was opened; K0–K13
+remain rejected. No implementation, tests, benchmarks, or experiments were
+added or run. Phase 1 remains in progress, Phase 3 remains open, Phases 4–6
+remain incomplete, and human review is pending. Added
+`SPARE_PRIOR_ART_SCREEN.md`, P102, and cross-references in prior-art,
+similarity, design-space, foundations, phase status, AI usage, README, and the
+white paper. Source: [arXiv:2611.07552v3 full PDF](https://arxiv.org/pdf/2611.07552v3).

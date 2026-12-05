@@ -866,3 +866,19 @@ define a learned recurrent transition over arbitrary token prefixes. The
 authors' complete technical draft and SIAM record were inspected. The paper
 reports experiments on Lorenz-63 and Lorenz-96 systems; they were not
 reproduced. See `STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`.
+
+## SPARE: state-aware recurrent memory compression
+
+Ke Wan, Zaiyi Zheng, and Chen Chen, “SPARE: State-Aware Recurrent Memory
+Compression for Efficient Hybrid Language Models,” arXiv:2611.07552v3
+(2026-11-30), [v3 full PDF](https://arxiv.org/pdf/2611.07552v3). SPARE estimates a
+fixed low-rank right subspace from recurrent-state calibration statistics,
+allocates rank budgets across layers and heads, and executes recurrent reads
+and writes directly on compact states. Its Mamba-2 instantiation is a
+keyless recurrent state-space path under the project's no-token-addressed
+retrieval criterion; its Gated DeltaNet path retains projected query/key
+retrieval. This is direct prior art for compact fixed-subspace recurrent
+states, but not a Mercer or sequence-history kernel, a new learning rule, or
+a complete KSKBL learner. The authors report evaluations on OLMo Hybrid 7B
+and Granite 4.0 H-Small using NVIDIA A100 GPUs; results were not reproduced.
+See `SPARE_PRIOR_ART_SCREEN.md`.

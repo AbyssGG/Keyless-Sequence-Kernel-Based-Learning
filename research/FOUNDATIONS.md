@@ -278,7 +278,8 @@ with equations and a scoped comparison:
    is not adequately handled by the closest kernel filters, recurrent kernel
    models, sequence-kernel estimators, or delay-window kernel forecasters?
    The comparison includes streaming KAF's finite random-feature model, not
-   only sample-indexed kernel regression.
+   only sample-indexed kernel regression. It also accounts for SPARE's
+   post-training low-rank compression of keyless Mamba-2 recurrent states.
 6. What theorem, exact counterexample, or matched-budget experiment could
    falsify the claimed distinction?
 
@@ -293,6 +294,9 @@ observation-innovation correction; see
 Kernel analog forecasting is additional prior art for kernel regression from
 delay-embedded histories to future observables; see
 `KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md`.
+SPARE adds adjacent prior art for low-rank fixed-subspace compression of
+keyless recurrent state-space memory, without a sequence-kernel learning
+mechanism; see `SPARE_PRIOR_ART_SCREEN.md`.
 
 ## Necessary properties and optional engineering goals
 

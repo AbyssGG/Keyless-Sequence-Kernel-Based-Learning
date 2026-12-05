@@ -2057,3 +2057,18 @@ over arbitrary token prefixes or a general variable-length sequence kernel.
 This narrows broad resource and keyless-forecast claims but does not establish
 complete-model equivalence to KSKBL. No candidate or experiment was added.
 See `STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`.
+
+## Low-rank recurrent-state compression
+
+Wan, Zheng, and Chen's SPARE (arXiv:2611.07552v3, 2026) estimates a fixed
+low-rank subspace from recurrent-state calibration data and carries compact
+state coefficients through recurrent reads and writes. Its Mamba-2
+instantiation meets the operational no-token-address-lookup condition; its
+Gated DeltaNet instantiation uses projected keys and queries. This is
+component-level prior art for low-rank fixed-state storage and computation,
+not for a kernel on sequences or a kernel-based learning objective. The
+paper gives a conditional exactness result when the initial state and all
+write directions lie in the retained subspace; otherwise it is a lossy
+compression scheme. Do not infer a Mercer-kernel contribution from an
+orthogonal projection or call it a full KSKBL equivalent. See
+`SPARE_PRIOR_ART_SCREEN.md`.

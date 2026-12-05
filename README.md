@@ -65,6 +65,11 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
   token prefixes. See
   `research/KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md` and
   `research/STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`.
+- SPARE (Wan et al., arXiv:2611.07552v3, 2026) reports offline-calibrated
+  low-rank compression of recurrent states, including a Mamba-2 branch. It
+  is prior art for compact fixed-subspace state storage, not a sequence-kernel
+  learner; no results were reproduced. See
+  `research/SPARE_PRIOR_ART_SCREEN.md`.
 - Continuation-aware kernel memory: screened against Alvarez (2026), which
   proves task-specific exact state bounds for kernel attention and ridge
   updates. The attention result uses token keys and values and is not a

@@ -13,7 +13,7 @@ completion of Phases 4–8.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K13 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kVNN polynomial-kernel Volterra layers, EWS, Volterra signature, K-prop temporal-filter gradient propagation, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, Kernel Analog Forecasting and streaming KAF, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, Kernel Occupation Readout, kernel dynamical models, kernel state-space models, discrete history operators, and weighted-automata sequence kernels. The KAPS, multi-state recurrent kernel, FRACTAL, ICML 2026 group-composition, and weighted-automata full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K13 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kVNN polynomial-kernel Volterra layers, EWS, Volterra signature, K-prop temporal-filter gradient propagation, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, Kernel Analog Forecasting and streaming KAF, SPARE recurrent-state compression, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, Kernel Occupation Readout, kernel dynamical models, kernel state-space models, discrete history operators, and weighted-automata sequence kernels. The KAPS, multi-state recurrent kernel, FRACTAL, ICML 2026 group-composition, and weighted-automata full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
 | 2. Independent mathematical research | In progress | K0–K13 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
 | 3. Originality review | In progress | The candidate register and similarity audit classify K0–K13 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
 | 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11–K13 have no code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
@@ -693,6 +693,21 @@ online gradient propagation, not a kernel-based causal sequence-state
 operator. Updated the kernel-definition scope note and P75. K0–K13 remain
 rejected; no candidate, code, test, or experiment was added. Phase 1–2 remain
 in progress, Phase 3 remains open, and Phases 4–6 remain incomplete.
+
+## Phase 1 follow-up — SPARE recurrent-state compression, 2026-12-05
+
+Inspected the complete arXiv v3 manuscript for Wan, Zheng, and Chen's SPARE.
+It constructs fixed low-rank recurrent-state subspaces from offline
+calibration statistics, allocates rank across recurrent layers/heads, and
+updates compact states directly. The Mamba-2 instantiation satisfies the
+project's no-token-address-lookup criterion, while Gated DeltaNet retains
+query/key retrieval. SPARE is prior art for compact recurrent state
+representation, not a sequence-kernel learning mechanism. Its exactness claim
+is conditional on invariant write subspaces; lossy compression and reported
+NVIDIA A100 results are not independently reproduced. Added the screen and
+cross-references. No candidate was opened; K0–K13 remain rejected. No code,
+tests, or experiments were added or run. Phase 1 remains in progress, Phase 3
+remains open, and Phases 4–6 remain incomplete.
 
 ## Phase 1–2 follow-up — kVNN Volterra kernel atoms, 2026-12-05
 

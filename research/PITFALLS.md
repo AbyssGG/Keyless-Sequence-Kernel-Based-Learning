@@ -1410,3 +1410,23 @@ rank, data-pass assumptions, lag buffer, forecast readout, and target task.
 Do not claim novelty for random features, finite streaming covariance
 updates, or sample-count-independent kernel forecasting by themselves. See
 `STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`.
+
+### P102: treating projected recurrent state as a new kernel mechanism
+
+**Trap.** Claiming a new keyless sequence-kernel algorithm because a recurrent
+matrix state is stored and updated in a fixed low-rank subspace.
+
+**Evidence.** Wan, Zheng, and Chen's SPARE (arXiv:2611.07552v3, 2026)
+calibrates low-rank subspaces from recurrent-state statistics, allocates rank
+budgets, and executes compact recurrent reads and writes. Its Mamba-2
+instantiation has no token-addressed key retrieval. Its Gated DeltaNet branch
+uses query/key retrieval. The method is post-training state compression and
+does not define a Mercer kernel on sequence histories or a kernel-based
+learning objective.
+
+**Control.** State what mathematical object the kernel evaluates, how it
+changes the inference-time sequence operator, and how the learning rule
+differs from post-training state PCA. Compare the state update, retained
+subspace, resource budget, and task capability. Do not claim compact
+fixed-subspace recurrent state compression by itself. See
+`SPARE_PRIOR_ART_SCREEN.md`.
