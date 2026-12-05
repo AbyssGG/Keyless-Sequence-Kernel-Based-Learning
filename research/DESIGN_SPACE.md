@@ -1599,6 +1599,10 @@ remain within the known transition family. See `candidates/K17/DERIVATION.md`
 and the equation-level screens in `DELTAPRODUCT_PRIOR_ART_SCREEN.md` and
 `STREAMING_RECURRENT_MEMORY_PRIOR_ART_SCREEN.md`.
 
+## Event information versus future-law change
+
+One-step event surprisal, −log P(x_t | x_<t), measures how unlikely the observed token was under a predictor. It does not measure whether that token changes the conditional law of the future suffix. Schmidhuber, Mozer, and Prelinger (1993, Section 5) already define irrelevant noise by comparing future laws conditioned on the past with and without the current event, and propose future-oriented prediction to control an upper-level memory update. This is substantial problem and design-direction overlap. Conditional-kernel discrepancies, including AMCMD, are also established. The displayed MMD is therefore a diagnostic in an existing metric family, not a candidate mechanism. See `PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md` and P176.
+
 ## Active-state width versus total history memory
 
 Selective re-scanning can reduce active recurrent-state capacity by retaining

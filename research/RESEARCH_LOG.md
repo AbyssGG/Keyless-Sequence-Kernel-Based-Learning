@@ -3910,6 +3910,49 @@ resource-matched advantage for KSKBL. Added the prior-art screen and P173;
 no K17, code, test, or experiment was produced. See
 `PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md`.
 
+## Phase 1 problem screen — predictive relevance and event surprisal — 2026-12-05
+
+Started from a problem distinction: whether memory importance should track
+one-step event surprisal or a token's effect on the conditional law of the
+future. Defined the diagnostic squared MMD between the future-suffix laws
+conditioned on a history and on that history plus the current token, with
+characteristic-kernel and integrability qualifications. A rare Bernoulli
+event independent of the suffix gives unbounded surprisal but zero
+future-law discrepancy, so the quantities are not interchangeable. This
+counterexample is elementary and is not an algorithmic contribution.
+
+Inspected Schmidhuber's official NIPS 1991 record and the full 1993
+Schmidhuber–Mozer–Prelinger paper. Section 5 directly defines irrelevant
+noise by equality of future laws conditioned on the past with and without
+the current event, then proposes a reverse-time chunker and two predictors
+of its future state to control an upper-level memory update. The paper says
+small examples were implemented but notes that limitations were unclear;
+those examples were not independently reviewed or reproduced. Also inspected
+the full NeurIPS 2025 paper by Broadbent, Whiteley, Allison, and Lovett for
+AMCMD and conditional distribution compression, and cross-checked K4/K14
+and predictive-state screens. This is substantial overlap in problem and
+design direction; the sources do not establish equivalence between the
+complete models or the exact RKHS/MMD diagnostic. No distinct KSKBL
+mechanism, causal bounded-state update, or learning contribution was found.
+No K18 was opened; K0–K17 remain rejected. No code, tests,
+training, benchmark, or experiment was added or run. Phase 1 remains in
+progress; Phase 3 remains open; Phases 4–8 remain incomplete. Human review
+remains pending.
+
+- Artifact: `PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md` and P176, with
+  cross-references in `PRIOR_ART.md`, `DESIGN_SPACE.md`,
+  `SIMILARITY_AUDIT.md`, and `PHASE_STATUS.md`.
+- Sources: Schmidhuber (1991),
+  <https://papers.neurips.cc/paper_files/paper/1991/hash/2bb232c0b13c774965ef8558f0fbd615-Abstract.html>;
+  Schmidhuber, Mozer, and Prelinger (1993),
+  <https://home.cs.colorado.edu/~mozer/Research/Selected%20Publications/reprints/SchmidhuberMozerPrelinger1993.pdf>;
+  Broadbent et al. (2025),
+  <https://proceedings.neurips.cc/paper_files/paper/2025/hash/7283957fa5aa3bd79870ac8753f2f742-Abstract-Conference.html>.
+- Scope: targeted primary-source literature review and direct mathematical
+  counterexample. No source code, data, figures, or reported experiments
+  were copied or reproduced. No originality certification or performance
+  claim was made.
+
 ## Phase 1–3 candidate review — K17 RKHS projection transition — 2026-12-05
 
 Started from the question of an order-sensitive, norm-bounded state

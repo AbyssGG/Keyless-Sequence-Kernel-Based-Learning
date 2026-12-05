@@ -1,5 +1,20 @@
 # AI use disclosure
 
+## Predictive-relevance problem screen — 2026-12-05
+
+AI assistance was used to inspect the official NIPS 1991 record, the full
+author-hosted 1993 history-compression paper including Section 5, and the
+full official NeurIPS 2025 paper on conditional distribution compression.
+Section 5 of the 1993 paper directly states the future-law noise criterion
+and proposes reverse chunking with a two-predictor comparison to control an
+upper-level memory update. The event-surprisal counterexample and
+conditional future-law MMD notation are elementary mathematical analysis,
+not a new theorem claim. No algorithm, source code, data, figure, or reported
+experimental result was copied or reproduced. No KSKBL candidate or
+originality claim was generated. The direction remains a problem/prior-art
+screen only. See
+`PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md` and P176.
+
 ## Session record
 
 On 2026-12-04, an AI coding assistant (Codex) supported this Phase 0 session.

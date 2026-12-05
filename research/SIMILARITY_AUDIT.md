@@ -1,5 +1,11 @@
 # Mathematical similarity audit
 
+## Predictive relevance versus event surprisal: direction screen — 2026-12-05
+
+For history \(h\), current event \(x\), and future suffix \(F\), the diagnostic \(r_\kappa(h,x)=\operatorname{MMD}_\kappa^2(\mathcal{L}(F\mid h,x),\mathcal{L}(F\mid h))\) distinguishes a change in future law from the one-step surprisal of \(x\). A rare event independent of \(F\) gives an immediate counterexample to identifying the two quantities. The diagnostic is not an online update rule: it requires future-law estimates and a chosen suffix kernel and horizon.
+
+Schmidhuber, Mozer, and Prelinger (1993, Section 5) directly formulate event relevance as whether the event changes the future-sequence law, and propose two future-state predictors with a reverse-time chunker to control memory updates. This is substantial overlap in the problem, criterion, and architectural direction. Broadbent et al. (NeurIPS 2025) provide direct metric-family prior art for conditional-kernel discrepancies. These findings do not establish equation-level equivalence to the exact MMD diagnostic or complete-model equivalence to KSKBL. The direction is screened out before candidate generation: it does not establish a distinct causal bounded-state learning mechanism beyond the identified prior art and K4/K14. No K18 was opened; no originality claim is made. See `PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md` and P176.
+
 ## K7 Hellinger-quantized predictive filtering: 2026-12-05
 
 K7 starts with a finite hidden Markov model (HMM). For predictive belief

@@ -1,5 +1,29 @@
 # Research provenance
 
+## Research artifact provenance — predictive-relevance problem screen
+
+- Artifacts: `PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md`, P176, and
+  cross-references in `PRIOR_ART.md`, `DESIGN_SPACE.md`,
+  `SIMILARITY_AUDIT.md`, `PHASE_STATUS.md`, `RESEARCH_LOG.md`, and
+  `AI_USAGE.md`.
+- Sources: Schmidhuber, “Learning Unambiguous Reduced Sequence
+  Descriptions” (NIPS 1991), official record;
+  Schmidhuber, Mozer, and Prelinger, “Continuous History Compression”
+  (1993), author-hosted full text; Broadbent, Whiteley, Allison, and Lovett,
+  “Conditional Distribution Compression via the Kernel Conditional Mean
+  Embedding” (NeurIPS 2025), official paper and DOI 10.52202/085713-2665.
+- Work performed: derived a counterexample separating event surprisal from
+  future-law change, defined a conditional future-law MMD diagnostic under
+  explicit qualifications, and inspected Section 5 of the 1993 paper for its
+  future-law noise criterion and reverse-chunker update proposal. Screened
+  against conditional distribution compression and existing K4/K14 records.
+- Result: substantial overlap in the problem and memory-control direction
+  was identified; no equivalence to the exact MMD diagnostic or complete
+  KSKBL model is claimed. No distinct causal bounded-state mechanism or
+  learning contribution was established. No K18 was opened; no originality
+  claim was made. No code, tests, experiments, source data, or figures were
+  copied or reproduced. Human review remains pending.
+
 ## Repository provenance
 
 - Project: Keyless Sequence Kernel-Based Learning (KSKBL).

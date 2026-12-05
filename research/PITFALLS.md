@@ -3033,3 +3033,30 @@ memory. See
 temporary buffers, and support dictionaries separately. Count them in total
 persistent-memory claims. Audit whether revisiting past positions crosses
 the project's token-addressed-history boundary.
+
+### P176: equating event surprisal with future predictive relevance
+
+**Trap.** Using −log P(x_t | x_<t) as if it measured how much the observed
+token changes the conditional law of future observations, or presenting a
+kernel discrepancy between future laws as a new sequence-memory mechanism.
+
+**Evidence.** A rare token can be independent of the future and therefore
+have arbitrarily high surprisal while leaving the future conditional law
+unchanged. Conversely, a common token can shift that law. In Section 5,
+Schmidhuber, Mozer, and Prelinger (1993) define irrelevant noise through
+equality of the future laws conditioned on past alone versus past plus the
+current event, then propose reverse chunking and two future-state predictors
+to control an upper-level memory update. Broadbent et al. (NeurIPS 2025)
+define AMCMD and conditional distribution-compression methods, establishing
+conditional-kernel-discrepancy prior art. See
+`PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md`.
+
+**Control.** Keep surprisal, conditional mutual information, conditional
+kernel discrepancy, and task-specific predictive utility distinct. Treat
+future-law relevance and future-oriented memory gating as established prior
+art. Define the future horizon and suffix kernel, and explain how any
+relevance signal is available causally at inference time. Compare against
+the reverse-chunker proposal, K4, K14, predictive-state methods, and
+conditional-kernel discrepancies before opening a candidate. Require an
+explicit bounded-state update, learning rule, and resource-matched
+task-level distinction; a diagnostic metric alone is not a candidate.
