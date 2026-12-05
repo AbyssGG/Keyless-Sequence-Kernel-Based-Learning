@@ -681,3 +681,15 @@ state transition, and the standard prefix-wise running mean is not a new
 update rule. K0–K13 remain rejected; no candidate, code, test, or experiment
 was added. Phase 1–2 remain in progress, Phase 3 remains open, and Phases 4–6
 remain incomplete.
+
+## Phase 1–2 follow-up — K-prop temporal-filter terminology, 2026-12-05
+
+Inspected the full arXiv text and official NeurIPS 2026 listing for K-prop.
+The paper's “temporal kernels” are causal exponential impulse responses
+used to decompose gradient filters in leaky networks. Interpreting the
+displayed impulse response as `k(t, s) = g(t - s)` fails symmetry, so this
+object is not itself a Mercer/RKHS kernel. K-prop is adjacent prior art for
+online gradient propagation, not a kernel-based causal sequence-state
+operator. Updated the kernel-definition scope note and P75. K0–K13 remain
+rejected; no candidate, code, test, or experiment was added. Phase 1–2 remain
+in progress, Phase 3 remains open, and Phases 4–6 remain incomplete.

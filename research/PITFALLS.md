@@ -886,13 +886,19 @@ kernel” for these input-output coefficients. With two scalar steps,
 `A^2 = 1`, `b_1 = 1`, `c_1 = 0`, `b_2 = 0`, and `c_2 = 1`, its
 coefficient matrix is `M = [[0, 0], [1, 0]]`. This matrix is
 asymmetric, so it is not a real positive-definite Gram matrix. The object is
-a causal impulse-response operator under the source's terminology.
+a causal impulse-response operator under the source's terminology. Liu et
+al.'s K-prop (2026) use “temporal kernel” for a causal exponential filter
+`g_tau(t) = Theta(t) exp(-t/tau) / tau`. If interpreted as `k(t, s) =
+g_tau(t - s)`, then `k(0, 1) = 0` while `k(1, 0) > 0`; it also fails the
+symmetry test. The paper studies online gradient propagation through this
+filter, not an RKHS sequence kernel.
 
 **Control.** Identify the function's domain and argument pair, prove
 symmetry, and show that every finite Gram matrix is positive semidefinite
 before describing it as an RKHS kernel. If it is an operator kernel,
 Green's function, or impulse response, name that role precisely. See
-`FOUNDATIONS.md` and the equation-level audit in `SIMILARITY_AUDIT.md`.
+`FOUNDATIONS.md`, `TEMPORAL_FILTER_KERNEL_SCREEN.md`, and the equation-level
+audit in `SIMILARITY_AUDIT.md`.
 
 ### P76: deciding kernel-sequence equivalence from an abstract
 

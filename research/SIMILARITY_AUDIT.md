@@ -1868,3 +1868,23 @@ reported experiments were not reproduced. See
 **Source:** Proceedings of the 40th Annual Conference of the Japanese Society
 for Artificial Intelligence (2026), DOI
 https://doi.org/10.11517/pjsai.JSAI2026.0_4M4GS2e03; official J-STAGE paper.
+
+## K-prop temporal filters and RKHS kernel terminology — 2026-12-05
+
+Liu et al.'s K-prop (arXiv:2611.12530; accepted at NeurIPS 2026) studies
+online gradient propagation in feed-forward leaky networks. It calls the
+causal exponential low-pass impulse response
+`g_tau(t) = Theta(t) exp(-t/tau) / tau` a temporal kernel and decomposes
+nested filters into single-filter components with scalar gains. This is a
+temporal-filter and gradient-credit-assignment mechanism.
+
+Under the interpretation `k(t, s) = g_tau(t - s)`, the two-point Gram
+candidate has `k(0, 1) = 0` and `k(1, 0) = exp(-1/tau) / tau > 0`; therefore
+it is asymmetric and not a Mercer kernel. A distinct filter-derived
+autocorrelation could be positive definite, but K-prop does not define that
+as its operative kernel. The paper does not specify a kernel-based causal
+sequence state or next-token readout. Classify it as adjacent component-level
+prior art for filter decomposition and online gradient propagation, not
+complete-model equivalence to KSKBL. This audit is a terminology and scope
+check, not an originality finding. See
+`TEMPORAL_FILTER_KERNEL_SCREEN.md`.

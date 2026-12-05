@@ -412,3 +412,27 @@ claim.
   remains open and Phases 4–6 remain incomplete.
 - Git commit: 63c71fa (initial source and audit record); this provenance
   follow-up records its hash.
+
+## Research artifact provenance — K-prop temporal-filter screen
+
+- Date: 2026-12-05.
+- Artifacts: TEMPORAL_FILTER_KERNEL_SCREEN.md and updates to
+  FOUNDATIONS.md, PITFALLS.md, PRIOR_ART.md, SIMILARITY_AUDIT.md,
+  DESIGN_SPACE.md, PHASE_STATUS.md, RESEARCH_LOG.md, and AI_USAGE.md.
+- Type: AI-assisted primary-source review, an independently derived
+  two-point symmetry check, and documentation. No KSKBL candidate or
+  originality claim was created.
+- Source: Bingkun Liu, Paul Haider, Federico Benitez, Mihai A. Petrovici,
+  and Walter Senn, “K-prop: Deep Online Learning by Backpropagating Temporal
+  Kernels,” arXiv:2611.12530 (2026), accepted at NeurIPS 2026. The complete
+  arXiv HTML/PDF and official conference downloads listing were inspected.
+  No code, data, figures, or reported results were copied or reproduced.
+- Mathematical scope: The paper's causal exponential impulse response
+  fails symmetry when interpreted as a lag function. This only rejects that
+  displayed object as a standard Mercer kernel; it does not rule out a
+  distinct symmetric kernel constructed from a filter.
+- Repository tests: not run; no implementation changed.
+- Candidate disposition: K0–K13 unchanged; no candidate was opened. Human
+  originality review remains pending. Phase 1–2 remain in progress; Phase 3
+  remains open and Phases 4–6 remain incomplete.
+- Git commit: pending.

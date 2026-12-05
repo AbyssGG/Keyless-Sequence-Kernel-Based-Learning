@@ -621,3 +621,19 @@ any submission.
   results was created. Human review remains pending.
 - Primary sources: [official J-STAGE paper](https://doi.org/10.11517/pjsai.JSAI2026.0_4M4GS2e03)
   and [full proceedings PDF](https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_4M4GS2e03/_pdf/-char/ja).
+
+### Phase 1–2: K-prop temporal-filter terminology screen, 2026-12-05
+
+- Used AI-assisted source discovery, then inspected the complete arXiv
+  HTML/PDF and the official NeurIPS 2026 downloads listing for Liu et al.'s
+  K-prop.
+- Independently checked that the paper's causal exponential impulse
+  response, interpreted as a lag function, is asymmetric and therefore is
+  not itself a real Mercer kernel. This does not rule out other symmetric
+  kernels constructed from a filter.
+- Classified K-prop as adjacent prior art for online gradient propagation
+  through temporal filters, not as a KSKBL kernel-based sequence operator.
+- No candidate, code, test, experiment, or reproduction of the reported
+  results was created. Human originality review remains pending.
+- Primary sources: [arXiv paper](https://arxiv.org/abs/2611.12530) and
+  [official NeurIPS 2026 downloads](https://nips.cc/Downloads/2026).

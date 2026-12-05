@@ -823,3 +823,13 @@ direct prior art for kernelized recurrent trajectory readouts and phase-robust
 sequence classification. It does not define a causal next-token state
 transition. A prefix-wise running mean is the same empirical-KME recurrence,
 not a new sequence operator. See `KERNEL_OCCUPATION_READOUT_SCREEN.md`.
+
+### Temporal filters called kernels
+
+K-prop (Liu et al., 2026) decomposes nested causal exponential filters to
+propagate online gradients through leaky networks. Its exponential impulse
+response is not symmetric when interpreted as a lag function and therefore
+is not itself a Mercer kernel. This is prior art for gradient propagation
+through temporal filters, not a kernel-based causal sequence-state operator.
+Keep impulse responses and RKHS kernels distinct in any candidate definition.
+See `TEMPORAL_FILTER_KERNEL_SCREEN.md`.

@@ -656,3 +656,19 @@ permutations of the hidden-state list, although the RNN can encode input
 ordering in its states. The full four-page official J-STAGE paper was
 inspected; its experiments were not reproduced. See
 `KERNEL_OCCUPATION_READOUT_SCREEN.md`.
+
+## Temporal-filter gradient propagation
+
+Bingkun Liu, Paul Haider, Federico Benitez, Mihai A. Petrovici, and Walter
+Senn, “K-prop: Deep Online Learning by Backpropagating Temporal Kernels,”
+[arXiv:2611.12530](https://arxiv.org/abs/2611.12530) (2026), accepted at
+[NeurIPS 2026](https://nips.cc/Downloads/2026). K-prop approximates online
+gradient propagation for feed-forward leaky networks. It decomposes nested
+causal exponential filters into a basis of temporal filters and propagates
+their gain coefficients. The paper's “temporal kernel” is a causal filter;
+the lag function `g_tau(t - s)` is asymmetric and is not itself a real
+positive-definite Mercer kernel. This is adjacent prior art for temporal
+filter decomposition and online gradient credit assignment, not an
+inference-time RKHS sequence operator or complete-model equivalence to
+KSKBL. The full arXiv text was inspected; code and results were not
+reproduced. See `TEMPORAL_FILTER_KERNEL_SCREEN.md`.

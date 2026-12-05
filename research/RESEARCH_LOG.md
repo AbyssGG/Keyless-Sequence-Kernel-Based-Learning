@@ -2061,3 +2061,25 @@ KERNEL_OCCUPATION_READOUT_SCREEN.md, prior-art/similarity/design-space
 entries, P89, and cross-references. No code, tests, or experiments were added
 or run; the paper's reported results were not reproduced. Phase 1–2 remain
 in progress, Phase 3 remains open, and Phases 4–6 remain incomplete.
+
+## 2026-12-05 — K-prop temporal-filter terminology screen
+
+Inspected the complete arXiv HTML/PDF and official NeurIPS 2026 downloads
+listing for Liu et al.'s K-prop. It studies online gradient propagation in
+feed-forward leaky networks by decomposing nested causal exponential
+filters and propagating their scalar gains. The displayed impulse response
+is `g_tau(t) = Theta(t) exp(-t/tau) / tau`. Under the lag-function
+interpretation `k(t, s) = g_tau(t - s)`, `k(0, 1) = 0` and
+`k(1, 0) = exp(-1/tau) / tau > 0`; therefore it fails the symmetry
+condition for a real Mercer kernel. A separate symmetric autocorrelation
+construction might be positive definite, but it is not the object defined
+as K-prop's temporal filter.
+
+Classified K-prop as adjacent prior art for temporal-filter gradient
+decomposition, not as a kernel-based causal sequence-state operator or a
+complete-model equivalent to KSKBL. Added
+`TEMPORAL_FILTER_KERNEL_SCREEN.md`, prior-art/similarity/design-space
+cross-references, and a clarification to P75 and `FOUNDATIONS.md`. No
+candidate was opened; K0–K13 remain rejected. No code, tests, or experiments
+were added or run. Phase 1–2 remain in progress, Phase 3 remains open, and
+Phases 4–6 remain incomplete.

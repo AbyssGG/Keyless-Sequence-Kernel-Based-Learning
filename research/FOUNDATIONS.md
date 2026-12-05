@@ -55,6 +55,14 @@ kernel does not replace a symmetry and finite-Gram PSD check. See the
 two-step counterexample in `SIMILARITY_AUDIT.md` and the source entry in
 `PRIOR_ART.md`.
 
+The same distinction applies to a causal temporal filter. K-prop (Liu et
+al., 2026) denotes its exponential low-pass impulse response by a temporal
+kernel. Interpreting that response as the lag function
+`k(t, s) = g(t - s)` yields an asymmetric function, so the displayed object
+is not itself a Mercer kernel. A filter may induce a different symmetric
+positive-definite function, but that construction must be specified and
+audited separately. See `TEMPORAL_FILTER_KERNEL_SCREEN.md`.
+
 For a probability law \(Q\), the mean embedding
 \(\mu_Q=\mathbb{E}_{U\sim Q}[\phi(U)]\) requires Bochner integrability, for
 example \(\mathbb{E}[\sqrt{k(U,U)}]<\infty\). A kernel is characteristic on a
