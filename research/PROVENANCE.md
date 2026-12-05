@@ -1315,3 +1315,15 @@ component overlap, not candidate-level equivalence. I did not reproduce the
 proof or reported results and did not use code, data, or figures. No KSKBL
 candidate or implementation was created. See
 `RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md` and P147.
+
+## Tensor-power recurrent-model prior-art screen — 2026-12-05
+
+Reviewed the official AISTATS 2021 proceedings page and main PDF for Qiu et
+al. I compared the degree-\(p\) transition \(G\cdot(x_t,h_{t-1})^{\otimes p}\)
+with the K3 and K13 state updates and derived their restricted degree-two
+polynomial embeddings under constant-coordinate augmentation. I recorded
+only recurrence-component overlap; the paper does not define their
+positive-definite sequence kernels or learning objectives. The source's
+reported experiments were not reproduced, and no source code or data were
+used. No candidate, implementation, or test was created. See
+`TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md` and P148.

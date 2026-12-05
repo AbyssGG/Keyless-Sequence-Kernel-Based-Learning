@@ -1547,3 +1547,22 @@ This is partial mathematical component overlap and a terminology boundary,
 not candidate-level equation equivalence. The theorem assumptions and
 reported results were not independently verified or reproduced. See
 `RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md` and P147.
+
+## Polynomial tensor-power recurrent updates
+
+Hejia Qiu, Chao Li, Ying Weng, Zhun Sun, Xingyu He, and Qibin Zhao,
+[“On the Memory Mechanism of Tensor-Power Recurrent Models”](https://proceedings.mlr.press/v130/qiu21a.html), AISTATS 2021, PMLR
+130:3682–3690. The paper defines a degree-\(p\) polynomial recurrent
+transition \(h_t=G\cdot(x_t,h_{t-1})^{\otimes p}\), studies memory and
+stability, and learns a real-valued degree through a symmetric tensor
+factorization. For \(p=2\), any coordinate-wise quadratic state transition
+can be represented with a symmetric coefficient tensor after adding a
+constant coordinate. K3 and K13's state updates are therefore restricted
+instances at the recurrence level when their displayed states are used, and
+the same linear readout gives function-class containment for the
+sequence-to-output map. This does not identify the papers' training
+algorithms or kernel-learning interpretations. The paper's global Jacobian
+result applies on an unbounded state/input domain under its nonzero-block
+condition; it does not imply divergence on every bounded trajectory.
+Reported experiments were not reproduced. See
+`TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md` and P148.

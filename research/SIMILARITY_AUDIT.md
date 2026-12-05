@@ -2710,3 +2710,21 @@ condition; the scope distinction is its training role versus a
 KSKBL-defined inference-time sequence operator. No candidate is admitted or
 rejected by this screen. See
 `RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md` and P147.
+
+## Tensor-power recurrence — K3/K13 transition-component comparison
+
+Qiu et al. (AISTATS 2021, Eq. 3) define degree-\(p\) polynomial state
+updates of the current input and prior hidden state. For \(p=2\), their
+parameterization contains any quadratic coordinate update after constant
+augmentation. K3's antisymmetric pair-state recurrence and K13's
+order-two-signature recurrence each have degree at most two in the current
+input and previous state, so they are restricted transition maps in this
+family; attaching the same linear readout yields function-class containment
+for the sequence-to-output map. This is not identity of the training
+algorithms or kernel interpretations. Qiu et al. do not define the K3/K13
+positive-definite feature kernels or analyze their induced kernel-learning
+views. Their Theorem 3 proves an unbounded Jacobian under a stated
+nonzero state-only block on the full, unbounded domain; bounded-domain
+stability is not settled by that statement. K3/K13 remain rejected under
+their existing signature-kernel findings. See
+`TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md` and P148.

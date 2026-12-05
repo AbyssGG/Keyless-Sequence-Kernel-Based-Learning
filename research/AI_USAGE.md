@@ -1260,3 +1260,14 @@ sequence transition. I did not reproduce the proof or reported experiments
 and did not use source code, data, or figures. No KSKBL candidate or
 implementation was created. See
 `RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md` and P147.
+
+## Tensor-power recurrent-model screen: 2026-12-05
+
+AI-assisted browsing reviewed Qiu et al.'s official AISTATS 2021 proceedings
+page and main paper. I inspected the tensor-power recurrence, the memory and
+stability theorem statements, and the degree-learnable parameterization. I
+independently derived the restricted degree-two recurrence embeddings for
+K3 and K13 with a constant coordinate. I did not reproduce supplementary
+proofs, reported experiments, or use third-party code or data. No KSKBL
+candidate or implementation was created. See
+`TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md` and P148.

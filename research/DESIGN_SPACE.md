@@ -1333,3 +1333,19 @@ regression. It does not establish a learned state transition for arbitrary
 causal input sequences. Distinguish the Markov state supplied by a physical
 system from an architecture state that summarizes an input history. See
 `HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.
+
+## Tensor-power recurrence and polynomial state updates
+
+Qiu et al. (AISTATS 2021) define fixed-width recurrent state transitions as
+tensor-power polynomials of the current input and previous hidden state.
+Their degree-two family contains K3's \((s,A)\) update and K13's order-two
+truncated-signature update as coefficient-restricted transition maps, after
+a constant-coordinate augmentation; the same linear readout also gives
+function-class containment of their sequence-to-output computations. This
+does not identify their training algorithms or kernel interpretations. The
+source therefore closes off generic quadratic/tensor-power recurrence and
+learned-degree claims as standalone novelty arguments, while leaving any
+distinct kernel-dependent inference mechanism to be compared on its own. Its
+non-Lipschitz theorem is global over unbounded states and inputs under a
+nonzero state-only tensor block; it is not a bounded-trajectory divergence
+claim. See `TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md` and P148.

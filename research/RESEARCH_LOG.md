@@ -3381,3 +3381,17 @@ independently proved, and its results were not reproduced. No code, test,
 benchmark, experiment, or KSKBL candidate was added. Phase 1 remains in
 progress; Phase 3 remains open; Phases 4–6 remain incomplete. See
 `RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md`.
+
+## Phase 1/2 follow-up — Tensor-power recurrent models, 2026-12-05
+
+Reviewed the AISTATS 2021 proceedings record and full paper, including
+Equation 3 and Theorems 2–3. I derived the degree-two embedding of K3's
+antisymmetric pair state and K13's order-two-signature state into the
+symmetric quadratic tensor-power transition family by adding a constant
+coordinate. This is a restricted recurrence-component relation; the source
+does not define either candidate's feature kernel or learning system. I also
+scoped Theorem 3 to its nonzero state-only block and unbounded-domain
+Jacobian conclusion. No code, tests, experiments, or candidate were added;
+no candidate status changed. Phase 1 remains in progress; Phase 3 remains
+open; Phases 4–6 remain incomplete. See
+`TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md` and P148.

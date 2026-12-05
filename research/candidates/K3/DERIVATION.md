@@ -205,3 +205,13 @@ and Kormilitzin, [A Primer on the Signature Method in Machine
 Learning](https://arxiv.org/abs/1603.03788), sections on signed area and
 Chen's identity. The latter was checked through its publisher chapter and
 preprint record; this search is targeted, not exhaustive.
+
+## Additional polynomial-recurrence prior art
+
+Qiu et al. (AISTATS 2021, Eq. 3) parameterize degree-two recurrent
+transitions over the current input and previous state. K3's \((s,A)\) update
+is a restricted quadratic map of those variables after adding a constant
+coordinate; the same linear readout is contained in the tensor-power
+function class. The source does not define K3's induced PSD feature kernel
+as a kernel-learning method, and this finding does not change K3's rejected
+status, already based on its exact projected-signature relation.

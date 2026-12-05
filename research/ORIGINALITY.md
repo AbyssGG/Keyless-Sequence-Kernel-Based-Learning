@@ -989,3 +989,16 @@ sequence-history kernel that determines inference. The screen does not
 establish global novelty; assumptions and experiments were not independently
 reproduced, and human review remains pending. See
 `RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md` and P147.
+
+## Tensor-power recurrent transition overlap — 2026-12-05
+
+Qiu et al. (AISTATS 2021) provide component prior art for fixed-width
+high-order polynomial recurrence and memory/stability analysis. K3's
+pair-state and K13's order-two-signature state updates are restricted
+degree-two tensor-power recurrences after constant augmentation, and the
+same linear readout is function-class contained in the broader recurrence
+family. This does not identify the papers' training algorithms or kernel
+interpretations. It does not alter either candidate's existing Rejected
+status. The literature search remains
+non-exhaustive and human review remains pending. See
+`TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md` and P148.

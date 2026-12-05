@@ -1424,3 +1424,15 @@ sequence-kernel operators. No candidate, core code, test, benchmark, or
 experiment was added. Phase 1 remains in progress, Phase 3 remains open,
 and Phases 4–6 remain incomplete. See
 `RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md`.
+
+## Phase 1/2 follow-up — Tensor-power recurrent models, 2026-12-05
+
+Screened Qiu et al.'s AISTATS 2021 paper at equation level. Its degree-two
+tensor-power recurrence contains K3's and K13's displayed transitions as
+coefficient-restricted quadratic maps after constant augmentation; it does
+not provide their Mercer feature kernels or learning systems. Recorded this
+as recurrence-component prior art and added P148 to scope the source's
+global-Jacobian theorem. No candidate status changed; no code, tests, or
+experiments were added. Phase 1 remains non-exhaustive, Phase 3 remains open,
+and Phases 4–6 remain incomplete. See
+`TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md`.

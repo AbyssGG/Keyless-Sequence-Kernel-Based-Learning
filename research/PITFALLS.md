@@ -2396,3 +2396,25 @@ conditions, and whether the object affects training, inference-time state
 formation, transition, or readout. Do not infer KSKBL equivalence from shared
 kernel terminology or shared NTK components. See
 `RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md`.
+
+### P148: treating tensor-power recurrence as a sequence kernel or bounded-domain instability result
+
+**Trap.** Treating a tensor-valued recurrent transition as a Mercer kernel,
+or reading a global non-Lipschitz theorem as proof that every bounded-input
+trajectory diverges.
+
+**Evidence.** Qiu et al. (AISTATS 2021) define
+\(h_t=G\cdot(x_t,h_{t-1})^{\otimes p}\). The tensor \(G\) parameterizes a
+polynomial transition. For \(p=2\), K3's pair-state update and K13's
+order-two-signature update are restricted quadratic recurrences after
+constant augmentation. The paper does not define \(G\) as a positive-definite
+kernel on histories. Its Theorem 3 assumes \(p>1\) and a nonzero state-only
+tensor block, then proves an unbounded Jacobian over the full state/input
+domain. That result rules out a global contraction constant; by itself it
+does not show divergence on bounded domains or trajectories.
+
+**Control.** Separate the state-transition map from any kernel function.
+When comparing high-order recurrences, state the coefficient constraints,
+state dimension, and parameter count. Keep global Lipschitz claims separate
+from bounded-domain stability and trajectory behavior. See
+`TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md`.

@@ -253,3 +253,14 @@ recurrent kernel filters.
   2025. “Learning to Forget: Bayesian Time Series Forecasting using Recurrent
   Sparse Spectrum Signature Gaussian Processes.” AISTATS, PMLR 258: 4654–4662.
   https://proceedings.mlr.press/v258/toth25b.html
+
+## Additional polynomial-recurrence prior art
+
+Qiu et al. (AISTATS 2021, Eq. 3) parameterize degree-two recurrent
+transitions over the current input and previous state. K13's order-two
+truncated-signature update is a restricted quadratic map of those variables
+after adding a constant coordinate; the same linear readout is contained in
+the tensor-power function class. The source does not define K13's induced
+signature kernel as a kernel-learning method or equate its training
+algorithm. This finding is consistent with, and does not change, K13's
+existing rejection as a restricted signature-kernel construction.
