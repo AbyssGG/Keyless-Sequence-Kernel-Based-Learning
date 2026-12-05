@@ -1,5 +1,16 @@
 # Mathematical design space
 
+## Causal normalization must use only available history
+
+Echo's fixed-statistic kernel-ridge retrieval is adjacent prior art, but its
+sequence-wide key-norm maximum creates a causal boundary: the ridge readout
+depends on the maximum scale even when the query statistics use only a
+prefix. A KSKBL candidate must include every normalization statistic in its
+causal dependency graph, state how regularization transforms under rescaling,
+and pass a future-perturbation check. This is a research constraint, not a
+proposed mechanism. See P191 and
+`ECHO_PRIOR_ART_CAUSALITY_AUDIT.md`.
+
 ## Purpose
 
 This note records structural tests for rejecting superficial candidates before

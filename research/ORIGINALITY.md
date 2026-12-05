@@ -1,5 +1,18 @@
 # Originality review
 
+## Echo prior-art boundary
+
+Echo is established adjacent prior art for fixed-state kernel-ridge
+key-value retrieval, cross-temporal covariance, and a learned operator
+power filter. Its explicit query and key projections fail KSKBL's strict
+Keyless criterion. This component-family overlap does not prove equivalence
+to every possible KSKBL mechanism, but it rules out presenting the same
+retrieval construction as an independent KSKBL core. The paper's
+sequence-wide normalization also requires an explicit causal audit because
+its fixed ridge coefficient prevents common-scale cancellation. See P191
+and `ECHO_PRIOR_ART_CAUSALITY_AUDIT.md`. No candidate status changed and no
+originality certification is made.
+
 ## Policy
 
 Every candidate receives a dated derivation record, a prior-art comparison, a

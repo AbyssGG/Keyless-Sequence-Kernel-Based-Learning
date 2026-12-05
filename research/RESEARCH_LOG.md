@@ -1,5 +1,30 @@
 # Research log
 
+## Phase 1 prior-art and causality audit — Echo — 2026-12-05
+
+Inspected Sridhar and Johansen's primary arXiv v1 HTML for Echo, including
+its key/query projections, linear-kernel ridge sufficient statistics,
+cross-temporal covariance, whitened operator, causal chunk training,
+inference state, and sequence-maximum normalization. Checked the CAIS 2026
+publication metadata and DOI. Echo is strong adjacent prior art for
+constant-state kernel-ridge key-value retrieval, but its explicit
+query-to-key read fails KSKBL's strict Keyless condition. No full-model
+equivalence to K0–K18 is asserted.
+
+Independently derived the dependence of the ridge readout on the shared
+maximum norm and built an exact-rational scalar witness for both the stated
+K=0 readout and default K=2 filter. A later key changes an earlier query's
+head output while leaving its exclusive-prefix statistics fixed. Also
+checked the rescaling degrees: the Gram and cross-temporal data terms are
+quadratic in inverse scale, while value-key covariance is linear and the
+ridge identity term remains fixed. Added P191,
+`ECHO_PRIOR_ART_CAUSALITY_AUDIT.md`, and a standalone diagnostic witness.
+The result is limited to the published equations; the official code,
+reported experiments, and full trained architecture were not reproduced.
+No K19, core code, KSKBL test, benchmark, or learning experiment was added.
+K0–K18 remain rejected; no candidate passed the originality gate, and
+Phases 4–6 remain incomplete. Human review remains pending.
+
 ## Phase 1–2 screen — decay-aware recurrent-state quantization — 2026-12-05
 
 Audited DAMP's arXiv v2 equations for the GDN/KDA recurrent state, local

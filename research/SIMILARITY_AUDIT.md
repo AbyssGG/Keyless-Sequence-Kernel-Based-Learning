@@ -1,5 +1,18 @@
 # Mathematical similarity audit
 
+## Echo and constant-state kernel-ridge retrieval
+
+Echo (Sridhar and Johansen, CAIS 2026; DOI
+[10.1145/3786335.3813146](https://doi.org/10.1145/3786335.3813146)) is
+adjacent prior art for fixed-statistic kernel-ridge retrieval and
+cross-temporal operator estimation. It projects inputs into explicit keys
+and queries, so it does not satisfy the repository's strict Keyless gate.
+Its linear-kernel ridge component does not establish a Mercer sequence
+kernel over complete histories, and no complete-model equivalence to K0–K18
+is asserted. The source equations also expose a potential causal leak when
+the full-sequence maximum key norm is used with fixed ridge regularization;
+see P191 and `ECHO_PRIOR_ART_CAUSALITY_AUDIT.md`.
+
 ## Initial-state sensitivity Gram — 2026-12-05
 
 For a sequence \(u=(x_1,\ldots,x_N)\), let \(F_u\) be the composition of

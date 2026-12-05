@@ -1,5 +1,13 @@
 # Phase 0–8 status
 
+P191 screens Echo (Sridhar and Johansen, CAIS 2026) as adjacent prior art for
+constant-state kernel-ridge key-value retrieval. Its explicit query/key read
+fails the strict Keyless gate. An equation-level witness also shows that the
+paper's full-sequence maximum normalization can alter earlier causal outputs
+under fixed ridge regularization. This is a source audit, not a KSKBL
+candidate or full-model reproduction; K0–K18 remain rejected, Phase 3 has no
+admitted candidate, and Phases 4–6 remain incomplete.
+
 P190 is a Phase 1 resource screen for decay-aware mixed-precision recurrent-
 state quantization. Its exact quantization-error recursion and a conditional
 nonexpansive norm bound are recorded, while DAMP's scalar per-channel score

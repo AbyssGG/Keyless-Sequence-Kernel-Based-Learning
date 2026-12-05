@@ -1,5 +1,21 @@
 # Prior-art investigation
 
+## Echo: constant-state kernel-ridge retrieval
+
+Sridhar and Johansen, [“Echo: KV-Cache-Free Associative Recall with Spectral
+Koopman Operators”](https://doi.org/10.1145/3786335.3813146), CAIS 2026,
+pp. 964–989; [arXiv:2605.06997v1](https://arxiv.org/abs/2605.06997).
+Echo accumulates fixed-size key Gram, adjacent-key cross-temporal, and
+value-key covariance statistics, solves a ridge regression, and applies a
+whitened Koopman power filter. This is strong adjacent prior art for
+constant-state online kernel-ridge retrieval. Its learned key and query
+projections are central to the history read, so Echo fails KSKBL's strict
+Keyless criterion. The paper uses the finite-dimensional linear kernel on
+projected keys rather than a core Mercer kernel over complete histories.
+No complete-model equivalence to K0–K18 is asserted. The equation-level
+causality and normalization-scale audit is recorded in
+`ECHO_PRIOR_ART_CAUSALITY_AUDIT.md` and P191.
+
 ## Sensitivity-derived sequence kernels
 
 Graves, *Supervised Sequence Labelling with Recurrent Neural Networks*

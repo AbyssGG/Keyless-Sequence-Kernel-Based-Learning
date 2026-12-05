@@ -1,5 +1,29 @@
 # Research provenance
 
+## 2026-12-05 — Echo prior-art and causality audit
+
+- Artifact: `ECHO_PRIOR_ART_CAUSALITY_AUDIT.md`, P191, and
+  `diagnostics/echo_sequence_max_causality_witness.py`; cross-references in
+  the prior-art, similarity, originality, phase-status, design-space, and
+  pitfalls records.
+- Source: Sridhar and Johansen, “Echo: KV-Cache-Free Associative Recall with
+  Spectral Koopman Operators,” CAIS 2026, DOI
+  `10.1145/3786335.3813146`; primary arXiv v1 HTML, Sections 3.2 and 3.5,
+  Appendices E, F, and I.
+- Work performed: compared the sequence-max normalization with the causal
+  chunk statistics; derived the ridge readout's scale dependence and an
+  exact-rational scalar K=2 witness; checked the scale degree of each
+  accumulated statistic.
+- Result: Echo is adjacent prior art for constant-state kernel-ridge
+  key-value retrieval, while its explicit query/key read fails the strict
+  Keyless gate. Under the published equations, a full-sequence maximum can
+  change an earlier output through the fixed ridge term. The suggested
+  single squared rescaling does not apply to every statistic.
+- Scope: no source implementation, reported result, or full model was
+  reproduced. This is not a KSKBL candidate or originality certification.
+  No third-party code, data, figures, or result was copied. Human review
+  remains pending.
+
 ## Research artifact provenance — online RKHS prefix-learning boundary
 
 - Artifact: ONLINE_RKHS_PREFIX_LEARNING_BOUNDARY.md, P187, and cross-

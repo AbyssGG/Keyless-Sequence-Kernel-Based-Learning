@@ -1,5 +1,21 @@
 # AI use disclosure
 
+## Phase 1 prior-art and causality audit — Echo — 2026-12-05
+
+AI-assisted research inspected the primary arXiv v1 HTML equations for
+Echo's projected keys and queries, ridge sufficient statistics, whitened
+Koopman operator, power filter, causal chunk protocol, and sequence-max
+normalization. It derived the scale dependence of the ridge readout and a
+small exact-rational scalar witness. The audit records Echo as adjacent
+kernel-ridge retrieval prior art that fails the project's strict Keyless
+criterion because it reads historical key features with a query. It also
+records the equation-level causal dependence introduced by a full-sequence
+maximum and fixed ridge term, with the scope limited to the published
+equations. No official code or experiment was reproduced; no KSKBL candidate,
+core implementation, test, benchmark, or learning experiment was produced.
+No originality certification is made. See P191 and
+`ECHO_PRIOR_ART_CAUSALITY_AUDIT.md`.
+
 ## Initial-state sensitivity-kernel screen — 2026-12-05
 
 The source review also inspected Graves's 2012 sequential-Jacobian diagnostic

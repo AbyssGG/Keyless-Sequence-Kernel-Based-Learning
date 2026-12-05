@@ -1,5 +1,25 @@
 # Research pitfalls and recurrence controls
 
+## P191: using a full-sequence normalization in causal training
+
+**Trap.** Treating exclusive-prefix statistics as sufficient to guarantee
+causality when a separate scale is computed from all sequence positions.
+
+**Evidence.** Echo's SKA uses a sequence-wide maximum key norm and a fixed
+positive ridge term. Under its equations, the ridge readout depends on that
+maximum as \(C_0(G_0+\varepsilon m^2I)^{-1}q\). A scalar \(K=2\) witness
+also changes when a future key changes the maximum while the query's prefix
+statistics remain fixed. The paper's suggested squared rescaling for all
+accumulators also does not match the different homogeneity degrees of its
+second-order matrices and value-key covariance.
+
+**Control.** Audit every sequence-level normalization separately from the
+causal mask and prefix scan. Derive how its scale enters regularization,
+readout, and every statistic. Test future-perturbation causality at the
+operator output after training-dependent projections can be nonzero. See
+`ECHO_PRIOR_ART_CAUSALITY_AUDIT.md` and
+`diagnostics/echo_sequence_max_causality_witness.py`.
+
 ## P190: treating decay-weighted quantization risk as an error theorem
 
 **Trap.** Using a scalar decay product to claim a bound on quantization error
