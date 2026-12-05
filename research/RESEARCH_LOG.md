@@ -3793,3 +3793,28 @@ authors' arXiv v2 full text; it should not be described as an access-limited
 source. No candidate, code, test, training run, benchmark, or experiment was
 added. K0–K16 remain rejected; Phase 1 remains in progress, Phase 3 remains
 open, and Phases 4–6 remain incomplete.
+
+## Phase 1–2 follow-up — recurrent process composition semantics — 2026-12-05
+
+Inspected Shanfeng Hu's final TMLR/OpenReview paper “Proc-to-Spec: A
+Functorial Map of Network Processes,” including its graph-state process
+definition, recurrent update class, and identity/composition arguments.
+Derived the path semantics explicitly: if each observation x induces a
+transition T_x, then an observation word x_1...x_n maps to
+T_(x_n) composed with ... composed with T_(x_1); the empty word maps to
+identity, and concatenation maps to composition. Therefore deterministic
+recurrent updates compose on their actual input paths. The paper compares a
+multi-observation path with a one-update endpoint calculation in its
+explicit state-pair category, where the direct endpoint arrow stands for
+the composite path. This tests whether the model factors through that
+endpoint-only category. It is a path-independence constraint induced by the
+selected semantics, not a generic property of sequence learning. The
+identity argument likewise equates a no-op with re-observing an unchanged
+state.
+
+Added FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md and P168, and updated the
+prior-art, similarity, design-space, phase-status, originality, provenance,
+and AI-use records. No candidate, code, test, training run, benchmark, or
+experiment was added. No KSKBL originality claim follows. K0–K16 remain
+rejected; Phase 1 remains in progress, Phase 3 remains open, and Phases 4–6
+remain incomplete.

@@ -1167,3 +1167,14 @@ extraction. No exact-equation or proof-level comparison is added from those
 excerpts. This strengthens the prior-art source trail without changing any
 KSKBL candidate status or establishing full-model equivalence. Human review
 remains pending. See WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md and P167.
+
+## Process-composition semantics boundary — 2026-12-05
+
+The Proc-to-Spec article's comparison of recurrent updates with endpoint-only
+process maps was reviewed as adjacent theory. The standard composition of
+per-observation transition maps shows that recurrent sequence models are
+functorial over observation words; endpoint path independence is a separate
+modeling constraint imposed by that category. This is a scoped audit of the
+source's comparison, not a KSKBL algorithm contribution or an originality
+finding. No candidate status changed. See
+FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md and P168.

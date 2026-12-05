@@ -1731,3 +1731,16 @@ corrupted placeholder extraction. The excerpts were used to locate the
 chapter, not to verify equations or proofs. The screen remains limited to
 mechanism-family prior art; no complete causal-learner equivalence is
 claimed. See WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md and P167.
+
+## Process composition and recurrent sequence updates
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL design space | Classification and access |
+| --- | --- | --- | --- |
+| Shanfeng Hu, “Proc-to-Spec: A Functorial Map of Network Processes,” [official full text](https://openreview.net/pdf?id=pT84Ii6igG), Transactions on Machine Learning Research (February 2026) | Defines graph states and dissipative process morphisms, then maps graph states to Laplacian eigenspaces. It defines an “Entangled State-Update Model” with z_(t+1) = F(Phi(G_(t+1)), z_t), and argues that generic recurrent models fail identity and composition when an unchanged graph or a direct endpoint update is compared with a recurrent update path. | Adjacent theory for process semantics and recurrent path composition. Under the free observation-word category, any deterministic recurrent transition extends by composition and maps the empty word to identity. The negative result is scoped to models required to factor through an endpoint-only process representation that identifies different paths. It defines no sequence kernel or kernel-based learning mechanism and is not a KSKBL equivalent. | Official TMLR/OpenReview full text inspected for Sections 3.1, 3.3, 4.2, and Appendix A.2–A.3. This was a scoped mathematical audit of the recurrent-model comparison, not a review of the entire framework, its code, or its experiments. No results were independently reproduced. See FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md and P168. |
+
+Theorem 2 explicitly uses the paper's state-pair category: the direct arrow
+from G1 to G3 is treated as the composite process p2 composed with p1.
+Accordingly, the audit reads the result as failure of generic recurrent
+updates to factor through that endpoint-only process representation. The
+paper does not establish that recurrent state transitions fail to compose
+on their actual observation paths. See FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md.

@@ -1513,3 +1513,18 @@ proposal must specify its read/write semantics, kernel role, task guarantee,
 and complete state accounting. Keep empirical average-case results separate
 from worst-case capacity bounds. See
 FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md and P166.
+
+## Process-path composition is not endpoint path independence
+
+Hu's Proc-to-Spec paper compares multiple recurrent updates along an observed
+path with a one-step update from the final graph. This tests whether the
+representation factors through an endpoint-only process category that
+identifies paths with the same endpoints. A causal sequence model instead
+represents an ordered input word by composing its per-observation transition
+maps; identity is the empty word, while re-observing an unchanged state
+remains an input event. Functorial composition of word maps is automatic and
+does not provide a bounded-size scan summary. A KSKBL proposal must define
+whether its objects are observations, paths, or endpoint-only physical
+processes before using path independence as a design requirement. This is a
+semantics constraint, not a KSKBL mechanism. See
+FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md and P168.

@@ -1741,3 +1741,20 @@ only KAPS-related source in this audit inspected equation by equation. No
 candidate or code was added; K0–K16 remain rejected, Phase 3 remains open,
 and Phases 4–6 remain incomplete. See PRIOR_ART.md,
 KAPS_TRANSFER_AUDIT.md, and P41.
+
+## Phase 1–2 follow-up — recurrent process composition semantics — 2026-12-05
+
+Inspected the final TMLR/OpenReview text of Hu's Proc-to-Spec paper,
+including its temporal graph update, definition of process morphisms, and
+Theorems 1–2 on recurrent-model non-functoriality. Derived the standard
+free-observation-word representation of any deterministic recurrence:
+per-observation transition maps compose associatively, the empty word maps
+to identity, and concatenation maps to function composition. The paper's
+countercomparison uses an endpoint-only direct update versus a multi-step
+observed path; it therefore establishes failure to factor through the
+source's state-pair category, which identifies the direct endpoint arrow
+with the composite path. It does not establish
+generic non-functoriality of recurrent sequence learners. This is a
+mathematical boundary, not a KSKBL candidate. No code or tests were added;
+K0–K16 remain rejected and Phases 4–6 remain incomplete. See
+FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md and P168.

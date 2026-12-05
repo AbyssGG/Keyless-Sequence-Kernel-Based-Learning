@@ -1644,3 +1644,21 @@ used. No candidate, implementation, or test was created. See
 - Scope: source discovery and access audit only. Search snippets were not
   treated as full-text equation or proof verification. No source code, data,
   or experiment was copied or reproduced.
+
+## Research artifact provenance — recurrent process-composition audit
+
+- Artifacts: FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md, P168, and updates to
+  PRIOR_ART.md, SIMILARITY_AUDIT.md, DESIGN_SPACE.md, PHASE_STATUS.md,
+  ORIGINALITY.md, PITFALLS.md, RESEARCH_LOG.md, and AI_USAGE.md.
+- Source: Shanfeng Hu, “Proc-to-Spec: A Functorial Map of Network
+  Processes,” Transactions on Machine Learning Research, February 2026,
+  [official full text](https://openreview.net/pdf?id=pT84Ii6igG).
+- Work performed: inspected the stated process and recurrent-model
+  definitions and Theorems 1–2 with their appendices; derived the standard
+  monoid action induced by deterministic per-observation state transitions;
+  scoped the paper's path-versus-endpoint comparison to endpoint-only
+  process semantics.
+- Scope: focused mathematical audit of the recurrent-model comparison.
+  The full Proc-to-Spec framework, released code, and experiments were not
+  audited or reproduced. No KSKBL candidate or originality certification
+  was created.

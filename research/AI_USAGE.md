@@ -1487,3 +1487,13 @@ code, data, experiments, or candidate mechanism were copied or reproduced.
 The ICML 2026 finite-group composition full-text access description was
 corrected in PHASE_STATUS.md. See PRIOR_ART.md, SIMILARITY_AUDIT.md, and
 KAPS_TRANSFER_AUDIT.md.
+
+## Recurrent process-composition semantics audit — 2026-12-05
+
+AI assistance was used to inspect the official TMLR/OpenReview text of Hu's
+Proc-to-Spec paper and formalize the observation-word composition implied by
+a deterministic recurrence. The review compared the paper's endpoint-only
+process semantics with causal sequence-path semantics and kept the finding
+scoped to its argument about recurrent models. No source code, data, or
+experiments were copied or reproduced; no KSKBL candidate or originality
+claim was generated. See FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md and P168.

@@ -2856,3 +2856,29 @@ WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md.
 Separate indexed excerpts from directly inspected full text. Do not upgrade
 a mechanism-family screen to an equation-level equivalence finding until the
 definitions and proofs are accessible and checked.
+
+### P168: conflating sequence-path composition with endpoint-only process composition
+
+**Trap.** Calling a recurrent sequence model non-functorial by comparing
+multiple updates along an observed input path with a single update that sees
+only the final observation, without first defining those computations as
+representations of the same process morphism.
+
+**Evidence.** Hu's Proc-to-Spec paper defines graph-state updates
+z_(t+1) = F(Phi(G_(t+1)), z_t) and makes this comparison in its
+non-functoriality argument. For any deterministic observation transition
+T_x, the free observation-word category has the representation
+T_(x_1...x_n) = T_(x_n) composed with ... composed with T_(x_1);
+the empty word maps to identity and concatenation maps to composition.
+This is a standard monoid-action construction. The paper explicitly chooses
+a state-pair category in which the direct endpoint arrow stands for the
+composite path; its theorem diagnoses failure to factor through that
+category. See FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md.
+
+**Control.** Specify the objects, morphisms, identity process, and
+composition before asserting a path-consistency property. Distinguish an
+empty no-op from re-observing an unchanged state. If the model must factor
+through an endpoint-only process category, state path independence as an
+explicit task constraint. Do not use functorial composition alone as
+evidence of a fixed-size scan summary, an operative kernel, or KSKBL
+originality.

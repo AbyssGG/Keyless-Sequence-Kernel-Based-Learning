@@ -3018,3 +3018,21 @@ journal article's equations or proof and do not establish that its update
 matches the 2025 arXiv version. The prior-art boundary remains at the
 mechanism level for the 2026 article; equation-level analysis and the
 coefficient-transfer counterexample apply only to the 2025 arXiv paper.
+
+## Recurrent process composition and endpoint semantics — 2026-12-05
+
+Hu's Proc-to-Spec paper defines a temporal graph update
+z_(t+1) = F(Phi(G_(t+1)), z_t) and argues that a generic recurrent model
+fails functorial identity and composition. The composition argument compares
+two recurrent updates along a path with one update using only the final graph.
+These are different input paths, but the paper's state-pair category
+explicitly identifies the direct endpoint arrow with the composite path. A
+recurrent update instead gives a representation of the free observation-word
+monoid: each word maps to the ordered composition
+of its per-observation transitions, the empty word maps to identity, and
+concatenation maps to function composition. Thus the paper's theorem concerns
+whether the recurrent map factors through its endpoint-only state-pair
+category; it does not show that recurrent sequence models fail to compose
+their actual inputs.
+This source defines no KSKBL kernel or learning mechanism. No KSKBL candidate
+or novelty claim follows. See FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md and P168.
