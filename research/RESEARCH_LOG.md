@@ -2083,3 +2083,51 @@ cross-references, and a clarification to P75 and `FOUNDATIONS.md`. No
 candidate was opened; K0–K13 remain rejected. No code, tests, or experiments
 were added or run. Phase 1–2 remain in progress, Phase 3 remains open, and
 Phases 4–6 remain incomplete.
+
+## 2026-12-05 — EWS and Volterra-signature prior-art screens
+
+Inspected the complete arXiv HTML for Bloch et al.'s “Extending SSMs with
+the Exponentially Weighted Signature” (arXiv:2603.19198v3) and Hager et
+al.'s “The Volterra Signature” (arXiv:2603.04525v2). The EWS defines a
+learnable causal matrix-exponential weighting of ordered signature features,
+a tensor-state CDE, an associative scan, and closed-form links to depth-one
+SSM, Mamba, and Mamba-2 components. The Volterra signature defines
+kernel-weighted ordered path interactions, a path kernel with an integral
+equation, and finite-mode tensor-algebra dynamics. The EWS feature map
+induces a PSD path kernel at finite truncation; this is an independently
+derived Gram identity, not the source paper's main algorithmic claim.
+
+Compared EWS and Volterra signature equations: they coincide at level one
+for matching exponential weighting, but differ above level one because EWS
+weights relative to the terminal time while Volterra signature weights
+relative to the next integration vertex. The temporal response in Volterra
+signature is not itself necessarily a Mercer kernel; the induced path
+kernel is PSD. Finite response modes do not make the full tensor state
+finite-dimensional across all levels. Added two source screens, prior-art
+and similarity records, design constraints, K13 addendum, and pitfalls
+P91–P93. K0–K13 remain rejected; no candidate, code, tests, or experiments
+were added. Phases 1–2 remain in progress, Phase 3 remains open, and Phases
+4–8 remain gated.
+
+## 2026-12-05 — kVNN polynomial-kernel Volterra screen
+
+Inspected the full arXiv HTML by Yun, Krim, and Bao, “KVNN: Learnable
+Multi-Kernel Volterra Neural Networks” (arXiv:2604.15141), and verified the
+conference title in the official NeurIPS 2026 downloads. The paper defines
+`K_r(x, x') = (x^T x')^r` and uses learned centers in finite expansions
+`sum_{r,i} gamma_{r,i} K_r(x, w_{r,i})`, separated into order-specific
+branches. Its PSD multi-kernel theorem uses nonnegative squared weights; its
+finite-atomic theorem represents truncated Volterra polynomials using a
+finite set of these atoms.
+
+Derived the exact component overlap boundary: the polynomial-kernel atom
+and learned-center expansion are direct prior art for any KSKBL proposal
+using the same local operator. Changing the domain from local input `x` to
+recurrent state `h_t` alone does not distinguish that operator. kVNN's
+reported architecture is a convolutional image/video construction and does
+not define a causal prefix-state update, so complete-model equivalence is
+not established. Added `KVNN_PRIOR_ART_SCREEN.md`, prior-art, similarity,
+design-space and white-paper notes, originality guidance, and P90. No
+candidate was opened; K0–K13 remain rejected. No code, tests, or experiments
+were added or run. Phase 1–2 remain in progress, Phase 3 remains open, and
+Phases 4–6 remain incomplete.

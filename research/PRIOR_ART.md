@@ -33,6 +33,10 @@ The current 2026-12-05 pass also reviews the global sequence-kernel generator
 Spectral Mean Flows (NeurIPS 2025), including its product sequence kernel,
 HMM-operator spectral factorization, and sequence-level MMD flow matching.
 See `SPECTRAL_MEAN_FLOW_SCREEN.md` for its distinction from causal prediction.
+This pass also inspects the primary 2026 EWS and Volterra-signature papers,
+which establish learnable and kernel-weighted ordered path features,
+respectively. Their equations and boundaries are documented in
+`EWS_PRIOR_ART_SCREEN.md` and `VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`.
 
 ## Related work
 
@@ -672,3 +676,34 @@ filter decomposition and online gradient credit assignment, not an
 inference-time RKHS sequence operator or complete-model equivalence to
 KSKBL. The full arXiv text was inspected; code and results were not
 reproduced. See `TEMPORAL_FILTER_KERNEL_SCREEN.md`.
+
+## Learnable polynomial-kernel Volterra layers
+
+Haoyu Yun, Hamid Krim, and Yufang Bao, “KVNN: Learnable Multi-Kernel
+Volterra Neural Networks,” [arXiv:2604.15141](https://arxiv.org/abs/2604.15141)
+(2026). The arXiv paper defines the homogeneous polynomial kernel
+`K_r(x, x') = (x^T x')^r` and represents truncated Volterra mappings as
+finite sums of its sections at learned centers:
+`sum_{r,i} gamma_{r,i} K_r(x, w_{r,i})`. It separates orders into parallel
+branches and presents the result as convolutional-layer replacements in
+image and video models. This directly occupies learned-center, order-wise
+polynomial-kernel atoms for higher-order filtering. It does not specify a
+causal next-token state update or sequence kernel over prefixes, so this is
+component-level overlap rather than complete-model equivalence to KSKBL.
+The official NeurIPS 2026 downloads listing includes “kVNN: Learnable
+Volterra Network Kernels.” The complete arXiv HTML was inspected; no code or
+reported result was reproduced. See `KVNN_PRIOR_ART_SCREEN.md`.
+
+## Memory-weighted ordered path signatures
+
+| Work | Contribution and mechanism | Relation to KSKBL | Conflict |
+| --- | --- | --- | --- |
+| Alexandre Bloch, Benjamin Walker, Joël Mouterde, Sam Morley, Samuel N. Cohen, and Terry Lyons, 2026, [Extending SSMs with the Exponentially Weighted Signature](https://arxiv.org/abs/2603.19198) | Defines a continuous-time path feature with learnable lift (B), matrix generator (A), causal clock, and matrix-exponential weighting of every increment in ordered signature levels. Gives a tensor-state CDE, modified Chen identity and parallel scan; includes classical signature, EFM, depth-one SSM, and closed-form Mamba/Mamba-2 mappings. | Direct mechanism-family prior art for keyless, causal, learnable memory-weighted high-order sequence features. A finite truncation induces a PSD path kernel via its explicit feature map; this kernel interpretation is a standard derivation, while the paper's learner is a feature layer with readout rather than pairwise dual kernel regression. | Changing the generator, clock, lift, tensor truncation, or scan does not by itself distinguish a KSKBL core. The full feature width is (sum_{n=0}^{q}m^n); no complete-model equivalence to an unspecified KSKBL learner is asserted. See `EWS_PRIOR_ART_SCREEN.md`. |
+| Paul P. Hager, Fabian N. Harang, Luca Pelizzari, and Samy Tindel, 2026, [The Volterra Signature](https://arxiv.org/abs/2603.04525) | Defines kernel-weighted ordered iterated path integrals, Volterra–Chen composition, and a positive-semidefinite path kernel that solves a two-parameter integral equation. Exponential-type temporal kernels admit finite-mode tensor-algebra dynamics. | Direct prior art for causal path-history interactions mediated by temporal response kernels and for the induced sequence/path kernel. | The response (K(t,s)) need not be a Mercer kernel; the induced path kernel is PSD by its feature map. Finite response modes do not bound the tensor-algebra state across all orders. Its equations are not asserted equivalent to an unspecified complete KSKBL model. See `VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`. |
+
+Bloch et al. explicitly show that EWS and the Volterra signature coincide at
+depth one for a matching exponential kernel and time clock, but differ above
+depth one: EWS uses terminal-time weighting and Volterra signature uses
+next-vertex-gap weighting. EWS is group-like, while Volterra signature
+generally is not. This distinction is part of the audit boundary, not a
+candidate contribution.

@@ -73,6 +73,14 @@ hidden-state list, even though the recurrent dynamics may encode input order.
 The official short conference paper was inspected, but its experiments were
 not reproduced.
 
+Yun et al. (2026) use order-specific homogeneous polynomial-kernel sections
+at learnable centers to parameterize truncated Volterra filters in
+convolutional image and video models. This is direct prior art for compact
+learned-center higher-order kernel atoms. The paper does not define a causal
+prefix-state update or sequence kernel over histories; it is component-level
+overlap, not complete-model equivalence to KSKBL. The arXiv equations were
+inspected, but results were not reproduced.
+
 Other prior work approaches sequence learning through recurrent kernel
 machines. Liang et al. derive a fixed-decay memory update in the linear-kernel
 case and obtain an LSTM-like model with input-dependent gates. Under tied
@@ -121,6 +129,19 @@ here. ([Gao and Xu, 2026](https://arxiv.org/abs/2606.21848),
 [Kiyohara et al., 2026](https://arxiv.org/abs/2605.24330),
 [Zhang and Cai, 2022](https://aclanthology.org/2022.emnlp-main.24/),
 [Ben Khaled and Monticolo, 2026](https://doi.org/10.1038/s41598-025-32639-x))
+
+Memory-weighted path signatures are an especially close boundary for the
+intended KSKBL core. The exponentially weighted signature (EWS) defines a
+learnable causal tensor feature with a matrix generator, causal clock,
+ordered higher levels, a PSD kernel-equivalent feature readout, and an
+associative scan. The Volterra signature defines kernel-weighted ordered
+path interactions and a positive-semidefinite path kernel. They are not
+asserted equivalent to an unspecified complete KSKBL learner, but a new
+candidate cannot claim novelty from those mechanisms alone. The two feature
+families coincide at depth one for matching exponential weighting and differ
+at higher levels. See the equation-level screens in
+research/EWS_PRIOR_ART_SCREEN.md and
+research/VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md.
 
 ## K0 mathematical diagnostic
 
@@ -367,6 +388,14 @@ claim of originality or performance advantage.
   Networks](https://doi.org/10.11517/pjsai.JSAI2026.0_4M4GS2e03). Proceedings
   of the 40th Annual Conference of the Japanese Society for Artificial
   Intelligence, session 4M4-GS-2e-03.
+- Haoyu Yun, Hamid Krim, and Yufang Bao. 2026. [KVNN: Learnable Multi-Kernel
+  Volterra Neural Networks](https://arxiv.org/abs/2604.15141). arXiv:2604.15141.
+- Alexandre Bloch, Benjamin Walker, Joël Mouterde, Sam Morley, Samuel N.
+  Cohen, and Terry Lyons. 2026. [Extending SSMs with the Exponentially
+  Weighted Signature](https://arxiv.org/abs/2603.19198). arXiv:2603.19198v3.
+- Paul P. Hager, Fabian N. Harang, Luca Pelizzari, and Samy Tindel. 2026.
+  [The Volterra Signature](https://arxiv.org/abs/2603.04525).
+  arXiv:2603.04525v2.
 - Xin Gao and Xingming Xu. 2026. [Keyless Attention: Value-Space Routing and
   Value-Only Caching for Efficient Transformers](https://arxiv.org/abs/2606.21848).
 - Naoki Kiyohara, Harrison Bo Hua Zhu, Riccardo El Hassanin, Zhuo Sun, Wenlong

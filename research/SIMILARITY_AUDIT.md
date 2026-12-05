@@ -1888,3 +1888,39 @@ prior art for filter decomposition and online gradient propagation, not
 complete-model equivalence to KSKBL. This audit is a terminology and scope
 check, not an originality finding. See
 `TEMPORAL_FILTER_KERNEL_SCREEN.md`.
+
+## kVNN learned-center polynomial Volterra atoms — 2026-12-05
+
+Yun, Krim, and Bao (arXiv:2604.15141; listed at NeurIPS 2026 as kVNN)
+define homogeneous polynomial kernels `K_r(x, x') = (x^T x')^r` and use
+finite expansions
+`F(x) = sum_{r=1}^p sum_{i=1}^{M_r} gamma_{r,i} K_r(x, w_{r,i})`
+with learned centers. Distinct order branches instantiate truncated
+Volterra filters. The paper proves PSD for nonnegative weighted sums of
+order kernels and gives a finite-atomic representation of truncated
+Volterra polynomials.
+
+This is direct component-level prior art for learned-center polynomial
+kernel atoms, order-separated higher-order filtering, and their compact
+parameterization. Replacing local input `x` with a recurrent state `h_t`
+does not by itself change that operator. The learned centers are not
+token-addressed historical keys, but Keyless compatibility is not a
+novelty claim. The complete kVNN model is presented as image/video
+convolutional layers; the source does not define a causal prefix-state
+update or a sequence kernel over histories. Therefore this screen does not
+establish complete-model equivalence to KSKBL. No candidate was opened and
+no originality conclusion was made. See `KVNN_PRIOR_ART_SCREEN.md`.
+
+Bloch et al.'s EWS (2026) is direct mechanism-family prior art for causal,
+keyless, learnable memory-weighted path signatures, truncated ordered tensor
+states, causal clocks, and associative scans. Its finite feature map induces a
+PSD path kernel, although the paper presents a feature layer and readout
+rather than pairwise dual kernel regression. Hager et al.'s Volterra
+signature (2026) provides general kernel-weighted iterated path features,
+their induced path kernel, and a tensor-state representation for
+finite-mode temporal kernels. The EWS and Volterra signature coincide at
+depth one for exponential kernels but differ above level one: terminal-time
+weighting versus next-vertex-gap weighting. These findings constrain the
+mechanism family; neither is asserted equivalent to an unspecified full
+KSKBL architecture. See `EWS_PRIOR_ART_SCREEN.md` and
+`VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`.

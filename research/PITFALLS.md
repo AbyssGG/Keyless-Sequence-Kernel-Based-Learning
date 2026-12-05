@@ -73,7 +73,7 @@ Before promoting any candidate, record a response for every relevant item:
   mechanisms; compare finite-state filters, recurrent kernel states, budgeted
   dictionaries, recursive high-order kernels, finite-rank limits, temporal
   reservoir kernels, and recurrent GP kernels.
-- [ ] P45–P89: inspect newer source-specific controls, including predictive
+- [ ] P45–P90: inspect newer source-specific controls, including predictive
   sufficiency, random-feature signatures, finite predictive-state witnesses,
   online kernel states, and experiment/provenance traps.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited
@@ -1167,3 +1167,85 @@ individual hidden states, complete paths, or prefixes. Prove order behavior
 for the exact representation and compare any streaming mean with recurrent
 kernel and signature-feature prior art. Do not treat characteristicness on
 state distributions as preservation of path order.
+
+### P90: treating learned polynomial-kernel atoms as a new sequence mechanism
+
+**Trap.** Taking the order-separated learned-center Volterra form
+\(\sum_{r,i}\gamma_{r,i}(x^\top w_{r,i})^r\), substituting a hidden state
+for \(x\), and claiming the resulting local operator is a new kernel
+mechanism or sequence architecture.
+
+**Evidence.** Yun, Krim, and Bao's kVNN (2026) uses the homogeneous
+polynomial kernel \(K_r(x,x')=(x^\top x')^r\), learned centers, and
+parallel order-specific branches to parameterize truncated Volterra
+filters. Their finite-atomic theorem represents each finite-dimensional
+truncated Volterra polynomial with finitely many such atoms. The paper's
+image/video convolutional layers are not a causal next-token state update,
+so this is direct component prior art, not complete-model equivalence.
+
+**Control.** Compare the exact order-specific atom, center parameterization,
+and output combination before using them. A new candidate must define a
+causal prefix domain, a kernel-dependent state update or readout, and a
+falsifiable sequence property beyond applying the same Volterra atoms to a
+recurrent state. A learned center is not automatically a token key, but
+Keyless compatibility does not establish originality. See
+`KVNN_PRIOR_ART_SCREEN.md`.
+
+### P91: treating EWS components as an unoccupied keyless kernel mechanism
+
+**Trap.** Claiming novelty from combining a causal clock, a learned
+matrix-exponential memory generator, ordered higher signature levels, a
+finite tensor state, and associative chunk scans, or by describing the
+resulting feature inner product as a new sequence kernel.
+
+**Evidence.** Bloch et al.'s EWS (arXiv:2603.19198v3, 2026) defines a
+learnable, causal, weighted signature state, proves its tensor-state CDE and
+modified Chen identity, includes ordinary signature and EFM special cases,
+and converts SSMs, Mamba channels, and Mamba-2 heads to depth-one EWS. At
+finite truncation, its feature-map inner product is a PSD path kernel by the
+standard Gram identity. The paper presents a feature layer and readout rather
+than pairwise dual kernel regression, so this is mechanism-family overlap,
+not complete-model equivalence to an unspecified KSKBL learner.
+
+**Control.** Compare the exact generator, lift, clock, path update, truncation,
+scan, and learning rule. Account for state width
+\(\sum_{n=0}^{q}m^n\). A different parameterization or the post-hoc kernel
+interpretation alone does not establish a distinct core. See
+`EWS_PRIOR_ART_SCREEN.md`.
+
+### P92: confusing a temporal Volterra response with a Mercer kernel
+
+**Trap.** Calling any causal response (K(t,s)) a positive-definite
+sequence kernel, or claiming that finite kernel modes make the full
+Volterra-signature feature state finite dimensional.
+
+**Evidence.** Hager et al.'s Volterra signature weights ordered path
+increments by a temporal response and separately defines a positive-
+semidefinite path kernel by taking inner products of the resulting features.
+The response kernel need not be symmetric positive definite on time points.
+Its exponential-kernel realization has a finite number of response modes,
+but each mode carries tensor-algebra levels; only a fixed truncation gives a
+finite-dimensional state, with exponential growth in truncation depth.
+
+**Control.** State the domain and PSD condition for every kernel. Separate
+the temporal response from the induced path kernel. Report both the number
+of response modes and tensor truncation, and do not claim a bounded-width
+full feature state from finite-mode dynamics. See
+`VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`.
+
+### P93: conflating EWS and Volterra signatures beyond depth one
+
+**Trap.** Treating global exponential weighting of each increment and local
+next-vertex Volterra weighting as the same higher-order path feature.
+
+**Evidence.** Bloch et al. show that the two constructions coincide at depth
+one for a time clock and matching exponential kernel. At depth greater than
+one, EWS weights an increment according to its distance from the terminal
+time, while Volterra signature weights it according to the gap to the next
+vertex. EWS is group-like; the Volterra signature generally is not.
+
+**Control.** Compare the exact level-wise integrands and algebraic identities
+before making an equivalence or novelty claim. Do not transfer the Chen,
+shuffle, or group-like properties from one construction to the other. See
+`EWS_PRIOR_ART_SCREEN.md` and
+`VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`.

@@ -213,6 +213,20 @@ The exact overlap is at the signature feature/state mechanism. This review
 does not claim full-algorithm equivalence to the sequential-kernel framework,
 the signature-kernel PDE solver, or RS\(^3\)GP.
 
+### Follow-up prior-art screen: EWS and Volterra signature
+
+The 2026 EWS paper adds direct mechanism-family prior art for causal,
+learnable, memory-weighted ordered signature features, finite tensor
+truncations, and associative scan. The 2026 Volterra-signature paper adds
+kernel-weighted ordered path interactions and a path-kernel integral
+equation. These sources reinforce K13's existing rejection: its fixed
+truncated signature state is an established path-kernel feature, and a
+learned temporal weighting or scan would still require a separate
+contribution. No complete-model equivalence is claimed. Exact distinctions
+and source access are recorded in
+`research/EWS_PRIOR_ART_SCREEN.md` and
+`research/VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`.
+
 ## Disposition
 
 Reject K13 before implementation. It meets the stated keyless, causal,

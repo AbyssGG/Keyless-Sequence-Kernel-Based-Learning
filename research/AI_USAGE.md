@@ -637,3 +637,32 @@ any submission.
   results was created. Human originality review remains pending.
 - Primary sources: [arXiv paper](https://arxiv.org/abs/2611.12530) and
   [official NeurIPS 2026 downloads](https://nips.cc/Downloads/2026).
+
+### Phase 1–2: kVNN polynomial-kernel Volterra screen, 2026-12-05
+
+- Used AI-assisted source discovery, inspected the complete arXiv HTML for
+  Yun et al.'s KVNN paper, and checked the official NeurIPS 2026 downloads
+  listing for the conference title.
+- Independently compared the polynomial-kernel atom expansion with the
+  project's kernel-core and sequence-state requirements. The local
+  higher-order operator is direct component prior art; the full image/video
+  convolutional architecture is not a causal next-token model.
+- No KSKBL candidate, code, test, experiment, or reproduced paper result was
+  created. Human originality review remains pending.
+- Primary sources: [arXiv paper](https://arxiv.org/abs/2604.15141) and
+  [official NeurIPS 2026 downloads](https://nips.cc/Downloads/2026).
+
+### Phase 1–2: EWS and Volterra-signature screening, 2026-12-05
+
+- Used AI-assisted source discovery, then inspected the primary arXiv HTML
+  for EWS v3 and Volterra signature v2.
+- Independently derived the finite-truncation PSD kernel induced by the EWS
+  feature map and compared the two sources' level-wise weight anchors. The
+  result identifies mechanism-family overlap and exact level-one versus
+  higher-level distinctions; it does not establish full-model equivalence or
+  KSKBL originality.
+- Added equation-level audit records and cross-references. K0–K13 remain
+  rejected; no new candidate, code, test, experiment, or reproduction was
+  created. Human review remains pending.
+- Primary sources: [EWS](https://arxiv.org/abs/2603.19198) and
+  [Volterra signature](https://arxiv.org/abs/2603.04525).

@@ -563,3 +563,24 @@ dynamics may still encode input order. This is a readout-level relation, not
 complete-model equivalence to a causal KSKBL operator. No candidate or
 originality claim was created. See
 `KERNEL_OCCUPATION_READOUT_SCREEN.md`.
+
+Yun, Krim, and Bao's kVNN (2026) directly occupies order-wise learned-center
+polynomial-kernel atoms for compact Volterra filtering. Its centers are
+parameters rather than token-addressed keys, but this does not make the
+operator original for KSKBL. A state-domain substitution alone is not a
+substantive novelty distinction. The paper's complete architecture is a
+convolutional image/video construction, not a causal sequence-state model;
+this is component overlap, not complete-model equivalence. No KSKBL candidate
+was opened. See `KVNN_PRIOR_ART_SCREEN.md`.
+
+The exponentially weighted signature (Bloch et al., 2026) is direct
+mechanism-family prior art for learnable, causal, memory-weighted ordered
+path features with a finite-truncation PSD feature kernel and associative
+scan. The Volterra signature (Hager et al., 2026) is direct prior art for
+kernel-weighted iterated path interactions, a path-kernel integral equation,
+and finite-mode tensor-state dynamics. They are not claimed equivalent to an
+unspecified complete KSKBL learner, but their overlap is close to the stated
+keyless sequence-kernel core. Changing generator parameterization, clock,
+truncation level, or terminal-versus-local kernel weighting is not by itself
+a substantive originality argument. See `EWS_PRIOR_ART_SCREEN.md` and
+`VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`.

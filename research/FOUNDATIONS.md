@@ -111,6 +111,30 @@ CDE-state kernel in
 distinction matters. This proposition is an audit lemma, not a new KSKBL
 contribution.
 
+### Memory-weighted path-signature feature families are prior art
+
+The Volterra signature and exponentially weighted signature (EWS) already
+provide causal, keyless, ordered path features with memory-dependent
+interactions. The Volterra signature develops a path using a temporal
+response kernel, defines an induced positive-definite kernel between paths,
+and gives an integral-equation characterization. For exponential-type
+response kernels, it has a tensor-algebra state-space representation. EWS
+uses a learnable matrix generator and causal clock to weight iterated
+integrals, gives a tensor-state differential equation and associative scan,
+and includes ordinary signature, EFM, and depth-one state-space models as
+special cases. Its finite-truncation feature inner product is a PSD path
+kernel by the standard Gram identity.
+
+These are mechanism-family prior art, not full-model equivalence to every
+KSKBL design. A new candidate cannot claim novelty from causal kernel-weighted
+iterated path interactions, learned exponential memory, higher signature
+orders, a finite tensor truncation, an induced path Gram kernel, or
+associative chunk composition alone. A distinct KSKBL mechanism must specify
+what its sequence kernel does beyond these feature families and recurrent
+kernel learners. The detailed equation-level boundaries are recorded in
+`EWS_PRIOR_ART_SCREEN.md` and
+`VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`.
+
 Recurrent signature-feature Gaussian processes are another established
 sequence-kernel family. Tóth et al. (AISTATS 2025) define recurrent,
 data-driven exponential forgetting over random Fourier signature features

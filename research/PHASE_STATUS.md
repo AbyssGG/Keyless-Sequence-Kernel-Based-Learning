@@ -13,7 +13,7 @@ completion of Phases 4–8.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K13 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, and Kernel Occupation Readout. The KAPS, multi-state recurrent kernel, FRACTAL, and ICML 2026 group-composition full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K13 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kVNN polynomial-kernel Volterra layers, EWS, Volterra signature, K-prop temporal-filter gradient propagation, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, and Kernel Occupation Readout. The KAPS, multi-state recurrent kernel, FRACTAL, and ICML 2026 group-composition full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
 | 2. Independent mathematical research | In progress | K0–K13 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
 | 3. Originality review | In progress | The candidate register and similarity audit classify K0–K13 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
 | 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11–K13 have no code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
@@ -693,3 +693,31 @@ online gradient propagation, not a kernel-based causal sequence-state
 operator. Updated the kernel-definition scope note and P75. K0–K13 remain
 rejected; no candidate, code, test, or experiment was added. Phase 1–2 remain
 in progress, Phase 3 remains open, and Phases 4–6 remain incomplete.
+
+## Phase 1–2 follow-up — kVNN Volterra kernel atoms, 2026-12-05
+
+Inspected the full arXiv paper by Yun, Krim, and Bao and confirmed its title
+in the official NeurIPS 2026 downloads. kVNN uses standard homogeneous
+polynomial kernels, learned centers, and order-separated finite expansions
+to represent truncated Volterra filters. This directly occupies the local
+higher-order atom mechanism; substituting a recurrent state does not by
+itself distinguish the computation. The paper does not specify a causal
+prefix-state update, so the finding is component-level prior art rather
+than complete-model equivalence. Updated P90 and the originality boundary.
+K0–K13 remain rejected; no candidate, code, test, or experiment was added.
+Phase 1–2 remain in progress, Phase 3 remains open, and Phases 4–6 remain
+incomplete.
+
+## Phase 1–2 follow-up — memory-weighted signatures, 2026-12-05
+
+Inspected the complete primary arXiv HTML for Bloch et al.'s EWS v3 and
+Hager et al.'s Volterra signature v2. The EWS equations establish
+learnable, causal, memory-weighted path signatures, finite-truncation tensor
+states, an associative scan, and depth-one conversions for SSMs and
+selective-SSM components. The Volterra signature establishes kernel-weighted
+ordered path interactions, a path-kernel integral equation, and finite-mode
+tensor-algebra dynamics. Their level-one exponential case coincides, while
+their higher levels differ in terminal-time versus next-vertex weighting.
+Added equation-level screens and cross-references. K0–K13 remain rejected;
+no candidate or code was created. No tests or experiments were run. Phase 3
+remains open; Phases 4–6 remain incomplete, so Phases 7–8 remain gated.

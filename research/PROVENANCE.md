@@ -437,3 +437,56 @@ claim.
   remains open and Phases 4–6 remain incomplete.
 - Git commit: 8bd63ce (initial source and audit record); this provenance
   follow-up records its hash.
+
+## Research artifact provenance — kVNN Volterra kernel screen
+
+- Date: 2026-12-05.
+- Artifacts: KVNN_PRIOR_ART_SCREEN.md and updates to PRIOR_ART.md,
+  SIMILARITY_AUDIT.md, DESIGN_SPACE.md, PITFALLS.md, ORIGINALITY.md,
+  PHASE_STATUS.md, RESEARCH_LOG.md, AI_USAGE.md, and docs/WHITEPAPER.md.
+- Type: AI-assisted primary-source review, independent equation-level
+  comparison, and documentation. No KSKBL candidate or originality claim
+  was created.
+- Source: Haoyu Yun, Hamid Krim, and Yufang Bao, “KVNN: Learnable
+  Multi-Kernel Volterra Neural Networks,” arXiv:2604.15141 (2026); the
+  official NeurIPS 2026 downloads listing uses the title “kVNN: Learnable
+  Volterra Network Kernels.” The complete arXiv HTML was inspected. No code,
+  data, figures, or reported results were copied or reproduced.
+- Mathematical scope: kVNN's learned-center polynomial-kernel atoms
+  directly overlap this component of any candidate using the same local
+  operator. Its full convolutional image/video architecture is not
+  established as equivalent to a causal KSKBL sequence model.
+- Repository tests: not run; no implementation changed.
+- Candidate disposition: K0–K13 unchanged; no candidate was opened. Human
+  originality review remains pending. Phase 1–2 remain in progress; Phase 3
+  remains open and Phases 4–6 remain incomplete.
+- Git commit: pending.
+
+## Research artifact provenance — EWS and Volterra-signature screens
+
+- Date: 2026-12-05.
+- Artifacts: `EWS_PRIOR_ART_SCREEN.md` and
+  `VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`, with updates to
+  `FOUNDATIONS.md`, `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`,
+  `DESIGN_SPACE.md`, `PITFALLS.md`, `PHASE_STATUS.md`, `RESEARCH_LOG.md`,
+  `AI_USAGE.md`, `candidates/K13/DERIVATION.md`, and `docs/WHITEPAPER.md`.
+- Type: AI-assisted primary-source review, independently derived feature
+  kernel identity, equation-level comparison, and documentation. No
+  candidate or originality claim was created.
+- Sources: Alexandre Bloch, Benjamin Walker, Joël Mouterde, Sam Morley,
+  Samuel N. Cohen, and Terry Lyons, “Extending SSMs with the Exponentially
+  Weighted Signature,” arXiv:2603.19198v3; Paul P. Hager, Fabian N. Harang,
+  Luca Pelizzari, and Samy Tindel, “The Volterra Signature,”
+  arXiv:2603.04525v2. Complete arXiv HTML versions were inspected. No code,
+  data, figures, or reported results were copied or reproduced.
+- Mathematical scope: The EWS finite feature map induces a PSD path kernel
+  by the feature-map Gram identity. Volterra signature defines an induced
+  path kernel separately from its temporal response (K(t,s)). EWS and
+  Volterra signature coincide at level one in the stated exponential case
+  and differ at higher levels. These are scoped prior-art findings, not
+  complete-model equivalence or proof of KSKBL originality.
+- Repository tests: not run; no implementation changed.
+- Candidate disposition: K0–K13 unchanged; no new candidate was opened.
+  Human review remains pending. Phase 1–2 remain in progress; Phase 3 remains
+  open and Phases 4–8 remain incomplete or gated.
+- Git commit: pending.

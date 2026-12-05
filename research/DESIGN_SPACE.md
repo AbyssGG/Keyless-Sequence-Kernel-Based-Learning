@@ -833,3 +833,34 @@ is not itself a Mercer kernel. This is prior art for gradient propagation
 through temporal filters, not a kernel-based causal sequence-state operator.
 Keep impulse responses and RKHS kernels distinct in any candidate definition.
 See `TEMPORAL_FILTER_KERNEL_SCREEN.md`.
+
+### Learned-center polynomial Volterra atoms
+
+kVNN uses the homogeneous polynomial kernel `K_r(x, x') = (x^T x')^r` and
+order-specific finite expansions at learned centers to parameterize truncated
+Volterra filters. This occupies the local higher-order atom mechanism. Using
+the same atoms on a recurrent hidden state does not by itself supply a new
+sequence kernel or causal state operator. A candidate needs an independent
+sequence-level computation beyond the center expansion. See
+`KVNN_PRIOR_ART_SCREEN.md`.
+
+## Memory-weighted path signatures and sequence kernels
+
+EWS already occupies learnable matrix-exponential weighting of ordered
+signature levels, path-dependent causal clocks, a finite-truncation tensor
+state, feature-kernel readout, and associative parallel scans. The Volterra
+signature occupies ordered path interactions weighted by general causal
+temporal kernels, the induced positive-definite path kernel, and a
+finite-mode tensor-algebra realization for exponential-type kernels. Their
+exact distinction is level-dependent: they coincide at depth one for a
+matching exponential kernel and diverge at higher levels because EWS weights
+relative to the terminal time while the Volterra signature weights relative
+to the next integration vertex.
+
+Do not reopen the signature direction by changing decay spectra, generator
+constraints, learned clocks, truncation order, or chunk-scan algebra alone.
+A candidate must establish a specific process or resource regime and prove a
+kernel-dependent capability that survives comparison with EWS, Volterra
+signatures, RFDSF, recurrent kernel machines, and the other sequence-kernel
+records. See `EWS_PRIOR_ART_SCREEN.md` and
+`VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`.
