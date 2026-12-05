@@ -663,3 +663,23 @@ factors required by its main-text Gaussian definition; this uncertainty
 limits claims about the literal pseudocode, not the existence of the stated
 online GP mechanism. No KSKBL candidate is admitted from this comparison;
 see the equation-level audit and P109–P112.
+
+## Kernel Ridge Attention screen: 2026-12-05
+
+The equation-level screen of Chen, Wang, and Xu's KRA preprint records direct
+prior art for finite learned kernel features, recursive kernel ridge
+regression, covariance-guided writes, content-dependent OU forgetting, the
+product content-time kernel, and recurrent/dual regression equivalence. KRA's
+fixed-size primal state does not store a token-key table, but the exact dual
+equation is query-to-historical-key kernel regression over past values. Under
+the repository's function-level operational Keyless rule, it fails the
+query-addressing condition without requiring the implementation to
+materialize the dual Gram at inference.
+
+The paper cites Särkkä and García-Fernández's established associative
+Bayesian filtering framework for Riccati block-map composition. This blocks
+generic novelty claims for scanability or associative filtering alone; it
+does not establish full equivalence between their smoother and KRA's update.
+KRA is prior art, not a KSKBL candidate. No K15 was opened, no K0–K14
+disposition changed, and no originality or performance claim is made for
+KSKBL. See `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`.

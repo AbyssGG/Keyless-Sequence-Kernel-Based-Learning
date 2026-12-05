@@ -834,6 +834,48 @@ claim.
   remains in progress, Phase 3 remains open, Phases 4–6 remain incomplete,
   and human review remains pending.
 
+## Research artifact provenance — KRA prior-art screen
+
+- Date: 2026-12-05.
+- Artifacts: `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`, updated KRA entries
+  in `PRIOR_ART.md`, `FOUNDATIONS.md`, and `DESIGN_SPACE.md`, and P115–P116
+  in `PITFALLS.md`; related records are in the research log, similarity
+  audit, originality register, phase status, and AI-use disclosure.
+- Type: AI-assisted primary-source equation and prior-art audit; not a KSKBL
+  candidate, implementation, or originality certification.
+- Sources: Haowei Chen, Yichen Wang, and Congfu Xu, “Kernel Ridge Attention:
+  Nonlinear Memory with Selective Forgetting,” arXiv:2611.23896v1, posted
+  2026-11-18; Simo Särkkä and Ángel F. García-Fernández, “Temporal
+  Parallelization of Bayesian Smoothers,” 2019 preprint and 2021 *IEEE
+  Transactions on Automatic Control* publication, DOI
+  10.1109/TAC.2020.2976316. The full KRA arXiv HTML equations in Sections
+  2–5 and Appendices A–E were inspected. The Särkkä–García-Fernández
+  primary text and official publication metadata were checked for the
+  associative filtering and scan claim.
+- Independent derivation: conditional Gaussian calculations with an OU
+  latent state and unit observation noise recover the stated dual
+  query-to-history KRR read. The complete calculation is recorded in the
+  screen; it verifies a prior-art identity, not an original KSKBL result.
+- Scope: KRA is direct prior art for kernel-feature recursive ridge memory,
+  covariance-guided writes, content-dependent OU forgetting, a product
+  content-time kernel, and recurrent/dual regression equivalence. Its primal
+  state has no explicit token-key table, but its exact dual function is
+  query-to-key regression, which fails the repository's full function-level
+  Keyless rule. KRA cites the established associative filtering framework
+  for Riccati-map composition; no complete equivalence to the smoother is
+  claimed.
+- New or copied code, datasets, figures, and reproduced experiments: none.
+- Source-reported experiments: not reproduced; one model seed is disclosed
+  in the paper and the published measurements are not KSKBL evidence.
+- Repository tests: not run because no implementation changed. Markdown
+  references and `git diff --check` were reviewed.
+- Git: artifact was uncommitted at the time this provenance record was
+  written; record the archival commit after it is created. Do not invent or
+  backdate a commit identifier.
+- Candidate dispositions: K0–K14 remain rejected; no K15 was opened. Phase 1
+  remains in progress, Phase 2 has no admitted candidate, Phase 3 remains
+  open, Phases 4–6 remain incomplete, and human review remains pending.
+
 ## Research artifact provenance — finite-horizon predictive-law dimension bound
 
 - Date: 2026-12-05.

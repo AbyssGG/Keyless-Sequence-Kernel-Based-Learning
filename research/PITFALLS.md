@@ -16,7 +16,7 @@ prove global originality or guarantee that every future mistake is prevented.
 | P03 | Assuming that adding an input-dependent gate to an LTI recurrence creates a new architecture. | Input-dependent updates are central to selective SSMs and gated recurrent models; SelectLTI specifically places lightweight modulators around an LTI core. | Compare the full gate placement, state update, parameter generation, and readout against Mamba, RKM-LSTM, and SelectLTI. A different scalar gate is insufficient. |
 | P04 | Calling an associative scan a new sequence mechanism. | Affine-map composition is associative and provides a parallel evaluation of an existing recurrence. | Separate model equations from their execution algorithm. Novelty claims must concern a distinct represented function or learning principle. |
 | P05 | Treating “keyless” or removing the key projection as an unoccupied contribution. | Keyless Attention (Gao and Xu, 2026) removes the separate key projection but retains query-conditioned pairwise softmax attention and value-space routing. | Compare the exact Q/K/V computation. Do not claim novelty from key-projection removal or the word “keyless” alone. |
-| P06 | Assuming kernel features plus fixed recurrent memory are unexplored. | Interdomain Attention (Kiyohara et al., 2026) combines kernel query/key features with SSM-compressed key/value state; Kernel Ridge Attention studies recurrent kernel regression and covariance-guided writes. | Compare feature maps, state contents, write/read equations, objectives, and implied kernel before using this combination. |
+| P06 | Assuming kernel features plus fixed recurrent memory are unexplored. | Interdomain Attention (Kiyohara et al., 2026) combines kernel query/key features with SSM-compressed key/value state; Kernel Ridge Attention (Chen et al., 2026) derives recurrent kernel ridge regression, covariance-guided writes, a product content-time kernel, and associative block maps. KRA has no explicit token-key table in its primal state, but its exact dual function retains query-to-key reads. | Compare feature maps, state contents, write/read equations, objectives, and implied kernel before using this combination. Distinguish physical address storage from function-level query-addressed retrieval. See `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`. |
 | P07 | Rebranding online compression or orthogonal writes as a new memory rule. | Lattice (Karami et al., 2025) derives orthogonal, state-dependent memory-slot updates and chunkwise computation. | Search for online optimization, residual projection, orthogonal update, and cache-compression equivalents. |
 | P08 | Treating polynomial projection memory as a new kernel recurrence. | HiPPO-based OHSVGP interprets projections as interdomain inducing variables and updates GP kernel matrices recurrently. | Compare basis functions, projected statistics, covariance updates, and probabilistic objective. |
 | P09 | Treating global pooling followed by token priority as a new causal kernel. | Contextual Priority Attention forms a global context, scores tokens relative to it, and sparsifies aggregation. It is not K0-equivalent, but occupies the global-summary/priority design direction. | Check whether the proposed readout is a global-context summary plus token scoring, and compare its causality and normalization. |
@@ -73,7 +73,7 @@ Before promoting any candidate, record a response for every relevant item:
   mechanisms; compare finite-state filters, recurrent kernel states, budgeted
   dictionaries, recursive high-order kernels, finite-rank limits, temporal
   reservoir kernels, and recurrent GP kernels.
-- [ ] P45–P114: inspect newer source-specific controls, including predictive
+- [ ] P45–P116: inspect newer source-specific controls, including predictive
   sufficiency, random-feature signatures, finite predictive-state witnesses,
   online kernel states, and experiment/provenance traps.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited
@@ -1690,3 +1690,41 @@ unrestricted processes.
 **Control.** Name the approximated quantity and prove any transfer to the
 prediction objective separately. Check closure after each observation and
 state the allowed process family. See `candidates/K14/DERIVATION.md`.
+
+### P115: calling fixed-state kernel ridge memory Keyless because it has no KV cache
+
+**Trap.** Treating a recurrent coefficient/covariance state as Keyless merely
+because the implementation does not retain a separate key-value entry for
+each past token.
+
+**Evidence.** KRA (Chen et al., 2026) maintains a fixed coefficient matrix and
+covariance and reads through the primal equation \(o_t=\Theta_t^\top b_t\).
+It does not store a token-indexed key table in that recurrent state. Its exact
+dual prediction is nevertheless a query-to-key kernel-ridge read: the current
+query cross-covariance over historical keys weights the past values through
+the key Gram solve. Under the repository's full function-level rule, this
+remains query-addressed retrieval even though the implementation need not
+materialize the Gram matrix.
+
+**Control.** Inspect both the recurrent primal update and the dual read
+equation. Distinguish absence of explicit token-indexed storage from absence
+of a query-addressed function. Determine whether a current query is compared
+with features attached to past observations, including through an exact
+implicit kernel expansion. Do not equate fixed persistent memory with the
+project's Keyless property. See `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+### P116: calling a generic associative filter scan a new sequence mechanism
+
+**Trap.** Treating a Riccati block map, an affine map composition, or a
+parallel prefix scan as an unoccupied sequence-learning mechanism.
+
+**Evidence.** Särkkä and García-Fernández (2019 preprint; 2021 journal paper)
+derive associative operators for Bayesian filtering and smoothing and show
+how prefix scans compute them. KRA cites this framework for its Riccati-map
+composition. A model-specific derivation may still merit separate analysis,
+but associativity or scan execution alone is not a novelty distinction.
+
+**Control.** Separate the represented sequence function from the scan used to
+evaluate it. Compare any specialized block statistics, state equations,
+adjoints, and objective against the established filtering operator. See
+`KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`.

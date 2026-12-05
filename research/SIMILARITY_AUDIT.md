@@ -2290,3 +2290,32 @@ give an append recurrence for this normalization. This is not a general
 impossibility result; other coordinate systems or state representations may
 avoid the complication. See
 `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
+
+## Kernel Ridge Attention: equation-level screen — 2026-12-05
+
+The primary KRA text defines a finite Fourier feature kernel and an OU time
+kernel. Their product prefix Gram is positive semidefinite by the Schur
+product theorem. The recurrent state \((\Theta_t,P_t)\) applies OU
+prediction, a rank-one recursive-ridge write, and a query read. Proposition 2
+states the exact dual identity
+\[
+o_t^\top=d_t^\top(C_{1:t,1:t}+\lambda I)^{-1}V_{1:t},
+\]
+where \(C_{ij}=a_i^\top a_j e^{-|u_i-u_j|}\) and
+\(d_{t,i}=b_t^\top a_i e^{-(u_t-u_i)}\). The paper's recurrent primal
+state does not retain an explicit token-key table. The dual identity shows
+that the represented output remains query-addressed kernel regression over
+historical values, so KRA fails the repository's full function-level
+Keyless condition while passing the narrower explicit-storage check. This
+does not assert that KRA materializes the dual Gram during inference.
+
+The covariance block map is a Riccati map and the coefficient update is
+affine. KRA cites Särkkä and García-Fernández's associative Bayesian
+filtering/smoothing operators for the former composition; affine-map
+composition and prefix scans are also generic established tools. KRA's
+model-specific block statistics and explicit joint adjoints are recorded as
+method-specific, not as evidence that generic scanability is a new sequence
+mechanism. This is a prior-art classification, not complete-model
+equivalence to an unspecified KSKBL core. No code or source implementation
+was copied, and no reported result was reproduced. See
+`KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`.

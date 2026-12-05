@@ -1025,3 +1025,22 @@ originality register, PITFALLS P113–P114, provenance, and AI-use records. No
 candidate, implementation, test, or experiment was added. K0–K14 remain
 rejected; Phase 3 remains open and Phases 4–6 remain incomplete. Human review
 remains pending.
+
+## Phase 1–2 follow-up — KRA and associative-filter prior art, 2026-12-05
+
+Inspected KRA's primary arXiv full text through its recurrence, kernel
+identity, block computations, and reported experiment protocol. The update
+separates its fixed-size primal storage from its exact dual query-to-key
+regression function: it stores no explicit per-token key table, but fails
+the repository's full function-level Keyless condition. Särkkä and
+García-Fernández's 2019 preprint and 2021 journal paper establish the
+associative Bayesian filtering and scan framework cited by KRA for Riccati
+map composition. This is component-level prior art, not complete-model
+equivalence.
+
+No KSKBL candidate, code, test, benchmark, or experiment was added. KRA's
+reported one-seed language-model and throughput results were not reproduced.
+Phase 1 remains in progress; Phase 2 has no candidate admitted to the core;
+Phase 3 remains open; Phases 4–6 remain incomplete. Human review remains
+pending. See `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`, `PRIOR_ART.md`,
+and P115–P116 in `PITFALLS.md`.

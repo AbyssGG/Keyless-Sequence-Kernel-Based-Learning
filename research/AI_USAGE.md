@@ -921,3 +921,25 @@ bound \(0\leq K_{\gamma,m}-K_\gamma\leq\gamma2^{1-m}\). It does not imply a
 prediction-risk or recurrence guarantee. No code, tests, or experiments were
 run. Human review remains pending. See `candidates/K14/DERIVATION.md`,
 `FIXED_STATE_CHARACTERISTICNESS.md`, and P113–P114 in `PITFALLS.md`.
+
+## Phase 1–2 follow-up: KRA and associative-filter prior art, 2026-12-05
+
+Codex re-opened the primary arXiv HTML for Kernel Ridge Attention and checked
+its learned Fourier features, OU prediction, recursive ridge equations,
+exact dual kernel-regression identity, Riccati and affine block maps,
+complexity, and reported experiment metadata. The review separates KRA's
+fixed-size primal storage from its query-to-historical-key dual function and
+applies the repository's function-level Keyless rule. It also checked the
+primary Särkkä–García-Fernández filtering/smoothing source and publication
+record, which KRA cites for associative Riccati-map composition.
+Codex independently derived the dual read from the conditional mean of a
+finite OU latent-state observation model; this verified the equation but did
+not reproduce the implementation or experiments.
+
+The resulting artifact is a scoped prior-art audit, not a candidate or
+originality certification. No code, data, figures, model, or results were
+copied, and no KRA experiment was reproduced. No implementation or test was
+changed or run; the repository status and Markdown diff formatting were
+checked. K0–K14 remain rejected, no K15 was opened, and human review remains
+pending. See `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md` and P115–P116 in
+`PITFALLS.md`.

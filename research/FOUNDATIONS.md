@@ -90,6 +90,17 @@ Appendix E posterior-transport equations also have an apparent missing-
 inverse inconsistency against its main-text Gaussian definition; see the
 detailed audit in `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
 
+Kernel Ridge Attention (Chen et al., 2026) is additional direct prior art for
+kernel-feature recurrent ridge regression, covariance-guided writes,
+content-dependent OU forgetting, and associative block maps. Its recurrent
+primal state is fixed-size and contains no token-key table, but its exact dual
+function is a query-to-historical-key regression read. Under the full
+function-level Keyless criterion below, it fails the query-addressing test;
+this does not imply that the implementation materializes the dual Gram at
+inference. This is a scoped mechanism-family comparison, not complete-model
+equivalence. See
+`KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`.
+
 Automata-based string sequence kernels are also established. Bellaouar et al.
 report representing subsequence features with weighted automata and
 evaluating pairwise string kernels through automata intersections. Their
@@ -193,6 +204,12 @@ Keyless does not mean parameter-free, projection-free, or input-independent.
 This operational definition is a scope boundary, not an originality claim.
 It must be reviewed against the exact read and write equations of each
 candidate.
+
+Apply the test to both the stored state and the function represented by that
+state. A fixed-size primal state does not by itself make a mechanism Keyless:
+if its exact dual form is query-to-key kernel regression over historical
+values, the read remains query-addressed even when inference does not
+materialize a token-indexed key table or Gram matrix.
 
 For KSKBL admission, “no Key projection” is not a sufficient mechanism
 definition. A candidate must specify (a) the causal history/state domain of

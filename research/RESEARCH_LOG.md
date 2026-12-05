@@ -2726,3 +2726,58 @@ uses the primary theorem source already inspected in
 audited there; targeted web search also confirmed the existing HSE-PSR and
 RPSP prior-art records on the official PMLR pages. Human review remains
 pending.
+
+## 2026-12-05 — KRA exact-read and associative-scan audit
+
+Rechecked the primary arXiv HTML for *Kernel Ridge Attention* (arXiv:2611.23896v1)
+and its equation-level implications for the KSKBL design boundary. The paper
+uses learned finite Fourier features \(a_t=\phi(k_t)\) and
+\(b_t=\phi(q_t)\), a positive content-dependent OU step \(\rho_t\), and a
+recursive ridge state \((\Theta_t,P_t)\). For fixed realized features and
+clocks, its prefix kernel is
+\(C_{ij}=a_i^\top a_j e^{-|u_i-u_j|}\), with query cross-covariance
+\(d_{t,i}=b_t^\top a_i e^{-(u_t-u_i)}\), and its paper states the exact
+dual identity \(o_t^\top=d_t^\top(C+\lambda I)^{-1}V_{1:t}\). The product
+Gram is positive semidefinite by the Schur product theorem, since both the
+finite feature Gram and OU time Gram are positive semidefinite.
+
+Independently checked this identity by modeling each value channel as noisy
+linear observations \(v_i=a_i^\top g(u_i)+\epsilon_i\) of a stationary OU
+state with covariance \(\lambda^{-1}e^{-|u_i-u_j|}I_D\). Gaussian
+conditioning gives observation covariance \(I_t+\lambda^{-1}C\) and
+query cross-covariance \(\lambda^{-1}d_t\); factoring out \(\lambda^{-1}\)
+reduces the posterior mean to the displayed dual KRR equation. This verifies
+the stated relation from its probabilistic assumptions. It is not a code
+reproduction or an independent experimental result; see the step-by-step
+derivation in `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+The primal state is fixed-size and has no explicit token-key table. The exact
+dual read is still query-to-key regression over historical values, so it
+fails the repository's full function-level Keyless criterion while passing
+only the narrower explicit-storage test. This is a classification of the
+represented function; it does not imply that inference materializes the
+prefix Gram. The result records direct prior art for recurrent kernel ridge
+memory, covariance-guided writes, content-dependent forgetting, and
+recurrent/dual equivalence. It is not complete-model equivalence to an
+unspecified KSKBL learner.
+
+For block training, KRA's covariance recurrence is represented by Riccati
+maps and its coefficient recurrence by affine maps. KRA explicitly cites
+Särkkä and García-Fernández's associative Bayesian filtering formulation.
+The primary 2019 preprint and the 2021 *IEEE Transactions on Automatic
+Control* record confirm established associative filter/smoother operators
+and prefix scans. Thus generic associativity and scanning are not an open
+sequence-mechanism claim; KRA-specific block statistics and adjoints remain
+scoped to that paper.
+
+The KRA paper reports a single training seed, 100,007,936 prediction tokens,
+and eight RTX 5090 GPUs. Its perplexity, recall, state-size, and throughput
+figures were source-checked but not reproduced and are not KSKBL evidence.
+No code, tests, benchmarks, training runs, or experiments were added or
+executed. No K15 was opened; K0–K14 remain rejected. Updated the prior-art,
+foundations, design-space, originality, similarity, phase-status, provenance,
+AI-use, and pitfalls records. Human review remains pending.
+
+Sources: [Chen, Wang, and Xu, *Kernel Ridge Attention*](https://arxiv.org/html/2611.23896);
+[Särkkä and García-Fernández, *Temporal Parallelization of Bayesian
+Smoothers*](https://doi.org/10.1109/TAC.2020.2976316).

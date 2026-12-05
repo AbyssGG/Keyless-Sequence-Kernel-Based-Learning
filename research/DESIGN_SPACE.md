@@ -100,13 +100,19 @@ KSKBL category. A future candidate needs a mathematical and task-level
 distinction from the RKM, not merely the absence of a Transformer key matrix.
 
 Kernel regression also has a recent fixed-state recurrent precedent. Kernel
-Ridge Attention (Chen et al., 2026 preprint) maintains regression coefficients
-and a covariance state, uses covariance-guided writes, and relates its output
-to prefix kernel ridge regression with a temporal kernel. A proposal based on
-recursive least squares, covariance-aware writes, learned kernel features, or
-associative block updates must be compared directly with this mechanism. This
-note does not claim that every kernel-memory model is equivalent to that work;
-it records specific overlap risks.
+Ridge Attention (Chen et al., arXiv:2611.23896v1) maintains regression
+coefficients and covariance, applies covariance-guided writes and
+content-dependent OU forgetting, and has an exact product content-time kernel
+interpretation. Its recurrent primal has fixed coefficient/covariance state
+and does not store a token-key table. The exact dual function nevertheless
+reads through query-to-historical-key cross-covariances over a key Gram
+matrix, so it fails the repository's full function-level Keyless rule. This
+does not imply the implementation materializes the dual Gram at inference. A
+proposal based on recursive least squares, covariance-aware writes, learned
+kernel features, product temporal kernels, or associative block updates must
+be compared equation by equation with KRA. This is a scoped prior-art
+boundary, not complete-model equivalence. See
+`KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`.
 
 Other recent work occupies nearby design directions. Lattice (Karami et al.,
 2025) derives state- and input-dependent memory-slot updates from online cache
@@ -170,7 +176,9 @@ Sources:
 - Haowei Chen, Yichen Wang, and Congfu Xu. 2026. [Kernel Ridge Attention:
   Nonlinear Memory with Selective
   Forgetting](https://arxiv.org/abs/2611.23896). arXiv preprint, submitted
-  2026-11-18; not independently reproduced.
+  2026-11-18. Full equations and experiment protocol were inspected; reported
+  results were not independently reproduced. See
+  `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`.
 - Mahdi Karami, Razvan Pascanu, and Vahab Mirrokni. 2025. [Lattice: Learning
   to Efficiently Compress the Memory](https://arxiv.org/abs/2504.05646). arXiv
   v2, revised 2025-12-30; not independently reproduced.
