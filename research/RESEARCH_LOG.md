@@ -2902,3 +2902,23 @@ probabilities by periodic quadrature; its maximum discrepancy was
 The post-extension repository suite reported 68 passed in 3.38 seconds; it
 does not exercise the standalone witnesses or an accepted core. Pyink left
 both scripts unchanged, Pylint rated both 10/10, and Mypy reported no issues.
+
+## Phase 2 — finite-feature Bayesian closure constraint, 2026-12-05
+
+Starting from exact Bayesian multiplication by a fixed likelihood, derived
+that any exact linear update of unnormalized moments for all prior measures
+requires a finite-dimensional feature span invariant under multiplication
+by the likelihood. On a compact connected domain, a nonconstant continuous
+likelihood has an interval as its image; its nonnegative integer powers are
+linearly independent. This rules out that specific closure class. It does
+not rule out nonlinear normalized statistics on a restricted process, and
+the K15 uniform-prior count control is retained as a scope check.
+
+The adversarial literature review compared the result with Hazewinkel,
+Marcus, and Sussmann (1983) on nonexistence for a specific stochastic
+cubic-sensor filter and Brigo's selected exact finite-dimensional
+exponential-family filters. Those sources establish substantial historical
+context, not equation-level identity with the stated proposition. The
+argument is an elementary operator-invariance application, not a novelty
+claim. No candidate, source code, test, or experiment was added. Phases 4–6
+remain incomplete and human review remains pending.

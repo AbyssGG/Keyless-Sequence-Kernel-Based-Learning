@@ -2347,3 +2347,22 @@ generalized to every process family. See `candidates/K15/DERIVATION.md`.
 The same diagnostic checks 511 short histories from this fixed uniform-prior
 process and reports a maximum count-filter discrepancy of 3.55e-15; this is
 a finite arithmetic check, not a new statistical result.
+
+## Finite-feature Bayesian likelihood closure constraint
+
+For all prior measures on a compact connected latent domain, an exact linear
+update of finitely many unnormalized moments under repeated multiplication
+by a positive, continuous, nonconstant likelihood would require a finite-
+dimensional invariant subspace of the likelihood multiplication operator
+containing the constant function. The powers \(1,L,L^2,\ldots\) are linearly
+independent because \(L(X)\) contains an interval. This contradicts finite
+dimensionality. The proof and all assumptions are recorded in
+`FINITE_FEATURE_BAYES_CLOSURE.md`.
+
+This is a scoped elementary obstruction, not an original algorithm or a
+global finite-filter impossibility result. Hazewinkel et al. (1983) provide
+related Lie-algebraic nonexistence analysis for a specific stochastic model;
+Brigo (1997/2000) gives selected exact finite-dimensional filter families.
+The K15 fixed-uniform-prior count predictor remains an explicit restricted-
+family exception to any broader reading. No K16 was opened and no candidate
+originality status changed.

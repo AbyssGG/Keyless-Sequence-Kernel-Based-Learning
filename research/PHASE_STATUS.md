@@ -1101,6 +1101,21 @@ workspace from the retained-state count. This is a standard information
 theory application, not an accepted kernel or neural algorithm. Phases 4–6
 remain incomplete; human review remains pending.
 
+## Phase 2 follow-up — finite-feature Bayesian closure, 2026-12-05
+
+Derived a scoped obstruction for exact fixed-width linear updates of
+unnormalized moments over every prior on a compact connected latent domain
+under a positive, continuous, nonconstant likelihood. Invariance of the
+finite feature span would require it to contain all powers of the likelihood,
+which are linearly independent. The argument is elementary and is not
+claimed as a new theorem. It does not apply to nonlinear statistics for a
+restricted reachable family, general latent transitions, or approximation.
+Classical finite-dimensional filtering sources were screened adversarially.
+No candidate or implementation was created. K0–K15 remain rejected; Phase 3
+is still open, Phases 4–6 remain incomplete, and human review remains
+pending. See `FINITE_FEATURE_BAYES_CLOSURE.md`, P120, and the source entries
+in `PRIOR_ART.md`.
+
 The existing pytest suite was rerun on 2026-12-05 and reported 68 passed in
 4.96 seconds. It does not exercise K15, the standalone copy witness, or an
 accepted KSKBL core; it does not close Phase 5.

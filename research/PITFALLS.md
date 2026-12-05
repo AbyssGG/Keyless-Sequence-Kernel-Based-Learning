@@ -73,7 +73,7 @@ Before promoting any candidate, record a response for every relevant item:
   mechanisms; compare finite-state filters, recurrent kernel states, budgeted
   dictionaries, recursive high-order kernels, finite-rank limits, temporal
   reservoir kernels, and recurrent GP kernels.
-- [ ] P45–P119: inspect newer source-specific controls, including predictive
+- [ ] P45–P120: inspect newer source-specific controls, including predictive
   sufficiency, random-feature signatures, finite predictive-state witnesses,
   online kernel states, and experiment/provenance traps.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited
@@ -1786,3 +1786,23 @@ uniform-prior count filter as a restricted exact control, including its
 growing bit cost; do not present it as a kernel mechanism. The isolated
 quadrature script checks 511 short histories but does not replace the proof.
 See `candidates/K15/DERIVATION.md`.
+
+### P120: extending a linear-moment closure obstruction to every finite filter
+
+**Trap.** Treating failure of finite-dimensional linear unnormalized-moment
+closure for an unrestricted prior class as proof that no exact
+finite-dimensional Bayesian filter or sequence model can exist.
+
+**Evidence.** The likelihood-power argument requires a compact connected
+latent domain, a continuous nonconstant likelihood, all prior measures, a
+finite linear test-function span containing the constant, and a fixed linear
+update of unnormalized moments. It does not cover nonlinear normalized
+statistics. K15's fixed uniform-prior process has an exact count statistic,
+and classical filtering literature includes selected exact finite-
+dimensional families.
+
+**Control.** List the state map, prior class, update linearity, normalization,
+likelihood, latent transition, and reachable family before stating a closure
+result. Prove an impossibility only for those quantifiers; distinguish a
+standard operator-invariance argument from a new theorem or algorithm. See
+`FINITE_FEATURE_BAYES_CLOSURE.md` and `candidates/K15/DERIVATION.md`.

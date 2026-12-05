@@ -1024,3 +1024,23 @@ quadratic in the inducing dimension, and Appendix E's printed posterior
 transport appears to omit inverse factors implied by its main-text
 definition. See
 `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
+
+## Finite-feature Bayesian likelihood closure
+
+For a compact connected latent domain, a continuous nonconstant likelihood
+has linearly independent powers. Therefore no finite-dimensional linear
+space of continuous test functions containing the constant function is
+invariant under multiplication by that likelihood. An exact linear update
+of unnormalized moments for every prior would require precisely this
+invariance, so it cannot exist under those assumptions. The proof and its
+quantifiers are recorded in `FINITE_FEATURE_BAYES_CLOSURE.md`.
+
+This is an elementary Phase 2 design constraint, not a candidate or a
+novelty claim. It does not rule out nonlinear normalized sufficient
+statistics on a restricted reachable family, as the K15 uniform-prior
+count control illustrates. It also does not cover latent transitions,
+approximate closure, finite latent domains, or general neural sequence
+learners. The exact finite-dimensional filtering literature includes both
+nonexistence results for particular models and exact filters for selected
+families; compare Hazewinkel et al. (1983) and Brigo (1997/2000) in the
+source list in the new note.

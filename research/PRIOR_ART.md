@@ -1047,3 +1047,22 @@ is not symmetric as a function of two time points and is not, by itself, a
 Mercer kernel on histories. This is component-level overlap, not complete-
 model equivalence to K0 or an unspecified KSKBL learner. See
 `TKRNN_PRIOR_ART_SCREEN.md` and P107 in `PITFALLS.md`.
+
+## Finite-dimensional nonlinear filtering and invariant operators
+
+Hazewinkel, Marcus, and Sussmann, “Nonexistence of finite-dimensional filters
+for conditional statistics of the cubic sensor problem,” *Systems & Control
+Letters* 3(6), 331–340 (1983), [author-hosted paper](https://ir.cwi.nl/pub/10178/10178D.pdf),
+study exact recursive filters for a specific continuous-time stochastic
+cubic-sensor model. Their realization and Lie-algebra argument is relevant
+background for finite-dimensional filter existence, but it is not the same
+as the static discrete Bayesian likelihood proposition in
+`FINITE_FEATURE_BAYES_CLOSURE.md`.
+
+Brigo, “A finite dimensional filter with exponential conditional density,”
+[arXiv:0901.1952](https://arxiv.org/abs/0901.1952), constructs finite-
+dimensional filters for selected continuous-time systems and prescribed
+exponential families. The source highlights why a prior-class impossibility
+claim must not be extended to every restricted reachable family. Neither
+source is asserted equivalent to a KSKBL sequence learner or to the scoped
+linear-moment proposition.

@@ -1017,3 +1017,24 @@ claim.
 - Candidate dispositions: K0–K14 remain rejected; no K15 was opened. Phase 1
   remains in progress, Phase 3 remains open, Phases 4–6 remain incomplete,
   and human review remains pending.
+
+## Research artifact provenance — finite-feature Bayesian closure
+
+- Date: 2026-12-05.
+- Artifacts: `FINITE_FEATURE_BAYES_CLOSURE.md`, P120, and cross-references in
+  `DESIGN_SPACE.md`, `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`,
+  `ORIGINALITY.md`, `PHASE_STATUS.md`, `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Type: AI-assisted Phase 2 mathematical design constraint; not a candidate,
+  new-theorem claim, implementation, or originality certification.
+- Derivation: Started from the unnormalized Bayesian correction
+  \(q\mapsto Lq\). Exact linear moment closure for all priors forces the
+  feature span to be invariant under the multiplication operator. The
+  constant feature then forces every power of \(L\) into the span; connected
+  image and polynomial independence give the contradiction.
+- Sources: Hazewinkel, Marcus, and Sussmann (1983), author-hosted full text and
+  institutional record; Brigo, arXiv:0901.1952, for selected exact
+  finite-dimensional filter families. Neither source is treated as proving
+  the proposition verbatim or as equivalent to a KSKBL sequence model.
+- New or copied code, data, figures, or reproduced experiments: none.
+- Tests: not run; no executable behavior changed. Repository diff formatting
+  was checked. Human review remains pending; no candidate was opened.

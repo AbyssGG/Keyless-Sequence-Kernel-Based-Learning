@@ -992,3 +992,18 @@ scope of K15's prior-class counterexample; it is not a novelty claim. The
 existing NumPy diagnostic was extended to check 511 histories from this
 restricted family. No third-party code, data, or external algorithm
 implementation was used.
+
+## 2026-12-05 — finite-feature Bayesian closure constraint
+
+Codex derived an elementary invariant-subspace obstruction for exact linear
+updates of unnormalized moments under repeated likelihood multiplication.
+The proof, assumptions, connected-domain condition, and restricted-family
+limitations are recorded in `FINITE_FEATURE_BAYES_CLOSURE.md`. Web search
+and primary-source inspection covered Hazewinkel, Marcus, and Sussmann
+(1983) and Brigo (arXiv:0901.1952); the former concerns a specific
+continuous-time cubic-sensor model and the latter constructs exact filters
+for selected model and exponential-family assumptions. These works were
+used to constrain scope, not as evidence that the derived proposition is
+novel or equivalent to their theorems. No code, data, tests, experiments, or
+third-party implementations were created or copied. Human review remains
+pending; no candidate was opened.

@@ -695,3 +695,16 @@ is not asserted identical to K15. The proposed positive kernel weights are
 invertible coordinate scalings, and unrestricted posterior moments fail
 finite truncation closure. No distinct kernel-dependent core or task-level
 advantage is established. See `candidates/K15/DERIVATION.md`.
+
+## Finite-feature Bayesian closure constraint: 2026-12-05
+
+The proof in `FINITE_FEATURE_BAYES_CLOSURE.md` is recorded as a Phase 2 design
+constraint only. It applies to exact linear updates of unnormalized moments
+for every prior under a fixed positive, continuous, nonconstant likelihood
+on a compact connected domain. It relies on multiplication-operator
+invariance and linear independence of likelihood powers; these are standard
+mathematical arguments, and no theorem novelty is claimed. It does not cover
+nonlinear sufficient statistics on restricted reachable families, general
+latent transitions, or approximate filters. K0–K15 remain rejected and no
+new candidate was opened. The finite-dimensional filtering sources and their
+scope are recorded in `PRIOR_ART.md` and the dedicated note.
