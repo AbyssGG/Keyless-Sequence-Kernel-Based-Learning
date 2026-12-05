@@ -594,3 +594,32 @@ claim.
   open and Phases 4–8 remain incomplete or gated.
 - Git commit: c83762c (initial source screens and audit updates); this
   follow-up records the artifact commit.
+
+
+## Research artifact provenance — finite-rank prefix-kernel closure
+
+- Date: 2026-12-05.
+- Artifacts: `KERNEL_FEATURE_CLOSURE_CONSTRAINT.md`, with updates to
+  `FOUNDATIONS.md`, `DESIGN_SPACE.md`, `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`,
+  `ORIGINALITY.md`, `PITFALLS.md`, `PHASE_STATUS.md`, `RESEARCH_LOG.md`, and
+  `AI_USAGE.md`.
+- Type: AI-assisted mathematical derivation and adversarial prior-art review.
+  No candidate, algorithm implementation, test, experiment, or originality
+  claim was created.
+- Sources: Arrivault et al., “Sp2Learn: A Toolbox for the Spectral Learning
+  of Weighted Automata,” PMLR 57 (proceedings record 2017; PDF copyright
+  2016), official publisher PDF inspected; Bellaouar et al. (2017, 2021),
+  publisher records and abstracts only; Zhou et al. (2026),
+  arXiv:2611.07396.
+- Mathematical scope: Proved the exact dependency-preservation criterion for
+  finite-rank PSD prefix features under affine symbol-append updates. The
+  finite-alphabet lifted system is a weighted-automaton linear representation.
+  A rank-two count-kernel counterexample shows exact closure does not imply
+  order-sensitive prediction. The DHO relation is recorded only as a
+  structural analogy.
+- Repository checks: `git diff --cached --check` passed; no tests were run
+  because this change is mathematical documentation only.
+- Candidate disposition: K0–K13 unchanged; no K14 was opened. Human review
+  remains pending. Phases 1–2 remain in progress; Phase 3 remains open;
+  Phases 4–6 remain incomplete.
+- Git commit: `1fcce91` (artifact commit).
