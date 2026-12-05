@@ -284,7 +284,10 @@ The first four items test whether the proposal fits the project-specific
 name and engineering scope. They do not establish originality. Items five
 and six are needed to motivate and review a research contribution. The
 K11 screen in `candidates/K11/DERIVATION.md` shows why a generic RKHS
-prediction/innovation correction fails this gate.
+prediction/innovation correction fails this gate. The 2003 GRETSI kernel
+Kalman filter is direct prior art for feature-space state prediction and
+observation-innovation correction; see
+`KERNEL_KALMAN_FILTER_2003_SCREEN.md`.
 
 ## Necessary properties and optional engineering goals
 

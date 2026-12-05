@@ -1350,3 +1350,23 @@ the finding is family-level overlap rather than full-model equivalence.
 training-set size, preimage/readout, and learning objective. Do not make
 “first keyless kernel-based sequence predictor” claims. See
 `KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.
+
+### P99: overlooking the 2003 kernel Kalman filter
+
+**Trap.** Treating Mercer-feature state prediction followed by a
+feature-space observation residual and gain correction as a new keyless
+kernel sequence mechanism, or citing the 2019 Kernel Kalman Rule as the first
+screened example of this pattern.
+
+**Evidence.** Ralaivola and d'Alché-Buc (GRETSI 2003) lift hidden states and
+observations into a Mercer feature space and apply Kalman prediction,
+covariance propagation, and innovation correction there. They also give a
+finite feature-span construction with kernel evaluations and Woodbury
+reductions. Their task is latent-state filtering, smoothing, and parameter
+identification; the paper does not define a general neural token predictor.
+
+**Control.** Distinguish mechanism-component overlap from full-model
+equivalence. Compare the objective, latent-state assumptions, feature basis,
+state scaling, update, readout, and learning procedure. Do not treat a
+changed kernel or a trainable implementation as a contribution by itself.
+See `KERNEL_KALMAN_FILTER_2003_SCREEN.md` and the K11 record.

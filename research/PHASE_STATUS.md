@@ -806,3 +806,17 @@ prior-art, similarity, originality, README, and white paper. No K14 was
 opened; K0–K13 remain rejected. No code, tests, or experiments were added or
 run. Phase 1 remains in progress, Phase 3 remains open, and Phases 4–6 remain
 incomplete.
+
+## Phase 1 follow-up — kernel Kalman filtering, 2026-12-05
+
+Inspected the official GRETSI 2003 paper by Ralaivola and d'Alché-Buc. It
+maps hidden states and observations into a Mercer feature space and applies
+Kalman prediction, covariance propagation, and observation-innovation
+correction there. Its finite-span equations use kernel evaluations and
+Woodbury identities. This is earlier direct mechanism-level prior art for
+K11 than the 2019 Kernel Kalman Rule, but the task is latent-state filtering,
+smoothing, and parameter identification rather than a general neural token
+predictor. Recorded the scoped comparison and corrected the K11 source
+chronology. No candidate was opened; K0–K13 remain rejected. No code, test,
+benchmark, or experiment was added or run. Phase 1 remains in progress,
+Phase 3 remains open, and Phases 4–6 remain incomplete.

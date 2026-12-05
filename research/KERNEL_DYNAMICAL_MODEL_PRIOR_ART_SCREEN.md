@@ -94,9 +94,11 @@ differences narrow full-model equivalence; they do not erase the direct
 mechanism-family overlap.
 
 The paper also cites kernel Kalman filtering and related kernelized hidden
-state models. KSKBL must continue to compare any kernel-state proposal with
-the existing KSS and kernel-filter screens, not treat the 2003 model as an
-isolated precedent.
+state models. Ralaivola and d'Alché-Buc's GRETSI 2003 kernel Kalman filter is
+an earlier, separately screened instance of feature-space filtering with
+innovation correction; see `KERNEL_KALMAN_FILTER_2003_SCREEN.md`. KSKBL must
+continue to compare any kernel-state proposal with the existing KSS and
+kernel-filter screens, not treat the KDM as an isolated precedent.
 
 ## Research disposition
 

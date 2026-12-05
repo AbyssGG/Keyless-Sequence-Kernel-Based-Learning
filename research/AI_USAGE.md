@@ -741,3 +741,22 @@ any submission.
   created. Human review remains pending; Phases 4–6 remain incomplete.
 - Primary sources: [official NIPS record](https://papers.nips.cc/paper_files/paper/2003/hash/8d09e4b85c783cbc30c9b8ae175f2d33-Abstract.html),
   [full paper](https://proceedings.neurips.cc/paper_files/paper/2003/file/8d09e4b85c783cbc30c9b8ae175f2d33-Paper.pdf).
+
+
+### Phase 1: Kernel Kalman Filter prior-art screen, 2026-12-05
+
+- Used search to locate the official GRETSI proceedings record and inspected
+  the complete 2003 paper by Ralaivola and d'Alché-Buc. Compared its
+  Mercer-feature state-space model, Kalman innovation equations, finite-span
+  basis, and kernel Gram computations with K11.
+- Classified the result as direct mechanism-family prior art for
+  kernel-feature state filtering. Kept the task boundary explicit: the paper
+  studies latent-state filtering and smoothing, not a general neural token
+  predictor. No universal Keyless label or full-model equivalence was
+  inferred.
+- Added a scoped source screen and cross-references; corrected the chronology
+  relative to the 2019 Kernel Kalman Rule. No candidate, implementation,
+  test, experiment, or originality claim was created. Human review remains
+  pending; Phases 4–6 remain incomplete.
+- Primary sources: [official GRETSI record](https://www.gretsi.fr/archives/colloque/2003),
+  [full paper](https://www.gretsi.fr/data/colloque/pdf/2003_001-0405_13730.pdf).

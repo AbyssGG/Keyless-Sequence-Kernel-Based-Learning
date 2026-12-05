@@ -52,17 +52,22 @@ independent derivation or a KSKBL contribution.
 
 ## Prior-art comparison
 
-1. **Kernel Kalman Rule (KKR).** Gebhardt, Kupcsik, and Neumann derive the
+1. **Kernel Kalman Filter (KKF).** Ralaivola and d'Alché-Buc (GRETSI 2003)
+   map latent states and observations into a Mercer feature space and apply
+   Kalman prediction, covariance propagation, and the observation-innovation
+   correction there. Their finite feature-span construction uses kernel
+   evaluations and Woodbury identities. This predates the KKR and is direct
+   prior art for the kernel-feature filtering component. The paper addresses
+   latent-state filtering, smoothing, and parameter identification, not a
+   general neural token-prediction architecture. See
+   `../../KERNEL_KALMAN_FILTER_2003_SCREEN.md`.
+2. **Kernel Kalman Rule (KKR).** Gebhardt, Kupcsik, and Neumann derive the
    same prediction/innovation structure in RKHS from a recursive least
    squares objective. Their empirical update is
    \(m_t^+=m_t^-+Q_t(g_{y_t}-G_{yy}Om_t^-)\), with a jointly propagated
    covariance matrix and kernelized state/observation operators. Their
    subspace KKR gives projected finite-dimensional equations. See
    `../../PRIOR_ART.md` and the publisher full text, especially Eqs. 64 and 69–76.
-2. **Kernel Kalman Filter (KKF).** KKR combined with the kernel sum rule
-   already performs recursive state prediction followed by observation
-   innovation correction in RKHS. The 2019 paper derives both full-sample
-   and subspace variants for nonlinear partially observed state estimation.
 3. **Embedded Latent Transfer Operators (ELTO).** Ke, Tanaka, and Kawahara
    (AISTATS 2025) learn a latent Markov representation in a kernel embedding
    and use it for sequential state estimation. This is adjacent, not claimed
@@ -74,11 +79,13 @@ independent derivation or a KSKBL contribution.
 
 ## Equivalence scope and keyless assessment
 
-The K11 equations above are an abstract RKHS/Kalman-family statement. The
-empirical form has a direct equation-level match to the published KKR update
-under the corresponding feature basis and operator notation. The prediction
-plus residual-correction pattern is therefore **Substantially Equivalent**
-as a core component, not a novel KSKBL mechanism.
+The K11 equations above are an abstract RKHS/Kalman-family statement. Its
+prediction plus feature-residual correction is already the standard Kalman
+filter update carried out on Mercer features in the 2003 KKF, and has a
+direct empirical equation-level match to the KKR update under the
+corresponding feature basis and operator notation. The prediction plus
+residual-correction pattern is therefore **Substantially Equivalent** as a
+core component, not a novel KSKBL mechanism.
 
 This is not a claim that KKR or ELTO is the same complete architecture as a
 trainable, fixed-state neural sequence layer. KKR estimates operators from
@@ -141,6 +148,15 @@ kernel-filtering method violates KSKBL's Keyless definition.
   [https://doi.org/10.1007/s10994-019-05816-z](https://doi.org/10.1007/s10994-019-05816-z).
   Publisher full text inspected, including empirical Eqs. 67–76 and
   subspace-state representation. No results reproduced.
+- Liva Ralaivola and Florence d'Alché-Buc. “Filtrage de Kalman non linéaire
+  à l'aide de noyaux” [“Nonlinear Kalman Filtering using Kernels”]. GRETSI
+  2003, pp. 1006–1009.
+  [Official proceedings record](https://www.gretsi.fr/archives/colloque/2003);
+  [full paper](https://www.gretsi.fr/data/colloque/pdf/2003_001-0405_13730.pdf).
+  Primary full text inspected for the Mercer feature-state model, Kalman
+  innovation equations, finite landmark span, kernel Gram calculations, and
+  Mackey–Glass experiment setup. No result reproduced. See
+  `../../KERNEL_KALMAN_FILTER_2003_SCREEN.md` for scope and access limits.
 - Naichang Ke, Ryogo Tanaka, and Yoshinobu Kawahara. “Learning Stochastic
   Nonlinear Dynamics with Embedded Latent Transfer Operators.” AISTATS 2025,
   PMLR 258:4861–4869.

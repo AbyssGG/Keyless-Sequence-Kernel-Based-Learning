@@ -2244,3 +2244,32 @@ rejected. No code, test, benchmark, or experiment was added or run. Phase 1
 remains in progress, Phase 3 remains open, and Phases 4–6 remain incomplete.
 Primary sources: [official NIPS record](https://papers.nips.cc/paper_files/paper/2003/hash/8d09e4b85c783cbc30c9b8ae175f2d33-Abstract.html),
 [full paper](https://proceedings.neurips.cc/paper_files/paper/2003/file/8d09e4b85c783cbc30c9b8ae175f2d33-Paper.pdf).
+
+
+## 2026-12-05 — Kernel Kalman Filter prior-art screen
+
+A focused source search found the official GRETSI record and full paper by
+Ralaivola and d'Alché-Buc, “Filtrage de Kalman non linéaire à l'aide de
+noyaux” (2003), pp. 1006–1009. The full French paper was inspected. It maps
+latent states and observations into a Mercer feature space and applies the
+Kalman prediction/covariance equations and observation-innovation correction
+to those features. It also gives a finite feature-span realization using
+kernel evaluations and Woodbury identities, and estimates model parameters
+in a stated special case.
+
+This is direct prior art for the kernel-feature filtering component proposed
+by K11 and predates the 2019 Kernel Kalman Rule. It does not define a general
+neural token-prediction architecture: its target is latent-state filtering,
+smoothing, and parameter identification. The screen therefore records
+substantial mechanism-family overlap without asserting full-model
+equivalence or an unconditional Keyless classification of every possible
+landmark basis. No K14 was opened; K0–K13 remain rejected. No code, tests,
+training, benchmarks, or experiments were added or run. Phase 1 remains in
+progress, Phase 3 remains open, and Phases 4–6 remain incomplete. Human
+review remains pending.
+
+Added `KERNEL_KALMAN_FILTER_2003_SCREEN.md`, corrected K11's prior-art
+chronology, added P99, and updated the prior-art register, similarity audit,
+foundations, KDM screen, originality register, README, phase record, and AI
+use record. Primary sources: [official GRETSI record](https://www.gretsi.fr/archives/colloque/2003),
+[complete paper](https://www.gretsi.fr/data/colloque/pdf/2003_001-0405_13730.pdf).

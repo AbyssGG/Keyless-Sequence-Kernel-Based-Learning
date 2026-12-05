@@ -43,9 +43,11 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
   summary is permutation invariant, and no kernel-dependent learning rule
   was specified.
 - K11 RKHS prediction and innovation correction: Rejected before core
-  implementation; the generic kernel-state prediction and feature-residual
-  correction overlap the Kernel Kalman Rule. This is a component-level
-  finding, not full-model equivalence to a neural token predictor.
+  implementation; kernel-feature state prediction and observation-innovation
+  correction are established by the 2003 kernel Kalman filter and the later
+  Kernel Kalman Rule. This is mechanism-family overlap, not full-model
+  equivalence to a neural token predictor. See
+  `research/KERNEL_KALMAN_FILTER_2003_SCREEN.md`.
 - Kernel Dynamical Modeling (Ralaivola and d'Alché-Buc, NIPS 2003) learns
   affine dynamics in an RKHS observation feature space for nonlinear
   time-series prediction. It blocks broad claims for keyless kernel state

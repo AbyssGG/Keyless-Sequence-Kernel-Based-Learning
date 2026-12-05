@@ -2002,3 +2002,22 @@ output uses a separately learned SVR preimage. A KSKBL distinction must
 specify and test its prefix domain, width scaling, transition, decoder, and
 learning rule. No candidate was opened. See
 `KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.
+
+## Kernel Kalman filter (GRETSI 2003): 2026-12-05
+
+Ralaivola and d'Alché-Buc map latent states and observations through a
+Mercer feature map, then apply Kalman state/covariance prediction and an
+observation-innovation correction in feature space. For a finite feature
+span, the paper expresses operators using kernel evaluations and uses
+Woodbury identities to avoid direct infinite-dimensional matrix operations.
+This is direct prior art for the generic kernel-state filtering component
+screened as K11. The 2019 Kernel Kalman Rule is a later related development,
+not the earliest source in this screened family.
+
+The source's objective is latent-state filtering, smoothing, and parameter
+identification under a Gaussian state-space model. That is a component-level
+overlap, not complete-model equivalence to an end-to-end neural token
+predictor. Its finite landmark basis is not automatically token-indexed
+history retrieval; its Keyless classification depends on the concrete basis
+and deployment use. No KSKBL candidate or implementation was added. See
+`KERNEL_KALMAN_FILTER_2003_SCREEN.md` and `candidates/K11/DERIVATION.md`.
