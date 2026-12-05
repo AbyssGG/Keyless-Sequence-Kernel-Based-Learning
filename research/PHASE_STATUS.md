@@ -1566,3 +1566,19 @@ established. A diagnostic script was added, but no KSKBL model code was added.
 K0–K16 remain Rejected; Phase 2 and Phase 3 remain in progress, and Phases
 4–6 remain incomplete. See
 `ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md` and P157.
+
+## Phase 1 follow-up — nonlinear parallel-training routes, 2026-12-05
+
+Screened DEER and its stabilized variants, ParaRNN, GTF-DEER, and Parallel
+Recursive LSTM. Lim et al. introduced DEER; Gonzalez et al. later analyzed
+its scaling and stability. DEER and ParaRNN formulate nonlinear recurrence
+evaluation as a whole-sequence nonlinear system and parallelize Newton
+corrections through structured linear solves; this is not a fixed-size
+summary of the original transition. GTF-DEER applies the method to
+dynamical-system reconstruction.
+Parallel Recursive LSTM uses a balanced tree and therefore defines different
+composition semantics. These works do not provide the required KSKBL Mercer
+kernel core, but block generic claims that nonlinear RNN training must be
+sequential. Only the PR-LSTM abstract was inspected; no results were
+reproduced. No candidate or core code was added. See
+`NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md` and P158.

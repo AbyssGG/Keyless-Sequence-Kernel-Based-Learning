@@ -178,8 +178,11 @@ all fixed-dimensional summaries and is not a KSKBL mechanism.
 
 The search is non-exhaustive. These comparisons establish neither global
 novelty nor impossibility for the conjunction of resource constraints.
-In particular, this audit does not identify a residual capability that is
-both absent from these works and established by a KSKBL candidate.
+Nonlinear parallel-training methods also show that failure of this particular
+summary formulation is not a general barrier to parallel training; see
+`NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md`. This audit does not
+identify a residual capability that is both absent from the cited works and
+established by a KSKBL candidate.
 
 ## Research consequence
 
@@ -189,7 +192,10 @@ encoding, associative operator, exact action on the recurrent state, kernel
 validity and inference-time role, and bit/compute cost as a function of
 sequence length. It must then be compared against RKM, PSM, affine scans,
 weighted automata, finite-group composition, KRA, EWS, Volterra signatures,
-and fixed-state signature-feature approximations before implementation.
+fixed-state signature-feature approximations, DEER, ParaRNN, and tree-defined
+nonlinear recurrences before implementation. Separate exact chunk-summary
+scans from iterative parallel solves and models that change the recurrence's
+tree semantics.
 
 No such operator is established here. Phase 2 remains open; no candidate or
 KSKBL model code was added, and Phases 3–6 remain incomplete. A separate
@@ -215,3 +221,8 @@ diagnostic script records the scoped degree check.
   Jegelka, and Jacob Andreas. 2026. “Sequential Parallel Duality in Prefix
   Scannable Models.” ICLR 2026. See the official source record in
   `PREFIX_SCAN_SCREEN.md`.
+
+DEER, ParaRNN, GTF-DEER, and tree-defined nonlinear models are screened
+separately in `NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md`. Their
+parallelization mechanisms are not a compact summary representation for the
+original transition and do not specify a KSKBL Mercer-kernel core.

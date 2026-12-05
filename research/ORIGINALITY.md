@@ -1067,3 +1067,14 @@ scalar RKM recurrence is a representation-specific constraint, not an
 original KSKBL theorem or a general impossibility result. No Distinct
 Candidate status is claimed; global originality remains unassessed and human
 review remains pending. See `ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md` and P157.
+
+## Nonlinear parallel-training routes — 2026-12-05
+
+DEER, ParaRNN, and GTF-DEER occupy parallel training/evaluation of nonlinear
+recurrent models through iterative whole-sequence solves; Parallel Recursive
+LSTM occupies tree-defined nonlinear composition. None of the inspected
+sources specifies a Mercer sequence kernel as the inference-time mechanism.
+They are not full-model equivalents to an unspecified KSKBL architecture,
+but parallelization alone cannot distinguish a candidate. No originality
+disposition changed; human review remains pending. See
+`NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md` and P158.

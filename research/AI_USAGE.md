@@ -1381,3 +1381,14 @@ did not establish novelty. No candidate model, training code, dataset, or
 learning experiment was created. The finding is restricted to bounded-degree
 polynomial summaries for the specified recurrence; human review remains
 pending. See `ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md` and P157.
+
+## Nonlinear parallel-training prior-art screen — 2026-12-05
+
+AI assistance was used to locate and inspect the official ICLR 2024 and
+NeurIPS 2024 papers, the ICLR 2026 ParaRNN paper, and the cited arXiv records,
+then compare their training semantics with the fixed-summary scan condition.
+The scope distinctions among Newton-based whole-sequence solves, GTF-DEER,
+and tree-defined recurrence were checked against the primary texts. Only the
+Parallel Recursive LSTM abstract was inspected. No code or experiments were
+copied or reproduced, and no novelty conclusion was generated. See
+`NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md` and P158.

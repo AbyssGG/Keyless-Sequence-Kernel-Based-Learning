@@ -2636,4 +2636,28 @@ must be screened before any scan/kernel combination claim. See
 Prove closure and the summary action, count summary precision and bit cost,
 and compare with established composition laws including EWS and Volterra
 signatures. Keep representation-specific lower bounds separate from general
-parallelization impossibility claims.
+parallelization impossibility claims. Compare iterative parallel solvers
+such as DEER and ParaRNN separately; they parallelize a whole-sequence solve
+and do not require a compact summary of the original nonlinear transition.
+See `NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md`.
+
+### P158: inferring sequential training from failure of an associative scan
+
+**Trap.** Concluding that a nonlinear recurrent model must be trained
+sequentially because its token transitions do not have a compact associative
+summary.
+
+**Evidence.** DEER and ParaRNN cast a nonlinear recurrence as a whole-sequence
+system and parallelize Newton corrections through structured linear solves.
+Their costs depend on iteration count, Jacobian structure, state width,
+memory, and numerical stability. PR-LSTM instead defines a balanced-tree
+nonlinear composition, which changes the computation's parenthesization.
+These methods establish parallelization routes, not a Mercer sequence kernel
+or a KSKBL core. The PR-LSTM screen in this record inspected only its abstract.
+
+**Control.** Distinguish exact associative summaries, iterative
+parallel-in-time solvers, and tree-defined model semantics. Compare the
+training operator, convergence or approximation guarantee, compute and
+memory, and inference-time update separately. Do not use scan closure as a
+general lower bound. See
+`NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md`.

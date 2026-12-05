@@ -1628,3 +1628,19 @@ PSD feature inner products. These are direct component/mechanism-family
 constraints on any broad keyless kernel-state/scan claim, not proof of
 complete-model equivalence or global novelty. See
 `ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md`.
+
+## Nonlinear parallel-training routes — 2026-12-05
+
+Lim et al. (ICLR 2024) introduced DEER for parallel nonlinear sequence
+evaluation using a fixed-point formulation and parallel Newton method;
+Gonzalez et al. (NeurIPS 2024) analyzed scaling and stability and proposed
+quasi-Newton and stabilized variants. Their paper reports `O(T D^3)` work
+and `O(T D^2)` memory per dense iteration. Danieli et al. (ICLR 2026)
+develop ParaRNN, using Newton iterations and parallel reductions for
+nonlinear recurrent cells. Hess et al. (2026) develop GTF-DEER for
+dynamical-system reconstruction. Gaudreault and Mao (2026) describe a
+balanced-tree Parallel Recursive LSTM; this changes the left-fold
+computation, and only the abstract was inspected. These are prior art for
+parallel nonlinear recurrence, not positive-definite sequence kernels or
+complete KSKBL models. No reported results were reproduced. See
+`NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md`.

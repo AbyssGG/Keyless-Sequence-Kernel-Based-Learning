@@ -1485,3 +1485,24 @@ used. No candidate, implementation, or test was created. See
   proves general scan impossibility nor establishes a KSKBL candidate or
   originality claim. No third-party code, data, figures, or results were
   copied or reproduced. The cited experiments were not reproduced.
+
+## Research artifact provenance — nonlinear parallel-training prior-art screen
+
+- Artifacts: `research/NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md`,
+  P158, and scoped additions to phase status, research log, prior-art,
+  originality, similarity, design-space, pitfalls, AI-use, prefix-scan, and
+  composition-boundary records.
+- Sources: Lim et al., ICLR 2024,
+  <https://proceedings.iclr.cc/paper_files/paper/2024/hash/f3bfbd65743e60c685a3845bd61ce15f-Abstract-Conference.html>;
+  Gonzalez et al., NeurIPS 2024,
+  <https://proceedings.neurips.cc/paper_files/paper/2024/file/0b2b199fdd52089b31d3a0120e400b2a-Paper-Conference.pdf>;
+  Danieli et al., ICLR 2026,
+  <https://openreview.net/pdf/b1bbe46f56edc2078caf7c9ebf274793c27ab855c.pdf>;
+  Hess et al., <https://arxiv.org/abs/2605.12683>; Gaudreault and Mao,
+  <https://arxiv.org/abs/2605.17108>.
+- Work performed: compared fixed-size summary scans with iterative
+  whole-sequence Newton solves and tree-defined recurrence semantics. Source
+  details and access limits are recorded in the screen.
+- Scope: no source implementation, code, data, benchmark, or result was
+  copied or reproduced. The review establishes prior-art constraints, not a
+  KSKBL candidate, equivalence result, or originality conclusion.

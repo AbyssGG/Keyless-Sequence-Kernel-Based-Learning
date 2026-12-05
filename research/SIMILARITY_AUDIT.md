@@ -2891,3 +2891,19 @@ The separate scalar recurrence
 degree polynomial summaries for that family. It is not a general lower bound
 or an originality finding. K0–K16 remain Rejected, and human review remains
 pending. See `ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md` and P157.
+
+## Nonlinear parallel-training routes — 2026-12-05
+
+Lim et al. (ICLR 2024) introduced DEER for parallel nonlinear sequence
+evaluation using a fixed-point formulation and parallel Newton method;
+Gonzalez et al. (NeurIPS 2024) analyze scaling and stability and propose
+quasi-Newton and stabilized variants. ParaRNN (ICLR 2026) uses Newton-style
+iterations and parallel linear solves for nonlinear recurrent training.
+GTF-DEER applies this family to dynamical-system reconstruction. Parallel Recursive LSTM defines
+tree-composed nonlinear semantics rather than preserving a left fold. These
+methods do not specify a positive-definite sequence kernel and are not
+complete-model equivalents to a KSKBL learner; they are direct prior art for
+generic parallel training of nonlinear recurrence. Their reported results
+were not reproduced; only the PR-LSTM abstract was inspected. No candidate
+or originality claim follows. See
+`NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md` and P158.

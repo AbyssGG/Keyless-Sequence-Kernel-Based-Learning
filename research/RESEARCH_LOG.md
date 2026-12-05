@@ -3597,3 +3597,22 @@ finite diagnostic agrees with the induction proof but is not a model test,
 learning experiment, or originality proof. No KSKBL core code was changed.
 Phase 2 and 3 remain open; Phases 4–6 remain incomplete. See
 `ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md` and P157.
+
+## Phase 1 follow-up — nonlinear parallel-training routes, 2026-12-05
+
+Expanded the adversarial review beyond associative summaries. Lim et al.
+introduced DEER for parallel nonlinear sequence evaluation; Gonzalez et al.
+later analyzed scaling and stability and proposed quasi-Newton and stabilized
+variants. The latter cast the complete nonlinear RNN trajectory as a system
+of equations; Newton corrections have block-bidiagonal Jacobians and reduce
+to linear recurrences solvable by associative scan. Their paper reports dense
+per-iteration work `O(T D^3)` and memory `O(T D^2)`. ParaRNN (ICLR 2026)
+applies Newton iterations and parallel reductions to nonlinear RNN cells.
+GTF-DEER targets dynamical-system reconstruction. Parallel Recursive LSTM
+uses a balanced gated tree, so it changes the left-fold recurrence semantics.
+These methods establish parallelization routes, not a Mercer sequence kernel
+or a KSKBL core. They also show that failure of a compact exact scan summary
+is not a general sequential-training lower bound. Only the PR-LSTM abstract
+was inspected; no experiments or code were reproduced. Added
+`NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md` and P158. No candidate or
+core code was added; Phases 4–6 remain incomplete.

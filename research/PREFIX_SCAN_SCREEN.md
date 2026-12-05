@@ -225,7 +225,11 @@ pending.
 counterexample: for the RKM-compatible scalar transition
 `T_x(c) = x + c^2`, composed-map polynomial degree doubles with each token.
 This excludes bounded-degree polynomial summaries for that transition family,
-not all fixed-size encodings or parallel algorithms. The follow-up also
-records EWS, Volterra signatures, and RFSF as direct prior-art constraints on
-broad kernel/state/scan claims. It does not open a KSKBL candidate or establish
-a novelty gap; P157 records the scope pitfall.
+not all fixed-size encodings or parallel algorithms. DEER and ParaRNN show
+that iterative whole-sequence solvers can parallelize nonlinear recurrence
+training without a compact summary of the original transition; PR-LSTM uses
+tree-defined semantics. These routes are screened in
+`NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md`. The kernel/state/scan prior
+art from EWS, Volterra signatures, and RFSF remains documented in the
+composition note. No KSKBL candidate or novelty gap was established; P157 and
+P158 record the scope pitfalls.
