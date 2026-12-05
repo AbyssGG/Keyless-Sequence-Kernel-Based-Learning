@@ -37,6 +37,12 @@ This pass also inspects the primary 2026 EWS and Volterra-signature papers,
 which establish learnable and kernel-weighted ordered path features,
 respectively. Their equations and boundaries are documented in
 `EWS_PRIOR_ART_SCREEN.md` and `VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`.
+It also screens kernel analog forecasting for delay-embedded, partially
+observed non-Markovian series; see
+`KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md`.
+The streaming KAF formulation is also reviewed because it produces a
+fixed-feature kernel forecaster with finite streaming statistics; see
+`STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`.
 
 ## Related work
 
@@ -819,3 +825,44 @@ finite-sample basis and fixed-delay/vector domain do not establish an
 equivalence to a general fixed-width token-sequence architecture. The full
 paper was inspected; results were not reproduced. See
 `KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.
+
+## Kernel analog forecasting for non-Markovian time series
+
+Faheem Gilani, Dimitrios Giannakis, and John Harlim, “Kernel-based prediction
+of non-Markovian time series,” *Physica D: Nonlinear Phenomena* 418 (2021),
+article 132829, [DOI: 10.1016/j.physd.2020.132829](https://doi.org/10.1016/j.physd.2020.132829),
+[arXiv:2007.04286](https://arxiv.org/abs/2007.04286). The paper formulates
+future-observable forecasting as conditional-expectation regression from
+delay-embedded covariates and analyzes Nyström projection and kernel
+smoothing estimators, including a sparse nearest-neighbor realization. It
+connects the regression map to delay-embedding theory and the projected
+Mori–Zwanzig equation. This is direct prior art for kernel-based forecasting
+of partially observed, non-Markovian time series. It uses fixed delay
+windows and data-based sample/eigenfunction representations; it does not
+specify a learned recurrent state transition or general variable-length
+sequence kernel. The sample-based kernel evaluation is not Transformer
+self-attention, and its Keyless status is representation-dependent. The
+authors' full arXiv preprint was inspected; journal experimental claims were
+not reproduced. See `KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md`.
+
+## Streaming kernel analog forecasting
+
+Dimitris Giannakis, Amelia Henriksen, Joel A. Tropp, and Rachel Ward,
+“Learning to Forecast Dynamical Systems from Streaming Data,” *SIAM Journal
+on Mathematics of Data Science* 5(1) (2023): 222–250,
+[DOI: 10.1137/21M144983X](https://doi.org/10.1137/21M144983X),
+[arXiv:2109.09703](https://arxiv.org/abs/2109.09703). The method approximates
+a translation-invariant kernel with random Fourier features, then streams
+the feature covariance \(C_{xx}=\sum_i\varphi(x_i)\varphi(x_i)^\top\) and
+covariate-response cross-covariance \(C_{gx}=\sum_i x_{i+q}\varphi(x_i)^\top\).
+A randomized Nyström approximation yields a finite predictor
+\(\hat g(y)=W\varphi(y)\). For fixed feature and truncation dimensions, its
+forecast cost and model storage do not scale with training-set size; the
+paper reports linear-in-sample-count training arithmetic and a lag buffer
+for the forecast horizon. This is strong prior art for streaming
+kernel-based dynamical forecasting without sample-addressed inference.
+Its kernel acts on current covariate/state vectors, and the method does not
+define a learned recurrent transition over arbitrary token prefixes. The
+authors' complete technical draft and SIAM record were inspected. The paper
+reports experiments on Lorenz-63 and Lorenz-96 systems; they were not
+reproduced. See `STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`.

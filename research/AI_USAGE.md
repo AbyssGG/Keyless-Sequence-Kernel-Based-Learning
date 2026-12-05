@@ -760,3 +760,39 @@ any submission.
   pending; Phases 4–6 remain incomplete.
 - Primary sources: [official GRETSI record](https://www.gretsi.fr/archives/colloque/2003),
   [full paper](https://www.gretsi.fr/data/colloque/pdf/2003_001-0405_13730.pdf).
+
+
+### Phase 1: Kernel Analog Forecasting prior-art screen, 2026-12-05
+
+- Inspected the full arXiv preprint and journal metadata for Gilani,
+  Giannakis, and Harlim's kernel-based non-Markovian time-series prediction.
+  Checked the conditional-expectation regression, delay covariates, Nyström
+  estimator, kernel smoother, and reported computational-cost boundary.
+- Recorded it as prior art for kernel-based prediction from temporal
+  covariates. Distinguished sample/eigenfunction-based regression over fixed
+  delay windows from a learned recurrent prefix state. No Keyless status was
+  inferred without a concrete storage and addressing contract.
+- Added a source screen, P100, and cross-references. No candidate,
+  implementation, test, or experiment was created. Human review remains
+  pending; Phases 4–6 remain incomplete.
+- Sources: [journal record](https://doi.org/10.1016/j.physd.2020.132829),
+  [authors' full preprint](https://arxiv.org/abs/2007.04286).
+
+
+### Phase 1: Streaming Kernel Analog Forecasting screen, 2026-12-05
+
+- Inspected the SIAM article record, arXiv preprint, and complete
+  author-hosted draft for Giannakis, Henriksen, Tropp, and Ward (2023).
+  Compared the random Fourier feature map, covariance sufficient statistics,
+  randomized Nyström step, forecast equation, storage boundary, and the
+  reported one-pass/two-pass implementation distinction.
+- Classified it as strong prior art for finite-feature kernel forecasting
+  with streaming training statistics and forecast cost independent of sample
+  count when approximation dimensions are fixed. Kept the scope explicit:
+  the kernel acts on current covariate/state vectors, not arbitrary token
+  prefixes. No full-model equivalence or originality conclusion was inferred.
+- Added a source screen and project cross-references. No candidate,
+  implementation, test, benchmark, or experiment was created. Human review
+  remains pending; Phases 4–6 remain incomplete.
+- Sources: [official SIAM record](https://doi.org/10.1137/21M144983X),
+  [arXiv preprint and full manuscript](https://arxiv.org/abs/2109.09703).

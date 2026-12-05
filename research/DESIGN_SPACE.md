@@ -930,3 +930,22 @@ and learns a preimage readout. A prefix-kernel proposal is not distinguished
 from this family merely by describing its state as a kernel feature. Compare
 the domain, state width, update, decoder, and learning objective. See
 `KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.
+
+Kernel analog forecasting also estimates future observables from delay-
+embedded histories with Nyström or kernel-smoothing regressors. It is direct
+prior art for kernel-based non-Markovian time-series forecasting, but its
+history is a fixed delay window and its kernel estimator is sample based; it
+does not define a learned recurrent summary of an arbitrary-length prefix.
+Compare the task, state memory, sample-basis costs, and readout before
+claiming a distinction. See `KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md`.
+
+Giannakis et al. (2023) further show that random Fourier features plus
+streaming low-rank covariance statistics can remove training-sample
+dependence from forecast-time cost for fixed approximation dimensions. This
+is important prior art for finite-feature kernel forecasting without
+training-sample lookup at inference. The kernel acts on current covariate
+vectors; the fitted matrix predicts future observables and does not update a
+separate learned latent state summarizing a token prefix. A KSKBL proposal
+must distinguish its sequence domain and state evolution, not only its
+streaming cost. See
+`STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`.

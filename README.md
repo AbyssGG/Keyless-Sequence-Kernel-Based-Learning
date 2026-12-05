@@ -54,6 +54,17 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
   dynamics, while its fixed-delay/vector domain and finite-sample basis do not
   establish full-model equivalence to a general KSKBL architecture. See
   `research/KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.
+- Kernel Analog Forecasting (Gilani, Giannakis, and Harlim, Physica D 2021)
+  already uses kernel regression from delay-embedded histories to predict
+  future observables, including non-Markovian systems. It uses a fixed delay
+  window and sample/eigenfunction representations rather than a learned
+  recurrent prefix state. Streaming KAF (Giannakis et al., 2023) further
+  uses random Fourier features and finite sufficient statistics to remove
+  training-sample dependence from forecast-time cost when approximation
+  dimensions are fixed; its kernel acts on current covariates, not arbitrary
+  token prefixes. See
+  `research/KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md` and
+  `research/STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`.
 - Continuation-aware kernel memory: screened against Alvarez (2026), which
   proves task-specific exact state bounds for kernel attention and ridge
   updates. The attention result uses token keys and values and is not a

@@ -2021,3 +2021,39 @@ predictor. Its finite landmark basis is not automatically token-indexed
 history retrieval; its Keyless classification depends on the concrete basis
 and deployment use. No KSKBL candidate or implementation was added. See
 `KERNEL_KALMAN_FILTER_2003_SCREEN.md` and `candidates/K11/DERIVATION.md`.
+
+## Kernel analog forecasting for non-Markovian time series: 2026-12-05
+
+Gilani, Giannakis, and Harlim (Physica D, 2021) formulate future-observable
+prediction as conditional-expectation regression from delay-embedded
+covariates. They use Nyström projection or a Markov-kernel smoothing
+estimator, and connect the regression map with delay-embedding theory and
+projected Mori–Zwanzig dynamics. This establishes kernel-based forecasting
+for partially observed, non-Markovian time series. Its history is a fixed
+delay window and its fitted representation is sample/eigenfunction based;
+the paper does not define a learned recurrent prefix-state update or a
+general variable-length sequence kernel. Sample-based kernel similarity is
+not Transformer self-attention, but Keyless classification depends on the
+representation and storage contract. This is prior-art family overlap, not
+complete-model equivalence to KSKBL. No candidate or experiment was added.
+See `KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md`.
+
+## Streaming kernel analog forecasting: 2026-12-05
+
+Giannakis et al. (SIAM Journal on Mathematics of Data Science, 2023) replace
+sample-indexed kernel regression at inference with a finite random Fourier
+feature model. They accumulate feature covariance and covariate/response
+cross-covariance statistics, use randomized Nyström/streaming PCA to form a
+low-rank predictor, and evaluate it as \(W\varphi(y)\). For fixed feature
+and truncation dimensions, forecast cost and model storage are independent
+of the number of training samples. The manuscript's prototype uses two data
+passes while the equations are algebraically equivalent to a one-pass
+streaming method.
+
+This is strong prior art for kernelized streaming dynamical forecasting
+without inference-time training-sample lookup. Its kernel acts on current
+covariate/state vectors; it does not define a learned recurrent transition
+over arbitrary token prefixes or a general variable-length sequence kernel.
+This narrows broad resource and keyless-forecast claims but does not establish
+complete-model equivalence to KSKBL. No candidate or experiment was added.
+See `STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`.

@@ -63,6 +63,20 @@ preprint, in addition to established attention and state-space families. The
 search remains incomplete and does not establish global novelty. The KRA
 preprint's experimental claims have not been independently reproduced.
 
+Kernel Kalman filtering, RKHS dynamical models, and kernel analog forecasting
+also predate KSKBL. They establish kernel-feature state filtering, kernelized
+causal dynamics, and delay-window kernel prediction, respectively. Streaming
+KAF further shows how random Fourier features and finite covariance
+statistics can produce a forecast model whose inference cost is independent
+of training-set size when its approximation dimensions are fixed. These
+methods differ from a general learned recurrent sequence architecture in
+their objectives, kernel domains, and state contracts. Compare the full
+update, readout, learning rule, and inference-time memory. See the screens in
+`research/KERNEL_KALMAN_FILTER_2003_SCREEN.md`,
+`research/KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`,
+`research/KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md`, and
+`research/STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`.
+
 Inui et al. (2026) apply a kernel mean embedding to the empirical occupation
 measure of oscillatory recurrent hidden states and classify complete
 sequences with a linear readout. Gaussian random Fourier features provide a

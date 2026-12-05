@@ -276,7 +276,9 @@ with equations and a scoped comparison:
    specified?
 5. What function class, data-generating process, or resource-constrained task
    is not adequately handled by the closest kernel filters, recurrent kernel
-   models, and sequence-kernel estimators?
+   models, sequence-kernel estimators, or delay-window kernel forecasters?
+   The comparison includes streaming KAF's finite random-feature model, not
+   only sample-indexed kernel regression.
 6. What theorem, exact counterexample, or matched-budget experiment could
    falsify the claimed distinction?
 
@@ -288,6 +290,9 @@ prediction/innovation correction fails this gate. The 2003 GRETSI kernel
 Kalman filter is direct prior art for feature-space state prediction and
 observation-innovation correction; see
 `KERNEL_KALMAN_FILTER_2003_SCREEN.md`.
+Kernel analog forecasting is additional prior art for kernel regression from
+delay-embedded histories to future observables; see
+`KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md`.
 
 ## Necessary properties and optional engineering goals
 

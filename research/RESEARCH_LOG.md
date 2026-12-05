@@ -2273,3 +2273,62 @@ chronology, added P99, and updated the prior-art register, similarity audit,
 foundations, KDM screen, originality register, README, phase record, and AI
 use record. Primary sources: [official GRETSI record](https://www.gretsi.fr/archives/colloque/2003),
 [complete paper](https://www.gretsi.fr/data/colloque/pdf/2003_001-0405_13730.pdf).
+
+
+## 2026-12-05 — Kernel Analog Forecasting prior-art screen
+
+Inspected the authors' full arXiv preprint for “Kernel-based prediction of
+non-Markovian time series” and checked the journal record and DOI. The paper
+poses forecasting as conditional-expectation regression from covariates to
+future observables. Its covariates can be finite delay-coordinate windows;
+the authors derive Nyström projection and kernel-smoothing estimators and
+connect the regression map to delay-embedding theory and projected
+Mori–Zwanzig dynamics. The preprint reports examples on Hamiltonian,
+Lorenz-63, and Lorenz-96 systems; none were reproduced.
+
+This establishes kernel-based forecasting for partially observed,
+non-Markovian time series, but does not specify a learned recurrent
+fixed-width prefix state or a general variable-length sequence kernel. The
+estimators use sample/eigenfunction representations and compare new
+covariates with training-derived structure, so Keyless classification
+depends on the storage and addressing contract. This is prior-art boundary
+evidence, not full-model equivalence or a candidate. No K14 was opened;
+K0–K13 remain rejected. No implementation, tests, benchmarks, training, or
+experiments were added or run. Phase 1 remains in progress, Phase 3 remains
+open, and Phases 4–6 remain incomplete. Human review remains pending.
+
+Added `KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md`, P100, and cross-references
+in the prior-art register, similarity audit, design space, foundations, white
+paper, README, phase status, and AI usage. Primary sources: [journal record
+and DOI](https://doi.org/10.1016/j.physd.2020.132829),
+[authors' full preprint](https://arxiv.org/abs/2007.04286).
+
+
+## 2026-12-05 — Streaming Kernel Analog Forecasting screen
+
+Inspected the official SIAM article record, arXiv preprint, and complete
+author-hosted manuscript for Giannakis, Henriksen, Tropp, and Ward,
+“Learning to Forecast Dynamical Systems from Streaming Data” (2023). The
+method uses random Fourier features to approximate a translation-invariant
+kernel, accumulates feature and covariate/response covariance statistics,
+and applies randomized Nyström/streaming PCA to produce a finite forecast
+map. Its equations yield training arithmetic linear in sample count and
+forecast cost independent of that count for fixed approximation dimensions.
+The forecast horizon requires an `O(qd)` training buffer. The article
+reports that its equations support a one-pass streaming algorithm while its
+modular prototype uses two passes. Results on Lorenz-63 and Lorenz-96 were
+not reproduced.
+
+This is strong prior art for finite-feature kernel forecasting without
+inference-time lookup of training samples. Its kernel acts on a current
+covariate/state, and it does not define a learned recurrent transition over
+arbitrary token prefixes. This narrows broad keyless/streaming-kernel claims
+without proving complete-model equivalence. Added
+`STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md` and cross-references in the KAF
+screen, prior-art, similarity, design-space, foundations, white paper,
+README, phase status, and AI-use records. No candidate was opened; K0–K13
+remain rejected. No code, tests, benchmarks, or experiments were added or
+run. Phase 1 remains in progress, Phase 3 remains open, Phases 4–6 remain
+incomplete, and human review is pending. Primary sources: [SIAM record and
+DOI](https://doi.org/10.1137/21M144983X), [arXiv preprint](https://arxiv.org/abs/2109.09703),
+[full technical draft](https://tropp.caltech.edu/drafts/GHTW21-Learning-Forecast-draft.pdf).

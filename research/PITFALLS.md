@@ -1370,3 +1370,43 @@ equivalence. Compare the objective, latent-state assumptions, feature basis,
 state scaling, update, readout, and learning procedure. Do not treat a
 changed kernel or a trainable implementation as a contribution by itself.
 See `KERNEL_KALMAN_FILTER_2003_SCREEN.md` and the K11 record.
+
+### P100: calling delay-window kernel forecasting a new sequence kernel
+
+**Trap.** Claiming novelty for predicting a future observation from a finite
+history vector with a positive-definite kernel, without separating a
+fixed-window kernel regressor from a recursively learned sequence state.
+
+**Evidence.** Gilani, Giannakis, and Harlim (Physica D, 2021) estimate
+conditional future-observable maps from delay-embedded covariates using
+Nyström projection or kernel smoothing. They analyze non-Markovian partially
+observed dynamics and connect the estimator to delay-embedding and projected
+Mori–Zwanzig theory. Their sample/eigenfunction representation and fixed
+delay window differ from a learned recurrent prefix state, but the broad
+kernel-forecasting idea is established.
+
+**Control.** State the kernel domain, delay length, sample-basis storage,
+inference cost, target objective, and whether the core carries an explicit
+updated state. Do not call finite-window kernel regression a new recurrent
+kernel architecture. See
+`KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md`.
+
+### P101: overlooking streaming kernel analog forecasting
+
+**Trap.** Claiming that finite-feature streaming kernel forecasting without
+inference-time training-sample lookup is new.
+
+**Evidence.** Giannakis et al. (2023) approximate a translation-invariant
+kernel with random Fourier features, accumulate finite feature and
+covariate-response covariance statistics, and form a low-rank predictor
+\(\hat g(y)=W\varphi(y)\). With fixed random-feature and truncation
+dimensions, forecast-time cost and model storage are independent of the
+number of training samples. The prediction is made from a current
+covariate/state and does not query stored training examples. The model is a
+dynamical-system forecaster, not a learned recurrent token-prefix layer.
+
+**Control.** Compare the kernel domain, sufficient statistics, approximation
+rank, data-pass assumptions, lag buffer, forecast readout, and target task.
+Do not claim novelty for random features, finite streaming covariance
+updates, or sample-count-independent kernel forecasting by themselves. See
+`STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`.
