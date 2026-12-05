@@ -2421,6 +2421,10 @@ Conditioning on the next observation shifts each length-n cylinder
 probability to a length-(n+1) probability and normalizes by the observed
 symbol's probability.
 
+The embedding norm between two predictive laws is exactly their squared MMD
+under the cylinder kernel. The outer Gaussian is a standard radial kernel on
+this distribution discrepancy, not a new discrepancy construction.
+
 The exact state therefore requires the infinite cylinder family. For a
 finite horizon m, uniform laws over even- and odd-parity strings of length
 m+1 agree on all proper marginals but produce different post-observation
@@ -2448,6 +2452,8 @@ Primary records checked: Brodu and Crutchfield (2022),
 Gretton (2013), [PMLR proceedings](https://proceedings.mlr.press/r11/boots13a.html);
 and Schoenberg (1938), DOI
 [10.1090/S0002-9947-1938-1501980-0](https://doi.org/10.1090/S0002-9947-1938-1501980-0).
+The MMD decomposition was checked against Gretton et al. (2012),
+[official JMLR record](https://jmlr.org/papers/v13/gretton12a.html).
 No complete-model equivalence is asserted. The search is targeted, not
 global. No code, test, benchmark, training, or experiment was added or run.
 The mathematical checks are analytic arguments recorded in

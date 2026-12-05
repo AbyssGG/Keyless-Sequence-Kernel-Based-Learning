@@ -831,8 +831,9 @@ pending. See RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md.
 Codex assisted with the problem framing, direct-sum cylinder feature
 derivation, positive-definiteness argument, conditioning-and-shift update,
 finite-horizon parity counterexample, complexity analysis, primary-source
-search, and adversarial comparison with kernel ε-machines and HSE-PSRs. The
-assistant also drafted the candidate record and its cross-references. The
+search, MMD identity decomposition, and adversarial comparison with kernel
+ε-machines and HSE-PSRs. The assistant also drafted the candidate record and
+its cross-references. The
 claims were checked against the displayed definitions and the cited primary
 records; this is AI-assisted research documentation, not independent human
 verification or an originality certification. The exact cylinder kernel is
@@ -848,5 +849,6 @@ semantics and update mechanism have substantive prior-art overlap, and the
 exact feature is infinite-dimensional without a proved finite-state
 approximation. Human review remains pending. Sources: [KEM preprint](https://arxiv.org/abs/2011.14821),
 [HSE-PSR proceedings](https://proceedings.mlr.press/r11/boots13a.html),
-[Hamzi and Hutter (2026)](https://www.mdpi.com/1099-4300/28/9/1005), and
+[Hamzi and Hutter (2026)](https://www.mdpi.com/1099-4300/28/9/1005),
+[Gretton et al. (2012)](https://jmlr.org/papers/v13/gretton12a.html), and
 [Schoenberg (1938)](https://doi.org/10.1090/S0002-9947-1938-1501980-0).

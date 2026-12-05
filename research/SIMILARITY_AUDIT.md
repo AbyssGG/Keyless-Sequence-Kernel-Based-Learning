@@ -2134,6 +2134,12 @@ weights \(2^{-|u|}\). K14 drops the empty-prefix term and extends the same
 convergent formula to infinite paths. This is an exact kernel-component
 relation, while their complete framework is not equivalent to K14.
 
+The squared distance between the two conditional embeddings is the standard
+MMD squared under the cylinder kernel, by the RKHS mean-embedding identity.
+Thus the outer Gaussian is a radial kernel on a standard distribution
+discrepancy. Gretton et al. (2012) give this identity and its expectation
+expansion. This adds no distinct predictive-state update or fitting rule.
+
 There is a separate exact-memory obstruction: the all-cylinder feature is
 infinite, while truncation at horizon m fails exact recursive closure for
 unrestricted processes. Uniform even- and odd-parity laws on m+1 bits agree

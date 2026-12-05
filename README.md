@@ -51,9 +51,11 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
 - K14 predictive-law quotient kernel: Rejected before core implementation.
   Its weighted shared-prefix kernel has exact component-level prior art in
   Hamzi and Hutter (2026, Eq. 16). Its predictive-law embedding and conditioning
-  update overlap kernel causal-state and HSE-PSR mechanisms; its exact state is
-  infinite, and finite cylinder truncation is not recursively closed for
-  unrestricted processes.
+  update overlap kernel causal-state and HSE-PSR mechanisms; its embedding
+  distance is standard MMD under the prefix kernel followed by a Gaussian
+  radial transform. The exact predictive representation is infinite, and
+  finite cylinder truncation is not recursively closed for unrestricted
+  processes.
   See `research/candidates/K14/DERIVATION.md`.
 - Kernel Dynamical Modeling (Ralaivola and d'Alché-Buc, NIPS 2003) learns
   affine dynamics in an RKHS observation feature space for nonlinear

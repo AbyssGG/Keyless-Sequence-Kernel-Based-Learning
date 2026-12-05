@@ -311,3 +311,10 @@ exact component-level overlap, not full-model equivalence. It reinforces the
 K14 rejection independently of the predictive-state overlap above. See
 [the publisher article](https://www.mdpi.com/1099-4300/28/9/1005) and the
 candidate record.
+
+K14's inter-law distance is also the usual MMD under this prefix kernel:
+\(\|\mu_h-\mu_{h'}\|^2=\operatorname{MMD}_{k_{\mathrm{cyl}}}^2(P_h,P_{h'})\).
+The outer Gaussian is a standard radial kernel on that Hilbert embedding.
+This follows the MMD identity in Gretton et al. (2012),
+[official JMLR paper](https://jmlr.org/papers/v13/gretton12a.html); it is not
+a new predictive-state or learning update.

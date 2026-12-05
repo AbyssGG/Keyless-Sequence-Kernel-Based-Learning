@@ -989,3 +989,14 @@ paths. This is exact component-level overlap in the path kernel, not
 equivalence of the paper's broader Solomonoff–Gromov framework or learner to
 K14. This result was found in a targeted search for common-prefix kernels;
 the search is not exhaustive.
+
+### Kernel distance between predictive laws
+
+Gretton et al., “A Kernel Two-Sample Test,” *Journal of Machine Learning
+Research* 13(25), 723–773 (2012), [official paper](https://jmlr.org/papers/v13/gretton12a.html),
+show that MMD in an RKHS equals the distance between the two distributions'
+mean embeddings and give its kernel-expectation expansion. K14's
+\(\|\mu_h-\mu_{h'}\|^2\) is exactly this MMD squared for the cylinder-path
+kernel. The outer Gaussian is then a standard Hilbert-space radial kernel.
+This is a decomposition into established components, not a new discrepancy
+or learning rule.

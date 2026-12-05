@@ -1478,7 +1478,9 @@ classes and model causal evolution over them. HSE-PSRs represent conditional
 embeddings of future tests and provide prediction/update operations. Hamzi
 and Hutter (2026, Eq. 16) also define the same weighted shared-prefix
 indicator kernel used by K14, up to the empty-prefix term and extension to
-infinite paths. A Gaussian kernel on the resulting embedding is a standard
+infinite paths. The squared norm between two such embeddings is MMD squared
+under their base sequence kernel, by the standard RKHS mean-embedding
+identity. A Gaussian kernel on this embedding distance is a standard
 positive-definite transform; it does not by itself change those state
 semantics. For the cylinder embedding in K14, exact conditioning shifts every
 length-n coordinate from the length-(n+1) coordinate, so the exact

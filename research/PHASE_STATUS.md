@@ -918,14 +918,17 @@ epsilon-machines and Boots, Gordon, and Gretton's HSE-PSR conditional
 embedding/update rules. This is scoped mechanism-family overlap, not a claim
 that the complete estimators are algebraically identical. The Gaussian
 transform is a standard kernel construction, and K14 defines no distinct
-learning rule. K14 is rejected as a KSKBL core before implementation. Added
+learning rule. The squared distance between embeddings is the standard MMD
+under the cylinder kernel; the outer Gaussian is an RBF transform of that
+distance. K14 is rejected as a KSKBL core before implementation. Added
 `candidates/K14/DERIVATION.md` and cross-references in originality,
 similarity, prior-art, README, and pitfall records. No code, tests, benchmarks,
 training, or experiments were added or run. Phase 1 remains in progress,
 Phase 3 remains open, Phases 4–6 remain incomplete, and human review is
 pending. Primary sources: [KEM preprint](https://arxiv.org/abs/2011.14821),
 [HSE-PSR proceedings](https://proceedings.mlr.press/r11/boots13a.html),
-[Hamzi and Hutter (2026)](https://www.mdpi.com/1099-4300/28/9/1005), and
+[Hamzi and Hutter (2026)](https://www.mdpi.com/1099-4300/28/9/1005),
+[Gretton et al. (2012)](https://jmlr.org/papers/v13/gretton12a.html), and
 [Schoenberg (1938)](https://doi.org/10.1090/S0002-9947-1938-1501980-0).
 
 ## Phase 1 follow-up — exact shared-prefix kernel screen, 2026-12-05

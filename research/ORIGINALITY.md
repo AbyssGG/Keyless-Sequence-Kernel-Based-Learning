@@ -79,6 +79,13 @@ to infinite paths. This is an exact base-kernel component overlap, not
 equivalence of their complete framework to K14. Combined with the predictive
 state and update overlap below, it leaves no distinct K14 core mechanism.
 
+The embedding norm in the outer Gaussian is also exactly the standard MMD
+distance between future laws under the cylinder kernel. The MMD mean-
+embedding identity and its kernel-expectation expansion are established by
+Gretton et al. (2012). Thus K14 combines an existing shared-prefix kernel,
+kernel mean embeddings/MMD, and a standard radial transform; it does not
+define a new predictive discrepancy or fitting rule.
+
 RFSF-DP and RFSF-TRP are additional direct component prior art for causal
 signature-kernel features with diagonal or tensor random projection. Both
 admit fixed-state recurrences for fixed truncation and feature dimensions;

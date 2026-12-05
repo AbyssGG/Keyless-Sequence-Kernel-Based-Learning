@@ -56,6 +56,24 @@ The Gaussian kernel is positive definite on a Hilbert space (Schoenberg, 1938), 
 \]
 This is a valid kernel construction under the finite-alphabet and full-future-law assumptions. It does not show that the kernel is computationally usable or original as a sequence-learning mechanism.
 
+The embedding distance is exactly the maximum mean discrepancy (MMD) under
+\(k_{\mathrm{cyl}}\). For independent draws \(Y,\widetilde Y\sim P_h\) and
+\(Z,\widetilde Z\sim P_{h'}\),
+\[
+\begin{aligned}
+\|\mu_h-\mu_{h'}\|^2
+&=\operatorname{MMD}_{k_{\mathrm{cyl}}}^2(P_h,P_{h'})\\
+&=\mathbb{E}[k_{\mathrm{cyl}}(Y,\widetilde Y)]
++\mathbb{E}[k_{\mathrm{cyl}}(Z,\widetilde Z)]
+-2\mathbb{E}[k_{\mathrm{cyl}}(Y,Z)].
+\end{aligned}
+\]
+The equality follows from the RKHS mean-embedding identity for MMD; the
+expectations are finite because \(0\leq k_{\mathrm{cyl}}\leq 1\). Therefore
+\(K_\gamma\) is a Gaussian radial kernel applied to the standard MMD
+embedding distance between two predictive laws. This gives a precise
+component decomposition; it does not define a new distribution discrepancy.
+
 ## 4. Exact causal update
 
 For an observed symbol \(a\in\mathcal{A}\) with \(P_h(Y_1=a)>0\), the updated future law satisfies
@@ -115,5 +133,6 @@ The candidate fails both the originality gate and the fixed-memory implementatio
 - I. J. Schoenberg, “Metric Spaces and Positive Definite Functions,” *Transactions of the American Mathematical Society* 44(3), 522–536 (1938), DOI [10.1090/S0002-9947-1938-1501980-0](https://doi.org/10.1090/S0002-9947-1938-1501980-0).
 - Boumediene Hamzi and Marcus Hutter, “Category-Native Solomonoff Approximation: From Algorithmic Geometry to Kernels, Operators, and Induction,” *Entropy* 28(9), 1005 (2026), [DOI: 10.3390/e28091005](https://doi.org/10.3390/e28091005). Equation 16 gives the shared-prefix indicator feature kernel with \(2^{-|u|}\) weights. Only this component is used in the comparison; the paper's broader framework is not claimed equivalent to K14.
 - Byron Boots, Geoffrey Gordon, and Arthur Gretton, “Hilbert Space Embeddings of Predictive State Representations,” UAI 2013, PMLR R11:45–54, [official proceedings](https://proceedings.mlr.press/r11/boots13a.html).
+- Arthur Gretton, Karsten M. Borgwardt, Malte J. Rasch, Bernhard Schölkopf, and Alexander J. Smola, “A Kernel Two-Sample Test,” *Journal of Machine Learning Research* 13 (2012): 723–773, [official paper](https://jmlr.org/papers/v13/gretton12a.html). The paper gives the RKHS mean-embedding identity for MMD used in the displayed decomposition.
 - Alexander Brodu and James P. Crutchfield, “Discovering Causal Structure with Reproducing-Kernel Hilbert Space \(\epsilon\)-Machines,” arXiv:2011.14821, [full text](https://arxiv.org/abs/2011.14821).
 - See also the source-specific RFF-PSR, RPSP, and empirical kernel causal-state records in `../../KERNEL_CAUSAL_STATE_SCREEN.md`.
