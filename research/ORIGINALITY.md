@@ -584,3 +584,10 @@ keyless sequence-kernel core. Changing generator parameterization, clock,
 truncation level, or terminal-versus-local kernel weighting is not by itself
 a substantive originality argument. See `EWS_PRIOR_ART_SCREEN.md` and
 `VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`.
+
+The KSS family is additional direct family-level prior art for a causal,
+keyless model with finite latent state, Mercer observation features, and a
+kernel used to compare modeled sequences. The 2014/2017 human-interaction
+systems are not asserted to be complete-model equivalents to an unspecified
+KSKBL model. No K14 was opened. See
+`KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md`.

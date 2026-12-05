@@ -864,3 +864,15 @@ kernel-dependent capability that survives comparison with EWS, Volterra
 signatures, RFDSF, recurrent kernel machines, and the other sequence-kernel
 records. See `EWS_PRIOR_ART_SCREEN.md` and
 `VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`.
+
+## Kernel state-space models
+
+The finite latent-linear/RKHS-observation family
+\(x_{t+1}=Ax_t+v_t,\;\phi(y_t)=Cx_t+w_t\) is prior art for causal,
+keyless sequence modeling with an operative Mercer kernel. KSS work also
+uses a kernel between modeled trajectories and online kernel-PCA/state-model
+updates. A candidate cannot claim novelty from fixed latent state, an RKHS
+observation lift, or a sequence/model kernel alone. The exact application
+system is not complete-model equivalent to an unspecified KSKBL model, so
+any comparison must state the candidate's actual learning objective and
+readout. See `KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md`.

@@ -707,3 +707,29 @@ depth one: EWS uses terminal-time weighting and Volterra signature uses
 next-vertex-gap weighting. EWS is group-like, while Volterra signature
 generally is not. This distinction is part of the audit boundary, not a
 candidate contribution.
+
+## Kernel state-space sequence models
+
+Siyahjani et al. (ICME 2014) and Motiian et al. (IEEE TCSVT 2017) model
+causal feature trajectories with a finite-dimensional latent linear state
+and an RKHS observation equation,
+\(x_{t+1}=Ax_t+v_t,\;\phi(y_t)=Cx_t+w_t\). They estimate the observation
+subspace with kernel PCA, update its components and state dynamics online,
+use kernel parity-space residuals for online segmentation, and compare
+trajectory models with a Binet–Cauchy sequence/model kernel. The 2017 paper
+reduces the geometrically weighted expected output-inner-product series to
+a Sylvester equation under a stated stability condition. This is direct
+prior art for a keyless kernelized causal sequence-model family. It is not
+complete-model equivalence to an unspecified KSKBL learner: the reported
+system targets human-interaction segmentation and recognition and uses its
+own feature construction, model estimation, parity tests, pairwise kernels,
+and SVM. The equation-level scope and restrictions are in
+`KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md`.
+
+The 2017 paper cites Chan and Vasconcelos (CVPR 2005) for probabilistic
+kernels over autoregressive visual processes. These antecedents mean that a
+generic combination of an RKHS observation map, finite latent dynamics, and
+a kernel between modeled sequences is not an available KSKBL novelty claim.
+Do not conflate the observation Mercer kernel \(\kappa(y,y')\) with the
+separate kernel comparing complete KSS models. No K14 was opened, and no
+KSKBL candidate or global novelty claim was created.

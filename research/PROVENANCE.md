@@ -463,6 +463,37 @@ claim.
 - Git commit: c83762c (initial source screens and audit updates); this
   follow-up records the artifact commit.
 
+## Research artifact provenance — kernel state-space model screen
+
+- Date: 2026-12-05.
+- Artifacts: `research/KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md`, updates to
+  `research/FOUNDATIONS.md`, `research/PRIOR_ART.md`,
+  `research/SIMILARITY_AUDIT.md`, `research/DESIGN_SPACE.md`,
+  `research/ORIGINALITY.md`, `research/PITFALLS.md`,
+  `research/PHASE_STATUS.md`, `research/RESEARCH_LOG.md`,
+  `research/AI_USAGE.md`, and `docs/WHITEPAPER.md`.
+- Type: AI-assisted primary-source review and independent equation-level
+  comparison. No new candidate or originality claim was created.
+- Sources: Siyahjani et al., “Online Geometric Human Interaction
+  Segmentation and Recognition,” ICME 2014, DOI
+  `10.1109/ICME.2014.6890330`; Motiian et al., “Online Human Interaction
+  Detection and Recognition With Multiple Cameras,” IEEE TCSVT 2017, DOI
+  `10.1109/TCSVT.2016.2606998`; Chan and Vasconcelos, “Probabilistic Kernels
+  for the Classification of Auto-Regressive Visual Processes,” CVPR 2005,
+  DOI `10.1109/CVPR.2005.279`. Full author-hosted PDFs of the KSS papers were
+  inspected. No code, data, figures, or reported results were copied or
+  reproduced.
+- Mathematical scope: KSS is direct family-level prior art for finite latent
+  linear dynamics with an RKHS observation model and a kernel comparing
+  modeled sequences. This establishes neither complete-model equivalence to
+  an unspecified KSKBL learner nor global originality/non-originality of any
+  future candidate.
+- Repository tests: not run; no implementation changed.
+- Candidate disposition: K0–K13 unchanged; no K14 was opened. Human review
+  remains pending. Phases 1–2 remain in progress; Phase 3 remains open;
+  Phases 4–6 remain incomplete.
+- Git commit: recorded in the next provenance follow-up.
+
 ## Research artifact provenance — EWS and Volterra-signature screens
 
 - Date: 2026-12-05.

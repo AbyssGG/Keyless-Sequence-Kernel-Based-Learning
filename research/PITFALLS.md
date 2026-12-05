@@ -1249,3 +1249,25 @@ before making an equivalence or novelty claim. Do not transfer the Chen,
 shuffle, or group-like properties from one construction to the other. See
 `EWS_PRIOR_ART_SCREEN.md` and
 `VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`.
+
+### P94: treating kernel state-space modeling as an unoccupied category
+
+**Trap.** Claiming novelty from the generic combination of a fixed causal
+latent state, an RKHS observation map, online state-space estimation, or a
+kernel comparing complete trajectories; or incorrectly treating every
+kernel evaluation against a training sample as token-address retrieval.
+
+**Evidence.** Siyahjani et al. (2014) and Motiian et al. (2017) define KSS
+models with \(x_{t+1}=Ax_t+v_t\) and \(\phi(y_t)=Cx_t+w_t\), use kernel PCA
+for the observation subspace, extend parity-space residual detection to the
+RKHS setting, and compare KSS trajectories with a Binet–Cauchy construction.
+Their recognition kernel is distinct from the per-observation Mercer kernel.
+Their complete application system is not thereby equivalent to an
+unspecified KSKBL learner.
+
+**Control.** Compare state, feature map, fitting/update rule, kernel domain,
+readout, and learning objective separately. Distinguish sequence-history
+addresses from fixed support examples used to represent an RKHS subspace.
+Do not claim “first keyless kernel sequence model”; state a narrower,
+falsifiable distinction if one is supported. See
+`KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md`.

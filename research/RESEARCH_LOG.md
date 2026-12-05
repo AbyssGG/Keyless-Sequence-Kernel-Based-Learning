@@ -2084,6 +2084,24 @@ candidate was opened; K0–K13 remain rejected. No code, tests, or experiments
 were added or run. Phase 1–2 remain in progress, Phase 3 remains open, and
 Phases 4–6 remain incomplete.
 
+## 2026-12-05 — kernel state-space model family screen
+
+Inspected the full author-hosted ICME 2014 and IEEE TCSVT 2017 papers on
+kernel state-space (KSS) modeling. Independently compared the model equations
+with the repository's admission criteria: the model combines a finite
+latent linear recurrence, an RKHS observation feature, online kernel-PCA /
+state updates, parity-space residual detection, and a Binet–Cauchy kernel
+between modeled trajectories. Its kernel-based sequence-model family is
+direct prior art that satisfies the project-specific Keyless criterion at
+the sequence-history level. The observation kernel and model-comparison
+kernel have distinct domains. The published interaction-recognition system
+is not claimed to be completely equivalent to an unspecified KSKBL learner.
+Added `KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md`, cross-references in the
+foundations, design, originality, and prior-art records, and P94. No K14 was
+opened. No implementation, test, experiment, or paper reproduction was made.
+Phase 1–2 remain in progress; Phase 3 remains open; Phases 4–6 are
+incomplete and Phases 7–8 remain gated.
+
 ## 2026-12-05 — EWS and Volterra-signature prior-art screens
 
 Inspected the complete arXiv HTML for Bloch et al.'s “Extending SSMs with

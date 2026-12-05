@@ -1924,3 +1924,28 @@ weighting versus next-vertex-gap weighting. These findings constrain the
 mechanism family; neither is asserted equivalent to an unspecified full
 KSKBL architecture. See `EWS_PRIOR_ART_SCREEN.md` and
 `VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md`.
+
+## Kernel state-space sequence-model screen — 2026-12-05
+
+The KSS model in Siyahjani et al. (2014) and Motiian et al. (2017) is a
+direct family-level predecessor for the project-specific combination of
+causal sequence state and an operative kernel. Its defining equations are
+\(x_{t+1}=Ax_t+v_t\) and \(\phi(y_t)=Cx_t+w_t\), where
+\(\phi\) is the feature map of a Mercer observation kernel and \(C\) maps
+a finite-dimensional state into the RKHS. The 2017 source estimates \(C\)
+through kernel PCA, estimates/updates \(A\), derives kernel parity-space
+residuals for online detection, and uses a Binet–Cauchy construction to
+compare KSS trajectory models. Under its stability condition, a weighted
+infinite sum is computed through a Sylvester equation.
+
+This is not simply a Transformer with its Key projection removed: it has no
+token-addressed key/value retrieval and instead uses a latent linear state
+with RKHS observations. Under the repository's operational definition it
+passes the Keyless sequence-history criterion. It therefore rules out broad
+priority language such as “first keyless kernel-based causal sequence model.”
+The standard observation kernel and KSS model-comparison kernel are distinct
+objects and must not be conflated. A proposal with the same state-space/RKHS
+observation equations is exactly the same model subfamily under matching
+assumptions, but the published human-interaction system as a whole is not
+equivalent to an unspecified KSKBL learner. No new candidate was opened.
+See `KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md`.

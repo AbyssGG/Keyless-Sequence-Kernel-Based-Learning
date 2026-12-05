@@ -143,6 +143,21 @@ at higher levels. See the equation-level screens in
 research/EWS_PRIOR_ART_SCREEN.md and
 research/VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md.
 
+Kernel state-space (KSS) models provide another direct family-level
+precedent ([Siyahjani et al., 2014](https://doi.org/10.1109/ICME.2014.6890330);
+[Motiian et al., 2017](https://doi.org/10.1109/TCSVT.2016.2606998)). They
+combine a finite-dimensional latent linear recurrence with
+an RKHS-valued observation model, use kernel PCA and recursive updates for
+online estimation, and apply a Binet–Cauchy construction to compare modeled
+trajectories. The 2017 formulation also derives kernel parity-space residuals
+for online segmentation. This is not a Transformer with its Key projection
+removed. It rules out broad novelty claims based only on a fixed causal state,
+an RKHS observation map, and no token-addressed history retrieval. The
+published human-interaction recognition system is not claimed to be
+equivalent to an unspecified KSKBL learner. The observation kernel and the
+separate kernel over KSS models have different domains. See
+research/KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md.
+
 ## K0 mathematical diagnostic
 
 Let B be batch size, N sequence length, D input and output width, H state
@@ -330,6 +345,12 @@ claim of originality or performance advantage.
   Ordered Data](https://www.jmlr.org/papers/v20/16-314.html).
 - Cristopher Salvi et al. 2021. [The Signature Kernel Is the Solution of a
   Goursat PDE](https://doi.org/10.1137/20M1366794).
+- Farzad Siyahjani et al. 2014. [Online Geometric Human Interaction
+  Segmentation and Recognition](https://doi.org/10.1109/ICME.2014.6890330).
+- Saeid Motiian et al. 2017. [Online Human Interaction Detection and
+  Recognition With Multiple Cameras](https://doi.org/10.1109/TCSVT.2016.2606998).
+- Antoni B. Chan and Nuno Vasconcelos. 2005. [Probabilistic Kernels for the
+  Classification of Auto-Regressive Visual Processes](https://doi.org/10.1109/CVPR.2005.279).
 - Albert Gu, Karan Goel, and Christopher Ré. 2021. [Efficiently Modeling Long
   Sequences with Structured State Spaces](https://arxiv.org/abs/2111.00396).
 - Ankit Gupta, Harsh Mehta, and Jonathan Berant. 2022. [Simplifying and

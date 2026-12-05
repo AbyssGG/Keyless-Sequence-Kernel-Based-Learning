@@ -666,3 +666,17 @@ any submission.
   created. Human review remains pending.
 - Primary sources: [EWS](https://arxiv.org/abs/2603.19198) and
   [Volterra signature](https://arxiv.org/abs/2603.04525).
+
+### Phase 1–2: kernel state-space sequence-model screen, 2026-12-05
+
+- Used search to locate primary sources, then inspected the full author-hosted
+  2014 ICME and 2017 IEEE TCSVT KSS papers and their defining equations.
+- Compared the RKHS observation model, finite latent dynamics, online fitting,
+  parity-space residual, and Binet–Cauchy model kernel with the KSKBL gates.
+  This is direct family-level prior art, not a complete-model equivalence or
+  originality certification.
+- No KSKBL candidate, implementation, test, experiment, or source result was
+  reproduced. K0–K13 remain rejected; human review remains pending.
+- Primary sources: [2014 conference DOI](https://doi.org/10.1109/ICME.2014.6890330),
+  [2017 journal DOI](https://doi.org/10.1109/TCSVT.2016.2606998), and the
+  cited antecedent [Chan and Vasconcelos (2005)](https://doi.org/10.1109/CVPR.2005.279).

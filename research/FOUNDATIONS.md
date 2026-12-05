@@ -310,3 +310,13 @@ continuous state to preserve every history distribution injectively. The
 topological obstruction and its precise scope are recorded in
 `research/FIXED_STATE_CHARACTERISTICNESS.md`. This is a design constraint,
 not an accepted KSKBL mechanism.
+
+Kernel state-space (KSS) models are direct prior art for one admissible
+family: they combine a finite latent linear recurrence with an RKHS-valued
+observation model and use kernel methods for model fitting, residual
+monitoring, and sequence-model comparison. They meet the project's
+operational Keyless criterion when no token-indexed historical address is
+used for retrieval. This classification is a scope finding, not a novelty
+claim. It rules out generic claims based on “kernel + fixed causal state +
+no Transformer keys.” See
+`research/KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md`.

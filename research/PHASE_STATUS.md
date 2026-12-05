@@ -721,3 +721,17 @@ their higher levels differ in terminal-time versus next-vertex weighting.
 Added equation-level screens and cross-references. K0–K13 remain rejected;
 no candidate or code was created. No tests or experiments were run. Phase 3
 remains open; Phases 4–6 remain incomplete, so Phases 7–8 remain gated.
+
+## Phase 1 follow-up — kernel state-space models, 2026-12-05
+
+Inspected the complete author-hosted ICME 2014 and IEEE TCSVT 2017 KSS
+papers. They establish direct family-level prior art for finite latent linear
+state, Mercer/RKHS observation models, online kernel-subspace/state updates,
+kernel parity-space detection, and Binet–Cauchy comparison of sequence
+models. The 2017 weighted output-kernel series has a Sylvester-equation form
+under its stated stability assumption. This rules out a generic
+“keyless + kernel + causal state” novelty claim but does not establish
+complete-model equivalence to an unspecified KSKBL model. Added the equation-
+level screen and P94. K0–K13 remain rejected; no candidate or code was added,
+and tests/experiments were not run. Phase 1–2 remain in progress; Phase 3
+remains open; Phases 4–6 are incomplete and Phases 7–8 remain gated.
