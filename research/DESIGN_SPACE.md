@@ -1716,3 +1716,15 @@ and revisiting a raw prefix. This exchanges added compute for memory and does
 not satisfy a fixed total-history-memory requirement. Count raw tokens,
 indices, replay buffers, and active state in resource claims. See
 `DYNAMIC_COMPRESSION_PRIOR_ART_SCREEN.md`.
+
+## Mixed precision for recurrent state
+
+DAMP allocates a fixed high-precision budget to recurrent key channels using
+calibration estimates of local quantization error and decay-based retention.
+This is established component prior art for compressing a recurrent matrix
+state. Its GDN/KDA update reads key–value associations with a query, so the
+model is not a Keyless KSKBL core. The exact quantization-error evolution is
+matrix-valued; any KSKBL precision guarantee must propagate local residuals
+through the full state-transition products and readout rather than equating a
+scalar decay score with a worst-case bound. See
+`RECURRENT_STATE_QUANTIZATION_PRIOR_ART_SCREEN.md` and P190.

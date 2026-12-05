@@ -3308,3 +3308,18 @@ Hankel constructions and nonlinear minimal-realization results are prior
 art, so this is a scope correction rather than a new theorem or candidate.
 It supplies no positive-definite sequence kernel, learning mechanism, or
 KSKBL originality evidence. No K19 was opened; K0–K18 remain rejected.
+
+## Decay-aware recurrent-state quantization — 2026-12-05
+
+DAMP (arXiv:2608.27513v2) estimates state-quantization risk from sampled
+per-channel quantization error and a finite-horizon decay product, then
+assigns a fixed high-precision budget to the highest-scoring key channels.
+Its exact recurrence for quantization error includes products of the full
+transition matrices \(A_t=(I-\beta_t k_tk_t^{\mathsf T})\Lambda_t\); the
+scalar score omits cross-channel transfer and is an empirical heuristic,
+not a proven bound. The GDN/KDA predictor reads key–value associations with
+the current query, so the full system is not Keyless under the repository
+definition. The source is relevant component prior art for recurrent-state
+precision allocation, not a KSKBL sequence kernel or learning rule. No
+source code or experiment was reproduced. See
+`RECURRENT_STATE_QUANTIZATION_PRIOR_ART_SCREEN.md` and P190.

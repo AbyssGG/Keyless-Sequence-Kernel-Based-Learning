@@ -1,5 +1,11 @@
 # Phase 0–8 status
 
+P190 is a Phase 1 resource screen for decay-aware mixed-precision recurrent-
+state quantization. Its exact quantization-error recursion and a conditional
+nonexpansive norm bound are recorded, while DAMP's scalar per-channel score
+is classified as an empirical heuristic rather than a general theorem. The
+source uses query-to-key retrieval and opens no KSKBL candidate.
+
 The latest prior-art correction is P189: Wang's (2026) recursive quantum
 reservoir-kernel paper includes an exact finite-dimensional physical state
 and a support-independent linear readout, in addition to its scalar dual
@@ -1369,6 +1375,23 @@ constrain any fading-memory candidate. No K16 was opened. No code, tests, or
 experiments were added. Phase 1 remains targeted and non-exhaustive; Phase 3
 has no admitted candidate and Phases 4–6 remain incomplete. Human review is
 pending.
+
+## Phase 1–2 follow-up — decay-aware recurrent-state quantization, 2026-12-05
+
+Inspected the primary arXiv v2 for DAMP's GDN/KDA state recurrence, local
+quantization residual, unrolled error identity, finite-horizon channel score,
+and mixed-precision implementation. Independently derived
+\(\Delta_t=A_t\Delta_{t-1}+R_t\) and the resulting sum of propagated
+residuals. Under normalized keys, \(0<\beta_t<1\), and diagonal decays with
+operator norm at most one, derived the standard bound
+\(\|\Delta_t\|_F\leq\sum_i\|R_i\|_F\). DAMP's score ignores the full
+rank-one channel coupling and is an empirical heuristic, not this bound.
+GDN/KDA use query-to-key reads and do not pass the project's Keyless gate.
+Added `RECURRENT_STATE_QUANTIZATION_PRIOR_ART_SCREEN.md` and P190, with
+cross-references in the prior-art, similarity, originality, and design-space
+records. No candidate, implementation, test, or experiment was added; no
+reported result was reproduced. K0–K18 remain rejected, no K19 is open, and
+Phases 4–6 remain incomplete. Human review is pending.
 
 ## Phase 1 follow-up — input-conditioned recursive sequence kernel, 2026-12-05
 

@@ -1,5 +1,21 @@
 # Research log
 
+## Phase 1–2 screen — decay-aware recurrent-state quantization — 2026-12-05
+
+Audited DAMP's arXiv v2 equations for the GDN/KDA recurrent state, local
+quantization residual, exact accumulated-error recursion, and per-channel
+decay score. Independently derived \(\Delta_t=A_t\Delta_{t-1}+R_t\) and its
+unrolled matrix-product form. Under normalized keys, \(0<\beta_t<1\), and
+diagonal decays with operator norm at most one, derived the standard
+nonexpansive bound \(\|\Delta_t\|_F\leq\sum_i\|R_i\|_F\). The paper's
+finite-horizon score is an empirical allocation heuristic because its
+scalar decay product does not represent the full key-dependent, channel-
+coupled transition product. The underlying GDN/KDA readout uses a current
+query to retrieve key–value associations and is not Keyless under the
+repository definition. Added a prior-art screen and P190. No candidate,
+implementation, test, or experiment was added, and no reported result was
+reproduced. See `RECURRENT_STATE_QUANTIZATION_PRIOR_ART_SCREEN.md`.
+
 ## Phase 1 follow-up — finite-state and primal QRC feature realizations — 2026-12-05
 
 Reopened the supplementary equations of Wang's arXiv:2610.34430v1 after

@@ -1,5 +1,27 @@
 # Research pitfalls and recurrence controls
 
+## P190: treating decay-weighted quantization risk as an error theorem
+
+**Trap.** Using a scalar decay product to claim a bound on quantization error
+for a recurrent matrix state, or presenting mixed-precision state storage as
+a new sequence-learning core.
+
+**Evidence.** DAMP (2026) selects high-precision GDN/KDA key channels using
+sampled local quantization error and a finite-horizon decay score. Its exact
+error recursion is \(\Delta_t=A_t\Delta_{t-1}+R_t\), where
+\(A_t=(I-\beta_tk_tk_t^{\mathsf T})\Lambda_t\). The rank-one key-dependent
+factor can couple channels, so the scalar decay score is an empirical
+allocation heuristic, not a general bound on the matrix-product error. The
+underlying state is read by a query and stores key–value associations, so the
+method is not Keyless under the project definition. See
+`RECURRENT_STATE_QUANTIZATION_PRIOR_ART_SCREEN.md`.
+
+**Control.** Derive the complete transition product for the exact proposed
+state, include quantization residuals and the output map, and state all
+contraction assumptions. Audit calibration horizon, scale metadata, and
+measured task loss separately. Distinguish a resource optimization from the
+sequence-learning mechanism whose state it stores.
+
 ## P189: conflating a dual sequence kernel with the model's state realization
 
 **Trap.** Reviewing only the sample-pair kernel recurrence and concluding

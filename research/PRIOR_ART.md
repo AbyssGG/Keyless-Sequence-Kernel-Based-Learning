@@ -1949,3 +1949,22 @@ one-state nonlinear-readout counterexample in
 rank. It is a scope check, not a KSKBL mechanism or originality claim. The
 1980 SIAM full text and the full nonlinear minimal-realization papers were
 not inspected in this pass; source access limits are recorded in the screen.
+
+## Decay-aware recurrent-state quantization
+
+Tao Zhang et al., “DAMP: Decay-Aware Mixed-Precision Recurrent-State
+Quantization,” [arXiv:2608.27513v2](https://arxiv.org/abs/2608.27513), posted
+2026-09-30. For Gated DeltaNet and Kimi Delta Attention, the paper quantizes
+the recurrent matrix state using an offline score that combines sampled
+channel-wise quantization error with a finite-horizon product of learned
+decays. It stores selected high-risk key channels in FP16 and the remainder
+in INT8, using value-dimension scaling and reordering plus a fused CUDA
+update. This is component prior art for decay-aware recurrent-state
+quantization and mixed-precision allocation, not a new sequence-learning
+objective or Mercer kernel over histories. Its exact error recursion
+contains the full key-dependent state-transition matrix, so the scalar decay
+score is an empirical risk estimate rather than a general error bound. The
+underlying predictor explicitly reads a key–value state with a query and
+does not meet the project's strict Keyless criterion. The authors' reported
+accuracy and speed results were not reproduced. See
+`RECURRENT_STATE_QUANTIZATION_PRIOR_ART_SCREEN.md` and P190.

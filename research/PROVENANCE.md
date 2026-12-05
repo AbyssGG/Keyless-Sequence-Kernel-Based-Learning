@@ -2105,3 +2105,24 @@ used. No candidate, implementation, or test was created. See
   complete-model equivalence result. The source's experiments were not
   reproduced. No third-party code, data, figures, or results were copied.
   Human review remains pending.
+
+## 2026-12-05 — recurrent-state quantization screen
+
+- Artifact: `RECURRENT_STATE_QUANTIZATION_PRIOR_ART_SCREEN.md`, P190, and
+  references in `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`,
+  `DESIGN_SPACE.md`, `PHASE_STATUS.md`, and `PITFALLS.md`.
+- Source: Zhang et al., “DAMP: Decay-Aware Mixed-Precision Recurrent-State
+  Quantization,” arXiv:2608.27513v2, primary HTML Sections 3–6 and Appendices
+  A–C.
+- Work performed: reviewed the GDN/KDA state and quantization equations;
+  independently derived the exact accumulated-error recursion and a
+  conditional nonexpansive norm bound.
+- Result: DAMP's per-channel score is an empirical finite-horizon allocation
+  heuristic. The exact error propagation uses the full key-dependent matrix
+  transition, so the scalar decay product is not a general bound. The source
+  model uses query-to-key retrieval and does not satisfy the project's
+  Keyless criterion.
+- Scope: this is prior-art analysis and a standard conditional norm
+  calculation, not a KSKBL candidate or new theorem claim. No code or
+  experiment was reproduced. Reported source results are not presented as
+  Isvik-Team measurements. Human review remains pending.

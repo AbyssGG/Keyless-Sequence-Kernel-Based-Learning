@@ -1373,3 +1373,15 @@ and class-dependent. No K19 was opened, no candidate was evaluated, and no
 originality disposition changed. This elementary counterexample is not a
 KSKBL contribution. Human review remains pending. See
 `NONLINEAR_REALIZATION_HANKEL_BOUNDARY.md` and P185.
+
+## Recurrent-state quantization: 2026-12-05
+
+DAMP (Zhang et al., arXiv:2608.27513v2) is prior art for offline,
+decay-aware mixed-precision allocation in GDN/KDA recurrent states. Its
+per-channel score is an empirical finite-horizon estimate, not a bound for
+the exact matrix error propagation. The model uses query-to-key reads and
+does not pass the project's Keyless criterion; the work is an inference
+compression technique rather than a Mercer sequence-kernel learner. No
+KSKBL candidate was opened and no equivalence to an unspecified core is
+asserted. Human review remains pending. See
+`RECURRENT_STATE_QUANTIZATION_PRIOR_ART_SCREEN.md` and P190.

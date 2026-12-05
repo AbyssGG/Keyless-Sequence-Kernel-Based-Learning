@@ -1745,3 +1745,17 @@ model satisfies the broad project descriptors through its state-Gram linear
 readout and non-addressing recurrence; this is category-level prior art, not
 equivalence to an unspecified classical KSKBL core. See P189 and
 `STABLE_KERNEL_SEQUENCE_SCREEN.md`.
+
+## 2026-12-05 — recurrent-state quantization screen
+
+AI-assisted research inspected DAMP's primary arXiv v2 equations for the
+GDN/KDA matrix-state update, state quantizer, accumulated-error recurrence,
+offline decay-weighted allocation score, and packed implementation. It
+independently derived the residual recursion and a conditional norm bound
+under normalized keys, \(0<\beta_t<1\), and nonexpansive diagonal decay. The
+paper's score is recorded as an empirical heuristic because it does not
+include the full matrix transition products or cross-channel transfer. The
+model's query-to-key retrieval fails the project-specific Keyless gate. No
+candidate, implementation, test, or experiment was produced; source results
+were not reproduced, and no third-party code or data were copied. See P190
+and `RECURRENT_STATE_QUANTIZATION_PRIOR_ART_SCREEN.md`.
