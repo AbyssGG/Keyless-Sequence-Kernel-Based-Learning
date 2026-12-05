@@ -171,6 +171,8 @@ mechanisms.
 | Scandella et al. | Finite-lag causal sequence prediction, kernel regression, recurrent shift-register simulation, and stability constraints on learned nonlinear dynamics | Equivalence to an unspecified KSKBL core whose kernel determines a bounded compressed state update; support-independent decode cost |
 | van Waarde and Sepulchre | Kernel-based learning of causal input-output operators under nonexpansiveness and incremental dissipativity constraints | A fixed-size recurrent hidden state or a token-level neural sequence architecture |
 | Bainier et al. and Boyd–Chua | State-space fading-memory relations, stability implications under stated assumptions, and finite-dimensional or finite-window approximation of fading-memory operators | A kernel-defined, fixed-size, differentiable streaming update with bounded per-token compute |
+| Camps-Valls et al. | Fixed multi-tap gamma-filter state, kernel-SVM readout over filtered histories, and composite kernels for cross-scale nonlinear interactions | A support-independent learned readout or a KSKBL computation graph; see `KERNEL_GAMMA_FILTER_SCREEN.md` |
+| Tuia et al. | Abstract-reported recursive/adaptive filtering directly in an RKHS, including a gamma-filter example | Exact equation-level comparison; the full paper was not accessible in this review |
 
 Consequently, a learned kernel functional over past sequence histories, an
 RKHS predictor with kernel-history readout, input-conditioned scalar
@@ -255,6 +257,11 @@ interchangeable.
   positive-definite recursion of Wang (2026) and the temporal-kernel families
   already screened; a matching update cannot be presented as a new KSKBL
   mechanism.
+- Compare multiscale recursive states and kernel interactions against the
+  gamma-filter family before proposing a kernel over history scales. The
+  2014 recursive RKHS filter requires full-text review before exact
+  equivalence or difference can be determined. See
+  `KERNEL_GAMMA_FILTER_SCREEN.md`.
 - A future memory claim must specify the delay range, state precision or
   robustness model, output margin, and state budget. It must be compared
   against information-theoretic memory bounds, fading-memory approximation

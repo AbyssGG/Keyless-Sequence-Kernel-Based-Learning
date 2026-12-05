@@ -1142,3 +1142,17 @@ were not reproduced. The mechanism was recorded as prior art for recursive
 sequence-kernel computation, not as equivalent to a complete KSKBL core.
 No candidate, implementation, test, or dataset was created or copied. See
 STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## 2026-12-05 — kernel gamma filters and recursive RKHS filtering
+
+AI-assisted research inspected the primary 2009 gamma-filter paper hosted by
+Universidad Carlos III de Madrid, including the `P`-tap recurrence, SVM
+support-vector readout, and sum, tensor-product, and cross-information
+composite kernels. Its reported experiments were not reproduced. For Tuia
+et al. (2014), only the EPFL and Wageningen institutional records and
+abstracts were accessible; the full equations were not reviewed, so the
+finding is limited to mechanism-family overlap. Mouattamid and Schaback's
+primary text was checked to identify its recursion as RKHS interpolation
+subspace construction, not temporal sequence processing. No candidate,
+implementation, data, test, or experiment was created. See
+`KERNEL_GAMMA_FILTER_SCREEN.md`.

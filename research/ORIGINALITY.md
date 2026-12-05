@@ -796,3 +796,19 @@ quantum-reservoir assumptions and kernel-ridge support readout do not prove
 equivalence to an unspecified finite-state KSKBL neural architecture. No
 candidate was registered; human originality review remains pending. See
 STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## Multiscale kernel filters and recursive RKHS recursions: 2026-12-05
+
+Camps-Valls et al. (2009) combine a causal multi-tap gamma-filter state with
+a kernel-SVM readout and explicitly define sum, product, and cross-scale
+composite kernels. This is direct prior art for kernelized multiscale
+sequence memory and nonlinear interactions between filter scales. Tuia et
+al. (2014) report explicit recursive and adaptive filtering in an RKHS,
+including a gamma-filter, but only the institutional abstract was accessible
+for equation review. Record the first as equation-level mechanism-family
+overlap and the second as abstract-level overlap with exact equations
+unresolved. Neither establishes complete-model equivalence to an unspecified
+KSKBL core. Mouattamid and Schaback's recursive kernels concern nested RKHS
+interpolation subspaces, not temporal sequence recurrences. No candidate
+was registered; human review remains pending. See
+`KERNEL_GAMMA_FILTER_SCREEN.md`.

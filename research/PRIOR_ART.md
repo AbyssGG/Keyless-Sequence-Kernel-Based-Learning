@@ -1278,3 +1278,38 @@ paired-history recurrence or a reparameterization of it cannot claim that
 recurrence as its core contribution. The paper is an arXiv preprint; its
 reported experiments were not reproduced. Equation-level scope and
 assumptions are recorded in STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## Kernel gamma filters and recursive RKHS filters
+
+Gustavo Camps-Valls, Jordi Muñoz-Marí, Manel Martínez-Ramón, Jesús
+Requena-Carrión, and José Luis Rojo-Álvarez, “Learning non-linear time-scales
+with kernel gamma-filters,” *Neurocomputing* 72(4–6), 1324–1328 (2009),
+[DOI 10.1016/j.neucom.2008.10.004](https://doi.org/10.1016/j.neucom.2008.10.004).
+The primary full text defines a `P`-tap causal gamma-filter state with
+recursive IIR updates and a kernel-SVM readout over filtered histories. It
+constructs summation, tensor-product, and cross-information composite
+kernels to model nonlinear relationships across time scales. This is direct
+prior art for fixed multiscale recurrent memory with a kernel sequence
+readout and cross-scale kernel interactions. The kernel-SVM readout depends
+on the support-vector set; it is not a support-independent fixed-size
+predictor. The paper's experiments were not reproduced. See
+`KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+Devis Tuia, Jordi Muñoz-Marí, José Luis Rojo-Álvarez, Manel Martínez-Ramón,
+and Gustavo Camps-Valls, “Explicit Recursive and Adaptive Filtering in
+Reproducing Kernel Hilbert Spaces,” *IEEE Transactions on Neural Networks
+and Learning Systems* 25(7), 1413–1419 (2014),
+[DOI 10.1109/TNNLS.2013.2293871](https://doi.org/10.1109/TNNLS.2013.2293871).
+The institutional abstract states that the work defines recursivity in an
+RKHS, recursively computes dot products without preimaging or a training
+dataset, and demonstrates the construction for a gamma-filter. The full
+equations were not accessible in the present review, so the classification
+is mechanism-family overlap only; exact equivalence is undetermined. See
+`KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+Mouattamid and Schaback, “Recursive Kernels,” *Analysis in Theory and
+Applications* 25(4), 301–316 (2009),
+[DOI 10.1007/s10496-009-0301-y](https://doi.org/10.1007/s10496-009-0301-y),
+derive recursively defined kernels for nested native-space subspaces and
+kernel interpolation. This is recursive RKHS/interpolation mathematics,
+not a temporal sequence-kernel update; do not conflate the two.

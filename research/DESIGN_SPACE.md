@@ -1163,3 +1163,17 @@ definiteness conditions, asymptotic reservoir assumptions, finite-dimension
 error, training-support readout, and compute budget. This source does not
 supply a per-sequence trainable recurrent network. See
 STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## Multiscale kernel filters and RKHS recursions
+
+Kernel gamma-filters already combine a fixed-size causal multi-tap IIR state
+with an SVM kernel readout. Their composite kernels include sums, products,
+and cross-information terms between different time scales. Therefore,
+neither a multiscale causal state nor a nonlinear kernel interaction across
+state scales is a distinct mechanism by itself. The SVM readout cost depends
+on support-vector count, which must be separated from the fixed tap-state
+cost. Explicit recursive and adaptive filtering in an RKHS, including a
+gamma-filter example, is also established prior art; exact equations were
+not accessible in this review. A candidate using RKHS recursion requires a
+full-text equation comparison before classification. See
+`KERNEL_GAMMA_FILTER_SCREEN.md`.

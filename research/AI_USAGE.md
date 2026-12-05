@@ -1098,3 +1098,15 @@ method were recorded as prior art. Reported experiments were not
 reproduced, and no quantum or third-party code was copied. No KSKBL
 candidate was registered and no originality certification was made. See
 STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## 2026-12-05 — kernel gamma-filter and recursive RKHS screen
+
+AI-assisted research inspected the primary full text for Camps-Valls et
+al.'s 2009 kernel gamma-filters and checked the primary institutional record
+and abstract for Tuia et al.'s 2014 explicit recursive RKHS filtering. The
+equations, multiscale composite-kernel families, support-vector readout, and
+source access limitations were recorded. The paper by Mouattamid and
+Schaback was separately checked to distinguish recursive interpolation
+kernels from temporal sequence recurrences. No candidate, code, test,
+dataset, experiment, or originality certification was produced. See
+`KERNEL_GAMMA_FILTER_SCREEN.md`.

@@ -3065,3 +3065,19 @@ kernel-ridge readout do not establish complete-model equivalence to an
 unspecified KSKBL recurrent neural layer. No candidate or code was added;
 the paper's experiment was not reproduced. See
 STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+### Kernel gamma filters and recursive RKHS filtering — 2026-12-05
+
+Inspected the primary full text of Camps-Valls et al. (2009). Its gamma
+filter has a fixed `P`-tap causal IIR state, and its kernel-SVM readout uses
+support vectors over filtered histories. The paper develops summation,
+tensor-product, and cross-information composite kernels across scales. This
+is direct prior art for multiscale kernel sequence readouts and cross-scale
+kernel interactions; the experiments were not reproduced. The 2014 Tuia et
+al. paper's institutional abstract reports recursive/adaptive RKHS filtering
+and recursively computed dot products without preimaging or a training set,
+with a gamma-filter example. Full equations were not accessible, so exact
+equivalence remains unresolved. Reviewed Mouattamid and Schaback's primary
+paper to distinguish recursive interpolation subspaces from temporal
+sequence recurrence. No K16, code, test, dataset, or experiment was created.
+See `KERNEL_GAMMA_FILTER_SCREEN.md`.

@@ -475,3 +475,14 @@ per-sequence neural recurrence. A KSKBL proposal using the same scalar
 recurrence, its constant-retention special case, or a variable change must
 compare its exact equations with this work and the existing reservoir-kernel
 literature. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## Multiscale kernel sequence filters
+
+The gamma-filter literature combines finite tap-state recurrences with
+kernel-SVM readouts. Camps-Valls et al. (2009) explicitly construct
+composite sum, product, and cross-information kernels across gamma-filtered
+time scales. Tuia et al. (2014) report recursive filtering directly in an
+RKHS and recursive dot-product computation, with a gamma-filter example;
+only their institutional abstract was available for this screen. These
+works close off generic multiscale kernel memory and RKHS-recursive filtering
+as novelty claims. See `KERNEL_GAMMA_FILTER_SCREEN.md`.

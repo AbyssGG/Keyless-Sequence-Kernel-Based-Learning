@@ -1987,3 +1987,41 @@ State which quantum-model assumptions are removed and prove the resulting
 kernel remains positive semidefinite. Do not treat a change of notation or
 a parameter substitution as a new mechanism. See
 STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+### P128: overlooking kernel gamma filters and cross-scale kernels
+
+**Trap.** Calling a fixed multiscale causal state with a nonlinear kernel
+readout or learned cross-scale kernel interactions a new KSKBL mechanism.
+
+**Evidence.** Camps-Valls et al. (2009) combine a recursive `P`-tap
+gamma-filter with an SVM kernel readout over filtered histories. Their
+composite kernels include sums, tensor products, and cross-information terms
+between filter scales, explicitly targeting nonlinear relationships across
+time scales. Tuia et al. (2014) additionally report recursive adaptive
+filtering directly in an RKHS with a gamma-filter example. The 2009 full
+paper was inspected; only the 2014 abstract was available, so the latter's
+equation-level relation remains undetermined. These sources establish
+mechanism-family prior art, not complete-model equivalence to KSKBL.
+
+**Control.** Compare the exact state recursion, filter order, kernel,
+cross-scale terms, support-vector/readout cost, and learning objective.
+Separate fixed filter-state cost from support-dependent kernel evaluation.
+Obtain and inspect the full Tuia et al. equations before classifying exact
+overlap. See `KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+### P129: conflating recursive RKHS kernels with temporal kernel updates
+
+**Trap.** Inferring that every work titled “recursive kernels” defines an
+online sequence kernel, or treating recursive interpolation-kernel
+construction as an established recurrent state update.
+
+**Evidence.** Mouattamid and Schaback (2009) recursively construct
+reproducing kernels for nested native-space subspaces used in interpolation.
+The recursion is over point sets and orthogonal residual subspaces, not over
+time-indexed sequence histories. By contrast, the screened sequence-kernel
+and RKHS-filter papers define time-dependent input or state recursions.
+
+**Control.** Identify the recursion's domain and index before comparing
+equations: time step, sequence pair, training example, or interpolation
+subspace. Do not use a title match as evidence of algorithmic equivalence.
+See `KERNEL_GAMMA_FILTER_SCREEN.md`.

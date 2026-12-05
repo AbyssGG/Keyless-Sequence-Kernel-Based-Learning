@@ -2485,3 +2485,22 @@ future KSKBL candidate using the same recurrence or a reparameterization
 must be treated as overlapping; no candidate is currently specified and no
 full-model equivalence is asserted. The arXiv result was not reproduced. See
 STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## Kernel gamma filters and recursive RKHS filtering: 2026-12-05
+
+Camps-Valls et al. (2009) define a fixed `P`-tap gamma-filter recurrence,
+an SVM kernel readout over filtered histories, and sum, tensor-product, and
+cross-information composite kernels over time scales. This is direct
+mechanism-family overlap for finite multiscale causal state plus nonlinear
+kernel sequence learning. The kernel readout uses support vectors, so its
+per-token evaluation cost is distinct from and generally larger than the
+fixed tap-state update. The source's experiments were not reproduced.
+
+Tuia et al. (2014) report explicit recursive/adaptive filtering inside an
+RKHS, recursive dot-product computations without preimaging or a training
+set, and a gamma-filter example. Only the institutional abstract was
+available; exact equations and equivalence are unresolved. Mouattamid and
+Schaback (2009) recursively construct RKHS kernels for interpolation
+subspaces; that recursion is not temporal. No K16 or candidate was opened,
+and no complete-model equivalence or originality claim is assigned. See
+`KERNEL_GAMMA_FILTER_SCREEN.md`.

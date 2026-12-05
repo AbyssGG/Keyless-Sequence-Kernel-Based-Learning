@@ -1224,3 +1224,17 @@ input-conditioned scalar kernel recurrence and retention/injection
 decomposition as novelty claims. It does not provide full-model equivalence
 to a KSKBL neural layer. No candidate, code, tests, or experiments were
 added. Phase 1 remains non-exhaustive; Phases 3–6 remain incomplete.
+
+## Phase 1 follow-up — kernel gamma filters and RKHS recursions, 2026-12-05
+
+Screened Camps-Valls et al.'s primary 2009 kernel gamma-filter paper at the
+equation level. It defines a fixed multi-tap IIR memory state, kernel-SVM
+readout over filtered histories, and composite sum, product, and cross-scale
+kernels. This is direct prior art for multiscale causal state plus kernel
+learning. Screened Tuia et al.'s 2014 recursive RKHS filtering paper at the
+institutional abstract level; the full equations were inaccessible, so exact
+overlap remains unresolved. Also distinguished recursive RKHS interpolation
+kernels from temporal sequence recurrences. No K16 was opened. No code,
+tests, or experiments were added. Phase 1 remains non-exhaustive, Phase 3 has
+no admitted candidate, and Phases 4–6 remain incomplete. See
+`KERNEL_GAMMA_FILTER_SCREEN.md`.
