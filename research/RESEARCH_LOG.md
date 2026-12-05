@@ -2985,3 +2985,21 @@ corollary of the existing proof, not a new theorem claim or KSKBL candidate.
 Ferrante and Runggaldier (1990) remain close prior art; only the publisher
 abstract was available for equation-level comparison. No code, tests, or
 experiments were added.
+
+### Orthogonal-polynomial and moment-filter direction screen — 2026-12-05
+
+A prospective finite polynomial/orthogonal-moment causal state was screened
+before candidate registration. Zhao and Sarmavuori (2023) already provide
+recursive filtering over finite moment vectors with moment-derived quadrature
+and likelihood reweighting. Rosić et al. (2012) provide a sampling-free
+PCE-based linear Bayesian update, and Bordenkircher and Niu (2026) directly
+recurse PCE coefficients by Galerkin prediction and projected innovation
+updates. Nagel and Sudret (2016) expand likelihoods in orthogonal polynomial
+bases for Bayesian statistics. This establishes component-level prior art,
+not full-model equivalence to KSKBL. For a finite-degree polynomial kernel,
+posterior feature expectations require products of stored features with the
+likelihood; closure fails unless a justified invariant feature span or
+restricted model family applies. No K16 was registered. Full-text access
+limits and the next-step admission criterion are recorded in
+`MOMENT_FILTER_PRIOR_ART_SCREEN.md`. No implementation or experiment was
+added; Phases 4–6 remain incomplete.

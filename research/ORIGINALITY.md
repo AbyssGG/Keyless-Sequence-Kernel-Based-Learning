@@ -726,3 +726,17 @@ constraint. Its scanned publisher PDF was not machine-readable in this
 environment; the theorem scope was checked against an OCR-indexed
 reproduction and publisher metadata. It is not treated as an equivalent
 result or as support for an originality claim.
+
+## Orthogonal-polynomial and moment-filter screen: 2026-12-05
+
+This literature screen did not open a KSKBL candidate and changed no
+candidate disposition. It found direct prior art for recursive finite-moment
+filtering, moment-derived quadrature and Bayes reweighting, recursive
+polynomial-chaos coefficient filtering, and orthogonal-polynomial likelihood
+expansions. The screen therefore treats the generic polynomial/moment route
+as potentially overlapping at the component level. It does not establish
+equivalence to a future KSKBL model or rule out the entire research area. Any
+future proposal must specify an operative kernel-dependent causal update and
+compare that update mathematically with the reviewed filters and existing
+kernel sequence models. Automated review is not human certification; human
+review remains pending. See `MOMENT_FILTER_PRIOR_ART_SCREEN.md`.

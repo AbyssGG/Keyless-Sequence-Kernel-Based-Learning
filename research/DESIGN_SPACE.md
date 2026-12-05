@@ -1067,3 +1067,22 @@ common invariant feature space; they preserve only targets constant on each
 cell. This is a design constraint for static-latent Bayesian filtering, not
 a sequence-learning candidate. See
 `FINITE_FEATURE_BAYES_CLOSURE.md`.
+
+## Orthogonal-polynomial and moment-filter direction
+
+Recursive moment filters already recover approximate filtering distributions
+from finite moment vectors using moment-derived quadrature, state-transition
+propagation, and observation-likelihood reweighting. Polynomial-chaos
+filters also directly recur basis coefficients through Galerkin prediction
+and projected measurement updates. A truncated polynomial kernel mean is
+another coordinate system for a finite polynomial-moment span; an
+invertible basis change does not create closure under likelihood
+multiplication. For a likelihood `L_y`, each posterior feature expectation
+requires `E[phi_i(X) L_y(X)] / E[L_y(X)]`, which need not remain in that span.
+See `MOMENT_FILTER_PRIOR_ART_SCREEN.md` and `PRIOR_ART.md`.
+
+This family is screened as occupied at the component level, not ruled out as
+a whole. A future direction would need a kernel that changes the causal
+inference computation and a falsifiable capability beyond moment/PCE filters
+and the previously audited kernel filters. No candidate is registered from
+this screen.

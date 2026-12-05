@@ -1866,3 +1866,25 @@ for a stated target. Exclude vacuous constant states from informativeness
 claims, and verify that every requested readout is constant on likelihood
 profile cells before using profile masses. The result is a scoped corollary
 and is not an algorithm or novelty claim.
+
+### P123: relabeling a moment or polynomial-chaos filter as a kernel sequence learner
+
+**Trap.** Treating orthogonalization, quadrature, or a polynomial-kernel Gram
+matrix as a new causal sequence mechanism when the state remains a truncated
+moment/PCE representation.
+
+**Evidence.** Zhao and Sarmavuori recursively represent filtering laws by
+moments, construct quadrature from moment matrices, propagate through a
+transition, and reweight nodes by the observation likelihood. Bordenkircher
+and Niu recursively propagate PCE coefficients using Galerkin projection and
+project an innovation update onto the same basis. Rosić et al. give an
+algebraic Bayesian update for PCE representations. A finite-degree
+polynomial-kernel mean spans polynomial moments, so an invertible basis
+change alone does not add a new state or update. A complete KSKBL model was
+not specified; full-model equivalence is therefore not claimed.
+
+**Control.** Define the kernel domain and feature map, show where the kernel
+changes the inference-time causal update, derive its state and resource
+semantics, and compare the full equations against moment filtering, PCE
+filtering, and related kernel filters before registering a candidate. Record
+full-text access limits. See `MOMENT_FILTER_PRIOR_ART_SCREEN.md`.

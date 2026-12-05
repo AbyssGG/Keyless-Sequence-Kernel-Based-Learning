@@ -1157,3 +1157,16 @@ targets. This is an elementary corollary, not a new filtering result or a
 KSKBL candidate. The related finite-dimensional-filter literature remains
 close prior art. No code or experiment was added; Phases 4–6 remain
 incomplete.
+
+## Phase 1 follow-up — orthogonal-polynomial and moment filters, 2026-12-05
+
+Screened recursive moment filtering, polynomial-chaos coefficient filtering,
+polynomial-chaos Bayesian updates, and spectral likelihood expansions. These
+sources occupy the generic finite-moment/PCE filtering components, but no
+complete KSKBL candidate exists for full-model equivalence analysis. A
+finite-degree polynomial kernel is a finite polynomial-moment representation;
+adding an orthogonal basis or kernel Gram matrix alone does not establish a
+distinct causal learner. `research/MOMENT_FILTER_PRIOR_ART_SCREEN.md` records
+the equations, sources, comparison limits, and full-text access constraints.
+No K16 was opened and no candidate status changed. Phases 2–3 remain open;
+Phases 4–6 remain incomplete.

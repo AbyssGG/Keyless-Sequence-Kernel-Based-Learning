@@ -2404,3 +2404,19 @@ latent readout. Ferrante and Runggaldier (1990) are close prior art for
 finite-dimensional discrete-time filters; the publisher abstract covers
 finite state, observation, and filter dimensions, but the full equations
 were unavailable for equation-level comparison. No K16 was opened.
+
+## Orthogonal-polynomial and moment-filter direction: 2026-12-05
+
+No KSKBL candidate was specified or registered. At the mechanism-family
+level, a finite-degree inhomogeneous polynomial-kernel mean on a
+full-dimensional domain is an invertible diagonal reparameterization of
+monomial moments through its degree. Recursive moment filtering already
+uses moment-based quadrature and likelihood reweighting; polynomial-chaos
+filters already recurse coefficients by Galerkin projection and projected
+innovation updates. Hence a polynomial basis, quadrature rule, or kernel
+Gram matrix alone does not identify a distinct causal learning mechanism.
+The exact all-priors closure limitation is scoped in
+`FINITE_FEATURE_BAYES_CLOSURE.md`; it does not exclude approximate filters or
+restricted reachable families. No full-model equivalence is assessed because
+there is no complete candidate computation graph. See
+`MOMENT_FILTER_PRIOR_ART_SCREEN.md` for source and access details.

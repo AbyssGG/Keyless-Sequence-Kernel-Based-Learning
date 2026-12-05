@@ -1116,3 +1116,47 @@ exponential families. The source highlights why a prior-class impossibility
 claim must not be extended to every restricted reachable family. Neither
 source is asserted equivalent to a KSKBL sequence learner or to the scoped
 linear-moment proposition.
+
+## Orthogonal-polynomial and moment-filter direction
+
+Zhao and Sarmavuori, “Stochastic filtering with moment representation,”
+[arXiv:2303.13895](https://arxiv.org/abs/2303.13895), represent filtering
+distributions by finitely many moments at a selected order, construct
+quadrature nodes and weights from moment Gram/Hankel matrices, propagate
+through a transition model, and apply each observation by likelihood
+reweighting. Their text explicitly gives a recursive filter, a differentiable
+approximate likelihood, and per-step costs dominated by Cholesky factorization
+or quadrature summation. This is direct prior art for recursive moment-state
+filtering. It is not an equation-level match to an unspecified neural
+sequence learner, and its quadrature cost can grow rapidly with latent
+dimension.
+
+Bordenkircher and Niu, “Polynomial Chaos Expansion Based Nonlinear Filtering
+of Stochastic Processes,” [arXiv:2607.16504](https://arxiv.org/abs/2607.16504),
+directly recurse polynomial-chaos coefficients for continuous-discrete
+tracking. Their prediction uses Galerkin projection of the stochastic
+motion update; their observation correction projects a linear minimum mean
+square error innovation update into the polynomial basis. This is direct
+prior art for coefficient-space recursive filtering, though its update is
+not the exact nonlinear Bayes moment update and its task is stochastic
+process tracking.
+
+Rosić, Litvinenko, Pajonk, and Matthies, “Sampling-free linear Bayesian
+update of polynomial chaos representations,” *Journal of Computational
+Physics* 231(17), 5761–5787 (2012), [DOI:
+10.1016/j.jcp.2012.04.044](https://doi.org/10.1016/j.jcp.2012.04.044), give
+a deterministic Galerkin/PCE representation with an algebraic linear
+Bayesian update; the [author-affiliated institutional abstract](https://research.utwente.nl/en/publications/sampling-free-linear-bayesian-update-of-polynomial-chaos-represen/)
+identifies the Kalman filter as a low-order case. The publisher page was
+inaccessible in the current review path, so this record does not claim a
+full-text equation audit.
+
+Nagel and Sudret, “Spectral likelihood expansions for Bayesian inference,”
+*Journal of Computational Physics* 309, 267–294 (2016), [DOI:
+10.1016/j.jcp.2015.12.047](https://doi.org/10.1016/j.jcp.2015.12.047), also
+available as [arXiv:1506.07564](https://arxiv.org/abs/1506.07564), expand a
+likelihood in orthogonal polynomials and express posterior statistics using
+the expansion coefficients. This is adjacent Bayesian spectral
+representation, not a causal sequence filter. Equation-level screen,
+limitations, and the resulting research constraint are in
+`MOMENT_FILTER_PRIOR_ART_SCREEN.md`.

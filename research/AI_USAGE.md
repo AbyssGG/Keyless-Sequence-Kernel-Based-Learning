@@ -1039,3 +1039,16 @@ interpolation, and an explicit constant-only-state exception. It was recorded
 as an elementary corollary with close finite-filter prior art, not as a new
 theorem or algorithm. No code, test, experiment, or third-party
 implementation was generated or used.
+
+## 2026-12-05 — orthogonal-polynomial and moment-filter prior-art screen
+
+AI-assisted web research inspected the arXiv HTML equations for Zhao and
+Sarmavuori (2023) and Bordenkircher and Niu (2026), the arXiv abstract and
+publisher record for Nagel and Sudret (2015/2016), and an institutional
+record plus indexed publisher material for Rosić et al. (2012). The latter
+publisher page was inaccessible, so no full-text equation audit is claimed.
+The review classified generic finite-moment/PCE operations as component-level
+prior art. It did not establish a complete-model equivalence because no
+KSKBL candidate was specified. No candidate, source code, test, dataset, or
+experiment was generated. No originality certification is claimed. Details
+and direct links are in `MOMENT_FILTER_PRIOR_ART_SCREEN.md`.
