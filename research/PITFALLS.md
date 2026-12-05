@@ -2372,3 +2372,27 @@ predictive states. Do not call an iterated one-step map a learned memory
 architecture without that distinction. This does not disqualify it as a
 forecaster when the complete physical state is Markov sufficient. See
 `HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md`.
+
+### P147: confusing an NTK training limit with a kernel-based sequence operator
+
+**Trap.** Treating a neural tangent kernel that governs parameter-training
+limits as evidence that the model's inference-time sequence state is
+kernel-based, or treating the word “kernel” as proof of a Mercer kernel on
+token histories.
+
+**Evidence.** Lam, Sirignano, and Spiliopoulos (arXiv:2308.14555v4) derive an
+NTK bilinear form in an infinite-width training-limit ODE for a recurrent
+network trained on ergodic data. Their forward hidden state still uses a
+learned recurrent transition. The NTK enters the limiting evolution of an
+output functional during training; it does not replace that inference-time
+transition. Their \(\mathcal{K}_{\lambda}\) is a positive-semidefinite
+bilinear form on the declared test-function domain under the paper's
+nonnegative second-moment assumption, so it must not be dismissed as a
+non-kernel. Its domain and role are distinct from a sequence-history kernel
+that determines a KSKBL inference operator.
+
+**Control.** For every kernel claim, state the domain, symmetry/PSD
+conditions, and whether the object affects training, inference-time state
+formation, transition, or readout. Do not infer KSKBL equivalence from shared
+kernel terminology or shared NTK components. See
+`RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md`.

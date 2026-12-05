@@ -2696,3 +2696,17 @@ state-to-next-state forecasting, but it is not thereby a kernel on general
 sequence histories. No complete-model equivalence or admission verdict is
 asserted. The results were not reproduced. No KSKBL candidate was opened. See
 `HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.
+
+## RNN NTK limits on ergodic data — scoped component comparison
+
+The screen of Lam, Sirignano, and Spiliopoulos (arXiv:2308.14555v4) found a
+training-limit NTK bilinear form coupled to an infinite-dimensional ODE for
+an output functional. The forward computation remains a recurrent neural
+network state transition. This is partial component overlap in
+kernel-based training theory, not a comparison showing that any KSKBL
+candidate is equivalent. The source kernel has a declared test-function
+domain and a positive-semidefinite bilinear form under its stated moment
+condition; the scope distinction is its training role versus a
+KSKBL-defined inference-time sequence operator. No candidate is admitted or
+rejected by this screen. See
+`RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md` and P147.

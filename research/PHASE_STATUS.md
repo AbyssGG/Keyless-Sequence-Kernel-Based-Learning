@@ -1412,3 +1412,15 @@ The source's experiments were not reproduced. No KSKBL candidate, code, test,
 or experiment was added. Phase 1 remains in progress; Phase 3 remains open;
 Phases 4–6 remain incomplete. See
 `HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.
+
+## Phase 1/2 follow-up — RNN NTK limits on ergodic data, 2026-12-05
+
+Reviewed the official arXiv v4 model, online-training setup, Theorem 3.3,
+and limiting kernel equation. The paper's NTK bilinear form governs an
+infinite-width training limit; the forward sequence state remains an RNN
+recurrence. Recorded it as partial mathematical component prior art and
+added P147 to prevent conflating training kernels with inference-time
+sequence-kernel operators. No candidate, core code, test, benchmark, or
+experiment was added. Phase 1 remains in progress, Phase 3 remains open,
+and Phases 4–6 remain incomplete. See
+`RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md`.

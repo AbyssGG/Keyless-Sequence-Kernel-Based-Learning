@@ -3366,3 +3366,18 @@ not reproduced or used. No candidate or implementation was added. Phase 1
 remains in progress; Phase 3 remains open;
 Phases 4–6 remain incomplete. See
 `HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.
+
+## Phase 1/2 follow-up — RNN NTK limit on ergodic data, 2026-12-05
+
+Inspected the official arXiv abstract and version 4 full text for Lam,
+Sirignano, and Spiliopoulos, including the simplified RNN recurrence, online
+training setup, Theorem 3.3, and equation (3.12). The paper's
+positive-semidefinite NTK bilinear form appears in the infinite-width
+parameter-training limit, while inference-time sequence processing remains
+an RNN state transition. Recorded this as partial mathematical component
+prior art, not candidate-level equivalence, and added P147 to distinguish
+training kernels from KSKBL inference operators. The paper's theorem was not
+independently proved, and its results were not reproduced. No code, test,
+benchmark, experiment, or KSKBL candidate was added. Phase 1 remains in
+progress; Phase 3 remains open; Phases 4–6 remain incomplete. See
+`RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md`.

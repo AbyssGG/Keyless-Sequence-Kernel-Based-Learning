@@ -1302,3 +1302,16 @@ distinguished autonomous iteration from an arbitrary-history memory update.
 I did not use the source's code or data or reproduce its reported results.
 No KSKBL candidate or implementation was created. See
 `HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.
+
+## RNN NTK ergodic-data prior-art screen — 2026-12-05
+
+AI-assisted web research located and reviewed the official arXiv abstract
+and HTML v4 for Lam, Sirignano, and Spiliopoulos (arXiv:2308.14555). I
+inspected the recurrent state equation, online training setup, Theorem 3.3,
+and limiting NTK equation (3.12), then compared the mathematical domain and
+role of that training kernel with the project's inference-time sequence
+operator definition. The screen classifies the relation as partial
+component overlap, not candidate-level equivalence. I did not reproduce the
+proof or reported results and did not use code, data, or figures. No KSKBL
+candidate or implementation was created. See
+`RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md` and P147.

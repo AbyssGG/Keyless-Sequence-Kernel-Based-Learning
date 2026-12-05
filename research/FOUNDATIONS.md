@@ -550,3 +550,11 @@ kernel on histories, and it does not alter the inference-time recurrence. Under
 the project definition, it is prior art for online recurrent-gradient
 approximation, not a Kernel-Based sequence core. See KERNL_PRIOR_ART_SCREEN.md
 and P141 in PITFALLS.md.
+
+Lam, Sirignano, and Spiliopoulos (arXiv:2308.14555v4) derive an NTK
+bilinear form in the infinite-width training limit of an RNN on ergodic
+sequences. The forward sequence operator remains an RNN recurrence; the
+kernel governs the limiting parameter-training equation. This is a useful
+boundary case: a valid kernel in learning theory does not automatically make
+the inference-time sequence computation Kernel-Based under the project
+definition. See `RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md` and P147.

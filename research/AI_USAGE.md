@@ -1249,3 +1249,14 @@ Markov state-to-next-state task with the project's separate-history-state
 requirement. No source code, data, figures, benchmarks, or experiments were
 used or reproduced. No KSKBL candidate or originality certification was
 produced. See `HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.
+
+## RNN NTK ergodic-data screen: 2026-12-05
+
+AI-assisted web research reviewed the official arXiv abstract and version 4
+HTML for Lam, Sirignano, and Spiliopoulos. I extracted the displayed RNN
+state equation, online-training setup, and limiting NTK bilinear form, then
+distinguished its role in the training-limit ODE from the inference-time
+sequence transition. I did not reproduce the proof or reported experiments
+and did not use source code, data, or figures. No KSKBL candidate or
+implementation was created. See
+`RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md` and P147.

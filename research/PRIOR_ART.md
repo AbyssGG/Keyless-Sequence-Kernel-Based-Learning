@@ -1529,3 +1529,21 @@ state-to-next-state prediction task, but this record does not decide whether
 that task alone meets every KSKBL admission condition or claim complete-model
 equivalence. The source's results and code were not reproduced or used. See
 `HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.
+
+## Recurrent neural network NTK limits on ergodic data
+
+Samuel Chun-Hei Lam, Justin Sirignano, and Konstantinos Spiliopoulos,
+“Kernel Limit for a Class of Recurrent Neural Networks Trained on Ergodic
+Data Sequences,” arXiv:2308.14555v4 (submitted 2023; version 4 revised
+2026-01-14), [arXiv record](https://arxiv.org/abs/2308.14555). The paper
+analyzes a simplified Elman-style RNN trained online on Markovian data. It
+derives an infinite-dimensional output-functional ODE whose training limit
+contains an NTK bilinear form over test functions. The forward hidden state
+still follows a learned recurrent transition that consumes the previous
+hidden state. This is prior art for RNN training limits, online learning on
+ergodic sequences, and NTK analysis; the kernel appears in the limiting
+training dynamics, not as a new inference-time keyless sequence operator.
+This is partial mathematical component overlap and a terminology boundary,
+not candidate-level equation equivalence. The theorem assumptions and
+reported results were not independently verified or reproduced. See
+`RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md` and P147.

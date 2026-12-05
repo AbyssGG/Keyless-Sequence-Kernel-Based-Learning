@@ -976,3 +976,16 @@ record does not decide whether that narrow task alone meets all KSKBL
 admission conditions. This is not a global novelty conclusion. The source's
 results were not reproduced; human review remains pending. See
 `HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.
+
+## Recurrent-network NTK training limits — 2026-12-05
+
+No KSKBL candidate was opened. Lam, Sirignano, and Spiliopoulos derive an
+NTK bilinear form in an infinite-width training-limit ODE for an RNN trained
+on ergodic sequences. The inference-time state update remains a learned RNN
+recurrence. This is relevant component prior art for training-kernel theory,
+not equation-level equivalence to a KSKBL inference operator. The kernel is
+not dismissed: its domain and role are explicitly distinguished from a
+sequence-history kernel that determines inference. The screen does not
+establish global novelty; assumptions and experiments were not independently
+reproduced, and human review remains pending. See
+`RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md` and P147.
