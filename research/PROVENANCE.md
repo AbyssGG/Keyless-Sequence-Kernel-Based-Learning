@@ -1207,3 +1207,16 @@ Reported simulations were not reproduced. No third-party code, data, or
 figures were used, and no implementation or test was added. The source is
 recorded as adjacent prior art, not complete-model equivalence or novelty
 evidence. See KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.
+
+### Kernel recurrent system and KRTRL screen: 2026-12-05
+
+Reviewed Pingping Zhu's University of Florida dissertation, *Kalman Filtering in
+Reproducing Kernel Hilbert Spaces* (2013), Appendix E, from the
+institution-hosted full text. The equation-level screen covers the product-RKHS
+transition, representer expansion over prior state-input supports, KRTRL
+sensitivity recursion, coefficient growth, and the reported per-iteration
+complexity. The product-kernel query identity was derived from the
+tensor-product feature map. No third-party code, data, or figures were used. The
+reported experiments and stability discussion were not reproduced. This is
+mechanism-family prior art, not complete-model equivalence or originality
+certification. See research/KERNEL_RTRL_PRIOR_ART_SCREEN.md.

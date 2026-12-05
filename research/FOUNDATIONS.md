@@ -494,3 +494,14 @@ readout compares against stored training states; under the project's
 operational Keyless rule, that read requires a separate query-address audit
 and is not automatically an admissible Keyless core. See
 `KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+### Kernel recurrent systems and support-addressed reads
+
+Zhu's 2013 Kernel Recurrent System makes a positive-definite product kernel
+operative in a recurrent transition. Its representer form evaluates the current
+state-input pair against prior sample supports. This is not a Transformer QKV
+mechanism, but the support-indexed kernel read is not a clear pass under the
+project's strict Keyless rule. The hidden vector has fixed width while the
+support expansion and KRTRL sensitivities grow over online updates, so the
+numeric state alone does not establish fixed total memory. See
+research/KERNEL_RTRL_PRIOR_ART_SCREEN.md and P140 in PITFALLS.md.

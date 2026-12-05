@@ -2225,3 +2225,25 @@ cover recursive generation.
 average risk, and shared decoder. Apply Pinsker before using a packing bound;
 state that the result is a standard corollary, not a new algorithm or
 novelty claim. See `candidates/K2/RESOURCE_BOUND.md`.
+
+### P140: treating a fixed-width hidden vector as fixed total kernel memory
+
+**Trap.** Claiming constant-memory streaming because the visible recurrent
+vector has fixed width while the kernel support dictionary, expansion
+coefficients, or propagated sensitivities grow with the number of samples.
+
+**Evidence.** In Zhu's KRS/KRTRL, the numeric hidden state has width n_s, but
+W_H = Ψ_i C_i uses i past state-input supports and C_i ∈ R^(i × n_s). The
+sensitivity matrices also have a support-indexed dimension. The dissertation
+reports per-step complexity O(n_s n_y i + n_s^2 i), assuming a diagonal
+intermediate matrix. Fixed hidden width therefore does not bound total learner
+memory or support-dependent work.
+
+KRTRL maintains n_s sensitivity matrices, each with n_s rows and i columns,
+for n_s^2 i sensitivity scalars at sample i.
+
+**Control.** Report numeric state, kernel supports, coefficients, gradient
+sensitivities, and frozen-model support storage separately. Derive streaming
+cost in terms of both time and support count. Do not infer a constant-space
+algorithm from one fixed-width tensor. See
+research/KERNEL_RTRL_PRIOR_ART_SCREEN.md.

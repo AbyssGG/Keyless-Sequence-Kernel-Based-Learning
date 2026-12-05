@@ -883,3 +883,19 @@ log-loss excess, Pinsker, and the existing triangle-inequality packing proof.
 It is not a new theorem, algorithm, or originality contribution. The K2
 rejection remains unchanged; average-history risk and recursive generation
 are outside the corollary. See `candidates/K2/RESOURCE_BOUND.md` and P139.
+
+## Zhu (2013): kernel recurrent system and KRTRL
+
+The 2013 University of Florida dissertation develops a product-RKHS
+state-transition model and an online Kernel Real-Time Recurrent Learning rule.
+Its transition has a representer expansion over past state-input pairs; current
+state-input features are compared with those supports by a product of
+positive-definite kernels. This is direct mechanism-family prior art for
+kernelized recurrent transitions and online recurrent learning. The support and
+sensitivity dimensions grow with sample count, despite a fixed-width numeric
+state. Under the repository's strict Keyless criterion, the query-to-support
+read is not a clear pass. This screen does not establish full-model equivalence
+to a KSKBL candidate because none has passed Phase 3. The source's reported
+stability and experiments were not independently verified. No originality status
+for a nonexistent candidate is assigned. See
+research/KERNEL_RTRL_PRIOR_ART_SCREEN.md, PRIOR_ART.md, and P140.

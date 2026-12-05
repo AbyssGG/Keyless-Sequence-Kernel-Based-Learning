@@ -2589,3 +2589,19 @@ neural sequence layer. It is an MCC extension, not equation-level access to
 the original 2014 LRKOL paper. No KSKBL candidate was compared at the
 complete-model level; no equivalence label is assigned. See `PRIOR_ART.md`
 and P34.
+
+## Recurrent RKHS transition and online gradient learning — 2026-12-05
+
+Equation-level review of Zhu's 2013 dissertation Appendix E reconstructed the
+KRS transition in a product RKHS, its support expansion W_H = Ψ_i C_i, and the
+induced current-to-past-support product-kernel similarity vector. KRTRL
+propagates recurrent sensitivities and appends support-indexed coefficient
+coordinates. Although the numeric hidden vector has fixed width, support and
+sensitivity storage grow with sample count; the dissertation reports per-step
+complexity linear in that count. This is direct mechanism-family prior art for
+kernel-dependent recurrent transitions and online recurrent learning. The
+support lookup is not a clear pass under the project's strict Keyless criterion,
+despite having no Transformer QKV projection. No complete-model equivalence or
+conclusion about an unspecified KSKBL core is assigned. The source's stability
+and experimental results were not reproduced. See
+research/KERNEL_RTRL_PRIOR_ART_SCREEN.md and P140.

@@ -1402,3 +1402,20 @@ growing dictionary does not establish fixed-size recurrent memory, and the
 probabilistic latent state-space model is not complete-model equivalence to
 a neural sequence layer. See
 `KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.
+
+## Kernel recurrent systems and KRTRL
+
+Pingping Zhu, 2013, [Kalman Filtering in Reproducing Kernel Hilbert
+Spaces](https://ufdcimages.uflib.ufl.edu/UF/E0/04/53/86/00001/ZHU_P.pdf), PhD
+dissertation, University of Florida, Appendix E. The Kernel Recurrent System
+uses a product-RKHS state transition and online Kernel Real-Time Recurrent
+Learning (KRTRL). Its representer expansion over prior state-input pairs means
+the current pair is evaluated against an accumulated support set through a
+product of positive-definite kernels. This is direct mechanism-family prior art
+for kernel-dependent recurrent transitions and online recurrent learning. The
+numeric hidden vector is fixed width, but support, coefficients, and
+sensitivities grow with the sample count; the paper reports per-step work linear
+in that count. The support-indexed kernel read is not a clear pass under the
+project's strict Keyless criterion. This is not complete-model equivalence to an
+unspecified KSKBL core. Full equation-level scope and limits are in
+research/KERNEL_RTRL_PRIOR_ART_SCREEN.md; see P140.

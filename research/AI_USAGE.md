@@ -1170,3 +1170,16 @@ experiments were not reproduced. No third-party code, data, or figures were
 used; no candidate, implementation, test, or experiment was created. The
 finding is scoped family-level prior art, not complete-model equivalence or
 an originality certification. See `PRIOR_ART.md`.
+
+## Kernel recurrent system and KRTRL screen: 2026-12-05
+
+AI-assisted web research located the University of Florida institutional full
+text of Pingping Zhu's 2013 dissertation. Appendix E was inspected for the
+product-RKHS recurrent transition, support expansion, sensitivity recursion,
+online coefficient updates, and the stated per-step complexity. The
+current-to-support product-kernel identity and the distinction between fixed
+numeric hidden width and growing support/sensitivity storage were derived from
+those equations. No third-party code, data, or figures were used. The source's
+experiments and stability claims were not reproduced. No candidate,
+implementation, test, benchmark, experiment, or originality certification was
+produced. See research/KERNEL_RTRL_PRIOR_ART_SCREEN.md.

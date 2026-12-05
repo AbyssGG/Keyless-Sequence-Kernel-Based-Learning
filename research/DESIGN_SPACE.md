@@ -1243,3 +1243,17 @@ methods whose kernels act on observations or whole modeled trajectories.
 Future work must define a specific property beyond kernelized transition
 regression and compare the full inference and learning equations. See
 `KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.
+
+## Kernel recurrent systems and KRTRL
+
+Zhu's 2013 Kernel Recurrent System and Kernel Real-Time Recurrent Learning
+occupy the family of kernel-dependent recurrent state transitions trained by
+online recurrent gradients. Its product-RKHS transition evaluates the current
+state-input feature against a sample-indexed support expansion. The numeric
+state width is fixed, but support, coefficient, and sensitivity dimensions grow
+with time. This is direct family-level prior art, not complete-model equivalence
+to a KSKBL layer; it also fails to establish support-independent memory or
+compute. Any future kernel-recursive candidate must compare its full inference
+and learning equations with KRS/KRTRL and apply the project's strict Keyless
+criterion to the support lookup. See research/KERNEL_RTRL_PRIOR_ART_SCREEN.md
+and P140 in PITFALLS.md.

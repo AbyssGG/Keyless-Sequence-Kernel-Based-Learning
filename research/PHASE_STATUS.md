@@ -1318,3 +1318,16 @@ space, PSM screen, and P137. This refines terminology and screening scope;
 it does not create a KSKBL candidate or show that PSMs supply the required
 sequence kernel. No code or tests were added. Phase 3 remains open and
 Phases 4–6 remain incomplete. See `PREFIX_SCAN_SCREEN.md`.
+
+## Phase 1 follow-up — kernel recurrent systems and KRTRL, 2026-12-05
+
+Screened Zhu's 2013 KRS/KRTRL dissertation appendix at equation level. The
+product-RKHS transition makes a positive-definite kernel operative in the causal
+recurrent update, while the representer expansion and KRTRL sensitivities grow
+with the support count. This is direct mechanism-family prior art and rules out
+generic kernelized recurrent transitions and online recurrent-gradient learning
+as stand-alone novelty claims. The current query-to-support read is not a clear
+pass under the project's strict Keyless criterion; no Transformer equivalence is
+asserted. There is no complete-model comparison to an admitted KSKBL core. No
+candidate or code was added. Phase 3 remains open; Phases 4–6 remain incomplete.
+See research/KERNEL_RTRL_PRIOR_ART_SCREEN.md and P140.

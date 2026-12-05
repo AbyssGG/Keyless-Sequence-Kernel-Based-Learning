@@ -3240,3 +3240,25 @@ The code matches the scoped diagnostic, not the general packing,
 recursive-closure, finite-bit, or log-loss statements. No code or test was
 changed. This does not close Phase 5 for KSKBL; K2 remains rejected and Phases
 3–6 remain gated on an admitted candidate.
+
+## Phase 1 follow-up — kernel recurrent systems and KRTRL, 2026-12-05
+
+Inspected Appendix E of Pingping Zhu's 2013 University of Florida dissertation,
+*Kalman Filtering in Reproducing Kernel Hilbert Spaces*, including Eqs.
+E-1–E-23, Algorithm E-1, and the complexity statement. The KRS transition uses a
+product RKHS over the current hidden state and input. Its representer form W_H =
+Ψ_i C_i implies that each transition evaluates the current state-input pair
+against all prior support pairs through the product kernel k_s(s_j, s_i)
+k_u(u_j, u_i). KRTRL propagates sensitivities and grows support-indexed
+coefficient dimensions. The numeric hidden vector has fixed width, but total
+support and sensitivity storage do not; the reported per-step work is linear in
+the sample index. Thus this is direct mechanism-family prior art for
+kernel-dependent recurrent transitions and online recurrent learning, while not
+establishing complete-model equivalence to a KSKBL core. The support lookup is
+not a clear pass under the project's strict Keyless criterion; no Transformer
+QKV equivalence is claimed. Updated prior-art, similarity, foundations,
+design-space, originality, provenance, phase, AI-use, and pitfall records. No
+candidate, implementation, test, benchmark, or experiment was added. The
+source's reported experiments and stability claims were not reproduced. Phase 3
+remains open and Phases 4–6 remain incomplete. See
+research/KERNEL_RTRL_PRIOR_ART_SCREEN.md and P140.
