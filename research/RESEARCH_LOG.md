@@ -3100,3 +3100,18 @@ text was retrieved. The 2017 proceedings
 page number conflicts across records, so the research record omits it. The
 reported experiments were not reproduced. No K16, code, test, dataset, or
 experiment was created. See `KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+### Finite-rank prefix-state realization boundary — 2026-12-05
+
+Derived the exact finite-alphabet implication for an affine row feature state
+with symbol-specific append maps and a linear scalar readout. Adding a
+constant coordinate converts the update to a weighted-automaton realization;
+the resulting Hankel matrix factors through at most \(H+1\) coordinates.
+Reviewed the Carlyle–Paz (1971) publisher record and abstract, Fliess (1974)
+archived bibliographic record, and Lacroce et al. (2024) full-text statement
+of the finite-rank/minimal-state theorem. This closes the generic finite-rank
+linear prefix-state direction as an originality claim. It does not establish
+kernel use, a learning rule, or equivalence for nonlinear or continuous-input
+models. No candidate, implementation, test, or experiment was added.
+Phase 3 remains open; Phases 4–6 remain gated. See
+FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.

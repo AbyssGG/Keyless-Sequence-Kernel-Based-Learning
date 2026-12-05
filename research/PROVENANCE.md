@@ -1168,3 +1168,16 @@ experiments were not reproduced. Mouattamid and Schaback's primary text was
 checked to distinguish interpolation-subspace kernel recursion from temporal
 sequence recursion. No candidate, implementation, data, test, or experiment
 was created. See `KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+## Finite-rank prefix-state realization: 2026-12-05
+
+AI-assisted review inspected the Carlyle–Paz publisher record and abstract,
+Fliess's Numdam archive record, and the full text of Lacroce et al. (2024)
+for the finite-Hankel-rank characterization of weighted-automaton
+realizability and its minimum-state consequence. The affine-state
+homogenization and Hankel factorization bound were derived independently in
+this repository. No third-party code, data, or figures were used. No
+implementation, test, or experiment was created or claimed. The 2024 paper
+states the theorem and cites Carlyle and Paz (1971) and Fliess (1974); the
+older full texts were not both independently reviewed at equation level.
+See FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.

@@ -1334,3 +1334,28 @@ Applications* 25(4), 301–316 (2009),
 derive recursively defined kernels for nested native-space subspaces and
 kernel interpolation. This is recursive RKHS/interpolation mathematics,
 not a temporal sequence-kernel update; do not conflate the two.
+
+## Finite-rank sequence functions and weighted automata
+
+J. W. Carlyle and A. Paz, “Realizations by Stochastic Finite Automata,”
+*Journal of Computer and System Sciences* 5(1), 26–40 (1971),
+[DOI 10.1016/S0022-0000(71)80005-3](https://doi.org/10.1016/S0022-0000(71)80005-3).
+The publisher record and abstract were inspected. The paper relates finite
+rank of string functions to finite-state sequential realizations; its full
+equation-level details were not independently reviewed here.
+
+Michel Fliess, “Sur divers produits de séries formelles,” *Bulletin de la
+Société Mathématique de France* 102, 181–191 (1974),
+[DOI 10.24033/bsmf.1777](https://doi.org/10.24033/bsmf.1777).
+Bibliographic metadata and the archived article record were inspected.
+
+Clara Lacroce, Borja Balle, Prakash Panangaden, and Guillaume Rabusseau,
+“Optimal Approximate Minimization of One-Letter Weighted Finite Automata,”
+*Mathematical Structures in Computer Science* 34(8), 807–833 (2024),
+[DOI 10.1017/S0960129524000276](https://doi.org/10.1017/S0960129524000276).
+The full text states the Carlyle–Paz/Fliess theorem: a real-valued function
+on finite strings has a weighted-automaton realization if and only if its
+Hankel matrix has finite rank, with rank equal to the minimum state count.
+This is prior art for exact finite-state affine prefix computations after
+homogenization. It does not itself define a Mercer kernel or KSKBL learning
+objective. See FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.

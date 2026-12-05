@@ -2516,3 +2516,17 @@ Mouattamid and Schaback (2009) recursively construct RKHS kernels for
 interpolation subspaces; that recursion is not temporal. No K16 or candidate
 was opened, and no complete-model equivalence or originality claim is
 assigned. See `KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+## Finite-rank prefix-state and Hankel-rank boundary: 2026-12-05
+
+For a finite alphabet, an affine append state \(z(pa)=z(p)A_a+b_a\) with a
+linear scalar readout \(f(p)=z(p)c+d\) homogenizes to a weighted-automaton
+representation. Therefore its Hankel matrix \(H_f(p,s)=f(ps)\) factors
+through at most \(H+1\) coordinates. Carlyle–Paz/Fliess characterize the
+converse: finite Hankel rank is equivalent to finite weighted-automaton
+realizability, with rank equal to minimal exact state dimension. This rules
+out finite-rank affine closure and a post-hoc state Gram kernel as stand-alone
+novelty claims. It does not establish Mercer-kernel participation, a learning
+objective, or equivalence for nonlinear/continuous-input models. No candidate
+was opened; no originality certification is made. Details and source-access
+limits are in FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.

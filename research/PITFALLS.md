@@ -2106,3 +2106,23 @@ The compact notation is not the correction cited by the 2017 footnote.
 before recording an erratum. Preserve the exact title, year, venue, and
 equation number; distinguish a conference precursor from a journal follow-up.
 See `KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+### P134: treating finite-rank prefix closure as a new sequence mechanism
+
+**Trap.** Claiming novelty from an exact finite-dimensional affine update of
+prefix features over a finite alphabet, or from the fact that the resulting
+state induces a positive-semidefinite Gram function.
+
+**Evidence.** After augmenting an affine state by a constant coordinate, any
+linear scalar readout factors its Hankel matrix through that state. The
+Carlyle–Paz/Fliess theorem characterizes finite-rank scalar string functions
+as weighted-automaton realizations and identifies Hankel rank with minimal
+state dimension. A state-induced Gram kernel is not necessarily used by the
+computation or learning objective.
+
+**Control.** State the alphabet, output function, transition class, and
+readout. Compare its exact Hankel rank and update with weighted automata.
+Separately prove that a specified positive-definite kernel materially
+participates in the causal computation and learning rule. Do not extend the
+linear finite-alphabet result to nonlinear or continuous-input models.
+See FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.

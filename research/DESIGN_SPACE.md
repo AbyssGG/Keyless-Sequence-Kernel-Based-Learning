@@ -1025,6 +1025,19 @@ transport appears to omit inverse factors implied by its main-text
 definition. See
 `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
 
+## Linear prefix states and Hankel rank
+
+The finite-alphabet, scalar-output case has a classical minimality result:
+the Hankel matrix \(H_f(p,s)=f(ps)\) has rank equal to the minimum dimension
+of an exact weighted-automaton realization of \(f\) (Carlyle and Paz, 1971;
+Fliess, 1974). For a row feature state with affine append maps
+\(z(pa)=z(p)A_a+b_a\) and linear output \(f(p)=z(p)c+d\), augmenting the
+state with a constant gives a weighted automaton of dimension at most
+\(H+1\), hence \(\operatorname{rank}(H_f)\leq H+1\). This is an existing
+realization boundary, not a new KSKBL theorem or candidate. It applies only
+to exact finite-alphabet linear realizations and does not establish a kernel
+learning rule. See FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+
 ## Finite-feature Bayesian likelihood closure
 
 On a compact metrizable latent domain, a continuous likelihood with infinite

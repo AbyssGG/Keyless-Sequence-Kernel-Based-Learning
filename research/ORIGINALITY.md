@@ -818,3 +818,16 @@ stored examples and does not automatically satisfy the repository's
 operational Keyless rule.
 No candidate was registered, and no originality certification is made. See
 `KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+## Finite-rank prefix-state realization boundary: 2026-12-05
+
+The exact finite-alphabet affine-state/linear-readout family is covered by
+weighted-automaton realization theory. Its scalar Hankel rank gives the
+minimum exact linear state dimension; augmenting an affine state by one
+constant coordinate yields the corresponding upper bound. Consequently, a
+candidate cannot claim a distinct core mechanism from finite-rank append
+closure or a post-hoc state Gram kernel alone. Kernel-dependent inference and
+learning would need their own substantive derivation and prior-art comparison.
+This finding does not change K0–K15: all remain rejected as KSKBL cores, and
+no new candidate was opened. This is not human originality certification.
+See FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.

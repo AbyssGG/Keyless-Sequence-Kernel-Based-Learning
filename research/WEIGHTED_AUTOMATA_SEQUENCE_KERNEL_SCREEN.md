@@ -44,6 +44,19 @@ the complete equations were unavailable, this review does not independently
 verify which parameter conditions guarantee positive definiteness, the exact
 feature weighting, or the article's complexity statements.
 
+## Finite-rank realization boundary
+
+The classical Carlyle–Paz/Fliess theorem gives a stronger algebraic result
+than the publisher abstracts summarized above: for a scalar function on
+finite strings, finite Hankel rank is equivalent to an exact finite-dimensional
+weighted-automaton realization, and the rank is the minimum state dimension.
+An affine feature state with a symbol-specific update and linear readout
+homogenizes to this form. Thus finite-rank exact prefix-state closure is
+already within linear realization theory. This theorem does not supply a
+positive-definite kernel, a KSKBL learning objective, or equivalence to a
+nonlinear sequence learner. The derivation, assumptions, and scope are in
+FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+
 ## Comparison boundary for KSKBL
 
 The reported domain is a pair of finite strings and the reported computation

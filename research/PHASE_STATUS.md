@@ -85,6 +85,19 @@ reservoir-family universality result. That result varies state dimension
 across the approximating family and includes nonlinear readouts, so it does
 not contradict the scoped kernel claim.
 
+## Phase 1–2 follow-up — 2026-12-05
+
+The finite-alphabet exact affine prefix-state direction was compared with the
+Carlyle–Paz/Fliess finite-Hankel-rank characterization of weighted automata.
+The derivation shows that an \(H\)-dimensional affine append feature with a
+linear scalar output has Hankel rank at most \(H+1\); the classical theorem
+identifies the minimum exact linear realization dimension. This is a
+prior-art constraint, not a candidate result. The theorem does not supply
+kernel-dependent learning and does not cover nonlinear updates, nonlinear
+readouts, continuous alphabets, or approximation. Phase 3 remains open;
+Phases 4–6 remain incomplete. No code or tests were added. See
+FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+
 
 ## Phase 1 follow-up — 2026-12-05
 
@@ -1251,3 +1264,12 @@ recurrences and recorded the finite-tap versus numeric-state distinction.
 No K16 was opened. No code, tests, or experiments were added. Phase 1 remains
 non-exhaustive, Phase 3 has no admitted candidate, and Phases 4–6 remain
 incomplete. See `KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+## Regression check after finite-rank screen — 2026-12-05
+
+The command `.venv\Scripts\python.exe -m pytest -q` reported 68 passed in
+3.07 seconds on Python 3.14.7 and PyTorch 2.15.0+cpu under Windows 11. This
+run checked existing diagnostic code and research regressions after
+documentation updates. It does not verify the Hankel-rank derivation, an
+admitted KSKBL core, or learning capability. Phases 5 and 6 remain
+incomplete.
