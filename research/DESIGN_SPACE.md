@@ -1038,9 +1038,11 @@ quantifiers are recorded in `FINITE_FEATURE_BAYES_CLOSURE.md`.
 This is an elementary Phase 2 design constraint, not a candidate or a
 novelty claim. It does not rule out nonlinear normalized sufficient
 statistics on a restricted reachable family, as the K15 uniform-prior
-count control illustrates. It also does not cover latent transitions,
-approximate closure, finite latent domains, or general neural sequence
-learners. The exact finite-dimensional filtering literature includes both
-nonexistence results for particular models and exact filters for selected
-families; compare Hazewinkel et al. (1983) and Brigo (1997/2000) in the
-source list in the new note.
+count control illustrates. For the unrestricted prior class, the separate
+normalized-moment proof also rules out any deterministic update function
+whose state is still a finite vector of linear expectations. It does not
+cover general nonlinear state encoders, latent transitions, approximate
+closure, or finite latent domains. The exact finite-dimensional filtering
+literature includes general necessary-condition results and exact filters
+for selected families; compare Ferrante and Runggaldier (1990), Hazewinkel
+et al. (1983), and Brigo (1997/2000) in the source list in the new note.

@@ -1794,15 +1794,18 @@ closure for an unrestricted prior class as proof that no exact
 finite-dimensional Bayesian filter or sequence model can exist.
 
 **Evidence.** The likelihood-power argument requires a compact connected
-latent domain, a continuous nonconstant likelihood, all prior measures, a
-finite linear test-function span containing the constant, and a fixed linear
-update of unnormalized moments. It does not cover nonlinear normalized
-statistics. K15's fixed uniform-prior process has an exact count statistic,
-and classical filtering literature includes selected exact finite-
-dimensional families.
+latent domain, a continuous nonconstant likelihood, all prior measures, and
+a finite linear test-function span containing the constant. For
+unnormalized moments it excludes fixed linear updates; for normalized
+moments a separate proof excludes even arbitrary deterministic update
+functions on that same finite moment vector. Neither result covers a general
+nonlinear state encoder or restricted reachable families. K15's fixed
+uniform-prior process has an exact count statistic, and classical filtering
+literature includes selected exact finite-dimensional families.
 
-**Control.** List the state map, prior class, update linearity, normalization,
+**Control.** List the state map, prior class, update class, normalization,
 likelihood, latent transition, and reachable family before stating a closure
 result. Prove an impossibility only for those quantifiers; distinguish a
-standard operator-invariance argument from a new theorem or algorithm. See
+standard operator-invariance argument from a new theorem or algorithm. Check
+finite-dimensional-filter prior art and disclose access limits. See
 `FINITE_FEATURE_BAYES_CLOSURE.md` and `candidates/K15/DERIVATION.md`.

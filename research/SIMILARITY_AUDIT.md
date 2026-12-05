@@ -2350,19 +2350,23 @@ a finite arithmetic check, not a new statistical result.
 
 ## Finite-feature Bayesian likelihood closure constraint
 
-For all prior measures on a compact connected latent domain, an exact linear
-update of finitely many unnormalized moments under repeated multiplication
-by a positive, continuous, nonconstant likelihood would require a finite-
+For all prior measures on a compact connected latent domain, an exact update
+of a finite vector of linear expectations under repeated multiplication by a
+positive, continuous, nonconstant likelihood would require a finite-
 dimensional invariant subspace of the likelihood multiplication operator
-containing the constant function. The powers \(1,L,L^2,\ldots\) are linearly
-independent because \(L(X)\) contains an interval. This contradicts finite
-dimensionality. The proof and all assumptions are recorded in
+containing the constant function. This applies to a linear update of
+unnormalized moments and, by a separate fiber-perturbation argument, to any
+deterministic update of normalized moments. The powers \(1,L,L^2,\ldots\)
+are linearly independent because \(L(X)\) contains an interval. The proof
+and all assumptions are recorded in
 `FINITE_FEATURE_BAYES_CLOSURE.md`.
 
 This is a scoped elementary obstruction, not an original algorithm or a
-global finite-filter impossibility result. Hazewinkel et al. (1983) provide
-related Lie-algebraic nonexistence analysis for a specific stochastic model;
-Brigo (1997/2000) gives selected exact finite-dimensional filter families.
-The K15 fixed-uniform-prior count predictor remains an explicit restricted-
-family exception to any broader reading. No K16 was opened and no candidate
-originality status changed.
+global finite-filter impossibility result. Ferrante and Runggaldier (1990)
+give general necessary conditions for discrete-time finite-dimensional
+filters, but only the publisher abstract was available; exact theorem
+equivalence remains unresolved. Hazewinkel et al. (1983) analyze a specific
+stochastic model, while Brigo (1997/2000) gives selected exact
+finite-dimensional families. The K15 fixed-uniform-prior count predictor
+remains a restricted-family exception to any broader reading. No K16 was
+opened and no candidate originality status changed.

@@ -9,9 +9,11 @@
   algorithm.
 - Human review: Pending.
 
-This note asks whether a finite-dimensional linear moment state can represent
-an exact Bayesian likelihood update for every prior in a continuous latent
-space. The result narrows one design family. It does not rule out nonlinear
+This note asks whether a finite-dimensional vector of expectations can
+represent an exact Bayesian likelihood update for every prior in a continuous
+latent space. It studies both linear updates of unnormalized moments and
+arbitrary deterministic updates of normalized moments. The result narrows
+this representation family. It does not rule out nonlinear state encoders,
 sufficient statistics for restricted processes, approximate filters, or
 general learned sequence models.
 
@@ -36,7 +38,7 @@ The prior class is all Borel probability measures on \(X\). A density-only
 version also follows when the allowed densities are rich enough to
 approximate point masses and the integrands are continuous.
 
-## Scoped proposition
+## Linear unnormalized moments
 
 There is no finite-dimensional space \(V\subset C(X)\) containing the
 constant function for which a fixed matrix \(A\in\mathbb{R}^{d\times d}\)
@@ -50,7 +52,70 @@ This proposition concerns an exact *linear update of unnormalized linear
 moments* over an unrestricted prior class. It is not a no-go theorem for
 every finite-dimensional Bayesian filter.
 
-### Proof
+## Normalized moments with arbitrary deterministic updates
+
+The same obstruction also rules out a nonlinear update function when the
+stored state remains a finite vector of normalized linear moments. Assume
+that \(X\) admits a full-support Borel probability measure, that
+\(V\subset C(X)\) is finite-dimensional with \(1\in V\), and that
+\(\dim V\geq2\). For a basis \(v_1=1,v_2,\ldots,v_d\), define
+\[
+  S_V(p)=\left(\int_X v_i(x)p(dx)\right)_{i=1}^d,
+  \qquad
+  \Psi_L(p)(dx)=\frac{L(x)p(dx)}{\int_X L\,dp}.
+\]
+There is no deterministic map \(F\), with no linearity or continuity
+assumption, such that
+\[
+  S_V(\Psi_L(p))=F(S_V(p))
+  \quad\text{for every Borel probability measure }p.
+\]
+
+### Proof for normalized moments
+
+Suppose such an \(F\) exists. Fix a full-support probability measure
+\(\mu\). Let \(f\) be a bounded function satisfying
+\(\int_X v f\,d\mu=0\) for every \(v\in V\). For sufficiently small
+\(|\epsilon|\),
+\(p_\epsilon=(1+\epsilon f)\mu\) is a probability measure and
+\(S_V(p_\epsilon)=S_V(\mu)\). Therefore each updated moment is constant in
+\(\epsilon\). Set
+\[
+  c_i(\mu)=\frac{\int_X L v_i\,d\mu}{\int_X L\,d\mu}.
+\]
+Differentiating the explicit posterior moment at zero gives
+\[
+  \int_X L(v_i-c_i(\mu))f\,d\mu=0.
+\]
+Bounded functions orthogonal to the finite-dimensional space \(V\) are dense
+in its orthogonal complement in \(L^2(\mu)\): truncate an orthogonal
+function and correct the finitely many feature integrals using the invertible
+Gram matrix of a basis of \(V\). Hence
+\(L(v_i-c_i(\mu))\in V\) in \(L^2(\mu)\). Both sides are continuous, and
+\(\mu\) has full support, so this inclusion holds pointwise.
+
+Choose a nonconstant coordinate \(v_j\), which exists because
+\(1\in V\) and \(\dim V\geq2\). There are \(x,y\in X\) with
+\(v_j(x)\ne v_j(y)\). For any full-support probability \(\lambda\), the
+measures
+\(\mu_x^\delta=(1-\delta)\delta_x+\delta\lambda\) and
+\(\mu_y^\delta=(1-\delta)\delta_y+\delta\lambda\) have full support. As
+\(\delta\downarrow0\), their values of \(c_j\) tend to \(v_j(x)\) and
+\(v_j(y)\), respectively. For sufficiently small \(\delta>0\), the values
+differ. Applying the pointwise inclusion at both measures and subtracting
+shows that \(L\in V\). Applying it to each \(i\) then gives \(Lv_i\in V\),
+so \(M_LV\subseteq V\). Since \(1\in V\), all powers \(L^n\) would lie in
+\(V\). The image \(L(X)\) contains an interval, so a polynomial that
+vanishes on all of \(L(X)\) must be the zero polynomial. Thus these powers
+are linearly independent, contradicting finite-dimensionality of \(V\).
+This contradiction proves the claim.
+
+The argument does not differentiate \(F\). It uses only the fact that equal
+current moment states must produce equal next moment states. Thus an
+arbitrarily nonlinear update cannot repair collisions in a finite linear
+moment representation for this unrestricted prior class.
+
+### Proof for the unnormalized update
 
 Assume such an \(A\) exists. For each coordinate \(i\) and every probability
 measure \(q\),
@@ -82,8 +147,11 @@ space containing the constant function.
 
 ## Scope limits and counterexamples to overgeneralization
 
-- This proof is about linear updates of unnormalized moments. It does not
-  rule out a nonlinear update of normalized statistics.
+- The normalized-moment result permits an arbitrary deterministic update
+  function, but the state must remain a finite vector of linear expectations
+  and the update must be exact for every prior.
+- Neither result rules out a general nonlinear state encoder or a nonlinear
+  sufficient statistic on a restricted reachable family.
 - A restricted prior family can have finite-dimensional sufficient
   statistics. K15's fixed uniform initial phase and zero-rotation control
   uses two symbol counts; those counters have growing bit width and are
@@ -103,27 +171,34 @@ space containing the constant function.
 
 ## Prior-art relation
 
-Finite-dimensional recursive filtering is an established subject. Hazewinkel,
-Marcus, and Sussmann (1983) analyze nonexistence for a specific continuous-time
+Finite-dimensional recursive filtering is an established subject.
+Ferrante and Runggaldier (1990) give necessary conditions for finite-
+dimensional filters in discrete time; the publisher abstract states that,
+under regularity assumptions, the observation, prediction, and filtering
+distributions must be of exponential class. The full text was unavailable in
+this review, so no equation-level equivalence is claimed. Hazewinkel, Marcus,
+and Sussmann (1983) analyze nonexistence for a specific continuous-time
 cubic-sensor filtering problem using realization and Lie-algebra methods.
-That problem and proof are not the discrete static-likelihood proposition
+That problem and proof are not the discrete static-likelihood propositions
 above. Brigo (1997 manuscript; published in 2000) constructs exact
 finite-dimensional filters for selected nonlinear systems and prescribed
-exponential families. Those examples reinforce the need to state the model
-and reachable family; they do not contradict the unrestricted linear-moment
-claim here. This note applies the elementary invariant-subspace and
-polynomial-independence argument to its explicitly stated setting and makes
-no novelty claim.
+exponential families. These sources establish close historical context and
+reinforce the need to state the model and reachable family. This note applies
+an elementary invariant-subspace and polynomial-independence argument to its
+explicitly stated setting; it makes no novelty claim and does not establish a
+distinction from general finite-dimensional-filter theory.
 
 ## Research consequence
 
-Do not spend candidate iterations on a fixed-width *linear unnormalized
-moment* state that claims exact Bayesian closure for all priors under a
-nonconstant continuous likelihood on a connected domain. A future proposal
-must change a premise explicitly, such as restricting the reachable family,
-using a nonlinear sufficient statistic, allowing controlled approximation,
-or defining a different sequence-learning objective. Any such change needs
-its own task-level motivation, mathematical analysis, and prior-art review.
+Do not spend candidate iterations on a fixed-width vector of linear moments
+that claims exact Bayesian closure for all priors under a nonconstant
+continuous likelihood on a connected domain. The obstruction includes linear
+unnormalized updates and arbitrary deterministic updates of normalized
+moments. A future proposal must leave this representation class or change a
+premise explicitly, such as restricting the reachable family, allowing
+controlled approximation, or defining a different sequence-learning
+objective. Any such change needs its own task-level motivation, mathematical
+analysis, and prior-art review.
 
 This is a Phase 2 constraint only. K0–K15 remain rejected as KSKBL cores;
 no candidate is admitted, no core implementation follows, and Phases 4–6
@@ -143,5 +218,11 @@ remain incomplete.
   inspected for its stated finite-dimensional filter constructions over
   selected process and exponential-family assumptions; it is not the same
   discrete-time model as this proposition.
+- Marco Ferrante and Wolfgang J. Runggaldier. 1990. [On necessary conditions
+  for the existence of finite-dimensional filters in discrete time](https://doi.org/10.1016/0167-6911(90)90083-7).
+  *Systems & Control Letters* 14(1), 63–69. The publisher record and abstract
+  were inspected; full text was not available. It is direct prior art for
+  general necessary conditions on finite-dimensional discrete-time filters,
+  but its exact relation to the two scoped propositions remains unresolved.
 
 No code, dataset, external implementation, test, or experiment was produced.

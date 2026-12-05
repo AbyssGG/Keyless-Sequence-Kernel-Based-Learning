@@ -2906,19 +2906,22 @@ both scripts unchanged, Pylint rated both 10/10, and Mypy reported no issues.
 ## Phase 2 — finite-feature Bayesian closure constraint, 2026-12-05
 
 Starting from exact Bayesian multiplication by a fixed likelihood, derived
-that any exact linear update of unnormalized moments for all prior measures
-requires a finite-dimensional feature span invariant under multiplication
-by the likelihood. On a compact connected domain, a nonconstant continuous
+that any exact update of a finite vector of linear expectations for all
+prior measures requires a finite-dimensional feature span invariant under
+multiplication by the likelihood. This holds for a linear update of
+unnormalized moments and, by differentiating posterior moments along
+same-state probability perturbations, for any deterministic update of
+normalized moments. On a compact connected domain, a nonconstant continuous
 likelihood has an interval as its image; its nonnegative integer powers are
-linearly independent. This rules out that specific closure class. It does
-not rule out nonlinear normalized statistics on a restricted process, and
-the K15 uniform-prior count control is retained as a scope check.
+linearly independent. This excludes that feature-state class, not general
+nonlinear encoders. The K15 uniform-prior count control remains a scope check.
 
-The adversarial literature review compared the result with Hazewinkel,
-Marcus, and Sussmann (1983) on nonexistence for a specific stochastic
-cubic-sensor filter and Brigo's selected exact finite-dimensional
-exponential-family filters. Those sources establish substantial historical
-context, not equation-level identity with the stated proposition. The
-argument is an elementary operator-invariance application, not a novelty
-claim. No candidate, source code, test, or experiment was added. Phases 4–6
-remain incomplete and human review remains pending.
+The adversarial literature review included Ferrante and Runggaldier (1990),
+whose publisher abstract gives necessary conditions for discrete-time
+finite-dimensional filters, as well as Hazewinkel, Marcus, and Sussmann
+(1983) and Brigo's selected exact exponential-family filters. The 1990 full
+text was unavailable, so exact theorem overlap is unresolved. These works
+establish historical context, not equation-level identity with this scoped
+proposition. The argument is an elementary operator-invariance application,
+not a novelty claim. No candidate, source code, test, or experiment was
+added. Phases 4–6 remain incomplete and human review remains pending.

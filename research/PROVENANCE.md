@@ -1038,3 +1038,16 @@ claim.
 - New or copied code, data, figures, or reproduced experiments: none.
 - Tests: not run; no executable behavior changed. Repository diff formatting
   was checked. Human review remains pending; no candidate was opened.
+
+
+### Scope and source follow-up
+
+The finite-feature closure result was extended to normalized moment states:
+for the same all-priors setting, no deterministic update function can map a
+finite vector of continuous feature expectations to its exact Bayesian
+posterior feature expectations. The proof uses bounded same-state
+probability perturbations to recover likelihood-multiplication invariance.
+This remains a scoped elementary argument, not a novelty claim. Ferrante and
+Runggaldier (1990) was added as close prior art for general necessary
+conditions on discrete-time finite-dimensional filters; only the publisher
+abstract was available, so equation-level overlap remains unresolved.

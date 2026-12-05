@@ -703,8 +703,13 @@ constraint only. It applies to exact linear updates of unnormalized moments
 for every prior under a fixed positive, continuous, nonconstant likelihood
 on a compact connected domain. It relies on multiplication-operator
 invariance and linear independence of likelihood powers; these are standard
-mathematical arguments, and no theorem novelty is claimed. It does not cover
-nonlinear sufficient statistics on restricted reachable families, general
-latent transitions, or approximate filters. K0–K15 remain rejected and no
-new candidate was opened. The finite-dimensional filtering sources and their
-scope are recorded in `PRIOR_ART.md` and the dedicated note.
+mathematical arguments, and no theorem novelty is claimed. A second proof
+extends the obstruction to arbitrary deterministic updates of normalized
+finite moment vectors, but not to general nonlinear state encoders. The
+finite-dimensional-filter literature, especially Ferrante and Runggaldier
+(1990), is close prior-art context; its full text was unavailable here, so
+equivalence remains unresolved. Neither proof covers nonlinear sufficient
+statistics on restricted reachable families, general latent transitions, or
+approximate filters. K0–K15 remain rejected and no new candidate was opened.
+The source scopes and limitations are recorded in `PRIOR_ART.md` and the
+dedicated note.

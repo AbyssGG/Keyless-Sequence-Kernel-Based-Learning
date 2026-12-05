@@ -1048,7 +1048,16 @@ Mercer kernel on histories. This is component-level overlap, not complete-
 model equivalence to K0 or an unspecified KSKBL learner. See
 `TKRNN_PRIOR_ART_SCREEN.md` and P107 in `PITFALLS.md`.
 
-## Finite-dimensional nonlinear filtering and invariant operators
+## Finite-dimensional filtering theory and moment closure
+
+Ferrante and Runggaldier, “On necessary conditions for the existence of
+finite-dimensional filters in discrete time,” *Systems & Control Letters*
+14(1), 63–69 (1990), [DOI: 10.1016/0167-6911(90)90083-7](https://doi.org/10.1016/0167-6911(90)90083-7),
+state that under regularity assumptions the observation, prediction, and
+filtering distributions of a finite-dimensional discrete-time filter are
+of exponential class. The publisher record and abstract were reviewed; the
+full paper was unavailable, so this audit does not claim equation-level
+equivalence to the likelihood-moment obstruction.
 
 Hazewinkel, Marcus, and Sussmann, “Nonexistence of finite-dimensional filters
 for conditional statistics of the cubic sensor problem,” *Systems & Control
