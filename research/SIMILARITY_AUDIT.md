@@ -2968,3 +2968,15 @@ window size depends on the history horizon and discretization. Therefore it
 is not complete-model equivalent to a fixed-state KSKBL kernel learner, but
 shift-append itself cannot be claimed as a new core mechanism. See
 `HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164.
+
+## Recurrent state migration information bounds
+
+Qureshi (arXiv:2611.19345v2, 2026) studies causal summaries that preserve
+what a later affine recurrent-model replacement would compute from the
+already streamed history. Its reachable-coefficient-space theorem and
+finite-query tolerance result are prior art for that migration problem, not
+for ordinary fixed-model sequence prediction. The source specifies neither
+a Mercer sequence kernel nor a KSKBL learning rule. Its continuous-coordinate
+bound, finite-query bit bound, and real-input assumptions must not be
+transferred to token-sequence capacity without a separate derivation. See
+`REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md` and P165.

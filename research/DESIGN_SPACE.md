@@ -1490,3 +1490,14 @@ sequence kernel or fixed-size token-history state required by the KSKBL
 contract. A KSKBL proposal must distinguish both its kernel computation and
 its resource semantics; changing only the predictor is insufficient. See
 `HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164.
+
+## State memory for post-streaming model replacement
+
+Qureshi's affine recurrent migration results identify the causal information
+needed to answer later parameter-replacement queries. This narrows claims
+about replay-free model migration and separates continuous state dimension
+from finite-bit tolerance bounds. It does not establish a fixed-model
+sequence predictor, a positive-definite sequence kernel, or KSKBL's required
+state lower bound. Treat the migration task as distinct unless KSKBL
+explicitly adds parameter replacement to its objective. See
+`REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md` and P165.

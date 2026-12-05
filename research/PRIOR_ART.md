@@ -1689,3 +1689,16 @@ kernel or a fixed-size state for arbitrary token prefixes. Its result does
 not establish exact complete-model equivalence to a KSKBL candidate, and no
 reported experiment was reproduced. See
 `HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164.
+
+## Replay-free recurrent state migration — 2026-12-05
+
+Khizar Qureshi, [“Information Limits of Replay-Free Recurrent State
+Migration”](https://arxiv.org/abs/2611.19345v2), arXiv:2611.19345v2 (2026),
+characterizes the continuous auxiliary memory needed to recover the local
+order-k response of affine recurrent models after a transition replacement
+is revealed. The result is scoped to that post-streaming migration task;
+its exact-coordinate and fixed-query tolerance bounds do not automatically
+apply to finite-alphabet fixed-model sequence prediction. The source does
+not define a positive-definite sequence kernel or a KSKBL learning rule.
+No experiments were reproduced. See
+`REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md` and P165.

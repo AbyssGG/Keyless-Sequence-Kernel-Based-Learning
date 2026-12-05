@@ -1592,3 +1592,19 @@ used. No candidate, implementation, or test was created. See
 - Scope: this is a targeted prior-art screen, not a candidate, complete-model
   equivalence finding, or originality certification. No source code, data,
   figures, tests, or experimental results were copied or reproduced.
+
+## Research artifact provenance — recurrent state migration screen
+
+- Artifacts: `research/REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md`,
+  P165, and updates to `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`,
+  `DESIGN_SPACE.md`, `PHASE_STATUS.md`, `PITFALLS.md`,
+  `ORIGINALITY.md`, `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Source: Khizar Qureshi, “Information Limits of Replay-Free Recurrent
+  State Migration,” [arXiv:2611.19345v2](https://arxiv.org/abs/2611.19345),
+  submitted 2026-11-14 and last revised 2026-11-17.
+- Work performed: inspected the official v2 text for the migration task,
+  reachable coefficient-space theorem, scalar-input bound, finite-horizon
+  tolerance and bit results, causal construction, and explicit scope limits.
+- Scope: this is an adjacent prior-art screen, not a KSKBL theorem, candidate,
+  complete-model equivalence finding, or originality certification. No code,
+  data, or experiments were copied or reproduced.

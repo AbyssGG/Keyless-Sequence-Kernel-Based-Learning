@@ -50,6 +50,13 @@ Mercer sequence kernel nor a fixed-size state for arbitrary token prefixes.
 No candidate was opened; Phases 4–6 remain incomplete. See
 `HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164.
 
+An adjacent theory screen reviewed Qureshi’s state-migration bounds. They
+concern later affine-model replacement and distinguish continuous real
+coordinates from finite-query bit bounds; they do not automatically apply
+to fixed-model token prediction. The source defines no Mercer sequence
+kernel or KSKBL learning rule. No candidate was opened. See
+`REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md` and P165.
+
 ## Phase status
 
 | Phase | Status | Evidence and remaining condition |
@@ -1681,3 +1688,14 @@ candidate, code, test, or experiment was added. K0–K16 remain Rejected;
 Phase 1 is in progress, Phase 3 remains open, and Phases 4–6 remain
 incomplete. Human review remains pending. See
 `HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164.
+
+## Phase 1–2 follow-up — recurrent state migration bounds, 2026-12-05
+
+Reviewed Qureshi’s arXiv v2 result on preserving information for later
+affine recurrent-model replacement. The local-order theorem counts
+continuous auxiliary real coordinates; its fixed-query finite-bit result
+has separate assumptions. Neither automatically bounds fixed-model
+finite-alphabet sequence prediction, and the source defines no Mercer
+sequence kernel. No candidate or code was added; Phase 3 remains open and
+Phases 4–6 remain incomplete. Human review remains pending. See
+`REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md` and P165.

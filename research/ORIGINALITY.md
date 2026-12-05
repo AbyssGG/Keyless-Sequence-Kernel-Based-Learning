@@ -1133,3 +1133,13 @@ KSKBL candidate. Generic novelty claims to explicit shift-append history
 updates are narrowed. No candidate was opened and no originality disposition
 changed. Human review remains pending. See
 `HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164.
+
+## Replay-free recurrent state migration — 2026-12-05
+
+Qureshi's v2 preprint gives a scoped information characterization for local
+order-k approximation of an affine recurrent model after its transition is
+replaced. It is adjacent to state-capacity questions but does not define a
+KSKBL sequence-learning mechanism, Mercer sequence kernel, or fixed-model
+prediction bound. The continuous and finite-query assumptions are not
+interchangeable. No candidate was opened and no originality disposition
+changed. See `REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md` and P165.

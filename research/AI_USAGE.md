@@ -1443,3 +1443,13 @@ compared with KSKBL’s fixed-state and operative-kernel requirements. No
 source code, data, figures, or experimental results were copied or
 reproduced. No candidate or originality conclusion was generated. See
 `HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md` and P164.
+
+## Recurrent state migration prior-art screen — 2026-12-05
+
+AI assistance was used to locate and inspect the official arXiv v2 full text
+for Qureshi’s state-migration paper. The model-replacement task, reachable
+coefficient-memory theorem, finite-query accuracy and bit bounds, and stated
+input-domain limitations were compared with KSKBL’s fixed-model objective.
+No source code, data, or experimental results were copied or reproduced. No
+KSKBL candidate or originality conclusion was generated. See
+`REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md` and P165.

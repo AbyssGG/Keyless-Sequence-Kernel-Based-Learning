@@ -2790,3 +2790,27 @@ bound, learning objective, and falsifiable capability. Do not infer a
 full-model latency improvement from the reduced number of predicted
 coordinates alone, and do not claim novelty by replacing the HS-FNO
 predictor with a kernel regressor.
+
+### P165: transferring state-migration bounds to fixed-model sequence learning
+
+**Trap.** Applying a lower bound for storing information before an unknown
+recurrent-model replacement to the state size or predictive ability of a
+fixed KSKBL model, or treating real-valued coordinate counts as bits or
+runtime.
+
+**Evidence.** Qureshi studies order-k local recovery of what a later affine
+transition replacement would compute on the already processed history. The
+minimum continuous auxiliary dimension depends on the reachable coefficient
+lift beyond the anchor state. The sharp scalar-input result assumes a
+controllable d-state model and real-valued input; the paper explicitly says
+its topological argument does not automatically apply to finite-alphabet
+tokens. Its separate bit bound assumes a normalized finite query set, exact
+old state, and fixed-horizon tolerance. This is adjacent theory, not a
+KSKBL sequence-learning result. See
+`REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md`.
+
+**Control.** Before using any memory theorem, align the task, query timing,
+input domain, continuity assumptions, precision model, and state supplied to
+the decoder. Do not claim this source proves a lower bound for ordinary
+fixed-model causal prediction, Mercer sequence kernels, or KSKBL resource
+usage.

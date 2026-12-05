@@ -3722,3 +3722,19 @@ the prior-art, similarity, design-space, originality, phase-status,
 provenance, and AI-use records. No candidate, code, test, training run,
 benchmark, or experiment was added. K0–K16 remain rejected; Phase 1 remains
 in progress, Phase 3 remains open, and Phases 4–6 remain incomplete.
+
+## Phase 1–2 follow-up — recurrent state migration information limits — 2026-12-05
+
+Screened Qureshi’s official arXiv v2 full text for “Information Limits of
+Replay-Free Recurrent State Migration.” The paper studies the auxiliary
+history information needed before an affine transition replacement is
+revealed, and gives scoped continuous-coordinate and fixed-query
+tolerance/bit results. Its task differs from KSKBL’s fixed-model causal
+prediction; the real-input topological bounds do not automatically transfer
+to finite-alphabet token histories. The paper supplies no Mercer sequence
+kernel or KSKBL learning operator. Added
+`REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md` and P165, and cross-linked
+the prior-art, similarity, design-space, originality, phase-status,
+provenance, and AI-use records. No candidate, code, tests, or experiment
+were added. K0–K16 remain rejected, Phase 3 remains open, and Phases 4–6
+remain incomplete.
