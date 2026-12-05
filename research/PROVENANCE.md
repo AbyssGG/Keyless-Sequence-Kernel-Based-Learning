@@ -2066,12 +2066,15 @@ used. No candidate, implementation, or test was created. See
 - Sources: Tino, “Dynamical Systems as Temporal Feature Spaces,” JMLR
   21(44):1–42 (2020), official JMLR record and paper;
   Alemohammad et al., “The Recurrent Neural Tangent Kernel,” ICLR 2021,
-  official OpenReview proceedings PDF and arXiv full text.
+  official OpenReview proceedings PDF and arXiv full text; Graves,
+  *Supervised Sequence Labelling with Recurrent Neural Networks* (2012),
+  Section 3.2.5, Springer metadata and author-hosted full text.
 - Work performed: defined the initial-state Jacobian feature and proved its
   Frobenius Gram is PSD; derived its exact dependence on sequence length for
   additive LTI transitions; derived the full input Jacobian in that class;
   distinguished this derivative from state features and parameter-gradient
-  RNTK features.
+  RNTK features; checked the prior diagnostic use and stated limitation of
+  sequential Jacobians in Graves (2012).
 - Result: the direction was rejected before K19 registration because the
   bare kernel has no learner or inference-time operator and has an exact
   content-blind LTI subfamily. This is not a theorem about all nonlinear

@@ -16,7 +16,9 @@ content-dependent, but a learning rule, predictive sufficiency argument, and
 resource advantage still need to be derived. Keep derivatives with respect
 to initial state, token inputs, and model parameters distinct; the last is
 the RNTK construction, while Tino's temporal reservoir kernel uses the
-state feature itself. P188 rejects the bare sensitivity-Gram direction before
+state feature itself. Graves's sequential Jacobian is a sensitivity
+diagnostic and does not equate sensitivity with contextual importance. P188
+rejects the bare sensitivity-Gram direction before
 candidate registration. See
 INITIAL_STATE_SENSITIVITY_KERNEL_SCREEN.md, P147, and P179.
 

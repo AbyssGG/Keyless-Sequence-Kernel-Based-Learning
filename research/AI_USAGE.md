@@ -2,6 +2,9 @@
 
 ## Initial-state sensitivity-kernel screen — 2026-12-05
 
+The source review also inspected Graves's 2012 sequential-Jacobian diagnostic
+and its distinction between sensitivity and contextual importance.
+
 AI assistance was used to formalize an initial-state Jacobian feature for a
 causal recurrent transition, prove the standard PSD Gram identity, and derive
 an additive LTI counterexample in which the feature ignores all token values

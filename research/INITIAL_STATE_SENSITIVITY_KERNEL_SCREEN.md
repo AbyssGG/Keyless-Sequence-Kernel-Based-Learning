@@ -128,6 +128,13 @@ state with respect to a chosen initial state. The two features are not
 identified here. The RNTK is adjacent prior art for Jacobian-Gram sequence
 kernels, not a proof of exact equivalence.
 
+Graves (2012, Section 3.2.5) defines a “sequential Jacobian” of recurrent
+outputs with respect to inputs at specified sequence times and uses it to
+inspect how a recurrent neural network (RNN) uses context. The text also
+cautions that sensitivity does not directly measure contextual importance.
+This is prior art for sequence-indexed derivatives as RNN diagnostics, not a
+pairwise sequence kernel or a causal state update.
+
 The project's working definition already requires an operative sequence
 kernel or constrained feature map to determine or materially alter causal
 state formation, transition, or prediction readout. A PSD Gram kernel added
@@ -159,3 +166,8 @@ or reproduced. Human review remains pending.
 - Sina Alemohammad, Zichao Wang, Randall Balestriero, and Richard G.
   Baraniuk. “The Recurrent Neural Tangent Kernel.” ICLR 2021.
   <https://openreview.net/forum?id=3T9iFICe0Y9>.
+- Alex Graves. *Supervised Sequence Labelling with Recurrent Neural
+  Networks*. Studies in Computational Intelligence, vol. 385. Springer,
+  2012, Section 3.2.5.
+  <https://doi.org/10.1007/978-3-642-24797-2>.
+  Author-hosted full text: <https://www.cs.toronto.edu/~graves/preprint.pdf>.

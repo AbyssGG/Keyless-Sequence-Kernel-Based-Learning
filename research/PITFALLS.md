@@ -13,7 +13,9 @@ all pairs of equal-length sequences. Its input Jacobian is also independent
 of token values. Nonlinear transitions can depend on content, but this alone
 does not prove predictive sufficiency or distinguishability. Recurrent
 state-induced temporal kernels and parameter-gradient RNTKs are established
-adjacent families; neither is asserted to be exactly the same feature map.
+adjacent families; Graves's sequential Jacobian is an established RNN
+sensitivity diagnostic and explicitly does not equate sensitivity with
+contextual importance. None is asserted to be exactly the same feature map.
 
 **Control.** Prove what variables the feature depends on before calling it a
 sequence representation. Test content blindness on additive LTI systems;

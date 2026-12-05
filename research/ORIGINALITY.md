@@ -23,10 +23,11 @@ feature-map identity. The additive LTI counterexample shows that this feature
 depends only on sequence length, not token values. The nonlinear case remains
 open in general, but no predictive learning rule or inference operator was
 derived. Tino's state-induced temporal kernel and the parameter-gradient
-RNTK are adjacent prior art with different feature maps; exact equivalence is
-not claimed. The direction was rejected before K19 registration for failing
-the project mechanism gate, not certified as globally non-original. Human
-review remains pending. See
+RNTK are adjacent prior art with different feature maps; Graves's sequential
+Jacobian is a sensitivity diagnostic, not a sequence kernel. Exact equivalence
+is not claimed. The direction was rejected before K19 registration for
+failing the project mechanism gate. This is not a global originality
+certification. Human review remains pending. See
 INITIAL_STATE_SENSITIVITY_KERNEL_SCREEN.md and SIMILARITY_AUDIT.md.
 
 ## P186 direction screen

@@ -17,6 +17,9 @@ Tino's temporal reservoir kernel uses the state as a temporal feature, while
 the RNTK uses parameter gradients of recurrent outputs. Those features differ
 from the proposed derivative with respect to the initial state. They are
 adjacent kernel families, not established equation-level equivalence. The
+sequential Jacobian in Graves (2012, Section 3.2.5) analyzes output
+sensitivity to inputs across time and warns that sensitivity is not itself
+contextual importance; it is a diagnostic, not a sequence kernel. The
 bare sensitivity feature supplies neither a learning rule nor an
 inference-time operator, so the direction is rejected before candidate
 registration under the existing kernel-operationality gate. See

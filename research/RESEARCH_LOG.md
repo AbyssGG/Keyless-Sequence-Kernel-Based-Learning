@@ -7,8 +7,9 @@ proved that its Frobenius Gram is PSD by the feature-map identity. Derived
 the exact additive LTI result \(J_u=A^N\), with content blindness for
 same-length sequences, and derived the value-independent input Jacobian for
 that class. Compared the feature's derivative variable with Tino's
-state-induced temporal kernel and the parameter-gradient RNTK; no exact
-equivalence was asserted. Rejected the bare direction before K19 because
+state-induced temporal kernel, the parameter-gradient RNTK, and Graves's
+sequential-Jacobian diagnostic; no exact equivalence was asserted. Rejected
+the bare direction before K19 because
 the feature alone specifies neither a causal learning rule nor an
 inference-time kernel operator. This does not classify all nonlinear
 sensitivity constructions. Added P188. No code, tests, or experiments were

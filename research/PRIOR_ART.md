@@ -2,6 +2,12 @@
 
 ## Sensitivity-derived sequence kernels
 
+Graves, *Supervised Sequence Labelling with Recurrent Neural Networks*
+(Springer, 2012, Section 3.2.5), defines a sequential Jacobian of recurrent
+outputs with respect to time-indexed inputs to analyze context use. The text
+cautions that sensitivity does not directly measure contextual importance.
+This is an RNN sensitivity diagnostic, not a pairwise sequence kernel.
+
 Tino, [“Dynamical Systems as Temporal Feature Spaces”](https://jmlr.org/papers/v21/19-589.html), *JMLR* 21(44):1–42 (2020), treats recurrent states as temporal features and the readout as a kernel machine. Alemohammad et al., [“The Recurrent Neural Tangent Kernel”](https://openreview.net/forum?id=3T9iFICe0Y9), ICLR 2021, define a kernel from parameter gradients of recurrent outputs on sequence inputs. These works establish adjacent state-feature and Jacobian-Gram sequence-kernel families. The initial-state Jacobian feature screened in P188 is not equation-level equivalent to either construction. In an additive LTI recurrence it is content-blind for fixed-length sequences, and no learner or inference operator was specified. See `INITIAL_STATE_SENSITIVITY_KERNEL_SCREEN.md`, P147, and P188.
 
 ## Online RKHS learning over prefix examples
