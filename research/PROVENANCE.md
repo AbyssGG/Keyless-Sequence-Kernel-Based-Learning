@@ -623,3 +623,33 @@ claim.
   remains pending. Phases 1–2 remain in progress; Phase 3 remains open;
   Phases 4–6 remain incomplete.
 - Git commit: `1fcce91` (artifact commit).
+
+
+## Research artifact provenance — Kernel Dynamical Modeling screen
+
+- Date: 2026-12-05.
+- Artifacts: `KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`, with updates to
+  `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`, `FOUNDATIONS.md`,
+  `DESIGN_SPACE.md`, `PITFALLS.md`, `PHASE_STATUS.md`, `RESEARCH_LOG.md`,
+  `AI_USAGE.md`, `README.md`, `docs/WHITEPAPER.md`, and the prior
+  finite-rank prefix-feature closure note.
+- Type: AI-assisted primary-source research and scoped mechanism comparison.
+  No candidate, implementation, test, reproduction, or originality claim
+  was created.
+- Source: Liva Ralaivola and Florence d'Alché-Buc, “Dynamical Modeling with
+  Kernels for Nonlinear Time Series Prediction,” NIPS 2003, pp. 129–136.
+  The official NeurIPS paper page and complete PDF were inspected, including
+  Eqs. (2)–(8) and the experiment sections. No reported result was copied as
+  a KSKBL result; no experiment was reproduced.
+- Mathematical scope: The paper defines an RKHS observation feature state,
+  fits affine feature-space dynamics by maximum likelihood, uses a finite
+  training-trajectory subspace, and learns a preimage SVR. This is
+  family-level prior art for keyless kernel-driven causal prediction under
+  the project's operational definition, not complete-model equivalence to a
+  general fixed-width KSKBL architecture.
+- Repository checks: `git diff --cached --check` passed. Tests were not run
+  because this change is documentation and prior-art analysis only.
+- Candidate disposition: K0–K13 unchanged; no K14 was opened. Human review
+  remains pending. Phase 1 is in progress; Phase 3 remains open; Phases 4–6
+  remain incomplete.
+- Git commit: `aa478b3` (artifact commit).
