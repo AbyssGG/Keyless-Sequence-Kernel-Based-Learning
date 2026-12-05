@@ -653,3 +653,33 @@ claim.
   remains pending. Phase 1 is in progress; Phase 3 remains open; Phases 4–6
   remain incomplete.
 - Git commit: `aa478b3` (artifact commit).
+
+
+## Research artifact provenance — 2003 Kernel Kalman Filter screen
+
+- Date: 2026-12-05.
+- Artifact: `KERNEL_KALMAN_FILTER_2003_SCREEN.md`, with updates to the K11
+  derivation, prior-art register, similarity audit, originality register,
+  foundations, KDM screen, pitfalls, phase status, research log, AI usage,
+  and README.
+- Type: AI-assisted primary-source research and scoped equation comparison.
+  No candidate, implementation, test, training run, or originality claim was
+  created.
+- Source: Liva Ralaivola and Florence d'Alché-Buc, “Filtrage de Kalman non
+  linéaire à l'aide de noyaux” [“Nonlinear Kalman Filtering using Kernels”],
+  GRETSI 2003, pp. 1006–1009. The official archive record and complete
+  French paper were inspected. The screen records the Mercer feature-state
+  model, Kalman prediction/covariance and innovation equations, finite-span
+  kernel calculations, and stated task scope. No reported experiment was
+  reproduced.
+- Mathematical scope: Direct family-level prior art for kernel-feature
+  state filtering and observation-innovation correction. The paper's target
+  is latent-state filtering, smoothing, and parameter identification; it is
+  not asserted equivalent to a general neural token predictor. Keyless
+  classification depends on the concrete use of its finite landmark basis.
+- Repository checks: `git diff --cached --check` passed. No tests were run
+  because this artifact is research documentation and prior-art analysis.
+- Candidate disposition: K0–K13 remain rejected; no K14 was opened. Human
+  review remains pending. Phase 1 remains in progress; Phase 3 remains open;
+  Phases 4–6 remain incomplete.
+- Git commit: `fae3e55` (artifact commit).
