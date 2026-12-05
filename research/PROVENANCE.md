@@ -141,7 +141,7 @@ claim.
 - New/copied code, data, figures, and experiments: none.
 - Repository tests: not run; no implementation was changed.
 - Candidate dispositions: K0–K13 unchanged; human review remains pending.
-- Git commit: to be filled after the research-record commit.
+- Git commit: `d8227bb` (definition, counterexample, prior-art, and audit records).
 
 ## Research artifact provenance — kernel-core admission clarification
 
