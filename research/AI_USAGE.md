@@ -1647,3 +1647,17 @@ prior art and scope boundaries; it does not claim equation-level equivalence
 to K0–K17 or global originality. No code, data, figures, or experiment
 results were copied or reproduced. No K18 candidate was opened. See
 `FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md` and P182.
+
+## K18 derivation and nonstationary kernel prior-art screen — 2026-12-05
+
+AI assistance was used to derive the discounted normal equations for a
+finite causal history feature map, distinguish fixed-ridge from
+discounted-ridge recursions, and compare the estimator with primary-source
+reports on KRLS-T, DynaPOLK, and recursive nonstationary RKHS learning. The
+candidate was rejected before implementation because its core learner is
+standard exponentially weighted least squares and no distinct sequence
+operator or guarantee was established. The literature review was targeted,
+not exhaustive; human review remains pending. No source code, data, figures,
+or reported experimental results were copied or reproduced. No tests or
+experiments were run. See `candidates/K18/DERIVATION.md`,
+`NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`, and P183.

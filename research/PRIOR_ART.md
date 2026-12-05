@@ -1835,3 +1835,42 @@ preprint, [“The Functional Wiener Filter”](https://arxiv.org/abs/2301.00291)
 is recorded as lineage only; its abstract describes a correntropy-based
 lagged RKHS, but its equations were not audited in this pass. See
 `FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md` and P182.
+
+## Nonstationary kernel adaptation and forgetting
+
+Steven Van Vaerenbergh, Miguel Lázaro-Gredilla, and Ignacio Santamaría,
+[“Kernel Recursive Least-Squares Tracker for Time-Varying Regression”](https://doi.org/10.1109/TNNLS.2012.2200500),
+*IEEE Transactions on Neural
+Networks and Learning Systems* 23(8), 1313–1326 (2012), derive Bayesian KRLS
+with forgetting and a fixed dictionary budget. Their Algorithm 1 evaluates
+the current input against dictionary bases, updates the posterior, and
+prunes to budget (M); the paper states fixed memory and computation per
+time step. They also show that uncertainty-injection forgetting reduces to
+exponentially weighted RLS with a linear kernel. This is direct prior art for
+nonstationary kernel adaptive filtering, though its support-addressed read
+is not automatically Keyless under the KSKBL rule.
+
+Amrit Singh Bedi, Alec Koppel, Ketan Rajawat, and Brian M. Sadler,
+[“Nonstationary Nonparametric Online Learning: Balancing Dynamic Regret and
+Model Parsimony”](https://arxiv.org/abs/1909.05442), arXiv:1909.05442 (2019),
+introduce DynaPOLK: functional online gradient descent followed by greedy
+kernel orthogonal matching pursuit (KOMP) projection. They prove dynamic
+regret bounds in terms of loss variation and function-space path length,
+while bounding the model order under fixed assumptions and hyperparameters.
+The representer read uses current-input-to-support kernel evaluations, so
+this is adjacent nonstationary RKHS prior art rather than a Keyless pass.
+
+Xiwei Zhang and Tao Li, [“Convergence Conditions of Online Regularized
+Statistical Learning in Reproducing Kernel Hilbert Space With Non-Stationary
+Data”](https://arxiv.org/abs/2404.03211), arXiv:2404.03211v4 (2024), analyze
+the recursive update
+\(f_{k+1}=f_k-a_k((f_k(x_k)-y_k)K_{x_k}+\lambda_k f_k)\). Under their stated
+slowly varying regularization-path and RKHS persistence-of-excitation
+conditions, they prove mean-square tracking and consistency results. The
+inspected source does not establish bounded explicit sequence-kernel state.
+
+These sources do not establish complete-model equivalence to K18 or every
+possible KSKBL learner. They do show that forgetting, finite-budget online
+kernel filtering, compressed nonstationary RKHS learning, and recursive
+regularized RKHS fitting are occupied mechanism families. See
+`NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md` and P183.

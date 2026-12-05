@@ -73,6 +73,7 @@ rejection; they do not validate a new candidate.
 | K15: circular predictive moments | Rejected | Pending | The update is Bayesian circular filtering in Fourier coordinates, with established finite-Fourier circular-filtering prior art. Positive kernel weights are invertible moment-coordinate scalings, and unrestricted finite moments are not closed under the update. A fixed uniform prior also admits an ordinary count sufficient statistic with growing bit width; it supplies no kernel-learning rule. No task-level kernel advantage was established. No core implementation was made. See `candidates/K15/DERIVATION.md`. |
 | K16: kernel-smoothed renewal-age hazard | Rejected | Pending | The renewal age and discrete hazard are standard; the next-event likelihood is the ordinary discrete hazard likelihood. The proposed age-kernel estimator is a kernel-weighted conditional event rate, within established kernel hazard estimation and kernel-weighted risk-set methods. Recursive and one-pass kernel hazard estimators are also prior art. The kernel is operative in the prediction readout for this task; the deterministic age transition is not itself kernel-dependent. These are estimator-level/component overlaps, not equivalence of complete architectures. Direct support evaluation grows with the number of distinct training ages; one-pass estimation alone does not imply a fixed-size sequence state. No core implementation or experiment was made. See `candidates/K16/DERIVATION.md` and `K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`. |
 | K17: RKHS projection transition | Rejected | Pending | For finite features, the transition is a generalized Householder rank-one recurrence; the same factor occurs in DeltaProduct and the same vector equation occurs in SRM's tracking channel. This is scoped transition/component overlap, not full-model equivalence. The exact infinite-RKHS form can require growing section support, and no distinct task or learning rule was established. No implementation or tests were made. See `candidates/K17/DERIVATION.md`. |
+| K18: discounted finite-history kernel regression | Rejected | Pending | The objective is standard exponentially weighted least squares in explicit history-kernel features. With discounted ridge, the inverse recursion is EW-RLS; fixed ridge adds an isotropic correction but does not create a new estimator. KRLS-T and nonstationary RKHS online-learning methods constrain the broader direction. No distinct sequence operator, capability, or guarantee was established. This is not complete-model equivalence to one source. No implementation, tests, or experiments were made. See `candidates/K18/DERIVATION.md` and `NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`. |
 
 K14's base future-path kernel also has an exact formula-level predecessor:
 Hamzi and Hutter's 2026 Solomonoff prefix-tree kernel sums the same shared
@@ -1274,3 +1275,24 @@ does not establish full-model equivalence to K0–K17 or an unspecified neural
 KSKBL architecture. No candidate was opened and no originality disposition
 changed. K0–K17 remain rejected; human review remains pending. See
 `FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md` and P182.
+
+## K18 review — discounted finite-history kernel regression — 2026-12-05
+
+K18 was derived from the concrete question of adapting a finite-history
+kernel predictor to drift. Its objective is exponentially weighted squared
+loss with ridge regularization. The sufficient-statistic equations follow
+from the normal equations; with discounted ridge, the inverse recursion is
+the standard exponentially weighted RLS update. With fixed ridge, the Gram
+statistic has an extra isotropic correction, so the simple rank-one inverse
+formula does not apply as written. In either form, the fitted rule is a
+standard discounted least-squares estimator in explicit features.
+
+KRLS-T supplies direct prior art for kernel recursive least squares with
+forgetting and a finite dictionary budget; DynaPOLK and recursive regularized
+RKHS learning establish adjacent nonstationary kernel-learning mechanisms.
+Their support reads and model classes differ, so no complete-model
+equivalence to K18 is asserted. K18 is rejected because no independent
+sequence operator, learning property, or resource-constrained guarantee was
+established. No implementation, tests, or experiments were made. Human
+review remains pending. See `candidates/K18/DERIVATION.md`,
+`NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`, and P183.

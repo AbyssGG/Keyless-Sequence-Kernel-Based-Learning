@@ -550,6 +550,17 @@ similarity over arbitrary complete prefixes. This is a formal boundary, not
 a basis for excluding it from broad keyless kernel-filtering prior art. See
 `FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md`.
 
+Nonstationary kernel adaptation is also established. Van Vaerenbergh et al.'s
+KRLS Tracker incorporates forgetting into Bayesian kernel recursive least
+squares with a fixed dictionary budget; its usual support read must be
+checked separately under the Keyless rule. Bedi et al.'s DynaPOLK combines
+RKHS online gradient updates with greedy kernel-subspace compression and
+dynamic-regret guarantees. Zhang and Li analyze recursive regularized RKHS
+learning under nonstationary streams. These works do not establish a
+complete KSKBL equivalent, but they rule out novelty based only on adding
+forgetting, online RKHS fitting, or a memory budget to a kernel predictor.
+See `NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md` and P183.
+
 ## Recursive kernel evaluation is established prior art
 
 Wang (2026) derives a positive-definite temporal kernel with the paired-

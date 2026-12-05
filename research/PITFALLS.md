@@ -3171,3 +3171,26 @@ raw-history/state costs. Do not treat the absence of complete-prefix kernel
 notation as a lack of sequence-level overlap, and do not infer complete-model
 equivalence from a shared broad category. See
 `FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md`.
+
+### P183: mistaking discounted kernel regression for a new sequence learner
+
+**Trap.** Adding a forgetting factor to a finite-history kernel predictor and
+calling the resulting update a new sequence mechanism.
+
+**Evidence.** For explicit history features \(q_t=\Psi(h_t)\), discounted
+squared loss yields exponentially weighted least squares. If the ridge prior
+is discounted, the inverse recursion is standard EW-RLS. If the ridge
+coefficient is fixed, the Gram-statistic recurrence has an added
+\((1-\lambda)\alpha I\) term; this changes the algebraic update but leaves
+the estimator as the ordinary discounted least-squares minimizer. KRLS-T
+and nonstationary RKHS methods also establish forgetting and adaptive kernel
+learning as prior-art directions. These facts do not imply full-model
+equivalence to K18.
+
+**Control.** Derive the objective before simplifying the recursion. Keep
+fixed-ridge and discounted-ridge assumptions separate, and verify the
+initial condition. Compare the estimator, state, readout, and resource bounds
+against RLS and kernel adaptive-filter literature. Reject a candidate if its
+only contribution is expressing an established estimator in sequence-kernel
+coordinates. See `candidates/K18/DERIVATION.md` and
+`NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`.

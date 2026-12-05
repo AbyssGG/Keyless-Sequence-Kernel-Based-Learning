@@ -147,9 +147,12 @@ task-level result before it could be considered.
 ## Disposition
 
 Record FWF as direct prior art for data-dependent RKHS nonlinear filtering
-over finite causal histories. No K18 candidate is opened. K0–K17 remain
-rejected, and no originality claim follows. The finding narrows broad KSKBL
-positioning but does not by itself rule out a distinct state transition,
-learning objective, or computational result. See P182 and the cross-indexed
-records in `PRIOR_ART.md`, `FOUNDATIONS.md`, `DESIGN_SPACE.md`,
+over finite causal histories. This screen did not open K18; a later
+forgetting-weighted extension was derived and rejected because its update is
+exponentially weighted RLS in explicit features. That result does not prove
+complete-model equivalence between FWF and K18. K0–K18 remain rejected, and
+no originality claim follows. The finding narrows broad KSKBL positioning
+but does not rule out a distinct state transition, learning objective, or
+computational result. See P182–P183, `candidates/K18/DERIVATION.md`, and the
+cross-indexed records in `PRIOR_ART.md`, `FOUNDATIONS.md`, `DESIGN_SPACE.md`,
 `ORIGINALITY.md`, `SIMILARITY_AUDIT.md`, and `PHASE_STATUS.md`.

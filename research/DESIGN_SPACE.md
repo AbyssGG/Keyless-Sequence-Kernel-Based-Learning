@@ -535,6 +535,19 @@ must establish a materially different kernel domain, state transition, or
 learning objective with a falsifiable capability under matched assumptions.
 See `FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md` and P182.
 
+The natural drift extension—replace stationary FWF moments with
+forgetting-weighted finite-history feature moments and solve online—was
+derived as K18. Its normal equations are exactly exponentially weighted
+least squares in an explicit sequence-kernel feature space. The KRLS Tracker
+already provides principled forgetting and a fixed support budget in kernel
+adaptive filtering, and the linear-kernel/full-coordinate limit is
+exponentially weighted RLS. DynaPOLK adds memory-controlled nonstationary
+RKHS learning with dynamic-regret analysis. K18 therefore adds no distinct
+learning rule or sequence operator and was rejected before implementation.
+This is not complete-model equivalence to any one source. See
+`candidates/K18/DERIVATION.md`,
+`NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`, and P183.
+
 ### Basis-transported kernel mean state
 
 K8 derived the coordinate update obtained by projecting the recursive

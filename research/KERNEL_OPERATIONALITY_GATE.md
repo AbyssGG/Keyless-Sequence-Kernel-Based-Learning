@@ -113,6 +113,19 @@ must compare the domain, feature lift, target alignment, stationarity
 assumptions, coefficient solution, state semantics, and resources. See
 `FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md`.
 
+### Nonstationary kernel adaptation boundary
+
+Forgetting and finite budgets in online kernel filters are established
+mechanisms. The KRLS Tracker combines Bayesian kernel RLS, forgetting, and a
+fixed support budget; its standard read evaluates the input against stored
+support points and therefore requires a separate query-address audit. In
+explicit finite history features, discounted least squares is ordinary
+exponentially weighted RLS. DynaPOLK and recursive RKHS gradient methods also
+occupy nonstationary kernel fitting, with different memory and addressing
+semantics. These sources constrain novelty claims but do not establish that
+every bounded, keyless sequence-kernel learner is known. See
+`NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md` and P183.
+
 ### OHSVGP classification boundary
 
 OHSVGP ([Chen et al., NeurIPS 2025](https://arxiv.org/html/2502.08736v4))

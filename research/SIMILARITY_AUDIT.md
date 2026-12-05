@@ -3166,3 +3166,27 @@ complete prefixes. The earlier 2023 FWF preprint is included as lineage, but
 only its arXiv abstract was reviewed. No exact equivalence to K0–K17 was
 established, and this screen is not a global originality determination. See
 `FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md` and P182.
+
+## K18: discounted finite-history kernel regression — 2026-12-05
+
+K18 uses an explicit finite feature map \(q_t=\Psi(h_t)\) for an ordered
+causal history and fits a scalar predictor by discounted squared loss. The
+normal equations give \(G_t=\lambda G_{t-1}+q_tq_t^\top\) and
+\(b_t=\lambda b_{t-1}+y_tq_t\) when the ridge prior is discounted; the
+inverse is then the standard exponentially weighted recursive least-squares
+(EW-RLS) update. With fixed ridge, \(G_t\) instead receives the correction
+\((1-\lambda)\alpha I\), so that rank-one inverse equation cannot be used
+unchanged. This correction preserves the standard discounted least-squares
+objective and is not a distinct learning principle.
+
+Van Vaerenbergh et al.'s KRLS Tracker provides kernel RLS with forgetting
+and a finite dictionary budget, and explicitly relates its linear-kernel
+case to EW-RLS. DynaPOLK and Zhang–Li provide adjacent nonstationary RKHS
+online-learning mechanisms. Their model classes and support-addressed reads
+are not thereby identical to K18's explicit finite history features. The
+relation is estimator-level standardness and family-level prior art, not
+complete-model equivalence to one source. K18 is rejected before
+implementation because no distinct sequence operator, capability, or
+resource-constrained guarantee was established. No experiments or code were
+added. Human review remains pending. See `candidates/K18/DERIVATION.md`,
+`NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`, and P183.

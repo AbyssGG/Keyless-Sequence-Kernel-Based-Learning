@@ -4126,3 +4126,25 @@ inspected only at arXiv abstract/metadata level. Added a focused screen,
 cross-index updates, and P182. No candidate, code, tests, or experiments were
 added or run. K0–K17 remain rejected; Phase 1 remains targeted and
 non-exhaustive, Phase 3 remains open, and Phases 4–6 remain incomplete.
+
+## Phase 1–3 candidate review — K18 discounted finite-history kernel regression — 2026-12-05
+
+Started from the bounded-memory adaptation question raised by the
+Functional Wiener Filter's stationarity and finite-lag assumptions. Derived
+an explicit causal history feature map and the exponentially weighted
+least-squares objective. The normal equations and recurrences were checked
+for both fixed ridge and discounted ridge; only the latter gives the usual
+rank-one EW-RLS inverse update. Inspected primary sources for the KRLS
+Tracker, DynaPOLK, and recursive regularized RKHS learning under
+nonstationarity. These sources constrain the estimator family, but do not
+establish complete-model equivalence to K18.
+
+K18 passes the project's operational kernel and Keyless checks, but adds no
+distinct sequence operator, learning property, or resource-constrained
+guarantee beyond standard discounted least squares. It is rejected before
+implementation. No code, tests, or experiments were added or run. K0–K18
+remain rejected; Phase 1 remains targeted and non-exhaustive, Phase 3 remains
+open, and Phases 4–6 remain incomplete. Added P183 and cross-indexed the
+derivation and source screen. Human originality review remains pending. See
+`candidates/K18/DERIVATION.md` and
+`NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`.

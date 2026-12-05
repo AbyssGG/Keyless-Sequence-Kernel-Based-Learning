@@ -145,6 +145,7 @@
 | K15: circular predictive moments | 2026-12-05 | Track posterior information about a latent circular phase for causal next-symbol prediction, then test whether a finite positive kernel embedding yields a closed state update. | Rejected before implementation: the moment recurrence is circular Bayesian filtering, finite Fourier circular filters are established, positive kernel weights are removable coordinate scalings, and unrestricted finite moments are not closed. A restricted uniform-prior count filter is an exact Bayesian control with growing bit width, not a kernel mechanism. No learning experiment or core code was produced. See `candidates/K15/DERIVATION.md`; human review remains pending. | `72d9ce91df537078589fb61fb5f504cd01bb81b4` (candidate and initial diagnostics); `9cf1659fd5a2bd492d9bff79838a0822b8f72429` (conjugacy proof and restricted-process control). |
 | K16: kernel-smoothed renewal-age hazard | 2026-12-05 | Predict the next event of an intermittent binary sequence from its elapsed time since the previous event, with an age-domain Mercer kernel. | Rejected before implementation: renewal age and discrete hazard are standard; kernel-smoothed renewal hazard and kernel-weighted risk-set estimation are prior art. The kernel is operative in prediction readout, but no new estimator or transition was found. Direct support storage and work scale with distinct training ages; no task-level novelty was established. See `candidates/K16/DERIVATION.md`. | Current research record; no implementation commit. |
 | K17: RKHS projection transition | 2026-12-05 | Seek a norm-bounded, order-sensitive causal transition by projecting onto the current token's normalized RKHS section. | Rejected before implementation: its finite-feature transition is the generalized Householder family in DeltaProduct and matches SRM's tracking-channel equation under matched maps; exact infinite-RKHS support can grow with sequence length. No distinct task or learning contribution was established. See `candidates/K17/DERIVATION.md`. | Research artifact commit recorded in the section below; no implementation commit. |
+| K18: discounted finite-history kernel regression | 2026-12-05 | Adapt a finite causal history-kernel predictor to drift while keeping persistent storage independent of stream length. | Rejected before implementation: the objective is standard exponentially weighted least squares in explicit sequence-kernel features. Discounted ridge yields standard EW-RLS; fixed ridge adds an isotropic correction without producing a distinct estimator. KRLS-T, DynaPOLK, and recursive nonstationary RKHS methods constrain the direction, without establishing complete-model equivalence. No distinct sequence operator, capability, or guarantee was established. No code, tests, or experiments were made. See `candidates/K18/DERIVATION.md`. | Research artifact record in this section; no implementation commit. |
 
 ## K16 candidate provenance
 
@@ -1922,3 +1923,33 @@ used. No candidate, implementation, or test was created. See
 - Scope: targeted review; no code, data, figures, or results were copied or
   reproduced. The paper's experiments were not reproduced, code was not
   audited, and human review remains pending.
+
+## Research artifact provenance — K18 and nonstationary kernel adaptation
+
+- Artifacts: `candidates/K18/DERIVATION.md`,
+  `NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`, P183, and cross-
+  references in `PRIOR_ART.md`, `FOUNDATIONS.md`,
+  `KERNEL_OPERATIONALITY_GATE.md`, `DESIGN_SPACE.md`, `ORIGINALITY.md`,
+  `SIMILARITY_AUDIT.md`, `PHASE_STATUS.md`, `RESEARCH_LOG.md`,
+  `AI_USAGE.md`, and `PITFALLS.md`.
+- Sources: Van Vaerenbergh et al., “Kernel Recursive Least-Squares Tracker
+  for Time-Varying Regression,” DOI
+  <https://doi.org/10.1109/TNNLS.2012.2200500>; Bedi et al., “Nonstationary
+  Nonparametric Online Learning: Balancing Dynamic Regret and Model
+  Parsimony,” <https://arxiv.org/abs/1909.05442>; Zhang and Li,
+  “Convergence Conditions of Online Regularized Statistical Learning in
+  Reproducing Kernel Hilbert Space With Non-Stationary Data,”
+  <https://arxiv.org/abs/2404.03211>.
+- Work performed: derived discounted normal equations for explicit causal
+  history features; verified the fixed-ridge and discounted-ridge recurrences
+  separately; compared the resulting estimator and state costs with the
+  inspected primary sources. The source screen records inspected sections
+  and access scope.
+- Result: K18 passes the project's operational kernel and Keyless checks but
+  was rejected before implementation because its learning rule is standard
+  discounted least squares and no distinct contribution was established.
+  This is not complete-model equivalence to one source and not a global
+  novelty determination. No implementation, tests, or experiments were
+  produced; human review remains pending.
+- Scope: targeted literature review; cited experiments were not reproduced.
+  No code, datasets, figures, or reported results were copied.
