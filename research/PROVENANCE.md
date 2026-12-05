@@ -490,7 +490,7 @@ claim.
 - Candidate disposition: K0–K13 unchanged; no K14 was opened. Human review
   remains pending. Phase 1 remains in progress; Phase 3 remains open;
   Phases 4–8 remain incomplete or gated.
-- Git commit: to be recorded in the following provenance update.
+- Git commit: `6b453b5` (the source screen and audit-document updates).
 
 ## Research artifact provenance — discrete history operator screen
 
