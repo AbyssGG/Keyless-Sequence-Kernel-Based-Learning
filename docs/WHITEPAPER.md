@@ -169,10 +169,11 @@ coordinate condition number increases with state order. See
 research/DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md.
 
 Automata-based string sequence kernels are also established. Bellaouar et
-al. report subsequence features represented with weighted automata and
-pairwise string-kernel evaluation through automata intersections. The
-publisher abstract does not establish a fixed-width causal prediction state,
-and the full equations were unavailable for this review. See
+al. (2017, 2021) report subsequence features represented with weighted
+automata and pairwise string-kernel evaluation through automata intersections.
+The 2021 article formalizes and generalizes the earlier conference framework.
+The publisher abstracts do not establish a fixed-width causal prediction
+state, and the full equations were unavailable for this review. See
 research/WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md.
 
 ## K0 mathematical diagnostic
@@ -373,6 +374,8 @@ claim of originality or performance advantage.
 - Slimane Bellaouar, Hadda Cherroun, Attia Nehar, and Djelloul Ziadi. 2021.
   [Weighted automata sequence kernel: Unification and
   generalization](https://doi.org/10.1016/j.knosys.2020.106654).
+- Slimane Bellaouar, Hadda Cherroun, Attia Nehar, and Djelloul Ziadi. 2017.
+  [Weighted Automata Sequence Kernel](https://doi.org/10.1145/3055635.3056637).
 - Albert Gu, Karan Goel, and Christopher Ré. 2021. [Efficiently Modeling Long
   Sequences with Structured State Spaces](https://arxiv.org/abs/2111.00396).
 - Ankit Gupta, Harsh Mehta, and Jonathan Berant. 2022. [Simplifying and

@@ -475,17 +475,20 @@ claim.
 - Type: AI-assisted discovery and scope-limited publisher-abstract review.
   No KSKBL candidate, implementation, test, experiment, or paper result was
   created or reproduced.
-- Source: Slimane Bellaouar, Hadda Cherroun, Attia Nehar, and Djelloul Ziadi,
-  “Weighted automata sequence kernel: Unification and generalization,”
-  *Knowledge-Based Systems* 212 (2021), article 106654, DOI
-  `10.1016/j.knosys.2020.106654`. The publisher record and abstract were
-  inspected; the full text was not available. PSD assumptions, full
+- Sources: Slimane Bellaouar, Hadda Cherroun, Attia Nehar, and Djelloul
+  Ziadi, “Weighted Automata Sequence Kernel,” ICMLC 2017, pp. 48–55, DOI
+  `10.1145/3055635.3056637`; and “Weighted automata sequence kernel:
+  Unification and generalization,” *Knowledge-Based Systems* 212 (2021),
+  article 106654, DOI `10.1016/j.knosys.2020.106654`. The ACM and Elsevier
+  publisher records and abstracts were inspected. The full texts were
+  unavailable; a public pre-proof preview contained corrupted placeholder
+  text and was not used as full-text evidence. PSD assumptions, full
   equations, state growth, and complexity were not independently checked.
-- Mathematical scope: prior art for a reported weighted-automaton
+- Mathematical scope: prior art for the reported weighted-automaton
   representation of subsequence features and pairwise string-kernel
-  evaluation through automata intersections. The publisher abstract does
-  not establish an online fixed-width causal predictor or complete-model
-  equivalence to KSKBL.
+  evaluation through automata intersections. The 2021 article formalizes and
+  generalizes the 2017 framework. The abstracts do not establish an online
+  fixed-width causal predictor or complete-model equivalence to KSKBL.
 - Repository tests: not run; no implementation changed.
 - Candidate disposition: K0–K13 unchanged; no K14 was opened. Human review
   remains pending. Phase 1 remains in progress; Phase 3 remains open;

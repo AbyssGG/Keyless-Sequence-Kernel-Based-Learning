@@ -766,12 +766,13 @@ not satisfy Phase 5 for an accepted KSKBL core.
 
 ## Phase 1 follow-up — weighted-automata sequence kernels, 2026-12-05
 
-Inspected the publisher record and abstract for Bellaouar et al. (2021).
-The reported weighted-automaton/intersection-automaton framework is prior
-art for pairwise string sequence-kernel evaluation and subsequence features.
-Full text was unavailable, so no equation-level PSD, memory, streaming, or
-complexity claim was assessed. It does not establish a complete-model match
-to a causal recurrent KSKBL learner. Added an access-limited source screen
-and P96. K0–K13 remain rejected; no candidate, implementation, test, or
+Inspected the ACM 2017 and Elsevier 2021 publisher records and abstracts for
+Bellaouar et al. The journal article formalizes and generalizes their
+weighted-automaton/intersection-automaton sequence-kernel framework. Full
+text was unavailable; a public pre-proof preview contained corrupted
+placeholder text, so no equation-level PSD, memory, streaming, or complexity
+claim was assessed. These sources do not establish a complete-model match to
+a causal recurrent KSKBL learner. Added an access-limited source screen and
+P96. K0–K13 remain rejected; no candidate, implementation, test, or
 experiment was created. Phase 1 remains in progress, Phase 3 remains open,
 and Phases 4–8 remain incomplete or gated.

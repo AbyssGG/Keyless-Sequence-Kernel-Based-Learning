@@ -764,16 +764,20 @@ opened.
 ## Weighted-automata sequence kernels
 
 Slimane Bellaouar, Hadda Cherroun, Attia Nehar, and Djelloul Ziadi,
+“Weighted Automata Sequence Kernel,” *Proceedings of the 9th International
+Conference on Machine Learning and Computing* (ICMLC 2017), 48–55,
+[DOI: 10.1145/3055635.3056637](https://doi.org/10.1145/3055635.3056637), and
 “Weighted automata sequence kernel: Unification and generalization,”
 *Knowledge-Based Systems* 212 (2021), article 106654,
 [DOI: 10.1016/j.knosys.2020.106654](https://doi.org/10.1016/j.knosys.2020.106654).
-The publisher abstract reports a formal-power-series/weighted-automaton
-representation of subsequence features and computes string-pair kernel
-values from intersection automata; it also reports relations to common
-sequence kernels and a sequence-multiset extension. This is direct prior art
-for automata-based sequence-kernel evaluation. The complete article was not
-available in this review, so its PSD assumptions, equations, and complexity
-claims were not independently checked. The abstract does not establish a
+The 2017 and 2021 publisher abstracts describe a weighted-automaton
+representation of subsequence features and pairwise string-kernel evaluation
+through intersection automata; the journal article presents a formalized
+extension and reports relations to common sequence kernels and a
+sequence-multiset generalization. This is direct prior art for
+automata-based sequence-kernel evaluation. The full articles were not
+available in this review, so PSD assumptions, equations, and complexity
+claims were not independently checked. The abstracts do not establish a
 fixed-width causal next-observation learner or complete-model equivalence to
 KSKBL. See
 `WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md`.

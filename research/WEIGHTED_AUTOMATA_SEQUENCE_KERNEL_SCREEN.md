@@ -3,14 +3,18 @@
 ## Status
 
 - **Date:** 2026-12-05.
-- **Source:** Slimane Bellaouar, Hadda Cherroun, Attia Nehar, and Djelloul
-  Ziadi, “Weighted automata sequence kernel: Unification and
-  generalization,” *Knowledge-Based Systems* 212 (2021), article 106654,
+- **Sources:** Slimane Bellaouar, Hadda Cherroun, Attia Nehar, and Djelloul
+  Ziadi, “Weighted Automata Sequence Kernel,” *Proceedings of the 9th
+  International Conference on Machine Learning and Computing* (ICMLC 2017),
+  48–55, [DOI: 10.1145/3055635.3056637](https://doi.org/10.1145/3055635.3056637);
+  and “Weighted automata sequence kernel: Unification and generalization,”
+  *Knowledge-Based Systems* 212 (2021), article 106654,
   [DOI: 10.1016/j.knosys.2020.106654](https://doi.org/10.1016/j.knosys.2020.106654).
-- **Access:** The publisher's article record and abstract were inspected;
-  the full article was not accessible in this review. Formula-level PSD
-  conditions, assumptions, and complexity details therefore remain
-  unverified.
+- **Access:** The official ACM and Elsevier publisher records and abstracts
+  were inspected. The complete articles were not available. A public
+  pre-proof preview returned corrupted placeholder text, so it was not used
+  as full-text evidence. Formula-level PSD conditions, assumptions, and
+  complexity details therefore remain unverified.
 - **Disposition:** Direct prior art for automata-based string sequence
   kernel computation at the abstracted framework level. No complete-model
   equivalence to a causal recurrent KSKBL learner is established.
@@ -19,13 +23,20 @@
 
 ## Contribution reported by the publisher
 
-The publisher abstract describes a framework in which a string's mapping to
-a high-dimensional feature space is represented by a formal power series
-realized by a weighted automaton that represents subsequences. It computes a
-kernel between two strings through the behavior of an intersection weighted
-automaton. The paper reports a forward-lookup intersection technique intended
-to avoid unsuccessful epsilon paths, relates the framework to several
-common sequence kernels, and generalizes it to sequence multisets.
+The 2021 journal article describes itself as a formal, proof-supported
+extension of the authors' earlier weighted-automata sequence-kernel
+framework. Its publisher abstract describes representing a string's mapping
+to a high-dimensional feature space as a formal power series realized by a
+weighted automaton that represents subsequences. It computes a kernel
+between two strings through the behavior of an intersection weighted
+automaton. The paper reports a forward-lookup intersection technique
+intended to avoid unsuccessful epsilon paths, relates the framework to
+several common sequence kernels, and generalizes it to sequence multisets.
+
+The 2017 conference abstract already reports the weighted-automata sequence
+kernel framework, intersection automaton evaluation, a forward-lookup
+technique, and relations to common sequence kernels. The journal article is
+therefore not the first appearance of this core framework.
 
 This is evidence that weighted-automaton constructions for sequence-kernel
 features and pairwise sequence-kernel evaluation are established. Because
@@ -36,7 +47,7 @@ feature weighting, or the article's complexity statements.
 ## Comparison boundary for KSKBL
 
 The reported domain is a pair of finite strings and the reported computation
-is their sequence-kernel value. The abstract does not specify a trainable
+is their sequence-kernel value. The abstracts do not specify a trainable
 next-observation objective, a fixed-width causal state carried between input
 steps, a state-reset protocol, or an inference-time prediction readout. It
 also does not establish whether its automata representation can be updated
@@ -46,7 +57,7 @@ not be inferred from the words “weighted automaton” or “kernel.”
 Accordingly, an automata-intersection sequence-kernel evaluator or a
 subsequence-kernel feature mechanism cannot be presented as a new KSKBL core
 without an exact comparison and a distinct task-level contribution. The
-available abstract does not establish that the full published method is a
+available abstracts do not establish that the full published method is a
 causal recurrent sequence learner or is equivalent to one.
 
 Any KSKBL candidate still must define a kernel on a stated domain, prove

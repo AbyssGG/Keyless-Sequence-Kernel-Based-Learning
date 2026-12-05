@@ -895,10 +895,10 @@ See `DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`.
 
 ## Automata-based sequence-kernel computation
 
-Bellaouar et al. (2021) report a weighted-automaton framework for
+Bellaouar et al. (2017, 2021) report a weighted-automaton framework for
 subsequence features and pairwise string-kernel evaluation through
 intersection automata. This is prior art for automata-based sequence-kernel
-computation, but the publisher abstract does not specify a bounded causal
+computation, but the publisher abstracts do not specify a bounded causal
 state update or a next-observation learning objective. Full equations and
 positive-definiteness assumptions were not available for audit. Do not
 identify an automaton state with a KSKBL recurrent state without checking its

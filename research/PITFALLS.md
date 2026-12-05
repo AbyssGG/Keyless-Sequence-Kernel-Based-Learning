@@ -1295,18 +1295,18 @@ Kernel-Based. Do not claim a nonlinear realization result from this linear
 
 theory. See `DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`.
 
-### P96: treating an automata sequence-kernel evaluator as a causal state learner
+### P96: equating sequence-kernel automata with causal state learners
 
 **Trap.** Treating a weighted-automaton sequence kernel or an efficient
 pairwise kernel evaluator as a new fixed-state, keyless next-observation
 architecture.
 
-**Evidence.** Bellaouar et al. (2021) report representing string subsequence
-features with weighted automata and evaluating a pairwise sequence kernel
-through an intersection automaton. The publisher abstract does not establish
-a fixed-width causal state, streaming update, or next-observation objective.
-The complete equations and positive-definiteness assumptions were not
-available in this review.
+**Evidence.** Bellaouar et al. (2017, 2021) report representing string
+subsequence features with weighted automata and evaluating pairwise sequence
+kernels through intersection automata. The publisher abstracts do not
+establish a fixed-width causal state, streaming update, or next-observation
+objective. The complete equations and positive-definiteness assumptions
+were not available in this review.
 
 **Control.** Compare the kernel domain, PSD proof, state growth, streaming
 semantics, readout, and learning objective separately. Do not infer

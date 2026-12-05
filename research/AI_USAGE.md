@@ -695,13 +695,15 @@ any submission.
 
 ### Phase 1: weighted-automata sequence-kernel screen, 2026-12-05
 
-- Used web search to identify a relevant sequence-kernel paper and inspected
-  its official publisher record and abstract.
+- Used web search to identify the 2017 conference paper and 2021 journal
+  follow-up; inspected both official publisher records and abstracts.
 - Recorded only claims visible in the abstract: subsequence features
   represented with weighted automata, pairwise kernel evaluation through
   automata intersection, and a reported sequence-multiset extension.
-- The complete paper was unavailable. I did not infer positive-definiteness
-  assumptions, streaming state bounds, or exact complexity from the abstract.
+- The complete papers were unavailable. A public pre-proof preview contained
+  corrupted placeholder text. I did not infer positive-definiteness
+  assumptions, streaming state bounds, or exact complexity from abstracts.
 - Added an access-limited prior-art screen and P96. No candidate, code, test,
   experiment, or originality claim was created.
-- Primary source: [publisher DOI record](https://doi.org/10.1016/j.knosys.2020.106654).
+- Primary sources: [2017 ACM proceedings](https://doi.org/10.1145/3055635.3056637)
+  and [2021 journal article](https://doi.org/10.1016/j.knosys.2020.106654).
