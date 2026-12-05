@@ -963,3 +963,16 @@ claim that all final feature coordinates are positive; P145 gives a scoped
 counterexample. This does not assess the complete paper as equivalent to
 KSKBL and is not a global novelty conclusion. Human review remains pending.
 See `CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.
+
+## Hit-and-run random-feature dynamical maps — 2026-12-05
+
+No KSKBL candidate was opened. Mandal and Gottwald's 2025 work is prior art
+for data-informed tanh random features, ridge-trained one-step dynamical
+maps, tendency skips, separately fitted depth, and spatial localization.
+Its repeatedly applied forecast map uses a complete Markov state and does
+not supply a learned history-state update for arbitrary input sequences. It
+is close prior art for the restricted Markov-state prediction task; this
+record does not decide whether that narrow task alone meets all KSKBL
+admission conditions. This is not a global novelty conclusion. The source's
+results were not reproduced; human review remains pending. See
+`HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.

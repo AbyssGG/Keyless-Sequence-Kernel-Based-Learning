@@ -2351,3 +2351,24 @@ normalization, and projection. Prove pointwise nonnegativity separately from
 Gram PSD and from denominator positivity. Expand recurrent state reads before
 classifying them as Keyless. See
 `CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md`.
+
+### P146: confusing an iterated dynamical map with sequence memory
+
+**Trap.** Treating repeated application of a one-step forecast map as proof
+that the model learns a compressed state for arbitrary input histories.
+
+**Evidence.** Mandal and Gottwald (2025) fit a map from a complete physical
+state \(u_n\) to \(u_{n+1}\) with a fixed tanh feature map and a ridge
+readout. Autonomous forecasting repeatedly feeds the predicted physical
+state into that map. Under their Markov-state setup, the current physical
+state is the modeled process input; the equations do not update a separate
+history state from arbitrary tokens. Their stated extensions for partial
+observations use delay embeddings or data assimilation.
+
+**Control.** Define whether the model input is a complete Markov state or a
+general observation stream. Write the state transition explicitly and test
+whether distinct histories with the same current observation require distinct
+predictive states. Do not call an iterated one-step map a learned memory
+architecture without that distinction. This does not disqualify it as a
+forecaster when the complete physical state is Markov sufficient. See
+`HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md`.

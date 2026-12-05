@@ -1322,3 +1322,14 @@ candidate or global novelty conclusion follows. Audit feature-map positivity
 after every normalization: PSD of `<phi(q), phi(k)>` does not imply
 nonnegative scores or a positive normalization sum. See
 `CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.
+
+## Random-feature dynamical surrogates
+
+Mandal and Gottwald (2025) use data-informed hit-and-run sampling for fixed
+tanh features, ridge-fit next-state or tendency readouts, separately trained
+depth, and spatial localization. Their repeated one-step map is a useful
+baseline for Markov dynamical forecasting and finite-feature kernel
+regression. It does not establish a learned state transition for arbitrary
+causal input sequences. Distinguish the Markov state supplied by a physical
+system from an architecture state that summarizes an input history. See
+`HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.

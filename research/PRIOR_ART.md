@@ -1510,3 +1510,22 @@ LayerNorm(softplus(.)) map, centered LayerNorm can produce mixed-sign
 coordinates, so the text's softplus-based positive-normalizer claim does not
 follow as written. The paper's benchmark results were not reproduced. See
 `CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.
+
+## Data-informed random features for dynamical-system maps
+
+Pinak Mandal and Georg A. Gottwald, “Learning dynamical systems with
+hit-and-run random feature maps,” *Nature Communications* 16, 5961 (2025),
+[doi:10.1038/s41467-025-61195-1](https://doi.org/10.1038/s41467-025-61195-1).
+The paper fits complete, noise-free Markov states to their next states with a
+fixed tanh feature map and a ridge-trained output. It selects internal feature
+weights by hit-and-run sampling from data-informed regions that avoid chosen
+linear and saturated activation regimes, and adds tendency skips, separately
+fitted depth, and spatial localization. A fixed finite feature map induces a
+PSD state-domain kernel and its ridge solution has the standard dual form.
+The method repeatedly applies a learned one-step dynamical map over complete
+Markov states; it does not specify a separate learned history state for
+arbitrary input sequences. It is close prior art for the restricted
+state-to-next-state prediction task, but this record does not decide whether
+that task alone meets every KSKBL admission condition or claim complete-model
+equivalence. The source's results and code were not reproduced or used. See
+`HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.

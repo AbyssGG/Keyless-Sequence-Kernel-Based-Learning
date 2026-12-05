@@ -3350,3 +3350,19 @@ check with epsilon 1e-5 returned cross-score -1.999792 and Gram eigenvalues
 approximately 0 and 3.999584. No KSKBL candidate, core code, or learning
 experiment was added. Phase 3 remains open; Phases 4–6 remain incomplete. See
 `CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.
+
+## Phase 1 follow-up — Hit-and-run random-feature dynamical maps, 2026-12-05
+
+Inspected Mandal and Gottwald's 2025 *Nature Communications* paper at the
+one-step predictor, ridge objective, hit-and-run feature selection, tendency
+skip, deep fitting, and localization equations. The finite tanh feature map
+induces a PSD kernel on complete physical states, and the primal ridge
+readout is exactly finite-feature kernel ridge regression by the standard
+primal-dual identity. The task fits a Markov state-to-next-state map;
+repeatedly applying it is not a separate learned memory update for arbitrary
+input histories. This is close prior art for that restricted prediction task,
+not evidence for a general history-state mechanism. Results and code were
+not reproduced or used. No candidate or implementation was added. Phase 1
+remains in progress; Phase 3 remains open;
+Phases 4–6 remain incomplete. See
+`HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.

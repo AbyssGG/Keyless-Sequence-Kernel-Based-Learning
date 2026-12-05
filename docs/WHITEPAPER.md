@@ -63,6 +63,19 @@ preprint, in addition to established attention and state-space families. The
 search remains incomplete and does not establish global novelty. The KRA
 preprint's experimental claims have not been independently reproduced.
 
+Other recent results narrow nearby claims. Liu et al. (2026) give a
+constant-memory linear-attention state whose exact read expands to
+query-to-historical-key retrieval; it therefore does not meet KSKBL's strict
+Keyless definition. Mandal and Gottwald (2025) fit data-informed random
+features and ridge readouts for complete-state Markov dynamics, equivalent
+to finite-feature kernel ridge regression over those states. Their repeated
+one-step predictor does not define a separate history-state update
+for arbitrary input sequences; it is close prior art for that restricted
+Markov-state task. This scope distinction does not reject its forecasting
+method. Neither source's reported experiments were reproduced here. See
+`research/CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and
+`research/HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md`.
+
 Kernel Kalman filtering, RKHS dynamical models, and kernel analog forecasting
 also predate KSKBL. They establish kernel-feature state filtering, kernelized
 causal dynamics, and delay-window kernel prediction, respectively. Streaming
@@ -460,6 +473,13 @@ claim of originality or performance advantage.
   Nonlinear Memory with Selective
   Forgetting](https://arxiv.org/abs/2611.23896). arXiv preprint, submitted
   2026-11-18; not independently reproduced.
+- Zeyuan Liu, Haoxiang Du, and Jonas Eriksson. 2026. [Achieving Constant
+  Memory Complexity in Long Context Transformers Through Linear
+  Attention](https://doi.org/10.54097/drkv6s13). *Academic Journal of Applied
+  Sciences* 1(3); experiments not reproduced.
+- Pinak Mandal and Georg A. Gottwald. 2025. [Learning dynamical systems with
+  hit-and-run random feature maps](https://doi.org/10.1038/s41467-025-61195-1).
+  *Nature Communications* 16, 5961; experiments not reproduced.
 - Michiel Hermans and Benjamin Schrauwen. 2012. [Recurrent Kernel Machines:
   Computing with Infinite Echo State
   Networks](https://doi.org/10.1162/NECO_a_00200).

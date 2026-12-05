@@ -2681,3 +2681,18 @@ stated positive-coordinate and positive-normalizer implication does not
 follow from the displayed map. The paper's reported experiments were not
 reproduced. No KSKBL candidate was opened. See
 `CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.
+
+## Hit-and-run random-feature dynamical maps — 2026-12-05
+
+Mandal and Gottwald fit a one-step map from complete, noise-free physical
+states to next states using data-informed fixed tanh features and ridge
+regression; the fitted readout is exactly finite-feature kernel ridge
+regression on those states. Their skip, sequentially fitted deep, and
+localized variants are prior art for those components. Repeated forecasting
+uses the current modeled physical state and does not introduce a separate learned
+history state for arbitrary input sequences. The finite feature inner product
+is a PSD state-domain kernel; this is close prior art for Markov
+state-to-next-state forecasting, but it is not thereby a kernel on general
+sequence histories. No complete-model equivalence or admission verdict is
+asserted. The results were not reproduced. No KSKBL candidate was opened. See
+`HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.

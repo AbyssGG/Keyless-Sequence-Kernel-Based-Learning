@@ -1240,3 +1240,12 @@ counterexample's score and Gram eigenvalues. No third-party code, data,
 figures, tests, benchmarks, or reported experiments were used or reproduced.
 No KSKBL candidate or originality certification was produced. See
 `CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.
+
+## Hit-and-run random-feature dynamical-map screen: 2026-12-05
+
+AI-assisted browsing reviewed the PubMed Central full text of Mandal and
+Gottwald's 2025 article. I compared its fixed-feature ridge equations and
+Markov state-to-next-state task with the project's separate-history-state
+requirement. No source code, data, figures, benchmarks, or experiments were
+used or reproduced. No KSKBL candidate or originality certification was
+produced. See `HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.

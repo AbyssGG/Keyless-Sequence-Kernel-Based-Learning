@@ -264,6 +264,17 @@ also applies centered LayerNorm after softplus; softplus before centering does
 not guarantee nonnegative final feature coordinates or a positive kernel
 normalizer. See `CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.
 
+Mandal and Gottwald (2025) fit a fixed-feature ridge map from a complete
+dynamical-system state to its next state, then repeatedly apply that map for
+autonomous forecasting. This is temporal prediction under a Markov-state
+assumption; it does not by itself define a recurrent memory update for an
+arbitrary input sequence. It remains a valid sequence predictor for a
+restricted fully observed Markov process, and it is close prior art for that
+task. A finite feature inner product gives a PSD kernel
+on the state domain, while the modeling task remains one-step system
+identification. See
+`HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.
+
 Alvarez (2026) also shows that, for its specified strictly positive
 query-key score family, the normalized readout is not a
 continuation-sufficient state; the unnormalized numerator and denominator

@@ -1399,3 +1399,16 @@ source's experiments were not reproduced. No KSKBL candidate, core code,
 test suite, or learning experiment was added. Phase 3 remains open and
 Phases 4–6 remain incomplete. See
 `CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.
+
+## Phase 1 follow-up — Hit-and-run random-feature dynamical maps, 2026-12-05
+
+Screened Mandal and Gottwald (2025) at equation level. The method fits a
+one-step Markov state-to-next-state or tendency map with data-informed fixed
+tanh features and ridge regression, with separately fitted depth and spatial
+localization. Repeatedly applying the map does not introduce a separate
+learned history state for arbitrary inputs. The finite feature map induces a
+PSD kernel on physical states, not a demonstrated sequence-history kernel.
+The source's experiments were not reproduced. No KSKBL candidate, code, test,
+or experiment was added. Phase 1 remains in progress; Phase 3 remains open;
+Phases 4–6 remain incomplete. See
+`HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.

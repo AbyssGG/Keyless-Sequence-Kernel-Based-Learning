@@ -1291,3 +1291,14 @@ not use its code, data, or figures or reproduce its reported experiments. A
 local NumPy sanity check evaluated only the counterexample's scores and Gram
 eigenvalues. No KSKBL candidate or implementation was created. See
 `CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.
+
+## Hit-and-run random-feature dynamical-map screen: 2026-12-05
+
+AI-assisted web research located the PubMed Central full text for Mandal and
+Gottwald's 2025 *Nature Communications* article. I inspected its one-step
+state map, ridge objective, data-informed feature selection, tendency skip,
+depth, and localization. I inferred the PSD state-domain feature kernel and
+distinguished autonomous iteration from an arbitrary-history memory update.
+I did not use the source's code or data or reproduce its reported results.
+No KSKBL candidate or implementation was created. See
+`HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md` and P146.
