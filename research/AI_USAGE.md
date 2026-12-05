@@ -1497,3 +1497,15 @@ process semantics with causal sequence-path semantics and kept the finding
 scoped to its argument about recurrent models. No source code, data, or
 experiments were copied or reproduced; no KSKBL candidate or originality
 claim was generated. See FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md and P168.
+
+## Mamba-3 prior-art screen — 2026-12-05
+
+AI assistance was used to inspect the primary arXiv HTML for Mamba-3 and
+compare its exponential-trapezoidal write, complex-state rotation, MIMO
+recurrence, and SSD/chunk formulation with existing KSKBL records. The
+review classified overlap at the component level and did not infer
+complete-model equivalence or KSKBL originality. Mathematical expressions
+needed for comparison were attributed to the paper; no prose, code, data, or
+experiment results were copied. No candidate, implementation, test, or
+benchmark was generated. See
+MAMBA3_PRIOR_ART_SCREEN.md and P169.

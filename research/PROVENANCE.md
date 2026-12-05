@@ -1662,3 +1662,21 @@ used. No candidate, implementation, or test was created. See
   The full Proc-to-Spec framework, released code, and experiments were not
   audited or reproduced. No KSKBL candidate or originality certification
   was created.
+
+## Research artifact provenance — Mamba-3 prior-art screen
+
+- Artifacts: `MAMBA3_PRIOR_ART_SCREEN.md`, P169, and updates to
+  `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `DESIGN_SPACE.md`, `PHASE_STATUS.md`,
+  `ORIGINALITY.md`, `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Source: Aakash Lahoti, Kevin Y. Li, Berlin Chen, Caitlin Wang, Aviv Bick,
+  J. Zico Kolter, Tri Dao, and Albert Gu, “Mamba-3: Improved Sequence
+  Modeling using State Space Principles,” arXiv:2603.15569 (2026), ICLR
+  2026, <https://arxiv.org/abs/2603.15569>.
+- Work performed: inspected the full arXiv HTML for §§2.2–3.4, Propositions
+  1–4, MIMO/chunked equations, and the SSD discussion; compared the stated
+  equations with K0–K16's recorded mechanism families.
+- Result: component-level recurrence prior art is recorded; complete-model
+  equivalence to a KSKBL candidate is not established. No new candidate,
+  implementation, test, experiment, or performance claim was added.
+- Scope: targeted literature screen, not an exhaustive search, code audit,
+  experiment reproduction, or human originality certification.

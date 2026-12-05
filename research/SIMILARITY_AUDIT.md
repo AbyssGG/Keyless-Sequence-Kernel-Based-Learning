@@ -3036,3 +3036,19 @@ category; it does not show that recurrent sequence models fail to compose
 their actual inputs.
 This source defines no KSKBL kernel or learning mechanism. No KSKBL candidate
 or novelty claim follows. See FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md and P168.
+
+## Mamba-3: state-space component boundary — 2026-12-05
+
+The Mamba-3 paper gives a selective exponential-trapezoidal recurrence with
+both previous-step and current-step input writes, a complex SSM whose real
+form uses data-dependent two-dimensional rotations, and a rank-R MIMO state
+update with chunked SSD computation. These are direct prior art for those
+individual recurrence, rotation, and multi-input/output components. The
+paper's parallel SSD form identifies C with Q and B with K; this is an
+algebraic factorization, not by itself evidence that its recurrent execution
+stores token-addressed keys or that it is a complete attention equivalent.
+The inspected method does not define a Mercer sequence kernel or use one as
+its learning mechanism. Therefore the source narrows K9 and related state
+recurrence directions but does not establish full-model equivalence to a
+KSKBL candidate. No candidate status changed. See
+`MAMBA3_PRIOR_ART_SCREEN.md` and `PRIOR_ART.md`.

@@ -2882,3 +2882,23 @@ through an endpoint-only process category, state path independence as an
 explicit task constraint. Do not use functorial composition alone as
 evidence of a fixed-size scan summary, an operative kernel, or KSKBL
 originality.
+
+### P169: deciding Keyless status from Q/K variable names
+
+**Trap.** Calling a recurrence Keyless only because it does not materialize
+Transformer-named query, key, and value tensors, or calling it an attention
+equivalent only because its parallel formula can be factored into two
+time-indexed terms.
+
+**Evidence.** Mamba-3's paper describes an SSM recurrence and, in its SSD
+parallel form, maps the C and B factors to Q and K. This algebraic duality
+does not by itself establish token-addressed retrieval in the recurrent
+implementation, nor does the recurrence's different variable names settle
+the matter. The operational read/write path must be inspected. See
+`MAMBA3_PRIOR_ART_SCREEN.md`.
+
+**Control.** Define Keyless in terms of the history access operation. Check
+whether the current input compares against independently stored past-token
+addresses, and analyze any parallel Q/K-like factorization separately from
+the recurrent state semantics. Do not use absence or presence of a variable
+name as proof of novelty, keylessness, or complete model equivalence.

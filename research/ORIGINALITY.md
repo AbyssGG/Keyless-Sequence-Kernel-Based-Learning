@@ -1178,3 +1178,14 @@ modeling constraint imposed by that category. This is a scoped audit of the
 source's comparison, not a KSKBL algorithm contribution or an originality
 finding. No candidate status changed. See
 FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md and P168.
+
+## Mamba-3 prior-art boundary — 2026-12-05
+
+The primary-paper screen identifies prior art for the exponential-
+trapezoidal two-endpoint input write, complex-state rotations, MIMO
+recurrence, and chunked SSD evaluation. These findings disqualify broad
+novelty claims based only on those components. The paper does not define a
+Mercer sequence kernel or kernel-dependent learning rule, so full-model
+equivalence to KSKBL is not established. No new candidate was opened, no
+candidate status changed, and no originality certification follows. Human
+review remains pending. See `MAMBA3_PRIOR_ART_SCREEN.md`.

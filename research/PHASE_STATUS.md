@@ -43,6 +43,13 @@ dictionary cap. It is not a fixed-width state learner for arbitrary token
 histories. No KSKBL candidate was opened; Phases 4–6 remain incomplete. See
 `KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163.
 
+The Mamba-3 screen inspects its exponential-trapezoidal prior/current-input
+write, complex-state rotation, MIMO recurrence, and SSD/chunk equations. These
+are component-level SSM prior art, not a Mercer sequence-kernel learning
+mechanism or an established full-model equivalent to KSKBL. The screen adds
+no candidate; K0–K16 remain rejected and Phases 4–6 remain incomplete. See
+`MAMBA3_PRIOR_ART_SCREEN.md`.
+
 An adjacent Phase 1 screen reviewed Shikhman's HS-FNO arXiv v2. Its explicit
 finite history window, learned future slice, and exact shift-append transport
 are prior art for finite-window history evolution. It specifies neither a

@@ -3818,3 +3818,21 @@ and AI-use records. No candidate, code, test, training run, benchmark, or
 experiment was added. No KSKBL originality claim follows. K0–K16 remain
 rejected; Phase 1 remains in progress, Phase 3 remains open, and Phases 4–6
 remain incomplete.
+
+## Phase 1 prior-art screen — Mamba-3 — 2026-12-05
+
+Inspected the full arXiv HTML for Lahoti et al., “Mamba-3: Improved
+Sequence Modeling using State Space Principles” (arXiv:2603.15569; ICLR
+2026), including the exponential-trapezoidal recurrence, complex-state
+equivalences, SSD representation, MIMO equations, and chunked computation.
+The paper supplies direct component prior art for a previous/current-input
+write, data-dependent state rotations, matrix-valued MIMO recurrence, and
+chunked scans. Its SSD view factors C and B as Q/K, but this correspondence
+alone does not establish how the recurrent model stores or retrieves its
+history. The paper does not define a Mercer sequence kernel or make one the
+learning mechanism. No exact complete-model equivalence to a KSKBL candidate
+was found; no candidate was opened and no status changed. Added
+`MAMBA3_PRIOR_ART_SCREEN.md`, updated the prior-art/originality/similarity and
+design-space records, and added P169 to preserve the operational Keyless
+audit lesson. No code, tests, training, or benchmark were run. K0–K16 remain
+rejected; Phase 1 remains in progress and Phases 4–6 remain incomplete.

@@ -1528,3 +1528,18 @@ whether its objects are observations, paths, or endpoint-only physical
 processes before using path independence as a design requirement. This is a
 semantics constraint, not a KSKBL mechanism. See
 FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md and P168.
+
+## Mamba-3 SSM boundary
+
+Lahoti et al.'s Mamba-3 adds an exponential-trapezoidal state-input rule,
+data-dependent rotations through a complex SSM, and a rank-R MIMO recurrence
+with chunked SSD training. Treat these as established component-level prior
+art when screening a decayed update with a previous-input tap, rotating
+state, matrix-valued state, or chunked recurrence. Its SSD parallel form
+identifies C and B with query and key factors, but that mapping alone does
+not decide operational Keyless status. The inspected paper defines no
+Mercer sequence kernel or kernel-dependent learning rule, so it is not a
+complete KSKBL equivalent. Do not open a candidate by changing the SSM's
+input taps, rotation parameterization, rank, or chunk size; a candidate must
+derive an operative sequence kernel and a measurable property beyond these
+known components. See `MAMBA3_PRIOR_ART_SCREEN.md`.
