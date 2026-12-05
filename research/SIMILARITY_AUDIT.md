@@ -2564,12 +2564,18 @@ sequence histories. Evaluation is \(O(L)\) per pair of length-\(L\) histories
 once local coefficients are available. Finite-dimensional RMS error is
 reported as \(O(D^{-1})\) for fixed length, with constants that may depend on
 length. This is direct prior art for input-conditioned recursive sequence
-kernels and memory-retention modulation. It does not give a trainable
-per-sequence neural state or a support-independent predictive readout. A
-future KSKBL candidate using the same recurrence or a reparameterization
-must be treated as overlapping; no candidate is currently specified and no
-full-model equivalence is asserted. The arXiv result was not reproduced. See
-STABLE_KERNEL_SEQUENCE_SCREEN.md.
+kernels and memory-retention modulation. Supplementary equations also give
+an exact finite quantum-reservoir state update in at most \(D^2-1\) real
+coordinates, a linear readout, and primal feature solvers. The fixed
+reservoir therefore supplies support-independent prediction after fitting.
+The generic explicit Haar feature width is \(3^L-1\) for the reported local
+feature ranks, so it is not a bounded-width state as \(L\) grows. These are
+stronger family-level overlaps than the scalar dual recurrence alone, but do
+not establish equivalence to an unspecified trainable classical KSKBL core.
+A future candidate using the paired-history recurrence, the finite
+reservoir-state/readout mechanism, or a reparameterization must be classified
+against the corresponding level of overlap. The arXiv experiments were not
+reproduced. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
 
 ## Kernel gamma filters and recursive RKHS filtering: 2026-12-05
 

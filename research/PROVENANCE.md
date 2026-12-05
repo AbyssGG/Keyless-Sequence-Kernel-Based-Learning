@@ -2082,3 +2082,22 @@ used. No candidate, implementation, or test was created. See
 - Scope: targeted prior-art review. No code, tests, experiments, datasets,
   figures, or reported results were copied or reproduced. Human review
   remains pending.
+
+## 2026-12-05 — supplementary finite-state QRC re-audit
+
+- Artifact: correction to `STABLE_KERNEL_SEQUENCE_SCREEN.md`, `PRIOR_ART.md`,
+  `FOUNDATIONS.md`, `SIMILARITY_AUDIT.md`, and `ORIGINALITY.md`; correction
+  to P127 and addition of P189 in `PITFALLS.md`.
+- Source: Ce Wang, “Emergent Recursive Kernels in Quantum Reservoir
+  Computing,” arXiv:2610.34430v1, primary HTML, Sections S2, S4, and S5.
+- Work performed: inspected Eqs. S2.1, S4.2–S4.4, and S5.1–S5.2; derived
+  the real state-coordinate bound and generic recursive feature-width
+  formula from the stated local feature ranks.
+- Result: the exact finite reservoir gives a fixed-size physical state and
+  linear readout independent of training supports after fitting. The generic
+  Haar feature width grows as `3^L - 1`. This corrects the prior screen's
+  unqualified claim that the paper had no support-independent predictor.
+- Scope: this is a targeted prior-art correction, not a KSKBL candidate or a
+  complete-model equivalence result. The source's experiments were not
+  reproduced. No third-party code, data, figures, or results were copied.
+  Human review remains pending.

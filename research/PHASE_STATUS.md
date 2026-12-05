@@ -1,11 +1,18 @@
 # Phase 0–8 status
 
-The latest P188 direction screen derives a PSD Gram kernel from the terminal
-state's initial-condition Jacobian. In an additive LTI recurrence this
-feature is independent of token values, so the kernel collapses all
-same-length sequences; outside this class no learner or inference operator
-was derived. It was rejected before candidate registration and does not claim
-equivalence to RNTK. P187 derives generic online RKHS gradient descent for
+The latest prior-art correction is P189: Wang's (2026) recursive quantum
+reservoir-kernel paper includes an exact finite-dimensional physical state
+and a support-independent linear readout, in addition to its scalar dual
+kernel recurrence. Its generic explicit Haar feature width grows as
+\(3^L-1\). Earlier statements that it lacks any support-independent
+predictor were too broad and have been corrected. This updates prior-art
+scope but does not admit a KSKBL candidate or assert complete-model
+equivalence. P188 derives a PSD Gram kernel from the terminal state's
+initial-condition Jacobian. In an additive LTI recurrence this feature is
+independent of token values, so the kernel collapses all same-length
+sequences; outside this class no learner or inference operator was derived.
+It was rejected before candidate registration and does not claim equivalence
+to RNTK. P187 derives generic online RKHS gradient descent for
 causal prefix examples and checks its support-expansion, truncation, and
 finite-feature forms. These are established online kernel-learning and
 online linear-learning mechanisms; the reduction alone adds no sequence
@@ -1898,3 +1905,23 @@ KSKBL learner is claimed. The source's filtering results were not
 reproduced. No candidate, code, tests, or experiments were added; K0–K17
 remain rejected, Phase 3 remains open, and Phases 4–6 remain incomplete.
 See `KERNEL_DICTIONARY_ADAPTATION_PRIOR_ART_SCREEN.md` and P181.
+
+## Phase 1 follow-up — finite-state and primal QRC feature realizations, 2026-12-05
+
+Reopened the supplementary equations of Wang's arXiv:2610.34430v1 after
+noticing that the first screen characterized only the dual scalar-kernel
+readout. Eq. S2.1 gives the exact finite-device update
+\(M_t=V[J_{u_t}+\Psi_{u_t}(M_{t-1})]V^\dagger\), whose centered Hermitian
+state has at most \(D^2-1\) real coordinates; Eqs. S4.3–S4.4 give its linear
+readout, and Sec. S5 reports finite-feature primal solvers. Therefore the
+paper does provide a fixed-size, support-independent finite-reservoir
+predictor after fitting. Separately, Eq. S4.2 yields feature width
+\(p_t=r_b+r_ap_{t-1}\); with the reported generic ranks \((2,3)\),
+\(p_t=3^t-1\) (6,560 at length eight), which is finite at fixed length but
+not bounded as length grows. Corrected `STABLE_KERNEL_SEQUENCE_SCREEN.md`,
+`PRIOR_ART.md`, `FOUNDATIONS.md`, `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`, and
+P127; added P189 to record the audit pitfall. This is a prior-art scope
+correction, not a new candidate or equivalence claim. No source code was
+copied, and no experiment was reproduced. K0–K18 remain rejected; Phase 3
+has no admitted candidate and Phases 4–6 remain incomplete. Human review is
+pending.

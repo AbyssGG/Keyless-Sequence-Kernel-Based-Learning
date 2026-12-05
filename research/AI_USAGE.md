@@ -1727,3 +1727,18 @@ KSKBL candidate, source code, data, figure, test, or experiment was produced
 or copied. No originality claim is made. Full-text access limits are
 recorded in `NONLINEAR_REALIZATION_HANKEL_BOUNDARY.md`; human review remains
 pending.
+
+## 2026-12-05 — supplementary finite-state QRC re-audit
+
+AI-assisted research rechecked the primary arXiv supplement after recognizing
+that the first review had focused on the dual kernel solver. It inspected the
+exact finite-reservoir state equation, the finite-feature transfer identity,
+the recursive feature expansion, and the primal/dual solver comparison. The
+derivation gives at most `D^2 - 1` real centered-state coordinates for the
+physical reservoir and width `3^L - 1` for the generic `(r_b, r_a) = (2, 3)`
+Haar feature recursion. This corrects the earlier claim that the paper has no
+support-independent predictor: the finite reservoir has a linear primal
+readout after fitting, while its dual kernel solver is support-indexed. No
+candidate or originality certification was made, no experiments were
+reproduced, and no third-party code or data were copied. See P189 and
+`STABLE_KERNEL_SEQUENCE_SCREEN.md`.

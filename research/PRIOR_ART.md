@@ -1289,7 +1289,8 @@ comparison and access notes are in STABLE_KERNEL_SEQUENCE_SCREEN.md.
 
 Ce Wang, “Emergent Recursive Kernels in Quantum Reservoir Computing,”
 [arXiv:2610.34430v1](https://arxiv.org/abs/2610.34430), posted
-2026-10-25. For a fixed input writer followed by an independently sampled
+2026-10-25; [primary HTML](https://arxiv.org/html/2610.34430). For a fixed
+input writer followed by an independently sampled
 Haar unitary reused across the sequence, the paper derives the large-
 reservoir-dimension, fixed-history-length recursion
 \(\kappa_t=b(u_t,v_t)+a(u_t,v_t)\kappa_{t-1}\), with zero initial kernel.
@@ -1298,15 +1299,28 @@ so the recurrence defines a positive-definite kernel on sequence histories.
 After the local coefficients are available, evaluation costs \(O(L)\) scalar
 operations per pair of length-\(L\) histories. For finite reservoir
 dimension, the paper gives a fixed-length root-mean-square error scaling of
-\(O(D^{-1})\), with constants that may depend on length. It then uses kernel
-ridge regression; it does not specify a trainable per-sequence neural state
-or remove support-history costs from the learned readout.
+\(O(D^{-1})\), with constants that may depend on length. The supplement
+also specifies the exact finite-device reservoir update
+\(M_t=V[J_{u_t}+\Psi_{u_t}(M_{t-1})]V^{\dagger}\), a fixed-dimensional
+traceless Hermitian state (at most \(D^2-1\) real coordinates), and a linear
+readout. It also derives primal feature solvers. Therefore it does provide
+support-independent prediction after fitting for the finite reservoir, and
+for the Haar feature map at a fixed history length. In the reported generic
+rank-(2, 3) case, the Haar feature width grows as \(3^L-1\), so that
+expansion is not a bounded-width state for unbounded sequence lengths. The
+physical update is a fixed quantum reservoir, not a trainable classical
+neural transition; the coordinate count does not by itself give a fixed-bit
+memory bound without a precision model. The experiments' use of a dual kernel
+solver must not be summarized as support-dependent inference in every
+formulation.
 
 This is direct prior art for scalar recursive temporal kernels with
-input-dependent retention and injection. It does not establish full-model
-equivalence to every KSKBL candidate, but a candidate with the same
-paired-history recurrence or a reparameterization of it cannot claim that
-recurrence as its core contribution. The paper is an arXiv preprint; its
+input-dependent retention and injection, and for kernelized fixed-state
+sequence prediction through a finite reservoir and linear readout. It does
+not establish full-model equivalence to every KSKBL candidate, but a
+candidate with the same paired-history recurrence, finite-reservoir
+state/readout mechanism, or a reparameterization of either cannot claim that
+mechanism as its core contribution. The paper is an arXiv preprint; its
 reported experiments were not reproduced. Equation-level scope and
 assumptions are recorded in STABLE_KERNEL_SEQUENCE_SCREEN.md.
 

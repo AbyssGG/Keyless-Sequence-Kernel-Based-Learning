@@ -1,5 +1,24 @@
 # Research log
 
+## Phase 1 follow-up — finite-state and primal QRC feature realizations — 2026-12-05
+
+Reopened the supplementary equations of Wang's arXiv:2610.34430v1 after
+noticing that the initial screen covered the dual scalar-kernel readout but
+had generalized its support dependence too far. Eq. S2.1 supplies the exact
+finite-device state update \(M_t=V[J_{u_t}+\Psi_{u_t}(M_{t-1})]V^\dagger\).
+The centered Hermitian state has at most \(D^2-1\) real coordinates; the
+paper's Sec. S5 reports a \(p=D^2\) finite feature solver, and Sec. S4 gives
+the associated linear readout. This is a fixed-size, support-independent
+finite-reservoir predictor after fitting. The separate recursive feature
+map in Eq. S4.2 has width \(p_t=r_b+r_ap_{t-1}\); for the paper's generic
+local ranks \((2,3)\), \(p_t=3^t-1\), which is 6,560 at length eight and is
+not bounded for unbounded sequences. The dual kernel solver remains
+support-indexed, but that fact does not characterize the primal alternatives.
+Corrected the source screen and summary records, and added P189. This is a
+prior-art correction only: no candidate was opened, no experiment was
+reproduced, and no code or data was copied. K0–K18 remain rejected; Phases
+3–6 remain incomplete. Human review is pending.
+
 ## Phase 1/2 direction screen — initial-state sensitivity kernel — 2026-12-05
 
 Defined the terminal-state sensitivity feature \(J_u=DF_u(s_\star)\) and

@@ -838,13 +838,19 @@ review remains pending. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
 Wang (2026) derives an input-conditioned positive-definite sequence-kernel
 recurrence from a fixed quantum-reservoir model in a large-dimension limit.
 The scalar update \(\kappa_t=b(u_t,v_t)+a(u_t,v_t)\kappa_{t-1}\) and its
-\(O(L)\)-per-pair evaluation are established prior art for recursive kernel
-computation over sequences. Any candidate with this update or a
-reparameterized equivalent must be classified as overlap. The derivation's
-quantum-reservoir assumptions and kernel-ridge support readout do not prove
-equivalence to an unspecified finite-state KSKBL neural architecture. No
-candidate was registered; human originality review remains pending. See
-STABLE_KERNEL_SEQUENCE_SCREEN.md.
+\(O(L)\)-per-pair evaluation are established prior art. The supplement also
+defines an exact fixed-size finite-reservoir state update with a learned
+linear readout, as well as primal feature solvers. This is direct prior art
+for fixed-state, support-independent kernelized sequence prediction. In the
+generic reported local-rank case, the explicit recursive-kernel feature
+width is \(3^L-1\), while the physical finite-reservoir state has at most
+\(D^2-1\) real coordinates. The source does not establish equivalence to an
+unspecified trainable classical KSKBL architecture, but a future candidate
+must distinguish itself from both the scalar kernel recurrence and the
+finite-reservoir state/readout mechanism. Earlier records that said the
+paper lacked any support-independent predictor were too broad and have been
+corrected. No candidate was registered; human originality review remains
+pending. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
 
 ## Multiscale kernel filters and recursive RKHS recursions: 2026-12-05
 

@@ -51,7 +51,8 @@ reservoir kernels and recurrent kernel sequence models.
 
 Ce Wang, “Emergent Recursive Kernels in Quantum Reservoir Computing,”
 [arXiv:2610.34430v1](https://arxiv.org/abs/2610.34430), posted 2026-10-25.
-The primary arXiv HTML was inspected. For a fixed input-coupling map and an
+The [primary arXiv HTML](https://arxiv.org/html/2610.34430) was inspected.
+For a fixed input-coupling map and an
 independently sampled Haar unitary reused through the stream, the paper
 derives, at fixed history length in the large-reservoir-dimension limit,
 
@@ -66,9 +67,46 @@ kernel has a scalar recursive evaluation requiring \(O(L)\) operations per
 pair of length-\(L\) histories once the local coefficients are available.
 For finite reservoir dimension, the paper reports an \(O(D^{-1})\)
 root-mean-square approximation error for fixed history length; the constants
-may depend on the history length. It uses kernel ridge regression for the
-readout and does not provide a neural state update for one sequence
-independent of support examples.
+may depend on the history length. The paper also gives a finite-dimensional
+quantum-reservoir state and linear readout. Its exact finite-device update is
+
+\[
+M_t=V[J_{u_t}+\Psi_{u_t}(M_{t-1})]V^{\dagger},\qquad M_0=0,
+\]
+
+where \(M_t=D\rho_t-I_D\) is a traceless Hermitian \(D\times D\) matrix,
+\(J_u=\Psi_u(I_D)-I_D\), and \(\Psi_u\) is the input-dependent channel
+induced by the fixed writer. Thus the physical reservoir is a fixed-size,
+causal, support-independent state realization at fixed \(D\), with at most
+\(D^2-1\) real state coordinates. A linear readout of this state is also a
+primal finite-feature predictor; the supplement reports a \(p=D^2\)
+coordinate solver and dense classical simulation cost \(O(LD^3)\). This is
+direct prior art for kernelized finite-state sequence learning. It is not a
+trainable classical neural transition, and the paper does not establish
+equivalence to an unspecified KSKBL core. The \(D^2-1\) count is a state
+coordinate dimension; a finite-bit memory bound additionally requires a
+specified numeric precision or quantization model.
+
+For dense feature matrix \(X\in\mathbb{R}^{n\times p}\), the supplement
+gives leading primal training cost \(O(np^2+p^3)\) and dual sample-kernel
+cost \(O(n^2p+n^3)\). A trained primal readout predicts from one feature
+vector without retaining training histories; a dual prediction evaluates
+the query against retained supports. These solver choices implement the
+same ridge predictor but have different resource costs.
+
+The paper's separate finite feature expansion of the Haar-limit kernel is
+\(\Phi_t=\phi_b(u_t)\oplus[\phi_a(u_t)\otimes\Phi_{t-1}]\),
+\(\Phi_0=0\). If the local feature ranks are \(r_b,r_a\), its width obeys
+\(p_t=r_b+r_ap_{t-1}\). For the generic ranks reported in the supplement,
+\(r_b=2,r_a=3\), hence \(p_t=3^t-1\), or 6,560 coordinates at \(t=8\).
+This supports a primal readout independent of training supports for a fixed
+history length, but feature construction and primal readout width grow as
+\(O(3^L)\); it does not give a bounded-width streaming state for unbounded
+sequences.
+Therefore the earlier blanket statement that Wang lacks a
+support-independent predictor is incorrect. The support-indexed cost applies
+to the dual kernel-ridge implementation, not to every readout or to the
+finite-dimensional quantum reservoir.
 
 This is direct prior art for recursive positive-definite temporal kernels
 with input-dependent retention and injection. It is not dismissed because
@@ -76,8 +114,17 @@ its derivation uses quantum-reservoir assumptions: the evaluated recursive
 kernel is a classical scalar recurrence. A future candidate that uses this
 recurrence or a parameter specialization must establish its exact
 relationship before implementation. The quantum model, its asymptotic
-assumptions, finite-dimensional error, and kernel-ridge readout are not
-equivalent to every possible finite-state KSKBL architecture.
+assumptions, finite-dimensional state realization, finite-dimensional error,
+and kernel readout are not assumed equivalent to every possible KSKBL
+architecture.
+
+**Overlap classification.** Under the stated fixed-writer, independent-Haar,
+fixed-length limit, the paired-history scalar recurrence is the same
+mechanism and is a direct overlap. The exact finite quantum-reservoir state
+and linear kernel readout are strong family-level prior art for keyless,
+fixed-state sequence-kernel learning. Reproducing that state/readout system
+would overlap substantially; no complete-model equivalence can be assigned
+until a specific KSKBL transition, parameterization, and training rule exist.
 
 ### Stable nonlinear kernel predictors
 
@@ -167,7 +214,7 @@ mechanisms.
 | Mechanism | Established overlap | Not established by the reviewed work |
 | --- | --- | --- |
 | Huo et al. | Kernel learning of the causal memory functional on a fading-memory Hilbert space, kernel-history evaluation at inference, and incremental small-gain regularization | A finite-size recurrent state with support-independent streaming cost |
-| Wang | Input-conditioned scalar recurrence for a positive-definite kernel over paired sequence histories; \(O(L)\) evaluation per history pair after local coefficients are known | A trainable neural state update or support-independent sequence predictor |
+| Wang | Input-conditioned scalar recurrence for a positive-definite kernel over paired histories; an exact finite-dimensional quantum-reservoir state with linear readout; an explicit Haar feature recursion and primal solver | A trainable classical neural transition or a bounded-width feature state for unbounded sequence length; equivalence to an unspecified KSKBL core |
 | Scandella et al. | Finite-lag causal sequence prediction, kernel regression, recurrent shift-register simulation, and stability constraints on learned nonlinear dynamics | Equivalence to an unspecified KSKBL core whose kernel determines a bounded compressed state update; support-independent decode cost |
 | van Waarde and Sepulchre | Kernel-based learning of causal input-output operators under nonexpansiveness and incremental dissipativity constraints | A fixed-size recurrent hidden state or a token-level neural sequence architecture |
 | Bainier et al. and Boyd–Chua | State-space fading-memory relations, stability implications under stated assumptions, and finite-dimensional or finite-window approximation of fading-memory operators | A kernel-defined, fixed-size, differentiable streaming update with bounded per-token compute |

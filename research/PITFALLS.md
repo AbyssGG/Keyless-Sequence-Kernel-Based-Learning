@@ -1,5 +1,34 @@
 # Research pitfalls and recurrence controls
 
+## P189: conflating a dual sequence kernel with the model's state realization
+
+**Trap.** Reviewing only the sample-pair kernel recurrence and concluding
+that a reservoir-kernel paper has no support-independent predictor or fixed
+causal state.
+
+**Evidence.** Wang's (2026) paper presents an (O(L)) scalar recurrence for
+paired histories and dual kernel-ridge experiments, but its supplement also
+gives the exact finite quantum-reservoir update
+\(M_t=V[J_{u_t}+\Psi_{u_t}(M_{t-1})]V^{\dagger}\), a state with at most
+\(D^2-1\) real coordinates, and linear primal readout solvers. The finite
+reservoir therefore makes support-independent predictions after fitting.
+Its separate recursive Haar feature map has width \(p_t=r_b+r_ap_{t-1}\);
+for the reported generic ranks \((r_b,r_a)=(2,3)\), this is
+\(p_t=3^t-1\), so it is not bounded in sequence length. The dual kernel
+solver's support dependence must not be generalized to the primal reservoir
+or every fixed-length feature representation. The coordinate count is not a
+fixed-bit memory theorem; a precision or quantization model is required for
+that conclusion. See
+STABLE_KERNEL_SEQUENCE_SCREEN.md and P127.
+
+**Control.** Separate the exact physical state model, finite-feature primal
+solver, and dual sample-kernel solver. For each, state the recurrence,
+feature/state width as a function of length, readout, training costs, and
+inference costs. Do not infer fixed-width memory from a finite maximum length,
+or absence of a state from use of a dual kernel implementation. Treat the
+finite-reservoir mechanism as direct family-level prior art without asserting
+equivalence to every classical KSKBL candidate.
+
 ## P188: treating a sensitivity Gram kernel as a content representation
 
 **Trap.** Taking the Jacobian of a recurrent terminal state with respect to
@@ -2045,17 +2074,22 @@ reservoir in a large-dimension, fixed-history-length limit. The coefficient
 functions are positive-semidefinite kernels, and the resulting sequence
 kernel is evaluated recursively in \(O(L)\) operations per history pair.
 The reported finite-dimensional RMS approximation is \(O(D^{-1})\) at fixed
-length, with length-dependent constants. This establishes the recursive
-sequence-kernel mechanism family, but not a trainable per-sequence neural
-state or a support-independent readout.
+length, with length-dependent constants. The supplementary material also
+gives a finite-dimensional physical state update and linear readout, so the
+paper does have a support-independent finite-reservoir predictor after
+fitting. Its generic explicit Haar feature map grows as \(3^L-1\), which is
+not a bounded-width state for unbounded sequence lengths. The finite
+quantum-reservoir model is not thereby equivalent to an unspecified
+trainable classical KSKBL core.
 
 **Control.** Derive the candidate's paired-history Gram function and
 compare its recurrence, coefficient kernels, initial condition, and special
 cases against Wang (2026), recurrent kernel machines, and reservoir kernels.
-State which quantum-model assumptions are removed and prove the resulting
-kernel remains positive semidefinite. Do not treat a change of notation or
-a parameter substitution as a new mechanism. See
-STABLE_KERNEL_SEQUENCE_SCREEN.md.
+Also compare finite-state and primal-feature realizations, counting state
+width in sequence length. State which quantum-model assumptions are removed
+and prove the resulting kernel remains positive semidefinite. Do not treat a
+change of notation or a parameter substitution as a new mechanism. See
+STABLE_KERNEL_SEQUENCE_SCREEN.md and P189.
 
 ### P128: overlooking kernel gamma filters and cross-scale kernels
 

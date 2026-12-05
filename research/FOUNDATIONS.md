@@ -566,11 +566,16 @@ See `NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md` and P183.
 Wang (2026) derives a positive-definite temporal kernel with the paired-
 history update \(\kappa_t=b(u_t,v_t)+a(u_t,v_t)\kappa_{t-1}\), where the
 coefficient functions are kernels arising from a particular quantum
-reservoir. This is an efficiently evaluated sequence kernel, not a new
-per-sequence neural recurrence. A KSKBL proposal using the same scalar
-recurrence, its constant-retention special case, or a variable change must
-compare its exact equations with this work and the existing reservoir-kernel
-literature. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
+reservoir. The paper also specifies a fixed-size finite-reservoir state
+update and learned linear readout, so it is direct prior art for
+support-independent kernelized sequence prediction. Its separate Haar
+feature expansion grows exponentially with sequence length in the generic
+rank configuration. It does not specify a trainable classical neural
+transition or establish equivalence to an unspecified KSKBL core. A proposal
+using the same scalar recurrence, a finite-reservoir state/readout mechanism,
+or either mechanism's parameter specializations must compare its exact
+equations, state budget, readout, and learning rule with this work and the
+existing reservoir-kernel literature. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
 
 ## Multiscale kernel sequence filters
 
