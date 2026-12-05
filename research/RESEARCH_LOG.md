@@ -3545,3 +3545,29 @@ Added `K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`, updated the prior-art and
 originality records, and added P154. No code, test, data, or learning
 experiment was added. Phases 4–6 remain incomplete; literature review is
 non-exhaustive and human review is pending.
+
+## Phase 2 follow-up — K16 Gaussian age-kernel rank, 2026-12-05
+
+Derived the strict positive definiteness and infinite feature-space rank of
+the Gaussian kernel `k_gamma(a,b)=exp(-gamma(a-b)^2)` on distinct ages in
+`N_0`, using its Fourier representation and a Vandermonde argument. This
+excludes an exact finite-dimensional dot-product feature map on the
+unbounded age domain. For a capped domain, the exact K16 empirical estimator
+reduces to per-age event and exposure counts. After n observations, the table
+uses 2(A_max+1) scalar counters and O(A_max log(n+1)) counter bits; updates
+take constant word operations when each counter fits in one word of width at
+least ceil(log2(n+1)), and predictions take O(A_max) kernel evaluations
+under fixed-cost arithmetic. P156 records the distinction between counter
+slots and bit storage. This is a standard sufficient-statistic
+representation, not a new learning mechanism.
+
+The result does not exclude nonlinear finite-state predictive systems,
+approximation, or restricted process classes. It does not affect K16's
+Rejected status, which follows from existing kernel hazard-estimation prior
+art. Added `K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md`, P155–P156, and cross-references
+to phase status, originality, similarity, prior-art, design-space, and K16
+records. Inspected Micchelli's 1986 primary paper, DOI
+10.1007/BF01893414. No candidate, model code, test, dataset, or learning
+experiment was added. The existing suite had passed 68 tests earlier in this
+turn; those tests do not validate the derivation or an accepted core. Phases
+3–6 remain incomplete, and human originality review is pending.

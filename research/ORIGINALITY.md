@@ -1036,3 +1036,23 @@ sample-stream estimators with a token-level causal sequence architecture.
 Their memory may depend on a growing set of scalar averages, so “one-pass” is
 not evidence of a fixed-size recurrent state. No candidate or originality
 status changed. See `K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`.
+
+## K16 Gaussian age-kernel rank boundary — 2026-12-05
+
+For `k(a,b)=exp(-gamma(a-b)^2)`, gamma > 0, the Gaussian age kernel is
+strictly positive definite on every finite set of distinct ages. Thus its
+feature-space rank is unbounded when the age domain is all nonnegative
+integers; no exact finite-dimensional dot-product feature map represents
+this kernel on that domain. If ages are capped at `A_max`, the Gram
+matrix has rank `A_max + 1`, and a per-age table of event and exposure
+counts gives an exact streaming implementation with 2(A_max+1) scalar
+counters. After n observations, this is O(A_max log(n+1)) counter bits and
+O(A_max) prediction operations under fixed-cost arithmetic. That table is a
+standard sufficient-statistic reorganization and is not a distinct KSKBL
+mechanism. The rank result says nothing by itself about whether arbitrary
+nonlinear finite-state systems can
+reproduce the estimator's predictions. It does not change K16's Rejected
+status, which is based on kernel hazard-estimation prior art. This scoped
+result is not an originality claim or global novelty finding. See
+`K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md` and the Micchelli (1986) primary
+source recorded there.

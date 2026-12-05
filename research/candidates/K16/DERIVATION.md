@@ -96,12 +96,23 @@ sequence-history kernel or state transition.
   likelihood. The proposed estimate is kernel regression / kernel hazard
   smoothing over age.
 - **Cost:** Age update uses one integer increment and reset per item under a
-  fixed-width word-RAM model. A direct prediction over `M` raw support records
+  fixed-width word-RAM model. Representing ages through a cap `A_max` uses
+  `ceil(log2(A_max + 1))` bits. Direct prediction over `M` raw support records
   costs `O(M)` per step and uses `O(M)` storage. Duplicate ages can be
   aggregated into event and at-risk counts; with `S` distinct ages, prediction
-  and support storage cost `O(S)`, where `S` can grow with the observed age
-  range. A bounded prototype approximation would change the estimator and
-  needs a separately justified error analysis.
+  and support storage cost `O(S)`. If the age domain itself is capped at
+  `A_max`, a count table of length `A_max + 1` gives an exact online
+  implementation of the empirical hazard estimate. After `n` observations,
+  it stores `2 * (A_max + 1)` counters, each needing up to
+  `ceil(log2(n + 1))` bits: `O(A_max)` scalar slots but
+  `O(A_max * log(n + 1))` counter bits. The number of slots is independent
+  of sample count, but their bit width is not. Updates take constant word
+  operations when the word width can hold a counter; prediction uses
+  `O(A_max)` kernel evaluations. Exact arithmetic bit cost depends on numeric
+  precision. On the unbounded age domain, the Gaussian kernel has infinite
+  exact feature rank; see `../K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md`. This is a
+  feature-map constraint, not a general impossibility result for nonlinear
+  states.
 - **Expressivity:** Age alone cannot represent dependence on event values,
   types, or earlier interval history once age is fixed. A self-modulating
   renewal process requires additional history-dependent state, which moves
@@ -198,3 +209,9 @@ record only. The Aurouet–Patilea arXiv full text was inspected. The Douma et
 al. publisher abstract and indexed introduction were accessible, but the full
 article was not. The Musta–Patilea arXiv full text was inspected. No source
 code, data, or reported experimental results were copied or reproduced.
+
+The Gaussian rank boundary is derived in
+`../K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md` from the Fourier representation;
+Micchelli (1986) is cited for the established strict-positive-definiteness
+result. The bounded-age count-table algebra is stated directly from the
+empirical estimator and was not presented as a novel algorithm.

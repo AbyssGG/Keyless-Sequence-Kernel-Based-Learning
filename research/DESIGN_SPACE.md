@@ -1416,3 +1416,16 @@ estimator does not imply a fixed-size recurrent sequence state. Some one-pass
 estimators retain a growing number of scalar averages. See
 `candidates/K16/DERIVATION.md` and
 `K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`.
+
+For K16's Gaussian age kernel, strict positive definiteness makes every
+finite Gram matrix on distinct ages full rank. Consequently, an exact
+finite-dimensional feature map over unbounded integer ages is impossible;
+on a capped domain `0..A_max`, the minimum exact feature dimension is
+`A_max + 1`. The empirical age-hazard estimate nevertheless has a standard
+exact online count-table form on that capped domain. After `n` observations,
+it uses `2 * (A_max + 1)` counter slots, or
+`O(A_max * log(n + 1))` bits, and `O(A_max)` prediction operations under
+fixed-cost scalar arithmetic. The slot count is independent of `n`; the bit
+width is not. This is a scoped kernel-capacity and resource constraint, not a
+new theorem or KSKBL contribution. See
+`K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md`.

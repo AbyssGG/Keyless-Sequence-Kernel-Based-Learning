@@ -1445,3 +1445,24 @@ used. No candidate, implementation, or test was created. See
   experiments were not reproduced or used. No third-party code was copied.
   No KSKBL candidate was opened or admitted, and no originality certification
   was made.
+
+## Research artifact provenance — K16 Gaussian age-kernel rank boundary
+
+- Artifacts: `research/K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md`, P155–P156, and
+  scoped updates to the K16 derivation, design-space, prior-art,
+  phase-status, originality, similarity, research log, pitfalls, AI-use, and
+  provenance records.
+- Primary source: Charles A. Micchelli (1986), “Interpolation of scattered
+  data: Distance matrices and conditionally positive definite functions,”
+  *Constructive Approximation* 2(1), 11–22,
+  DOI 10.1007/BF01893414. DOI record:
+  <https://doi.org/10.1007/BF01893414>. The inspected full-text PDF is linked
+  from the Gaussian rank-boundary note.
+- Independent work: derived the Gaussian Fourier quadratic-form identity and
+  Vandermonde strict-positivity argument for distinct integer ages, then
+  derived the exact bounded-age event/exposure count table for K16's ratio.
+- Scope: this proves only unbounded feature rank for the specified Gaussian
+  kernel and exact count-table equivalence on the capped age domain. It does
+  not prove an impossibility for arbitrary nonlinear finite states or a
+  novelty claim. No third-party code, data, or experiments were used. No
+  KSKBL candidate was admitted or implemented.

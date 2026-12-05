@@ -2849,3 +2849,27 @@ estimators can retain a growing number of averages; online processing alone
 does not establish fixed-size recurrent state. K16 remains Rejected. No new
 candidate, code, test, or learning experiment was made. See
 `K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`.
+
+## Scoped Gaussian age-kernel feature-rank result — 2026-12-05
+
+For distinct ages `a_1,…,a_m` and gamma > 0, the Gram matrix for
+`k(a,b)=exp(-gamma(a-b)^2)` is strictly positive definite. The quadratic
+form has a positive Gaussian-weighted Fourier integral of
+`|sum_j c_j exp(i omega a_j)|^2`; if this integral is zero, the
+exponential polynomial vanishes identically, and its first `m`
+derivatives yield a nonsingular Vandermonde system, forcing `c=0`.
+Consequently, the kernel has no exact finite-dimensional dot-product feature
+map over all nonnegative integer ages. For ages capped at `A_max`, the
+exact feature dimension is `A_max+1`; a per-age event/exposure count
+table computes the smoothed ratio exactly using 2(A_max+1) counter slots,
+O(A_max log(n+1)) bits after n observations, and O(A_max) readout operations
+under fixed-cost arithmetic.
+
+Scope limitation: this is an impossibility result only for exact finite
+feature maps of that specified Gaussian kernel on the unbounded age domain.
+It does not exclude nonlinear finite-state predictive representations,
+approximations, restricted data processes, or other kernels. The count table
+is standard bookkeeping and yields no novel mechanism. K16 remains Rejected
+for the independently documented kernel-hazard prior-art overlap. See
+`K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md`; primary source: Micchelli
+(1986), DOI 10.1007/BF01893414.

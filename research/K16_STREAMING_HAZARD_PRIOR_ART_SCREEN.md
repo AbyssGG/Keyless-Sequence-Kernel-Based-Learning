@@ -68,6 +68,16 @@ The comparison remains scoped:
 - The 2018 source was reviewed through the publisher's indexed abstract and
   introduction only. No full-text equation comparison was possible.
 
+For the specific Gaussian age kernel used as an example in K16, strict
+positive definiteness implies unbounded exact feature rank over all integer
+ages. With a fixed maximum age, the empirical estimator can instead be
+updated exactly from per-age event and exposure counts. After `n`
+observations, the table has `2(A_max+1)` counter slots and
+`O(A_max log(n+1))` bits; only the slot count is independent of sample
+count. This standard count-table computation is not a new learner. The
+feature-rank proof and its scope are recorded in
+`K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md`.
+
 ## Research consequence
 
 Do not reopen K16 by adding a recursive kernel update, a streaming estimator,

@@ -1608,3 +1608,8 @@ recursive/streaming hazard novelty claims but do not establish complete-model
 equivalence to a KSKBL neural sequence layer. See
 `candidates/K16/DERIVATION.md` and
 `K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`.
+For the Gaussian example, Micchelli's strict-positive-definiteness result
+implies unbounded exact feature rank on distinct ages; this constrains exact
+finite-feature compression but does not rule out nonlinear encoders or
+approximation. A capped age domain has an exact per-age count-table
+realization. See `K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md`.

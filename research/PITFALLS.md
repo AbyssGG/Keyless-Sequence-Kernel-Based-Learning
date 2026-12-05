@@ -2574,3 +2574,43 @@ function of both sample count and sequence length. Separate readout
 estimation from the recurrent history state, and compare the estimator
 equations before asserting overlap or novelty. See
 `K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`.
+
+### P155: overgeneralizing an infinite kernel feature rank result
+
+**Trap.** Inferring that an infinite-rank kernel rules out every finite
+nonlinear recurrent state, or treating the rank theorem as an originality
+result for a sequence learner.
+
+**Evidence.** Strict positive definiteness of the Gaussian kernel on every
+finite set of distinct integer ages implies that its feature-space rank over
+the unbounded age domain is infinite. This rules out only an exact
+finite-dimensional dot-product feature map for that specified kernel and
+domain. It does not rule out nonlinear finite-state predictors, approximate
+features, restricted age sets, or other kernels. On a capped age domain, the
+exact kernel-smoothed ratio is computable from per-age event/exposure counts.
+Those counts are ordinary sufficient statistics, not a new sequence
+mechanism.
+
+**Control.** State the representation class and domain in every capacity or
+impossibility claim. Separate kernel feature dimension from recurrent state
+dimension and predictive equivalence. On finite domains, check for direct
+histogram or sufficient-statistic realizations before arguing that a feature
+factorization is computationally necessary. See
+`K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md`.
+
+### P156: treating a fixed number of counters as constant-bit memory
+
+**Trap.** Reporting a bounded-age histogram as constant memory merely
+because it uses a fixed number of counter slots.
+
+**Evidence.** With `A_max` age bins and `n` observations, each exact
+event or exposure count can grow to `n`. The table therefore has
+`2(A_max+1)` scalar counters but requires
+`O(A_max log(n+1))` bits. Calling it `O(A_max)` memory is valid only
+in a word-RAM model where each counter fits in one machine word; this is not
+constant-bit storage as the sample count grows.
+
+**Control.** State whether complexity counts scalar slots, machine words,
+bytes, or bits. Give the word-width assumption and maximum count. Include
+numeric precision in exact-arithmetic cost claims. See
+`K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md` and the K16 derivation.

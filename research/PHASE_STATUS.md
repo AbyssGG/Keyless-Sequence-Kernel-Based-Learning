@@ -1536,3 +1536,18 @@ growing number of scalar summaries, so one-pass processing does not imply a
 fixed-size recurrent state. K16 remains rejected; no candidate was opened,
 and Phases 4–6 remain incomplete. See
 `K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md` and P154.
+
+## Phase 2 follow-up — Gaussian age-kernel feature rank, 2026-12-05
+
+For the Gaussian kernel on distinct nonnegative integer ages, the new note
+proves strict positive definiteness on every finite subset and therefore
+unbounded feature-space rank over the unbounded age domain. On a capped age
+domain, an exact per-age count table computes the kernel-smoothed ratio with
+2(A_max+1) counter slots and O(A_max log(n+1)) bits after n observations;
+prediction uses O(A_max) arithmetic operations under fixed-cost scalar
+arithmetic. P156 records the counter-width caveat. This is a feature-map
+boundary and an exact diagnostic representation, not a no-go theorem for arbitrary
+nonlinear finite states and not a new KSKBL mechanism. K16 remains Rejected;
+no candidate was opened, no code or model experiment was added, and Phases
+4–6 remain incomplete. See
+`K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md`, P155–P156, and the K16 records.

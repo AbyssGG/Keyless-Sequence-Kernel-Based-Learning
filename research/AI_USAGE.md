@@ -1357,3 +1357,15 @@ with a fixed-size autoregressive sequence state. No candidate, source code,
 test, dataset, or experiment was added. K16 remains rejected, and no
 originality certification was made. See
 `K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md` and P154.
+
+## K16 Gaussian age-kernel rank boundary — 2026-12-05
+
+AI assistance was used to inspect and summarize the cited primary paper and
+to help check the written Fourier/Vandermonde derivation and its scope. The
+proof and bounded-age count-statistic identity were independently worked
+through and recorded in `K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md`. No
+candidate-generation claim, source code, test, dataset, or model experiment
+was produced from this review. The result is limited to exact feature-map
+rank for the specified Gaussian kernel. P155 records its scope; P156 records
+the counter bit-width caveat. This does not establish global originality.
+Human review remains pending.
