@@ -2723,3 +2723,24 @@ Hankel-rank realization before further work. Treat nonlinear updates,
 nonlinear readouts, approximate realization, and infinite-rank features as
 separate problems with their own assumptions and prior-art screens; this
 boundary does not rule them out or establish their novelty.
+
+### P162: mistaking an invertible kernel feature change for a new recurrence
+
+**Trap.** Wrapping a known recurrent state in an injective kernel feature map,
+rewriting its transition and readout in those coordinates, and claiming a
+new sequence function because the feature Gram matrix is PSD or affects the
+computed coordinates.
+
+**Evidence.** On the reachable state set, an injective map \(\phi\) gives
+the transformed transition \(F_\phi(z,x)=\phi(F(\phi^{-1}(z),x))\) and
+readout \(G_\phi(z)=G(\phi^{-1}(z))\). Induction gives exactly the same
+output for every finite input sequence. For a non-injective map, exact
+quotienting requires equal readouts and equal successor feature states for
+all states in each fiber. This is a standard conjugacy argument, not a new
+KSKBL theorem. See `STATE_FEATURE_CONJUGACY_BOUNDARY.md`.
+
+**Control.** Derive the full feature-coordinate transition and readout, test
+injectivity or the quotient conditions on reachable states, and compare the
+resulting function, learning rule, and computational costs with the source
+system. A distinct efficiency or learning contribution requires separate
+evidence; PSD and operational dependence alone are insufficient.

@@ -2929,3 +2929,14 @@ was assessed by this observation. The admission rule now requires an
 explicit kernel dependency in the causal update or inference read and an
 audit of query-conditioned retrieval; see `KERNEL_OPERATIONALITY_GATE.md`
 and P160.
+
+## Feature-coordinate conjugacy boundary — 2026-12-05
+
+A kernel feature map of an existing recurrent state can be operational while
+still yielding only a coordinate-conjugate machine. For an injective map on
+the reachable states, the transformed update and readout reproduce the
+original input-output function exactly. For a non-injective map, exact
+quotienting requires both readout consistency and successor-feature
+consistency on every fiber. This finding is not a complete-model comparison
+to any KSKBL candidate, and it changes no candidate disposition. See
+`STATE_FEATURE_CONJUGACY_BOUNDARY.md` and P162.

@@ -1412,3 +1412,13 @@ This is a standard feature-map fact, not an original theorem. The resulting
 gate was documented as a project constraint; no candidate, code, or
 originality conclusion was produced. See `KERNEL_OPERATIONALITY_GATE.md` and
 P160.
+
+## State-feature conjugacy boundary — 2026-12-05
+
+AI assistance was used to formalize the feature-coordinate change for a
+recurrent transition and to state the conditions under which a non-injective
+feature map defines an exact behavioral quotient. The output-equivalence
+claim was checked by induction. This is standard coordinate conjugacy, not
+an original theorem. The screening note adds no candidate, implementation,
+test, experiment, or originality conclusion. See
+`STATE_FEATURE_CONJUGACY_BOUNDARY.md` and P162.

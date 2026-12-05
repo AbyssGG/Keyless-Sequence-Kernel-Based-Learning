@@ -1099,3 +1099,14 @@ candidate's defined kernel enter its causal update or inference read before
 the output is computed. The criterion is necessary, not sufficient, for
 originality. No candidate status changed. See
 `KERNEL_OPERATIONALITY_GATE.md` and P160.
+
+## Feature-coordinate conjugacy boundary — 2026-12-05
+
+An injective feature map applied to a recurrent system's reachable state
+induces a conjugated transition and readout with exactly the same outputs.
+The corresponding state Gram kernel is PSD, but the coordinate change alone
+does not define a new sequence function. A non-injective map is an exact
+quotient only when readout and successor-feature values agree on each fiber.
+This is a standard representation argument and screening rule, not an
+original KSKBL theorem or candidate. K0–K16 remain Rejected; no originality
+disposition changed. See `STATE_FEATURE_CONJUGACY_BOUNDARY.md` and P162.

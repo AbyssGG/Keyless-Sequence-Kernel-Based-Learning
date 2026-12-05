@@ -1453,3 +1453,16 @@ More generally, any predictor can induce a PSD kernel after the fact, so a
 candidate must use an explicitly defined kernel in its causal update or
 inference read. The full admission gate and proof are in
 `KERNEL_OPERATIONALITY_GATE.md` and P160.
+
+## Kernel features that only change state coordinates
+
+An injective feature map on a recurrent system's reachable states induces a
+conjugate update and readout with the same input-output behavior. A PSD
+state Gram kernel therefore does not by itself establish a distinct
+sequence operator. If the feature map is non-injective, an exact quotient
+requires equal readouts and equal successor feature states for every pair of
+reachable states in each fiber. This standard conjugacy boundary is recorded
+in `STATE_FEATURE_CONJUGACY_BOUNDARY.md` and P162. It does not rule out
+contributions from constrained parameterizations, cheaper updates,
+approximation guarantees, or distinct learning objectives; those need
+separate evidence.

@@ -3668,3 +3668,20 @@ and kernel state-space models are already represented in the repository; it
 supplied no new overlooked mechanism for this direction. No K17 was opened,
 no originality status changed, and no code, test, training run, or experiment
 was added. Phase 2/3 remain open; Phases 4–6 remain incomplete.
+
+## Phase 2 follow-up — feature-coordinate conjugacy boundary, 2026-12-05
+
+Strengthened the Kernel-Based admission check with a standard state-space
+conjugacy argument. For any injective feature map on the reachable states of
+a deterministic recurrence, defining the transformed update by conjugating
+the original transition and transforming its readout preserves every finite
+input-output sequence; the induced state Gram kernel is PSD but does not
+change that function. For non-injective maps, exact quotienting requires
+readout and successor-feature consistency on every fiber. The proposition
+was proved by induction and explicitly does not classify support-dependent
+kernel expansions, restricted RKHS readouts, Bayesian updates, or approximate
+features. Added `STATE_FEATURE_CONJUGACY_BOUNDARY.md`, extended
+`KERNEL_OPERATIONALITY_GATE.md`, and recorded P162. This is a standard
+representation result and project screening constraint, not a new algorithm
+or originality result. No candidate, code, test, training run, or experiment
+was added; Phase 2/3 remain open and Phases 4–6 remain incomplete.

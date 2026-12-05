@@ -76,6 +76,12 @@ Kernel-Based gate:
    complexity against recurrent kernel machines, signature kernels and
    recurrent signature features, kernel predictive-state methods, and other
    screened prior art. A passing definition is not a novelty result.
+7. **Audit feature-coordinate conjugacy.** For an injective feature map of a
+   reachable recurrent state, derive the conjugated transition and readout.
+   If the kernel adds only a state-coordinate change, compare the resulting
+   function and learning rule with the original system before claiming a
+   distinct mechanism. For a non-injective map, verify that readout and
+   transition are well-defined on every feature-map fiber.
 
 The operational dependency test supplements the corresponding requirement in
 `FOUNDATIONS.md`; it does not redefine Keyless or Kernel-Based. It is
@@ -97,6 +103,14 @@ an RKHS interpretation, a recurrent update, or the word “Keyless” alone
 insufficient evidence of a new core mechanism. See
 `RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md`,
 `ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md`, and `PRIOR_ART.md`.
+
+An injective feature map on reachable recurrent states also admits a
+conjugated update and readout with exactly the same input-output behavior.
+Thus a kernel can be operational in the transformed coordinates without
+adding a distinct sequence function. The finite-state proof, non-injective
+quotient condition, and limits of this inference are in
+`STATE_FEATURE_CONJUGACY_BOUNDARY.md`. This is a representation check, not a
+claim that all kernel recurrences are coordinate changes.
 
 ## Research status
 

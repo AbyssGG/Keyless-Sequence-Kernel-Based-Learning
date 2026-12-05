@@ -1538,3 +1538,19 @@ used. No candidate, implementation, or test was created. See
 - Scope: this is a standard mathematical consequence and a project-specific
   screening rule, not an original theorem, algorithm, or novelty result. No
   implementation or experiment was added.
+
+## Research artifact provenance — state-feature conjugacy boundary
+
+- Artifacts: `research/STATE_FEATURE_CONJUGACY_BOUNDARY.md`, the added
+  admission check in `research/KERNEL_OPERATIONALITY_GATE.md`, P162, and
+  updates to phase status and the research log.
+- Sources: direct induction from the recurrent transition definition;
+  related predictive-state and realization boundaries are cross-referenced
+  in `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md` and
+  `CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.
+- Work performed: derived input-output equivalence under an injective
+  feature-coordinate conjugacy and stated the readout/transition consistency
+  conditions for a non-injective quotient.
+- Scope: this is a standard representation argument and a screening rule,
+  not an original theorem, KSKBL candidate, or originality conclusion. No
+  third-party code, data, or experiments were used.

@@ -1628,3 +1628,14 @@ and scope are already present in
 `FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md`. This does not classify nonlinear
 or approximate mechanisms. No candidate, code, test, or experiment was
 added; Phases 2–3 remain open and Phases 4–6 remain incomplete.
+
+## Phase 2 follow-up — feature-coordinate conjugacy, 2026-12-05
+
+Added an induction-based screening proposition: an injective feature map on
+reachable states induces a conjugate recurrence with identical outputs, and
+a non-injective map is an exact quotient only when readout and successor
+features are constant on its fibers. This is a standard representation
+argument, not a KSKBL contribution. It strengthens the kernel operationality
+check but admits no candidate. See
+`STATE_FEATURE_CONJUGACY_BOUNDARY.md` and P162. No implementation, tests, or
+experiment were added; Phases 4–6 remain incomplete.
