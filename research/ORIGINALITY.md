@@ -862,6 +862,18 @@ candidate was opened, no originality certification is made, and human review
 remains required. See
 `KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.
 
+### Recurrent kernel adaptive filter equation check: 2026-12-05
+
+An institutional full text for Wang et al. (2018) confirms the LRKOL-MCC
+mechanism at the equation level: sample-indexed Gram support, one-step output
+feedback, MCC-weighted coefficient updates, and coefficient vectors that
+grow with the sample count. This is additional prior art against generic
+recurrent kernel-feedback claims. It is an MCC extension, not an exact
+replacement for the inaccessible 2014 LRKOL paper, and does not establish
+complete-model equivalence to an unspecified KSKBL layer. No candidate was
+opened and no originality conclusion for a nonexistent core is made. See
+`PRIOR_ART.md`, P34, and `DESIGN_SPACE.md`.
+
 ### K2 log-loss corollary: 2026-12-05
 
 Added a fixed-horizon, finite-alphabet corollary converting a per-history

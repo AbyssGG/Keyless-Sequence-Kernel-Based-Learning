@@ -2574,3 +2574,18 @@ standard mathematical components; their combination does not create a new
 sequence mechanism or novelty claim. The threshold assumes a per-history
 worst-case excess in nats and a shared decoder for histories in the same
 state. Average-risk and autoregressive-generation claims remain unsupported.
+
+## LRKOL-MCC equation-level family screen: 2026-12-05
+
+Inspected Wang et al.'s institutional full text for *Kernel Adaptive Filters
+With Feedback Based on Maximum Correntropy*. Equations 20–21 define a
+sample-indexed Gram computation with delayed output feedback; Eqs. 36–44 give
+the single-feedback MCC update and append a coordinate to the learned
+coefficient vectors as each sample arrives. The paper's Table 1 reports
+per-step `O(i)` updates for the LRKOL-MCC vectors and related update terms.
+This is direct family-level prior art for online recurrent kernel filtering,
+but its sample support grows with time and its task is not a fixed-width
+neural sequence layer. It is an MCC extension, not equation-level access to
+the original 2014 LRKOL paper. No KSKBL candidate was compared at the
+complete-model level; no equivalence label is assigned. See `PRIOR_ART.md`
+and P34.

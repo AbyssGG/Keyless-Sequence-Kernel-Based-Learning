@@ -3202,6 +3202,24 @@ code, test, benchmark, or experiment was added. K2 remains rejected, Phase 3
 remains open, and Phases 4–6 remain incomplete. See
 `candidates/K2/RESOURCE_BOUND.md`.
 
+## Phase 1 — LRKOL-MCC full-text equation screen, 2026-12-05
+
+Located the full IEEE Access article by Wang et al. (2018) in the Hong Kong
+Polytechnic University institutional repository. Inspected the Gaussian
+sample Gram definition, the multiple-feedback model (Eqs. 20–22), and the
+single-feedback LRKOL-MCC prediction and update (Eqs. 36–44), Algorithm 2,
+and Table 1. The update evaluates a sample-indexed kernel expansion, feeds
+back delayed outputs, and appends coordinates to the feedforward and feedback
+coefficient vectors as samples arrive. The paper reports `O(i)` work for
+LRKOL-MCC update terms at sample `i`; its support/state size is not constant
+in time. This is an MCC extension and supports a family-level prior-art
+finding, not full-model equivalence to an unspecified KSKBL layer or a
+replacement for the unavailable 2014 LRKOL full text. The proof of
+convergence and experiments were not independently reproduced. Updated
+`PRIOR_ART.md`, `DESIGN_SPACE.md`, `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`,
+`PHASE_STATUS.md`, and P34. No candidate, implementation, test, benchmark, or
+experiment was added. Phase 3 remains open and Phases 4–6 remain incomplete.
+
 ## Phase 2 — K2 diagnostic consistency rerun, 2026-12-05
 
 Inspected `finite_state_capacity_witness.py` and

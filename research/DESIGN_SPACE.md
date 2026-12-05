@@ -481,6 +481,22 @@ capability. Because the method equations were not available in the inspected
 record, no equation-level equivalence is claimed. See `PRIOR_ART.md` and
 `SIMILARITY_AUDIT.md`.
 
+### Online recurrent kernel adaptive filters
+
+The equation-level LRKOL-MCC screen in Wang et al. (2018) clarifies a
+separate boundary from fixed-width neural recurrence. Its sample Gram matrix
+is built from the training inputs observed through step `i`, and its
+prediction combines the current kernel row with a delayed output-feedback
+term. The feedforward and feedback coefficient vectors grow with `i`; the
+paper reports `O(i)` work for its LRKOL-MCC per-step update components.
+Therefore, kernelized output feedback in an online scalar adaptive filter
+does not by itself establish fixed-size recurrent memory or a new KSKBL
+operator. The article is an MCC extension and does not reveal the full 2014
+LRKOL paper; do not infer exact identity beyond its stated comparison.
+Whether a particular sample-support read is Keyless must be decided from the
+candidate's exact history-address semantics, not from its use of a kernel.
+See `PRIOR_ART.md` and P34 in `PITFALLS.md`.
+
 ### Adaptive kernel principal subspaces
 
 KAPS uses dominant eigenfunctions of the kernel operator to form an explicit

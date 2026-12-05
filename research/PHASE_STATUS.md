@@ -8,12 +8,13 @@ candidates, and no human originality review has occurred. The later phases
 depend on admitting a candidate, so diagnostic code and tests do not count as
 completion of Phases 4–8.
 
-The latest Phase 1 addition screens Tobar et al. (2015), which directly
-parameterizes a causal latent-state transition with Gaussian RKHS sections
-and adapts its mixing weights and support dictionary online. It narrows the
-novelty space for kernelized state-transition mechanisms but does not
-establish equivalence to a KSKBL neural layer. See
-`KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.
+Phase 1 screens include Tobar et al. (2015), which parameterize a causal
+latent-state transition with Gaussian RKHS sections and adapt its mixing
+weights and support dictionary online. This update adds equation-level
+evidence from Wang et al. (2018) on growing-support recurrent kernel adaptive
+filters. These sources narrow the novelty space but do not establish
+equivalence to an unspecified KSKBL neural layer. See
+`KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md` and `PRIOR_ART.md`.
 
 The latest Phase 2 note adds a standard Pinsker conversion from per-history,
 fixed-block log-loss excess to a TV predictive-law packing threshold for K2.

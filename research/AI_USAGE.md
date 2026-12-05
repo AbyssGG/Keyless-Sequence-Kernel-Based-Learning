@@ -1158,3 +1158,15 @@ was produced. The existing K2 diagnostic test was subsequently rerun: 15
 tests passed in 0.04 seconds on Python 3.14.7. No test was authored for the
 corollary or general theorem. The result is recorded as a standard implication
 and does not change K2's rejected status.
+
+## LRKOL-MCC equation-level prior-art review — 2026-12-05
+
+AI-assisted source discovery located the IEEE Access full text hosted by the
+Hong Kong Polytechnic University institutional repository. Equation-level
+review covered the kernel Gram construction, multiple- and single-feedback
+prediction forms, the LRKOL-MCC update, coefficient-vector growth, and the
+reported per-step complexity table. The convergence proof and reported
+experiments were not reproduced. No third-party code, data, or figures were
+used; no candidate, implementation, test, or experiment was created. The
+finding is scoped family-level prior art, not complete-model equivalence or
+an originality certification. See `PRIOR_ART.md`.
