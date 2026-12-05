@@ -58,11 +58,16 @@ and thereby guarantees a positive normalization denominator, while defining
 the feature map with LayerNorm after softplus. Under the standard centered
 LayerNorm without an affine shift, that implication is false.
 
-For the two-coordinate pre-softplus input \((0,1)\), softplus gives
-\((\log 2,\operatorname{softplus}(1))\), whose two coordinates are unequal.
-Centered LayerNorm therefore produces \((-a,a)\) for some \(a>0\), up to
-the normalization epsilon. Reversing the pre-softplus input coordinates
-produces \((a,-a)\). Their feature inner product is
+Set \(W_\phi=I_2\) and choose inputs \(x=(0,1)\) and \(x'=(1,0)\).
+Softplus maps the first input to
+\((\log 2,\operatorname{softplus}(1))\), whose coordinates are unequal.
+After centering and variance normalization, LayerNorm produces \((-a,a)\),
+where
+\[
+a=\frac{\operatorname{softplus}(1)-\log 2}
+{2\sqrt{(\operatorname{softplus}(1)-\log 2)^2/4+\epsilon}}>0.
+\]
+The reversed input produces \((a,-a)\). Their feature inner product is
 \[
 (-a,a)\cdot(a,-a)=-2a^2<0.
 \]
