@@ -492,7 +492,7 @@ claim.
 - Candidate disposition: K0–K13 unchanged; no K14 was opened. Human review
   remains pending. Phases 1–2 remain in progress; Phase 3 remains open;
   Phases 4–6 remain incomplete.
-- Git commit: recorded in the next provenance follow-up.
+- Git commit: `bd0b819` (the artifact commit for this source screen).
 
 ## Research artifact provenance — EWS and Volterra-signature screens
 
