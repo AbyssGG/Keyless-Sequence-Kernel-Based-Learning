@@ -1298,3 +1298,15 @@ displayed attention scores are not specified as a symmetric PSD history
 kernel. Compare any content-lag kernel, bounded evidence, or cache-eviction
 claim to DKA without implying full-model equivalence. See
 `DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` and P143.
+
+## Finite-order recurrent-operator constraints
+
+Yotov's 2026 Algebraically Periodic RNN Cell occupies trainable similarity
+families with W^k = I, including an orthogonal-conjugacy family that also
+preserves orthogonality and the base spectrum. The model is a fixed-width,
+causal recurrence with no token-addressed reads, so it is relevant prior art
+for keyless state evolution. Its “kernel” is the recurrent matrix, not a
+positive-definite sequence function under the KSKBL definition. A candidate
+must distinguish any finite-order transport, conjugacy, or Givens-based
+parameterization from AP-D/AP-Q and independently specify a load-bearing PSD
+kernel. See `ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md`.

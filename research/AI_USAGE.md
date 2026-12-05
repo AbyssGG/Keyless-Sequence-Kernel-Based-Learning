@@ -1218,3 +1218,14 @@ and whether the attention score is specified as a PSD sequence kernel. No
 code, dataset, figures, tests, benchmarks, or experiments were used or
 reproduced. No KSKBL candidate or originality certification was produced. See
 `DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` and P143.
+
+## Algebraically Periodic RNN screen: 2026-12-05
+
+AI-assisted search found Yotov's publisher article on exact finite-order RNN
+operators. I reviewed its finite-order condition on the recurrent matrix,
+diagonal similarity and
+orthogonal-conjugacy parameterizations, and checked its use of “kernel”
+against the project's Mercer-kernel definition. No source code, data, figures,
+tests, benchmarks, or experiments were used or reproduced. No KSKBL candidate
+or originality certification was produced. See
+`ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md` and P144.

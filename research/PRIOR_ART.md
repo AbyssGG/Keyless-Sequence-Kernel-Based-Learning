@@ -1471,3 +1471,21 @@ attention weights, bounded evidence, abstention, and cache-window guarantees,
 not complete-model equivalence to KSKBL. The arXiv v2 equations were inspected;
 reported experiments were not reproduced. See
 `DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` and P143.
+
+## Algebraically periodic recurrent operators
+
+Kostadin Yotov, [“Algebraically Periodic RNN Cells with Algebraic-Metric
+Stabilization—Trainable Exact Finite-Order Kernels via Orthogonal
+Conjugation”](https://doi.org/10.3390/math14234494), *Mathematics* 14(23),
+4494 (2026), published 2026-12-05. AP-D parameterizes a recurrent matrix by
+diagonal similarity D^(-1) P D; AP-Q uses orthogonal conjugation Q P Q^T
+with Givens rotations. Given P^k = I, the corresponding family preserves
+the finite-order identity, and AP-Q also preserves orthogonality and unit
+spectral norm when P is orthogonal. The model uses a fixed-width RNN state
+without token-addressed retrieval. Here “recurrent kernel” means the matrix
+operator W, not a Mercer/RKHS kernel on sequences; the paper does not
+specify a PSD sequence kernel that determines the inference operator. This
+is prior art for trainable finite-order recurrent operators and orthogonal
+conjugacy, not a strict KSKBL Kernel-Based core or complete-model equivalence.
+The publisher full text was inspected; experiments were not reproduced. See
+`ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md`.

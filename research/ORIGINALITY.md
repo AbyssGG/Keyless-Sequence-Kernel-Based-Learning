@@ -937,3 +937,16 @@ histories. This is not complete-model equivalence to KSKBL. Any future claim
 in these component areas needs a scoped distinction; no global novelty
 conclusion is made, and human review remains pending. See P143 and
 `DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+## Algebraically periodic RNN cells — 2026-12-05
+
+No KSKBL candidate was opened. Yotov's AP-D/AP-Q families are direct prior
+art for exact finite-order recurrent matrices under trainable similarity and
+orthogonal-conjugacy parameterizations. The source uses “kernel” for the
+recurrent matrix operator W, not for a PSD Mercer function on sequence histories.
+Its fixed-state recurrence is operationally Keyless, but it does not meet
+the project's separate Kernel-Based gate. This is a scoped component-level
+comparison, not full-model equivalence or a global novelty conclusion. Any
+future finite-order transport or orthogonal-conjugacy claim needs an explicit
+distinction. Human review remains pending. See P144 and
+`ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md`.

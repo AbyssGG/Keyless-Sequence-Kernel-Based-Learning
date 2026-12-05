@@ -3316,3 +3316,19 @@ per model and does not report between-run variation; results were not
 reproduced. No KSKBL candidate, code, tests, or experiments were added. Phase
 3 remains open and Phases 4–6 remain incomplete. See
 `DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` and P143.
+
+## Phase 1 follow-up — Algebraically Periodic RNN Cells, 2026-12-05
+
+Reviewed Yotov's publisher full text, published 2026-12-05. Its AP-D and
+AP-Q models impose W^k = I through diagonal similarity and orthogonal
+conjugation, respectively; AP-Q also preserves orthogonality and unit spectral
+norm for an orthogonal base matrix. I compared the recurrent-cell equations
+with the KSKBL definition. The source's “recurrent kernel” is the matrix
+operator W, not a symmetric PSD Mercer sequence kernel. The architecture
+is fixed-state and has no token-addressed retrieval, so it is keyless under
+the project's operational criterion, but it does not pass the independent
+Kernel-Based criterion. This is component prior art for finite-order
+recurrence and conjugacy, not complete-model equivalence. No candidate, code,
+test, or experiment was added; reported results were not reproduced. Phase 3
+remains open and Phases 4–6 remain incomplete. See
+`ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md` and P144.

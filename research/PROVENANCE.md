@@ -1264,3 +1264,17 @@ paper's experiments or use its code, data, or figures. No KSKBL candidate,
 implementation, test, benchmark, or experiment was created. This is a scoped
 prior-art review, not an originality certification. See
 `DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` and P143.
+
+## Algebraically Periodic RNN screen: 2026-12-05
+
+AI-assisted browsing located and reviewed the publisher full text of Kostadin
+Yotov's “Algebraically Periodic RNN Cells with Algebraic-Metric
+Stabilization—Trainable Exact Finite-Order Kernels via Orthogonal
+Conjugation,” *Mathematics* 14(23), 4494 (2026). I inspected its finite-order
+matrix condition, AP-D similarity family, AP-Q orthogonal conjugacy, Givens
+parameterization, and standard recurrent-cell equations. The screen
+distinguishes the source's recurrent-matrix use of “kernel” from a PSD Mercer
+sequence kernel and limits the overlap to fixed-state recurrent-operator
+constraints. I did not use its code, data, or figures or reproduce its
+experiments. No KSKBL candidate or implementation was created. See
+`ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md` and P144.

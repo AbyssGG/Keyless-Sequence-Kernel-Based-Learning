@@ -2651,3 +2651,17 @@ dynamics-derived attention weighting and cache eviction, but is not a strict
 Keyless sequence kernel or complete-model equivalent to KSKBL. No KSKBL
 candidate is compared at the complete-model level. See
 `DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` and P143.
+
+## Algebraically periodic RNN cells — 2026-12-05
+
+Yotov's AP-D/AP-Q families constrain the recurrent matrix to a similarity
+class of a finite-order base P, with W^k = I. AP-Q uses orthogonal
+conjugation and Givens-rotation parameters; for an orthogonal P, it
+preserves orthogonality and unit spectral norm as well. This is direct prior
+art for trainable finite-order fixed-state recurrent operators and their
+invariant-preserving parameterization. Its matrix W, called a recurrent
+“kernel” in the paper, is not a symmetric PSD function on sequence examples.
+The model is keyless under the project's no-token-addressed-retrieval test,
+but it does not satisfy the separate Mercer-kernel gate. No full-model
+equivalence to KSKBL is asserted; no candidate is admitted. See
+`ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md`.

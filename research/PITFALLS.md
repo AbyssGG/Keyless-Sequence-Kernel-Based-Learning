@@ -2309,3 +2309,21 @@ window, error assumptions, and whether token-address retrieval remains. Keep
 cache-window guarantees separate from recurrent-state complexity and the
 project's Keyless criterion. See
 `DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+### P144: treating a recurrent matrix named “kernel” as a Mercer kernel
+
+**Trap.** Counting a source's use of “recurrent kernel” as evidence that it
+uses a positive-definite kernel function on sequences or histories.
+
+**Evidence.** Yotov's 2026 Algebraically Periodic RNN Cell calls its recurrent
+matrix W a kernel and constrains W^k = I; AP-Q parameterizes a conjugacy
+family Q P Q^T. These are operator identities. The paper does not define a
+symmetric function on a declared sequence domain with positive-semidefinite
+finite Gram matrices. Its fixed-state recurrence is operationally Keyless,
+but that does not meet KSKBL's independent Kernel-Based requirement.
+
+**Control.** Record the mathematical type and domain of every object called a
+kernel. Check symmetry and finite-Gram PSD, then trace whether that object
+changes inference-time state formation, transition, or readout. Compare
+finite-order operators and orthogonal conjugacies with AP-D/AP-Q. See
+`ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md`.

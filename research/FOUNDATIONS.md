@@ -247,6 +247,15 @@ scoring each query against historical keys. Its cache-eviction bound truncates
 that key-addressed computation; it does not establish a Keyless recurrent state.
 See `DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` for the equation-level
 screen and scope limits.
+
+The phrase “recurrent kernel” is also used for a recurrent matrix in Yotov's
+2026 Algebraically Periodic RNN Cells. That work constrains a fixed-state RNN
+operator by W^k = I and uses similarity or orthogonal conjugation; it does
+not define the symmetric positive-definite function required by this project.
+The recurrence is operationally Keyless, but that property alone does not
+satisfy the Kernel-Based requirement. See
+`ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md`.
+
 Alvarez (2026) also shows that, for its specified strictly positive
 query-key score family, the normalized readout is not a
 continuation-sufficient state; the unnormalized numerator and denominator
