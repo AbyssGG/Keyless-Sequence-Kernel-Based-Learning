@@ -1616,3 +1616,15 @@ diagnostic code only; they do not validate or train an accepted KSKBL core.
 After the output-induced-kernel documentation update, the same suite was
 rerun on the same environment: 68 passed in 1.62 seconds. This was a
 documentation-only checkpoint; no core code changed.
+
+## Phase 2 follow-up — affine prefix-feature closure recheck, 2026-12-05
+
+A proposed finite-dimensional affine append law with a linear readout was
+not opened as K17: constant-coordinate augmentation places this exact family
+inside finite weighted-automaton realizations, with minimum linear state
+dimension governed by Hankel rank under the recorded assumptions. The proof
+and scope are already present in
+`KERNEL_FEATURE_CLOSURE_CONSTRAINT.md` and
+`FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md`. This does not classify nonlinear
+or approximate mechanisms. No candidate, code, test, or experiment was
+added; Phases 2–3 remain open and Phases 4–6 remain incomplete.

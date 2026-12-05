@@ -2701,3 +2701,25 @@ candidate and show where it enters the causal update or inference-time read.
 Prove its kernel properties on the stated domain, test its effect on
 reachable states, and audit for hidden query-to-past-item retrieval. Treat
 this as an admission gate, not an originality result.
+
+### P161: reopening affine prefix-feature closure as a new kernel mechanism
+
+**Trap.** Proposing a finite-dimensional prefix feature map with an affine
+per-token append rule and a linear readout as a new KSKBL mechanism, then
+using its induced Gram kernel or fixed-size recurrence as the novelty claim.
+
+**Evidence.** After adding a constant coordinate, the affine append rule is a
+finite linear realization over the token alphabet. For a scalar prefix
+function, the Hankel rank characterizes the minimum realization dimension
+under the stated realization assumptions. The repository already derives
+the finite-feature closure condition and records this weighted-automaton
+reduction in `KERNEL_FEATURE_CLOSURE_CONSTRAINT.md` and
+`FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md`. The induced state Gram kernel is
+not, by itself, a distinct kernel-learning mechanism.
+
+**Control.** Do not register this direction under a new candidate number.
+Compare any proposed finite-feature append law against weighted automata and
+Hankel-rank realization before further work. Treat nonlinear updates,
+nonlinear readouts, approximate realization, and infinite-rank features as
+separate problems with their own assumptions and prior-art screens; this
+boundary does not rule them out or establish their novelty.

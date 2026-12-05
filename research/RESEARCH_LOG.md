@@ -3647,3 +3647,24 @@ enters the causal update or inference read before prediction, and inspect for
 implicit query-to-token retrieval. No candidate, implementation, or
 originality disposition changed. Phase 2/3 remain open and Phases 4–6 remain
 incomplete.
+
+## Phase 2 follow-up — finite affine prefix-kernel direction recheck, 2026-12-05
+
+Rechecked a possible next direction: a finite-dimensional feature map of
+prefixes with an affine per-token append rule and a linear readout. Adding a
+constant coordinate converts each affine append map into a linear transition,
+so the resulting scalar prefix function is a finite weighted-automaton
+realization. Under the stated linear-realization assumptions, Hankel rank
+characterizes its minimum state dimension. These arguments and their scope
+are already recorded in `KERNEL_FEATURE_CLOSURE_CONSTRAINT.md` and
+`FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md`; reopening the same construction
+would be duplication, not a new KSKBL candidate.
+
+This boundary does not classify nonlinear updates, nonlinear readouts,
+approximate realizations, or arbitrary infinite-rank feature maps. Those
+require separate problem definitions and prior-art audits. A targeted web
+search reconfirmed that kernel predictive states, recurrent kernel methods,
+and kernel state-space models are already represented in the repository; it
+supplied no new overlooked mechanism for this direction. No K17 was opened,
+no originality status changed, and no code, test, training run, or experiment
+was added. Phase 2/3 remain open; Phases 4–6 remain incomplete.
