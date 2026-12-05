@@ -1143,3 +1143,15 @@ KSKBL sequence-learning mechanism, Mercer sequence kernel, or fixed-model
 prediction bound. The continuous and finite-query assumptions are not
 interchangeable. No candidate was opened and no originality disposition
 changed. See `REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md` and P165.
+
+## Fixed-matrix associative recall — 2026-12-05
+
+Larson's reported recall result is adjacent prior art for query-addressed
+fixed-state associative memory. Its DeltaNet write/read equations use keys,
+values, and a query, and the paper does not define an operative Mercer
+sequence kernel. The experiment is limited to a synthetic restricted-choice
+task; its recurrent-state memory figure excludes other inference memory.
+This source constrains broad fixed-state recall claims but is not a KSKBL
+candidate or complete-model equivalent. No candidate was opened and no
+originality disposition changed. Human review remains pending. See
+FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md and P166.

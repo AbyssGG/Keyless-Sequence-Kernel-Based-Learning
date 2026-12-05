@@ -1699,3 +1699,16 @@ finite-alphabet sequence prediction, and the source defines no Mercer
 sequence kernel. No candidate or code was added; Phase 3 remains open and
 Phases 4–6 remain incomplete. Human review remains pending. See
 `REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md` and P165.
+
+## Phase 1 follow-up — fixed-matrix associative recall — 2026-12-05
+
+Inspected Larson's official arXiv v1 fixed-matrix associative-recall
+preprint. Its DeltaNet variant uses key/value writes and query-conditioned
+reads, so it is adjacent prior art rather than a Keyless sequence kernel.
+The task is narrow and its 32 KiB figure excludes other inference memory. It
+neither establishes a KSKBL capability nor contradicts K2's worst-case
+packing result. No candidate was opened and no experiment was reproduced.
+See FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md and P166.
+
+Phase 1 remains in progress; Phase 3 remains open; Phases 4–6 remain
+incomplete. K0–K16 remain rejected as KSKBL cores.

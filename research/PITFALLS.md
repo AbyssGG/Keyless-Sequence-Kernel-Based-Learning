@@ -2814,3 +2814,26 @@ input domain, continuity assumptions, precision model, and state supplied to
 the decoder. Do not claim this source proves a lower bound for ordinary
 fixed-model causal prediction, Mercer sequence kernels, or KSKBL resource
 usage.
+
+### P166: treating query-addressed fixed-matrix recall as keyless kernel evidence
+
+**Trap.** Using a successful fixed-size associative-recall experiment to
+claim that a Keyless sequence kernel has been demonstrated, or using a
+worst-case finite-state packing bound to claim that every fixed-size model
+must fail on empirical recall tasks.
+
+**Evidence.** Larson's DeltaNet variant updates a matrix using key and value
+vectors and reads it with the current query vector. Its restricted 32-binding
+task reports high episode accuracy, but the read is query-addressed and the
+paper defines no Mercer sequence kernel. Its 32 KiB figure counts two
+recurrent matrices while excluding fixed token-specific bias tables, model
+weights, convolution history, and temporary activations. The reported result
+is an average empirical result for one task and distribution; it does not
+refute a worst-case packing proposition with different quantifiers. See
+FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md.
+
+**Control.** Audit how information is written and read, whether a PSD sequence
+kernel is operative, the full inference-memory accounting, the task and loss,
+and the theorem's quantifiers before comparing results. Do not infer keyless
+kernel capability from key-addressed recall, and do not generalize a
+worst-case impossibility result to every restricted empirical task.

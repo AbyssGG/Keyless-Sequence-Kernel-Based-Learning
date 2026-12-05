@@ -1702,3 +1702,18 @@ apply to finite-alphabet fixed-model sequence prediction. The source does
 not define a positive-definite sequence kernel or a KSKBL learning rule.
 No experiments were reproduced. See
 `REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md` and P165.
+
+## Fixed-matrix associative recall — 2026-12-05
+
+Samuel Larson, [“Constant-Memory Recall: Learned Associations in a Fixed
+Matrix State”](https://arxiv.org/abs/2610.00232), arXiv:2610.00232v1 (2026),
+reports a DeltaNet variant trained on a restricted 32-binding successor
+recall task. Its fast-weight write uses key/value vectors and its read
+multiplies the state by a query vector, so it is adjacent prior art for
+fixed-state associative recall but does not meet KSKBL's strict Keyless
+criterion or define an operative Mercer sequence kernel. The 32 KiB figure
+counts two recurrent matrices and excludes fixed token-specific bias tables
+and other inference memory. The reported task result is not a matched-budget
+efficiency comparison or a general capacity result. The screen inspected the
+official v1 full text; experiments were not reproduced. See
+FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md and P166.

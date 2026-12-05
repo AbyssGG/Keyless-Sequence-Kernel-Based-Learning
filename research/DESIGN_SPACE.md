@@ -1501,3 +1501,15 @@ sequence predictor, a positive-definite sequence kernel, or KSKBL's required
 state lower bound. Treat the migration task as distinct unless KSKBL
 explicitly adds parameter replacement to its objective. See
 `REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md` and P165.
+
+## Fixed-state associative recall
+
+The fixed-matrix recall experiment uses query-addressed fast-weight
+associations. It is evidence that a bounded numeric state can learn one
+restricted recall distribution, not evidence for query-free KSKBL operation
+or for an operative sequence kernel. Its recurrent-state byte count omits
+other inference memory and cannot support a total-memory comparison. A new
+proposal must specify its read/write semantics, kernel role, task guarantee,
+and complete state accounting. Keep empirical average-case results separate
+from worst-case capacity bounds. See
+FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md and P166.

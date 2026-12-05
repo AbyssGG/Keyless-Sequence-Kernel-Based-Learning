@@ -2980,3 +2980,17 @@ a Mercer sequence kernel nor a KSKBL learning rule. Its continuous-coordinate
 bound, finite-query bit bound, and real-input assumptions must not be
 transferred to token-sequence capacity without a separate derivation. See
 `REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md` and P165.
+
+## Fixed-matrix associative recall
+
+Larson's DeltaNet variant stores learned key/value associations in two
+recurrent matrices and reads them using the current query vector. It reports
+high accuracy on a restricted 32-binding episode task, but its query-
+addressed retrieval is outside KSKBL's strict Keyless criterion and the
+paper does not define a Mercer sequence kernel. The reported 32 KiB covers
+only the recurrent matrices; fixed key-bias tables and other inference memory
+are excluded. This is adjacent component/task prior art, not a complete-model
+equivalence to a KSKBL candidate. It neither establishes a keyless-kernel
+capability nor contradicts a worst-case predictive-law packing result, whose
+quantifiers and guarantee differ from the empirical task. No result was
+reproduced. See FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md and P166.

@@ -3738,3 +3738,21 @@ the prior-art, similarity, design-space, originality, phase-status,
 provenance, and AI-use records. No candidate, code, tests, or experiment
 were added. K0–K16 remain rejected, Phase 3 remains open, and Phases 4–6
 remain incomplete.
+
+## Phase 1–2 follow-up — fixed-matrix associative recall — 2026-12-05
+
+Inspected Samuel Larson's official arXiv v1 full text for the fixed-matrix
+associative-recall paper. Its DeltaNet variant writes key/value associations
+to recurrent matrices and reads them using a query vector. It reports high
+accuracy on a restricted 32-binding task, but this does not meet the strict
+Keyless criterion or define an operative Mercer sequence kernel. The 32 KiB
+figure covers only the two matrix states and excludes fixed token-specific
+bias tables and other inference memory. The empirical average-case result
+does not refute a worst-case predictive-law packing proposition; the
+guarantees and quantifiers differ. Added
+FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md and P166, and updated the
+prior-art, similarity, design-space, originality, phase-status, provenance,
+and AI-use records. No candidate, code, test, training run, benchmark, or
+experiment was added. K0–K16 remain rejected; Phase 1 remains in progress,
+Phase 3 remains open, and Phases 4–6 remain incomplete. Human review remains
+pending.

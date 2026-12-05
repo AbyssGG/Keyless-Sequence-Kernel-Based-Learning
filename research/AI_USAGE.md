@@ -1453,3 +1453,12 @@ input-domain limitations were compared with KSKBL’s fixed-model objective.
 No source code, data, or experimental results were copied or reproduced. No
 KSKBL candidate or originality conclusion was generated. See
 `REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md` and P165.
+
+## Fixed-matrix associative recall prior-art screen — 2026-12-05
+
+AI assistance was used to locate and inspect the official arXiv v1 full text
+for Larson's fixed-matrix associative-recall paper. The episode task, fast-
+weight update, query readout, memory exclusions, reported controls, and
+limitations were checked against the source. No code, data, or results were
+copied or reproduced. No KSKBL candidate or originality conclusion was
+generated. See FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md and P166.

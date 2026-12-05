@@ -1608,3 +1608,20 @@ used. No candidate, implementation, or test was created. See
 - Scope: this is an adjacent prior-art screen, not a KSKBL theorem, candidate,
   complete-model equivalence finding, or originality certification. No code,
   data, or experiments were copied or reproduced.
+
+## Research artifact provenance — fixed-matrix associative recall screen
+
+- Artifacts: research/FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md,
+  P166, and updates to PRIOR_ART.md, SIMILARITY_AUDIT.md, DESIGN_SPACE.md,
+  PHASE_STATUS.md, PITFALLS.md, ORIGINALITY.md, RESEARCH_LOG.md, and
+  AI_USAGE.md.
+- Source: Samuel Larson, “Constant-Memory Recall: Learned Associations in a
+  Fixed Matrix State,” [arXiv:2610.00232v1](https://arxiv.org/abs/2610.00232),
+  submitted 2026-09-23.
+- Work performed: inspected the official v1 full text for the episode task,
+  key/value state update, query readout, state-memory accounting, reported
+  controls, and stated limitations; compared these with the KSKBL Keyless,
+  Kernel-Based, and capacity-analysis requirements.
+- Scope: targeted adjacent prior-art screen only. The experiment was not
+  reproduced; code and ancillary artifacts were not audited. No candidate,
+  KSKBL theorem, or originality certification was created.
