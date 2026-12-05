@@ -277,7 +277,8 @@ claim.
 - Repository tests: not run; no implementation changed.
 - Candidate disposition: K0–K13 unchanged; no candidate was opened. Human
   originality review remains pending. Phases 4–6 remain incomplete.
-- Git commit: pending.
+- Git commit: f447522 (predictive-state and finite-witness prior-art review);
+  this commit records the source review, and this follow-up records its hash.
 
 ## Research artifact provenance — KAPS-related eigenfunction-filter audit
 
