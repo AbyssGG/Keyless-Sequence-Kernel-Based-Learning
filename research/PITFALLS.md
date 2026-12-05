@@ -6,7 +6,7 @@
 that a reservoir-kernel paper has no support-independent predictor or fixed
 causal state.
 
-**Evidence.** Wang's (2026) paper presents an (O(L)) scalar recurrence for
+**Evidence.** Wang's (2026) paper presents an `O(L)` scalar recurrence for
 paired histories and dual kernel-ridge experiments, but its supplement also
 gives the exact finite quantum-reservoir update
 \(M_t=V[J_{u_t}+\Psi_{u_t}(M_{t-1})]V^{\dagger}\), a state with at most
@@ -18,7 +18,10 @@ for the reported generic ranks \((r_b,r_a)=(2,3)\), this is
 solver's support dependence must not be generalized to the primal reservoir
 or every fixed-length feature representation. The coordinate count is not a
 fixed-bit memory theorem; a precision or quantization model is required for
-that conclusion. See
+that conclusion. Under the project's current necessary-property table, the
+finite reservoir also satisfies the broad Keyless, Sequence, Kernel-Based,
+and Learning descriptors. This establishes category-level prior art, but
+does not prove complete-model equivalence to an unspecified KSKBL core. See
 STABLE_KERNEL_SEQUENCE_SCREEN.md and P127.
 
 **Control.** Separate the exact physical state model, finite-feature primal
@@ -26,8 +29,9 @@ solver, and dual sample-kernel solver. For each, state the recurrence,
 feature/state width as a function of length, readout, training costs, and
 inference costs. Do not infer fixed-width memory from a finite maximum length,
 or absence of a state from use of a dual kernel implementation. Treat the
-finite-reservoir mechanism as direct family-level prior art without asserting
-equivalence to every classical KSKBL candidate.
+finite reservoir as direct prior art for the broad project descriptor and as
+strong mechanism-level overlap. Do not assert complete equivalence to every
+classical KSKBL candidate without its equations.
 
 ## P188: treating a sensitivity Gram kernel as a content representation
 

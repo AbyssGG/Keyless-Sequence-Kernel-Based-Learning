@@ -12,8 +12,13 @@ the associated linear readout. This is a fixed-size, support-independent
 finite-reservoir predictor after fitting. The separate recursive feature
 map in Eq. S4.2 has width \(p_t=r_b+r_ap_{t-1}\); for the paper's generic
 local ranks \((2,3)\), \(p_t=3^t-1\), which is 6,560 at length eight and is
-not bounded for unbounded sequences. The dual kernel solver remains
-support-indexed, but that fact does not characterize the primal alternatives.
+not bounded for unbounded sequences. The state Gram is the inference-time
+kernel and the state update has no token-addressed query-key read, so this
+finite-reservoir learner satisfies the project's broad Keyless, Sequence,
+Kernel-Based, and Learning descriptors. This makes the broad category
+established prior art, without proving equivalence to an unspecified
+classical KSKBL core. The dual kernel solver remains support-indexed, but
+that fact does not characterize the primal alternatives.
 Corrected the source screen and summary records, and added P189. This is a
 prior-art correction only: no candidate was opened, no experiment was
 reproduced, and no code or data was copied. K0–K18 remain rejected; Phases

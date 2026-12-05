@@ -3,11 +3,15 @@
 The latest prior-art correction is P189: Wang's (2026) recursive quantum
 reservoir-kernel paper includes an exact finite-dimensional physical state
 and a support-independent linear readout, in addition to its scalar dual
-kernel recurrence. Its generic explicit Haar feature width grows as
-\(3^L-1\). Earlier statements that it lacks any support-independent
-predictor were too broad and have been corrected. This updates prior-art
-scope but does not admit a KSKBL candidate or assert complete-model
-equivalence. P188 derives a PSD Gram kernel from the terminal state's
+kernel recurrence. Its finite-device state Gram is used for the learned
+inference readout, and the update has no token-addressed query-key retrieval;
+it therefore meets the repository's broad necessary criteria for Keyless,
+Sequence, Kernel-Based, and Learning. Its generic explicit Haar feature
+width grows as \(3^L-1\). Earlier statements that it lacks any
+support-independent predictor were too broad and have been corrected. The
+broad category is established prior art, but no complete-model equivalence
+to an unspecified KSKBL core is asserted and no KSKBL candidate is admitted.
+P188 derives a PSD Gram kernel from the terminal state's
 initial-condition Jacobian. In an additive LTI recurrence this feature is
 independent of token values, so the kernel collapses all same-length
 sequences; outside this class no learner or inference operator was derived.
@@ -1915,7 +1919,10 @@ readout. Eq. S2.1 gives the exact finite-device update
 state has at most \(D^2-1\) real coordinates; Eqs. S4.3–S4.4 give its linear
 readout, and Sec. S5 reports finite-feature primal solvers. Therefore the
 paper does provide a fixed-size, support-independent finite-reservoir
-predictor after fitting. Separately, Eq. S4.2 yields feature width
+predictor after fitting. Its state Gram is the inference-time kernel and its
+update has no token-addressed query-key retrieval, so it meets the broad
+repository criteria for Keyless Sequence Kernel-Based Learning. Separately,
+Eq. S4.2 yields feature width
 \(p_t=r_b+r_ap_{t-1}\); with the reported generic ranks \((2,3)\),
 \(p_t=3^t-1\) (6,560 at length eight), which is finite at fixed length but
 not bounded as length grows. Corrected `STABLE_KERNEL_SEQUENCE_SCREEN.md`,

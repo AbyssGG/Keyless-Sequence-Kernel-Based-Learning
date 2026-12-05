@@ -1740,5 +1740,8 @@ Haar feature recursion. This corrects the earlier claim that the paper has no
 support-independent predictor: the finite reservoir has a linear primal
 readout after fitting, while its dual kernel solver is support-indexed. No
 candidate or originality certification was made, no experiments were
-reproduced, and no third-party code or data were copied. See P189 and
+reproduced, and no third-party code or data were copied. The finite-reservoir
+model satisfies the broad project descriptors through its state-Gram linear
+readout and non-addressing recurrence; this is category-level prior art, not
+equivalence to an unspecified classical KSKBL core. See P189 and
 `STABLE_KERNEL_SEQUENCE_SCREEN.md`.

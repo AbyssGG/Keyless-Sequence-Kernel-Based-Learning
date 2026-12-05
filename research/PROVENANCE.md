@@ -2094,9 +2094,13 @@ used. No candidate, implementation, or test was created. See
   the real state-coordinate bound and generic recursive feature-width
   formula from the stated local feature ranks.
 - Result: the exact finite reservoir gives a fixed-size physical state and
-  linear readout independent of training supports after fitting. The generic
-  Haar feature width grows as `3^L - 1`. This corrects the prior screen's
-  unqualified claim that the paper had no support-independent predictor.
+  linear readout independent of training supports after fitting. Its state
+  Gram is an inference-time kernel and the recurrence has no token-addressed
+  query-key read, so the model instantiates the project's broad Keyless,
+  Sequence, Kernel-Based, and Learning descriptors. The generic Haar feature
+  width grows as `3^L - 1`. This corrects the prior screen's unqualified
+  claim that the paper had no support-independent predictor and records the
+  broad category as established prior art.
 - Scope: this is a targeted prior-art correction, not a KSKBL candidate or a
   complete-model equivalence result. The source's experiments were not
   reproduced. No third-party code, data, figures, or results were copied.

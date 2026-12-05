@@ -577,6 +577,15 @@ or either mechanism's parameter specializations must compare its exact
 equations, state budget, readout, and learning rule with this work and the
 existing reservoir-kernel literature. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
 
+Under the project's current necessary-property table, Wang's finite QRC
+model is a concrete example of the broad KSKBL descriptor: it is causal, its
+positive-definite state kernel determines a learned inference-time readout,
+and it has no token-addressed query-to-key retrieval. These category-level
+properties are not an originality contribution. They do not imply that a
+future, fully specified classical KSKBL core is equation-level equivalent to
+the QRC model; that comparison requires its actual transition, parameters,
+kernel, and estimator.
+
 ## Multiscale kernel sequence filters
 
 The gamma-filter literature combines finite tap-state recurrences with

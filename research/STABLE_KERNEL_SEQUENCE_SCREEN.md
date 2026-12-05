@@ -87,6 +87,12 @@ equivalence to an unspecified KSKBL core. The \(D^2-1\) count is a state
 coordinate dimension; a finite-bit memory bound additionally requires a
 specified numeric precision or quantization model.
 
+The exact finite-device sequence kernel is
+\(k_{D,L}(u,v)=\operatorname{Tr}(M_L(u)M_L(v))/D\), the normalized
+Hilbert–Schmidt inner product of the two terminal states. A learned linear
+readout therefore uses the corresponding state-feature kernel at inference,
+not only during training.
+
 For dense feature matrix \(X\in\mathbb{R}^{n\times p}\), the supplement
 gives leading primal training cost \(O(np^2+p^3)\) and dual sample-kernel
 cost \(O(n^2p+n^3)\). A trained primal readout predicts from one feature
@@ -120,11 +126,15 @@ architecture.
 
 **Overlap classification.** Under the stated fixed-writer, independent-Haar,
 fixed-length limit, the paired-history scalar recurrence is the same
-mechanism and is a direct overlap. The exact finite quantum-reservoir state
-and linear kernel readout are strong family-level prior art for keyless,
-fixed-state sequence-kernel learning. Reproducing that state/readout system
-would overlap substantially; no complete-model equivalence can be assigned
-until a specific KSKBL transition, parameterization, and training rule exist.
+mechanism and is a direct overlap. The exact finite quantum-reservoir model
+meets the repository's broad necessary criteria: it is causal, learns a
+readout with a positive-definite state kernel that affects inference, and
+does not retrieve token-addressed values through query-key comparisons.
+Thus the broad project descriptor “Keyless Sequence Kernel-Based Learning”
+is already occupied by prior art. Reproducing its state/readout system would
+overlap substantially; no complete-model equivalence can be assigned to a
+future KSKBL core until its transition, parameterization, and training rule
+are specified.
 
 ### Stable nonlinear kernel predictors
 

@@ -2575,7 +2575,11 @@ not establish equivalence to an unspecified trainable classical KSKBL core.
 A future candidate using the paired-history recurrence, the finite
 reservoir-state/readout mechanism, or a reparameterization must be classified
 against the corresponding level of overlap. The arXiv experiments were not
-reproduced. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
+reproduced. Under the project's current broad definition, the finite QRC
+system is a concrete keyless sequence learner whose state Gram determines a
+linear inference readout. This occupies the descriptor-level category; it
+does not establish equation-level equivalence to an unspecified KSKBL core.
+See STABLE_KERNEL_SEQUENCE_SCREEN.md.
 
 ## Kernel gamma filters and recursive RKHS filtering: 2026-12-05
 

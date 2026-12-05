@@ -1316,8 +1316,13 @@ formulation.
 
 This is direct prior art for scalar recursive temporal kernels with
 input-dependent retention and injection, and for kernelized fixed-state
-sequence prediction through a finite reservoir and linear readout. It does
-not establish full-model equivalence to every KSKBL candidate, but a
+sequence prediction through a finite reservoir and linear readout. The
+finite-device state kernel \(k_{D,L}(u,v)=\operatorname{Tr}(M_L(u)M_L(v))/D\)
+is an inference-time feature kernel; the causal update and linear readout use
+no token-addressed query-key retrieval. The model therefore satisfies the
+project's broad Keyless, Sequence, Kernel-Based, and Learning descriptors.
+This broad category is established prior art, not an available novelty
+claim. It does not establish full-model equivalence to every KSKBL candidate, but a
 candidate with the same paired-history recurrence, finite-reservoir
 state/readout mechanism, or a reparameterization of either cannot claim that
 mechanism as its core contribution. The paper is an arXiv preprint; its

@@ -849,8 +849,14 @@ unspecified trainable classical KSKBL architecture, but a future candidate
 must distinguish itself from both the scalar kernel recurrence and the
 finite-reservoir state/readout mechanism. Earlier records that said the
 paper lacked any support-independent predictor were too broad and have been
-corrected. No candidate was registered; human originality review remains
-pending. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
+corrected. Under the repository's current necessary-property table, the
+finite QRC model also satisfies the broad Keyless, Sequence, Kernel-Based,
+and Learning description: its inference-time kernel is the state Gram and
+its recurrence performs no token-addressed query-key read. The broad project
+descriptor therefore cannot itself be treated as an unoccupied novelty
+claim. No candidate was registered, and no equivalence to an unspecified
+classical KSKBL core is asserted. Human originality review remains pending.
+See STABLE_KERNEL_SEQUENCE_SCREEN.md.
 
 ## Multiscale kernel filters and recursive RKHS recursions: 2026-12-05
 
