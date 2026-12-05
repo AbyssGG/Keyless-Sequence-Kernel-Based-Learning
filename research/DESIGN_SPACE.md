@@ -958,3 +958,19 @@ Therefore a different projected state, rank schedule, or compact read/write
 equation is not sufficient novelty evidence. A KSKBL mechanism must show
 what the kernel acts on and how it changes the learned causal operator. See
 `SPARE_PRIOR_ART_SCREEN.md`.
+
+The state-compression boundary is broader than fixed offline projections.
+Prior art now includes effective-rank diagnostics, output-aware coordinate
+pruning, joint write/read balanced subspaces, cross-layer rank allocation,
+adaptive low-rank runtime storage, and training-time Hankel
+singular-value regularization for state-space models. A new candidate must
+identify a sequence-kernel operator or learning objective that is
+mathematically load-bearing and show that it cannot be reduced to one of
+these state compression or spectral-shaping procedures. See
+RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md.
+
+### Deep state-space output-error allocation
+
+Sakamoto and Sato's finite-horizon bound is a relevant constraint on claims about layerwise state-order allocation in stable LQO cascades with residual and LayerNorm blocks. It does not establish minimax sequence-prediction error, a Mercer kernel, or a general learner guarantee. The theorem proof remains incompletely audited in this project. See `RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md`.
+
+Finite-time H2 model-order reduction for deep diagonal SSM blocks is also prior art (Sakamoto and Sato, 2025). A proposed kernel mechanism must state how its history kernel and learning rule differ from per-block H2 reduction and from layer-coupled output-error allocation. See `RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md`.

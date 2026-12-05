@@ -870,3 +870,33 @@ prefixes. Added
 the screen and cross-references. No candidate was opened; K0–K13 remain
 rejected. No code, tests, or experiments were added or run. Phase 1 remains
 in progress, Phase 3 remains open, and Phases 4–6 remain incomplete.
+
+## Phase 1 follow-up — recurrent-state rank and compression, 2026-12-05
+
+Inspected the full primary manuscripts or official records for eight
+additional works: Nazari and Rusch's On State Reduction in Linear
+Attention (ICML 2026); Sun et al.'s State Rank Dynamics in Linear Attention
+LLMs (arXiv:2602.02195); Menezes and Kyrillidis's GHOST (ICML 2026); Shang,
+Cao, and Han's BASS/SPAR paper (arXiv:2610.36617v2); and Jiang et al.'s
+SinkState (arXiv:2611.14246v1); Ezoe and Sato's S4/DSS balanced truncation
+(IEEE Access, 2024); and Schwerdtner et al.'s Hankel singular-value
+regularization (NeurIPS 2025). The screen classifies these as prior art for
+rank analysis, coordinate pruning, joint balanced subspaces,
+\(\mathcal{H}_\infty\)-based state-pruning scores, layer-wise rank budgets,
+adaptive low-rank serving, balanced model reduction, and training-time
+spectral shaping. Some Mamba-2 paths meet the
+repository's operational no-token-address criterion; none defines a
+positive-definite kernel over sequence histories or a kernel-based learning
+objective. This is component-level overlap, not complete-model equivalence.
+
+The paper-reported evaluations were not reproduced. No new candidate,
+implementation, test, benchmark, or experiment was added. K0–K13 remain
+rejected; Phase 1 remains in progress, Phase 3 remains open, and Phases 4–6
+remain incomplete. Human review remains pending. See
+RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md and P103.
+
+## Phase 1 follow-up — deep-SSM output-error bound screen, 2026-12-05
+
+Screened Sakamoto and Sato's arXiv:2510.14542v3 on output-error-bounded compression of deep state-space models. The source covers stable complex LQO layers with residual connections and LayerNorm and derives a finite-horizon sum of layerwise h^2 errors weighted by propagated gains. The displayed recurrence unrolling was checked for coefficient consistency; the full proof was not audited. The result is deterministic model-compression analysis, not a minimax prediction-risk theorem and not a sequence kernel. Reported evaluations were not reproduced. Added the source screen and P104. No candidate, implementation, test, benchmark, or experiment was added. Phase 1 remains in progress; Phases 4–6 remain incomplete; human review remains pending.
+
+The same source chase confirmed Sakamoto and Sato's 2025 IEEE Control Systems Letters paper on finite-time H2 reduction for deep diagonal SSM compression (DOI 10.1109/LCSYS.2025.3591023; arXiv:2507.10078v2). It is direct prior art for reducing SSM blocks inside neural sequence models, while its per-block objective is distinct from the later layer-coupled output-error bound. Neither is a sequence-kernel learner. Reported compression evaluations were not reproduced.

@@ -70,6 +70,13 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
   is prior art for compact fixed-subspace state storage, not a sequence-kernel
   learner; no results were reproduced. See
   `research/SPARE_PRIOR_ART_SCREEN.md`.
+- Additional 2026 work covers rank-based state reduction, output-aware
+  pruning, balanced state subspaces, per-layer rank budgets, and adaptive
+  recurrent-state compression. These narrow state-compression claims but do
+  not define a KSKBL sequence kernel. Earlier work also applies balanced
+  truncation to S4/DSS, and NeurIPS 2025 work regularizes Hankel singular
+  values during SSM training. See
+  research/RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md.
 - Continuation-aware kernel memory: screened against Alvarez (2026), which
   proves task-specific exact state bounds for kernel attention and ridge
   updates. The attention result uses token keys and values and is not a
@@ -124,3 +131,8 @@ similarity audit, research log, and AI-use disclosure.
 
 The current evidence and limitations are summarized in
 docs/WHITEPAPER.md.
+
+### Additional theoretical prior art
+
+Sakamoto and Sato (arXiv:2510.14542v3) derive a finite-horizon layer-weighted output-error bound to guide model-order reduction in a specified deep-SSM class. This is relevant to compression and layer allocation, not a minimax prediction-risk result or a sequence kernel. The proof was not fully audited and reported results were not reproduced. See `research/RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md` and `research/PITFALLS.md` (P104).
+The related Sakamoto and Sato (2025) IEEE Control Systems Letters paper applies finite-time H2 reduction to deep diagonal SSM blocks. It narrows neural SSM compression claims while remaining distinct from the later full-stack output-error bound. Neither contribution defines the KSKBL sequence kernel.

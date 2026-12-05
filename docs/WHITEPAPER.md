@@ -488,3 +488,19 @@ claim of originality or performance advantage.
 This note was drafted with AI assistance. The project owner remains responsible
 for verifying the mathematics, citations, experimental interpretation, and any
 future research claims. See research/AI_USAGE.md.
+
+## Additional recurrent-state compression prior art
+
+Additional 2026 work studies linear-attention state rank, coordinate pruning,
+balanced write/read subspaces, layer-wise rank allocation, and adaptive
+low-rank serving. Other work applies balanced truncation to S4/DSS and
+regularizes Hankel singular values during neural state-space model training.
+This prior art narrows claims about recurrent-memory compression and
+train-time spectral shaping. A Hankel input/output operator is not a
+positive-definite sequence similarity kernel. The screened papers do not,
+by themselves, define KSKBL's required sequence kernel or learning objective.
+See
+research/RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md.
+
+The prior-art screen also includes a finite-horizon output-error bound for model-order reduction in cascades of stable LQO state-space layers with residual connections and LayerNorm. This result constrains layerwise compression claims in that model class. It is not a sequence kernel or a minimax prediction-risk guarantee, and its proof has not been fully audited here.
+The related 2025 work by Sakamoto and Sato applies finite-time H2 model-order reduction to diagonal state-space blocks in deep models. It is prior art for neural SSM compression, distinct in scope from the later layer-coupled output-error bound, and does not define a kernel over histories.

@@ -1430,3 +1430,38 @@ differs from post-training state PCA. Compare the state update, retained
 subspace, resource budget, and task capability. Do not claim compact
 fixed-subspace recurrent state compression by itself. See
 `SPARE_PRIOR_ART_SCREEN.md`.
+
+### P103: treating state-rank reduction as a new sequence kernel
+
+**Trap.** Recasting recurrent-state pruning, subspace rotation, or rank
+allocation as a kernel-based learning contribution without defining a kernel
+on sequences and its role in the learned causal operator.
+
+**Evidence.** Nazari and Rusch (ICML 2026) analyze state rank and prune
+key/query channels; Sun et al. (2026) analyze rank dynamics and pruning;
+GHOST uses empirical state activity and readout sensitivity for coordinate
+pruning; BASS/SPAR use empirical write/read Gramians for balanced-subspace
+reduction and layer-wise budgets; SinkState uses adaptive low-rank storage
+for recurrent-state serving; Ezoe and Sato apply balanced truncation to
+S4/DSS, and Schwerdtner et al. train SSMs with a Hankel singular-value
+regularizer for compressibility; Gwak et al.'s LAST uses subsystem
+\(\mathcal{H}_\infty\) gains for layer-adaptive state pruning. Sakamoto and
+Sato (IEEE Control Systems Letters, 2025) also apply finite-time H2 model
+reduction to diagonal SSM blocks in deep models. These works overlap with
+state capacity, spectral shaping, and compression even though they are not
+sequence-kernel learners.
+
+**Control.** Define the kernel's domain, positive-definiteness conditions,
+causal computation rule, and learning objective before naming any projected
+state a kernel representation. Compare the update/readout and compression
+budget with rank pruning, balanced truncation, Hankel-spectrum regularization,
+SPARE, and online SVD. Do not claim novelty for low-rank state alone. See
+RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md.
+
+### P104: conflating output-error bounds with minimax prediction guarantees
+
+**Trap.** Calling a finite-horizon model-compression output-error upper bound a minimax prediction-risk theorem, or applying it to arbitrary sequence learners without checking its assumptions.
+
+**Evidence.** Sakamoto and Sato's [arXiv:2510.14542v3](https://arxiv.org/abs/2510.14542) derives a bound for cascades of stable complex LQO blocks with residual connections and LayerNorm, using layerwise time-limited h^2 model-reduction errors and input, impulse-response, and Lipschitz factors. The authors state that the bound can be conservative. I checked the displayed recurrence unrolling for coefficient consistency, but did not fully audit the proof.
+
+**Control.** State the model class, finite horizon, signal norms, and LayerNorm assumptions. Keep deterministic output-error bounds separate from minimax statistical risk and kernel properties. Do not claim a KSKBL result or reproduce the paper's reported compression performance without a separate derivation and experiment.

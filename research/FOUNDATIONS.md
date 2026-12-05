@@ -363,3 +363,22 @@ affine dynamics in the resulting RKHS. Its finite-sample coordinates and
 preimage regression differ from a general fixed-width prefix-state learner,
 but the broad “kernel feature state + causal dynamics” category is occupied.
 See `research/KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.
+
+Follow-up prior-art screens add rank-based reduction of linear-attention
+states, output-aware Mamba-2 coordinate pruning, balanced write/read
+subspaces, spectral rank allocation across layers, and adaptive low-rank
+state serving, as well as balanced truncation and Hankel singular-value
+regularization in neural state-space models. The Hankel operator of an
+input/output sequence map is not a similarity kernel on histories. These are
+established operations on recurrent states, not sequence kernels merely
+because their statistics involve covariance or matrix factorizations. For
+the candidate gate, separate (1) the state representation, (2) the causal
+state transition, (3) the mathematical sequence kernel and its domain, and
+(4) the learning objective. See
+RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md.
+
+### Output-error bounds are not sequence kernels
+
+A finite-horizon upper bound on the output difference between a pretrained deep SSM and its reduced model is a model-reduction guarantee under stated assumptions. It is not, by itself, a positive-definite similarity between histories, a kernel-based learning objective, or a minimax statistical prediction guarantee. Sakamoto and Sato's bound is scoped to stable LQO cascades with residual connections and LayerNorm; its proof was not fully audited here. See `RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md`.
+
+The finite-time H2 norm used to compare a stable state-space system with a reduced model measures input/output approximation error. It does not define a positive-definite similarity on token histories. Sakamoto and Sato's 2025 DDSSM compression paper is direct SSM model-reduction prior art, not kernel-based sequence learning.

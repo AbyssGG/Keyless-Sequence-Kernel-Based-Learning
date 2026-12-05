@@ -2360,3 +2360,43 @@ remain incomplete, and human review is pending. Added
 `SPARE_PRIOR_ART_SCREEN.md`, P102, and cross-references in prior-art,
 similarity, design-space, foundations, phase status, AI usage, README, and the
 white paper. Source: [arXiv:2611.07552v3 full PDF](https://arxiv.org/pdf/2611.07552v3).
+
+## 2026-12-05 — recurrent state-rank and compression screen
+
+Followed SPARE's state-compression references and inspected the primary
+sources for ten works: Nazari and Rusch (ICML 2026), Sun et al.
+(arXiv:2602.02195), GHOST (ICML 2026), BASS/SPAR (arXiv:2610.36617v2),
+SinkState (arXiv:2611.14246v1), Ezoe and Sato (IEEE Access, 2024),
+Schwerdtner et al. (NeurIPS 2025), Gwak et al.'s LAST (NeurIPS 2024),
+Sakamoto and Sato's finite-time H2 compression for diagonal SSMs (IEEE
+Control Systems Letters 2025), and their deep-SSM error-bound compression
+paper (arXiv:2510.14542v3; related JACC 2025 record).
+Together these works cover linear-attention state-rank
+bounds and query-noise analysis, post-training rank pruning, output-aware
+coordinate scoring, balanced write/read subspaces, layer-wise rank
+allocation, adaptive low-rank runtime storage, balanced truncation of S4/DSS,
+finite-time H2 model reduction, training-time Hankel singular-value
+regularization, \(\mathcal{H}_\infty\)-
+based layer-adaptive pruning, and layer-weighted finite-horizon output-error
+allocation for cascaded LQO systems. The core projected recurrence algebra in
+BASS was checked: the scalar-identity transition
+commutes with subspace projection, but truncation below full rank is
+generally approximate for outputs. Classical balanced-truncation guarantees
+are not automatically valid for their data-dependent time-varying system;
+the authors use empirical Gramian analogues.
+
+These papers narrow claims around fixed-size state, rank analysis,
+compression, subspace evolution, and spectral shaping. Their screened methods
+operate on specified recurrent architectures and do not define a learned
+positive-definite kernel over causal sequence histories. Mamba-2's lack of
+token-address lookup is recorded only as the project's operational
+keylessness criterion. No candidate was admitted, and no implementation,
+test, benchmark, or experiment was added. K0–K13 remain rejected; Phase 1 is
+in progress, Phase 3 is open, Phases 4–6 remain incomplete, and human review
+is pending. The Sakamoto–Sato bound is deterministic and finite-horizon, not
+a minimax prediction-risk guarantee. Its displayed recurrence unrolling was
+checked for coefficient consistency, but the proof was not fully audited.
+Added RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md, P103–P104, and
+cross-references
+in prior art, similarity audit, design space, foundations, phase status,
+README, and the white paper. Source-reported results were not reproduced.

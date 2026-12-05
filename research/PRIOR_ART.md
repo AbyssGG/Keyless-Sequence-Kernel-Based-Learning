@@ -882,3 +882,63 @@ states, but not a Mercer or sequence-history kernel, a new learning rule, or
 a complete KSKBL learner. The authors report evaluations on OLMo Hybrid 7B
 and Granite 4.0 H-Small using NVIDIA A100 GPUs; results were not reproduced.
 See `SPARE_PRIOR_ART_SCREEN.md`.
+
+## Recurrent state-rank and compression methods
+
+Several 2026 works establish adjacent or direct prior art for recurrent-state
+capacity analysis and compression. Nazari and Rusch, “On State Reduction in
+Linear Attention,” ICML 2026, [full paper](https://openreview.net/pdf/40fa78ca89db3dacc3d43914683ebaa184ebdf8b.pdf),
+analyze associative-memory rank and readout noise and prune key/query
+channels; their Mamba-2 extension is branch-dependent for operational
+keylessness. Sun et al., “State Rank Dynamics in Linear Attention LLMs,”
+[arXiv:2602.02195](https://arxiv.org/abs/2602.02195), analyze rank dynamics
+and post-training pruning in key/query linear-attention models. Menezes and
+Kyrillidis, “GHOST,” ICML 2026,
+[PMLR paper](https://proceedings.mlr.press/v306/menezes26a.html), score native
+Mamba-2 state coordinates from empirical state activity and readout
+sensitivity. Shang, Cao, and Han, “Balanced State Subspaces with Spectral
+Rank Allocation for Mamba-2 State Compression,”
+[arXiv:2610.36617v2](https://arxiv.org/abs/2610.36617), rotate into a joint
+empirical write/read subspace and distribute rank across layers. Jiang et
+al., “SinkState,” [arXiv:2611.14246](https://arxiv.org/abs/2611.14246), use
+online low-rank SVD and buffered consolidation in hybrid-model serving.
+These methods do not define a positive-definite kernel over sequence
+histories or a kernel-based learning objective. They narrow state-compression
+claims but are not complete-model equivalents to an unspecified KSKBL
+learner. See
+RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md for the mathematical scope.
+
+The same screen covers Ezoe and Sato, “Model Compression Method for S4 with
+Diagonal State Space Layers using Balanced Truncation,” *IEEE Access* 12,
+116415–116427 (2024), [DOI: 10.1109/access.2024.3446642](https://doi.org/10.1109/access.2024.3446642),
+and Schwerdtner, Berman, and Peherstorfer, “Hankel Singular Value
+Regularization for Highly Compressible State Space Models,” NeurIPS 2025,
+[official record](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c3070c3388552a08a3326f0d28dc2af9-Abstract-Conference.html).
+The former applies balanced truncation to S4/DSS and retrains the reduced
+model. The latter regularizes the sum of Hankel singular values during SSM
+training and later compresses by balanced truncation. These establish
+prior art for model-order reduction and train-time spectral shaping of
+sequence-state dynamics. A Hankel input/output operator is not, by itself,
+a positive-definite similarity kernel on histories.
+
+The screen also covers Gwak, Moon, Ko, and Park, “Layer-Adaptive State
+Pruning for Deep State Space Models,” NeurIPS 2024, DOI
+[10.52202/079017-0339](https://doi.org/10.52202/079017-0339). LAST uses
+subsystem \(\mathcal{H}_\infty\) gains and energy normalization for a
+cross-layer state-pruning criterion. It is direct prior art for system-
+theoretic state importance and layer-adaptive budgets, not a sequence-kernel
+learner. See RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md.
+
+Sakamoto and Sato's 2026 v3 preprint, [“A Deep State-Space Model Compression
+Method using Upper Bound on Output Error”](https://arxiv.org/abs/2510.14542), derives a finite-horizon,
+layer-weighted output-error bound for cascades of stable LQO systems with
+residual connections and LayerNorm, then uses it to guide layerwise model
+order reduction. This narrows claims about deriving a deep-SSM compression
+budget from layerwise output errors. The authors describe the bound as
+potentially conservative. It is neither a minimax prediction-risk result nor
+a sequence kernel. The displayed recurrence unrolling was checked for
+coefficient consistency, but the theorem proof was not fully audited here and
+the reported experiments were not reproduced. See
+RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md.
+
+Sakamoto and Sato also published “Compression Method for Deep Diagonal State Space Model Based on H2 Optimal Reduction,” IEEE Control Systems Letters 9 (2025), 2043–2048, DOI [10.1109/LCSYS.2025.3591023](https://doi.org/10.1109/LCSYS.2025.3591023), with an [accepted arXiv manuscript](https://arxiv.org/abs/2507.10078v2). It applies finite-time H2 model-order reduction to complex diagonal SSM blocks in deep diagonal SSMs and evaluates a resulting compression pipeline. This is direct prior art for neural SSM H2 reduction and compression. It is related to, but distinct in scope from, their layer-coupled deep output-error bound: the screened H2 paper targets individual SSM input/output approximation and does not itself establish the later whole-stack bound. Neither paper defines a kernel on token histories.

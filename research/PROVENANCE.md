@@ -747,3 +747,61 @@ claim.
   review remains pending. Phase 1 remains in progress; Phase 3 remains open;
   Phases 4–6 remain incomplete.
 - Git commit: `b0ce185` (artifact commit).
+
+## Research artifact provenance — recurrent state-rank and compression screen
+
+- Date: 2026-12-05.
+- Artifact: RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md, with updates to
+  the prior-art register, similarity audit, design space, foundations,
+  pitfalls, phase status, research log, AI-use record, README, and white paper.
+- Type: AI-assisted primary-source literature review and scoped mathematical
+  comparison. No algorithm candidate, implementation, test, or experiment
+  was created.
+- Sources: Nazari and Rusch, “On State Reduction in Linear Attention”
+  (ICML 2026); Sun et al., “State Rank Dynamics in Linear Attention LLMs”
+  (arXiv:2602.02195); Menezes and Kyrillidis, “GHOST” (ICML 2026); Shang,
+  Cao, and Han, “Balanced State Subspaces with Spectral Rank Allocation for
+  Mamba-2 State Compression” (arXiv:2610.36617v2); and Jiang et al.,
+  “SinkState” (arXiv:2611.14246v1); Ezoe and Sato's S4/DSS balanced
+  truncation (IEEE Access 2024, DOI 10.1109/access.2024.3446642); and
+  Schwerdtner, Berman, and Peherstorfer's Hankel singular-value
+  regularization (NeurIPS 2025, DOI 10.52202/085713-4481); and Gwak, Moon,
+  Ko, and Park's LAST (NeurIPS 2024, DOI 10.52202/079017-0339). Primary-source
+  full texts or official publication records were inspected. All reported
+  experiments remain unverified here.
+- Mathematical scope: The works are prior art for recurrent-state rank,
+  coordinate pruning, balanced subspace reduction, layer-wise rank allocation,
+  adaptive low-rank serving, balanced S4/DSS model reduction, and training-
+  time Hankel singular-value regularization, and \(\mathcal{H}_\infty\)-based
+  layer-adaptive pruning. None of the inspected mechanisms defines a
+  positive-definite kernel on causal sequence histories or a KSKBL learning
+  objective. Component overlap does not imply complete-model equivalence.
+  Mamba-2 branches are called keyless only under the repository's operational
+  no-token-address criterion.
+- Repository validation: Documentation diff and link review only; no tests
+  were run because no source implementation changed.
+- Candidate disposition: K0–K13 remain rejected. No candidate was admitted.
+  Phase 1 remains in progress, Phase 3 remains open, Phases 4–6 remain
+  incomplete, and human review is pending.
+- Artifact commit: Pending.
+
+- Supplemental source screened before this artifact commit: Sakamoto and
+  Sato, “A Deep State-Space Model Compression Method using Upper Bound on
+  Output Error,” arXiv:2510.14542v3 (2026-11-03).
+- Scope: finite-horizon layer-coupled output-error bounds and model-order
+  allocation for stable LQO cascades with residual connections and LayerNorm.
+  The displayed recurrence unrolling received a coefficient-consistency
+  check; the proof was not fully audited, reported experiments were not
+  reproduced, and the bound is not a minimax prediction-risk guarantee.
+- Additional screened paper: Sakamoto and Sato, “Compression Method for Deep
+  Diagonal State Space Model Based on H2 Optimal Reduction,” IEEE Control
+  Systems Letters 9 (2025), DOI 10.1109/LCSYS.2025.3591023,
+  [accepted arXiv manuscript](https://arxiv.org/abs/2507.10078v2). Its
+  finite-time H2 model-order reduction and reported compression results are
+  prior art; results were not reproduced.
+- Closely related output-error record: Sakamoto and Sato, “A Deep State-Space
+  Model Compression Method with Guaranteed Upper Bounds on Output Error,”
+  Japan Joint Automatic Control Conference (2025), DOI 10.11511/jacc.68.0_347.
+  The conference source and arXiv:2510.14542 have closely matching titles and
+  abstract-level contributions. Exact equation-level version equivalence was
+  not established in this review.

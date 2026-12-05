@@ -812,3 +812,16 @@ any submission.
   implementation, test, or experiment was created. Human review remains
   pending; Phases 4–6 remain incomplete.
 - Source: [arXiv:2611.07552v3, full PDF](https://arxiv.org/pdf/2611.07552v3).
+
+### Phase 1: recurrent state-rank and compression screen, 2026-12-05
+
+AI-assisted primary-source review covered ten works on state-rank theory,
+pruning, subspace reduction, rank allocation, online recurrent-state
+compression, balanced model reduction, finite-time H2 reduction, Hankel-spectrum training
+regularization, and layer-adaptive pruning. Sakamoto and Sato's deep-SSM
+preprint adds a deterministic finite-horizon, layer-weighted output-error
+bound. It is not a minimax prediction-risk result, and its proof was not fully
+audited here. The review records scoped similarities and limitations; it does
+not assert a KSKBL originality result. No candidate, source code, test,
+benchmark, or experimental result was generated. Human review remains
+pending. See RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md.

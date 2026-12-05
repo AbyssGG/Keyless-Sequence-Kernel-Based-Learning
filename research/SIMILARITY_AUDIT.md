@@ -2072,3 +2072,37 @@ write directions lie in the retained subspace; otherwise it is a lossy
 compression scheme. Do not infer a Mercer-kernel contribution from an
 orthogonal projection or call it a full KSKBL equivalent. See
 `SPARE_PRIOR_ART_SCREEN.md`.
+
+## Rank, subspace, and runtime compression of recurrent states
+
+The combined screen in RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md adds
+ten relevant works: Nazari and Rusch's linear-attention rank analysis and
+key/query pruning; Sun et al.'s empirical state-rank dynamics and
+post-training pruning; GHOST's state-activity/readout coordinate scores;
+BASS/SPAR's full write/read subspace reduction and layer-wise rank allocation;
+Gwak et al.'s LAST layer-adaptive \(\mathcal{H}_\infty\)-based pruning;
+SinkState's adaptive online low-rank serving representation; Ezoe and Sato's
+balanced truncation for S4/DSS; Sakamoto and Sato's finite-time H2 reduction
+for deep diagonal SSMs; Schwerdtner et al.'s train-time Hankel singular-value
+regularization; and Sakamoto and Sato's layer-weighted,
+finite-horizon output-error bound for deep-SSM model-order reduction. These
+results rule out broad novelty claims for low-rank recurrent state, state
+rank diagnostics, coordinate pruning, balanced state subspaces, per-layer
+rank allocation, online SVD state compression, neural SSM balanced
+truncation, finite-time H2 reduction for deep diagonal SSMs, training-time
+Hankel-spectrum regularization, and layer-coupled output-error-based
+state-order allocation in the paper's LQO setting.
+
+The papers do not constitute complete-model equivalence to an unspecified
+KSKBL learner. Their screened contribution is state analysis, compression,
+or serving of existing recurrent architectures. None defines the required
+learned positive-definite kernel on causal sequence histories. In particular,
+projection, Gramians, and SVD are not themselves a sequence kernel. Mamba-2
+branches satisfy only the repository's operational no-token-address
+condition; this scope does not imply that selective state-space recurrence
+is structurally unrelated to linear attention. The Hankel operator in SSM
+control theory maps input sequences to output sequences; its singular values
+do not constitute a positive-definite similarity kernel on histories. The
+Sakamoto–Sato bound is not a minimax prediction-risk result; its theorem
+assumptions and proof require separate review before reuse. No candidate is
+admitted.
