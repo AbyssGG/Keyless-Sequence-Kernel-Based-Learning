@@ -460,7 +460,8 @@ claim.
 - Candidate disposition: K0–K13 unchanged; no candidate was opened. Human
   originality review remains pending. Phase 1–2 remain in progress; Phase 3
   remains open and Phases 4–6 remain incomplete.
-- Git commit: pending.
+- Git commit: c83762c (initial source screens and audit updates); this
+  follow-up records the artifact commit.
 
 ## Research artifact provenance — EWS and Volterra-signature screens
 
@@ -489,4 +490,5 @@ claim.
 - Candidate disposition: K0–K13 unchanged; no new candidate was opened.
   Human review remains pending. Phase 1–2 remain in progress; Phase 3 remains
   open and Phases 4–8 remain incomplete or gated.
-- Git commit: pending.
+- Git commit: c83762c (initial source screens and audit updates); this
+  follow-up records the artifact commit.
