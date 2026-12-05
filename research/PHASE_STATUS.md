@@ -1443,3 +1443,16 @@ global-Jacobian theorem. No candidate status changed; no code, tests, or
 experiments were added. Phase 1 remains non-exhaustive, Phase 3 remains open,
 and Phases 4–6 remain incomplete. See
 `TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md`.
+
+## Phase 1–3 follow-up — K9 power-law forecast-risk prior art, 2026-12-05
+
+The official arXiv v2 theorem by Song (arXiv:2610.08816v2) was checked
+against K9's lag indexing. After shifting the zero-based K9 lag to the
+one-based one-step forecast convention, the fixed power-law filter matches
+the theorem's `j^(-alpha)` target for `alpha > 1`. The theorem gives a
+state-count/forecast-risk rate only for its stable regular-spectrum stationary
+prediction setting and finite-context linear-state class. It does not validate
+K9's learned kernel or token cross-entropy objective, and the theorem and
+experiments were not independently reproduced. K9 remains rejected before
+core implementation; no code, test, or experiment was added. See
+`candidates/K9/DERIVATION.md`, `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, and P150.

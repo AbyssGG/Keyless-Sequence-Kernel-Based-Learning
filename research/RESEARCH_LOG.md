@@ -1220,12 +1220,17 @@ adjacent mechanism, not an equivalence claim. Lee et al. (2026) analyze the
 separation between shared recurrent storage and query-dependent read
 pathways, which informs the capacity boundary but is not a K9 algorithm.
 
-K9 lacks a finite-mode error bound, a mode-selection rule, and a demonstrated
-task capability absent from the closest methods. Its state is a diagonal
-linear system, with K0 as the one-mode case. The one-step prediction loss is
-standard and does not create a distinct learning mechanism. **Decision:
-Rejected before core implementation.** No PyTorch core, candidate correctness
-suite, performance measurements, or learning experiments were added.
+K9's own derivation lacks a finite-mode error bound, a mode-selection rule,
+and a demonstrated task capability absent from the closest methods. Its state
+is a diagonal linear system, with K0 as the one-mode case. The one-step
+prediction loss is standard and does not create a distinct learning
+mechanism. **Decision: Rejected before core implementation.** No PyTorch core,
+candidate correctness suite, performance measurements, or learning
+experiments were added. A subsequent source recheck found Song (2026,
+arXiv:2610.08816v2, Theorem 1), which supplies an external target-specific
+forecast-risk rate for the aligned power-law filter under stricter stationary
+process and linear-state assumptions; see the follow-up below. This does not
+change the statement that K9 itself derived or instantiated no such bound.
 
 This review also attempted to advance the requested roadmap through Phase 8.
 Phase 7 is hardware performance engineering; Phase 8 is fair benchmarking
@@ -3411,3 +3416,27 @@ quantization or noise model; this concern is separate from the stated withdrawal
 reasons. No candidate, code, test, or experiment was added. Phase 1 remains in
 progress, Phase 3 remains open, and Phases 4–6 remain incomplete. See
 `LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md` and P149.
+
+## Phase 1/2 follow-up — K9 power-law forecast-risk prior art, 2026-12-05
+
+Rechecked Yuheng Song's official arXiv v2 full text for *The Cost of Long
+Memory: State, Context, and Stability Complexity in Sequence Models*
+(arXiv:2610.08816v2, revised 2026-11-25). Theorem 1 gives matching
+root-exponential excess forecast-risk bounds and a
+`Theta(log^2(1 / tau))` state-count law for a `j^(-alpha)` predictive-memory
+target with `alpha > 1`, in a stable regular-spectrum stationary forecasting
+model and a finite-context linear-state class that includes diagonal
+exponential modes. K9's lag starts at zero, `w_l = (1 + l)^(-alpha)`; aligning
+one-step forecast indexing gives `a_j = w_(j - 1) = j^(-alpha)`. This is
+direct target-specific prior theory for the fixed linear-filter component.
+It does not cover arbitrary input streams, K9's learned feature/kernel map,
+or its cross-entropy objective, and it is not a K9-derived result.
+
+Corrected the K9 derivation, originality register, similarity table, design
+space assessment, and prior-art relationship to state this scope. Added P150
+to prevent both overlooking this theorem and overextending it. The proof,
+constants, and reported experiments were not independently reproduced; no
+code, test, or new candidate was added. K9 remains rejected before core
+implementation; Phases 4–6 remain incomplete. See
+`candidates/K9/DERIVATION.md`, `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, and
+`PITFALLS.md`.

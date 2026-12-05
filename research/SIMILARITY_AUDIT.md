@@ -812,7 +812,7 @@ the mode recurrence itself as an independent K9 contribution.
 | State/update | Standard diagonal linear state-space mode bank; one mode is K0. FRAC occupies the finite exponential fractional-memory component. |
 | Kernel | Positive definite because it is an explicit feature inner product; the argument is standard and supplies no new kernel construction. |
 | Learning | A next-step loss is specified, but no distinct estimator, objective property, or capability is established. |
-| Approximation | The Laplace representation is exact; finite quadrature error, horizon, mode-selection rule, and useful bound remain unspecified. |
+| Approximation | After aligning K9's zero-based lag `w_l = (1 + l)^(-alpha)` with one-based forecast coefficients `a_j = w_(j - 1) = j^(-alpha)`, Song (2026, arXiv:2610.08816v2, Theorem 1) supplies a two-sided root-exponential excess forecast-risk rate and `r = Theta(log^2(1 / tau))` for finite-context `r`-state linear filters in its stable regular-spectrum stationary setting (`alpha > 1`). The result is not a uniform coefficient-error bound or a K9 token-learning guarantee. K9 did not select or verify a finite bank for a specified horizon. |
 | Parallelism | Affine mode updates compose associatively; scan and chunk composition are covered by existing recurrent/PSM methods. |
 | Resource claim | The recurrence has O(BNMDL) interaction work and O(BMDL) recurrent state values per step. No profiling or resource-matched comparison was run. |
 
@@ -822,7 +822,11 @@ between the complete K9 sketch and the full FRAC, FRACTAL, or PSM methods.
 No PyTorch core, test, benchmark, or learning experiment was made. Full
 derivation and limitations are in research/candidates/K9/DERIVATION.md. The relevant
 prior-art records and access limits are in PRIOR_ART.md; P48–P50 record the
-resulting design constraints.
+resulting design constraints. Song's theorem is direct target-specific
+state/risk prior art for the aligned power-law filter component; it does not
+establish complete-model equivalence, a Mercer-kernel learning rule, or a
+result for K9's cross-entropy objective. Its proof and experiments were not
+independently reproduced.
 
 ## K10 query-free stable weighted pooling: 2026-12-05
 

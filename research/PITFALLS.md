@@ -2441,3 +2441,28 @@ Condition on query keys and other value-independent side information, verify
 the conditional independence assumptions, and use a Fano constant that is
 positive over the stated error range. Do not cite the withdrawn theorem as
 valid. See `LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md`.
+
+### P150: confusing a mode approximation theorem with a K9 learning guarantee
+
+**Trap.** Saying that no state-versus-error theorem exists for K9's power-law
+filter, or conversely transferring a target-specific forecast-risk theorem to
+K9's learned token model without matching the index convention, prediction
+loss, input process, and state class.
+
+**Evidence.** Song (2026, arXiv:2610.08816v2, Theorem 1) proves matching
+root-exponential excess forecast-risk bounds for a power-law predictive
+memory under a stable regular-spectrum stationary scalar forecasting model.
+For K9's zero-based lag `w_l = (1 + l)^(-alpha)`, the one-step forecast
+coefficient is `a_j = w_(j - 1) = j^(-alpha)`. The theorem covers this aligned
+target for `alpha > 1` within its finite-context linear-state class, whose
+diagonal subclass consists of exponential modes. It does not give a uniform
+coefficient-error guarantee, an arbitrary-sequence bound, or a result for
+K9's learned feature map and cross-entropy objective. K9 also has no selected
+bank or theorem instantiation.
+
+**Control.** Align zero-based lags to the source's prediction index before
+comparing formulas. Name the loss, process spectrum, finite-context/state
+class, and exponent range. Separate an existence or minimax theorem for a
+target family from an implemented bank, a learned model, and a new research
+contribution. Inspect the primary source and state what was not reproduced.
+See `candidates/K9/DERIVATION.md`, `PRIOR_ART.md`, and `SIMILARITY_AUDIT.md`.

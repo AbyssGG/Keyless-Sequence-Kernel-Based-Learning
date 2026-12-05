@@ -1283,3 +1283,15 @@ The proof uses standard information theory and is not claimed as an original
 KSKBL result. Experiments, code, and architecture classifications were not
 reproduced. No candidate or implementation was created. See
 `LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md` and P149.
+
+## K9 forecast-risk prior-art recheck — 2026-12-05
+
+AI-assisted browsing inspected Yuheng Song's official arXiv v2 abstract,
+Theorem 1, finite-context linear-state definition, and Appendix B.9. I checked
+the lag-index alignment between K9's zero-based power-law response and the
+paper's one-based forecast target and updated the K9 research records to
+distinguish the theorem's stationary forecast-risk setting from K9's learned
+feature map and token cross-entropy objective. I did not reproduce the proof,
+constants, code, data, or reported experiments. No candidate was admitted and
+no KSKBL originality certification was produced. See
+`candidates/K9/DERIVATION.md`, `PRIOR_ART.md`, and P150.
