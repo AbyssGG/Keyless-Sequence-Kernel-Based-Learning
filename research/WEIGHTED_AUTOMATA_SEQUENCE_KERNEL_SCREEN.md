@@ -92,3 +92,29 @@ and automata-based subsequence features. It is adjacent prior art, not a
 complete-model equivalence result. No candidate, implementation, test,
 experiment, or paper result was created or reproduced. Phase 1 remains in
 progress; Phase 3 remains open; Phases 4–8 remain incomplete or gated.
+
+## Supplemental author thesis and access audit — 2026-12-05
+
+A targeted search located Slimane Bellaouar's 2018 doctoral thesis,
+“Noyaux de mots et d’arbres : efficacité et unification”
+(HAL identifier tel-01832502). Its indexed contents list a chapter on
+weighted-automata sequence kernels, including the GASWA construction for
+gappy subsequences and kernel evaluation by weighted-automaton intersection.
+The indexed thesis text also attributes the general weighted-automata
+sequence-kernel framework to the authors' 2017 contribution. This is
+additional lineage evidence for the framework already described in the 2017
+conference abstract and 2021 journal abstract; it is not an independent
+replication.
+
+Access remains insufficient for an equation-level audit of the thesis or
+journal paper in this review. The HAL document endpoint returned an access
+denial in the available reader. The public Academia copy's extracted preview
+contains extensive placeholder text, so it was not treated as a reliable
+rendering of the complete thesis. Search-indexed excerpts were used only to
+locate the relevant chapter and scope; they do not verify all definitions,
+proofs, PSD conditions, or complexity claims. The result remains direct
+prior art for pairwise string sequence-kernel computation, not evidence of a
+fixed-state causal learner or complete-model equivalence to KSKBL.
+
+Sources: [HAL thesis record](https://theses.hal.science/tel-01832502);
+[author-uploaded thesis copy](https://www.academia.edu/122948425/%D9%86%D9%88%D9%89_%D8%A7%D9%84%D9%83%D9%84%D9%85%D8%A7%D8%AA_%D9%88_%D8%A7%D9%84%D8%A3%D8%B4%D8%AC%D8%A7%D8%B1_%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A9_%D9%88%D8%AA%D9%88%D8%AD%D9%8A%D8%AF).

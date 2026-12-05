@@ -2837,3 +2837,22 @@ kernel is operative, the full inference-memory accounting, the task and loss,
 and the theorem's quantifiers before comparing results. Do not infer keyless
 kernel capability from key-addressed recall, and do not generalize a
 worst-case impossibility result to every restricted empirical task.
+
+### P167: treating search-indexed excerpts as a verified full-text audit
+
+**Trap.** Treating search-engine excerpts or a corrupted public preview as if
+the complete primary source, equations, and proofs had been inspected.
+
+**Evidence.** A targeted search located Bellaouar's 2018 doctoral thesis on
+weighted-automata sequence kernels and exposed excerpts about its GASWA
+construction. The thesis is deposited under HAL identifier tel-01832502,
+but the document endpoint returned an access denial in the available reader.
+The public Academia copy's extracted text contains extensive placeholder
+passages. These excerpts identify relevant source material but do not verify
+the full equations or proofs. See
+WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md.
+
+**Control.** Record the exact accessible source and inspection scope.
+Separate indexed excerpts from directly inspected full text. Do not upgrade
+a mechanism-family screen to an equation-level equivalence finding until the
+definitions and proofs are accessible and checked.

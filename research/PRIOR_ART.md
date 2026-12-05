@@ -1717,3 +1717,17 @@ and other inference memory. The reported task result is not a matched-budget
 efficiency comparison or a general capacity result. The screen inspected the
 official v1 full text; experiments were not reproduced. See
 FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md and P166.
+
+## Weighted-automata sequence-kernel source access update — 2026-12-05
+
+A targeted search located Slimane Bellaouar's 2018 doctoral thesis,
+“Noyaux de mots et d’arbres : efficacité et unification”
+(HAL tel-01832502), whose indexed contents include the GASWA chapter and
+weighted-automaton intersection evaluation of gappy-subsequence kernels.
+This adds source-lineage evidence for the authors' 2017 conference framework
+and 2021 journal formalization. The direct HAL document endpoint was denied
+in the available reader, and the author-uploaded Academia preview has
+corrupted placeholder extraction. The excerpts were used to locate the
+chapter, not to verify equations or proofs. The screen remains limited to
+mechanism-family prior art; no complete causal-learner equivalence is
+claimed. See WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md and P167.

@@ -1462,3 +1462,13 @@ weight update, query readout, memory exclusions, reported controls, and
 limitations were checked against the source. No code, data, or results were
 copied or reproduced. No KSKBL candidate or originality conclusion was
 generated. See FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md and P166.
+
+## Weighted-automata source access audit — 2026-12-05
+
+AI assistance was used to locate Bellaouar's 2018 thesis and inspect source
+metadata and indexed chapter excerpts. The HAL document endpoint denied
+access in the available reader, and the public Academia preview contains
+corrupted placeholder extraction. The excerpts were not treated as verified
+equations or proofs. No code, data, or experiments were copied or reproduced;
+no candidate or originality conclusion was generated. See
+WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md and P167.

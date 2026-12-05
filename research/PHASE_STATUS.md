@@ -1712,3 +1712,15 @@ See FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md and P166.
 
 Phase 1 remains in progress; Phase 3 remains open; Phases 4–6 remain
 incomplete. K0–K16 remain rejected as KSKBL cores.
+
+## Phase 1 access audit — weighted-automata sequence-kernel thesis — 2026-12-05
+
+Located Bellaouar's 2018 doctoral thesis (HAL tel-01832502), which indexes a
+chapter on GASWA and weighted-automaton intersection for sequence kernels.
+The direct HAL document endpoint returned access denial, and the public
+author-uploaded copy has corrupted text extraction. Indexed excerpts help
+identify the source lineage but do not verify equations or proofs. The
+weighted-automata screen therefore remains mechanism-family-level, with
+full-text and human review still open. No candidate or code was added; Phase
+3 remains open and Phases 4–6 remain incomplete. See
+WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md and P167.

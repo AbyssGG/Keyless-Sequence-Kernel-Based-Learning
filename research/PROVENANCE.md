@@ -1625,3 +1625,22 @@ used. No candidate, implementation, or test was created. See
 - Scope: targeted adjacent prior-art screen only. The experiment was not
   reproduced; code and ancillary artifacts were not audited. No candidate,
   KSKBL theorem, or originality certification was created.
+
+## Research artifact provenance — weighted-automata source access audit
+
+- Artifacts: WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md, P167, and updates
+  to PRIOR_ART.md, SIMILARITY_AUDIT.md, ORIGINALITY.md, PHASE_STATUS.md,
+  PITFALLS.md, RESEARCH_LOG.md, and AI_USAGE.md.
+- Sources: Slimane Bellaouar, “Noyaux de mots et d’arbres : efficacité et
+  unification,” doctoral thesis, 2018, HAL tel-01832502; Bellaouar et al.,
+  “Weighted Automata Sequence Kernel,” ICMLC 2017, DOI
+  10.1145/3055635.3056637; Bellaouar et al., “Weighted automata sequence
+  kernel: Unification and generalization,” Knowledge-Based Systems 212
+  (2021), DOI 10.1016/j.knosys.2020.106654.
+- Work performed: searched for accessible full-text copies and inspected the
+  official publisher abstracts, HAL thesis search record, and indexed
+  excerpts identifying the GASWA chapter. The direct HAL file was denied by
+  the available reader; the Academia text extraction is corrupted.
+- Scope: source discovery and access audit only. Search snippets were not
+  treated as full-text equation or proof verification. No source code, data,
+  or experiment was copied or reproduced.

@@ -3756,3 +3756,18 @@ and AI-use records. No candidate, code, test, training run, benchmark, or
 experiment was added. K0–K16 remain rejected; Phase 1 remains in progress,
 Phase 3 remains open, and Phases 4–6 remain incomplete. Human review remains
 pending.
+
+## Phase 1 follow-up — weighted-automata sequence-kernel source access — 2026-12-05
+
+Rechecked the repository's access-limited weighted-automata sequence-kernel
+screen and searched for an author-hosted full text. Located Slimane
+Bellaouar's 2018 doctoral thesis (HAL tel-01832502); indexed contents show a
+GASWA chapter on gappy subsequence features and weighted-automaton
+intersection, adding lineage evidence to the 2017 conference and 2021 journal
+records. The direct HAL file was denied in the available reader, and the
+public Academia copy has corrupted placeholder extraction. Search excerpts
+were not treated as complete equation or proof inspection. Added the access
+audit to WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md and recorded P167.
+No K17 was opened, no implementation or experiment was added, and no
+candidate disposition changed. Phase 1 remains in progress; Phase 3 remains
+open; Phases 4–6 remain incomplete.

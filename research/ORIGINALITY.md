@@ -1155,3 +1155,15 @@ This source constrains broad fixed-state recall claims but is not a KSKBL
 candidate or complete-model equivalent. No candidate was opened and no
 originality disposition changed. Human review remains pending. See
 FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md and P166.
+
+## Weighted-automata source access update — 2026-12-05
+
+An author thesis from 2018 was located as additional lineage evidence for
+weighted-automata sequence kernels and the GASWA construction. Its indexed
+contents indicate the same string-pair kernel framework described in the
+2017 conference and 2021 journal abstracts. The direct thesis file was not
+accessible in the available reader, and a public copy has corrupted text
+extraction. No exact-equation or proof-level comparison is added from those
+excerpts. This strengthens the prior-art source trail without changing any
+KSKBL candidate status or establishing full-model equivalence. Human review
+remains pending. See WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md and P167.

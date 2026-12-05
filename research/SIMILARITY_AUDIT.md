@@ -2994,3 +2994,15 @@ equivalence to a KSKBL candidate. It neither establishes a keyless-kernel
 capability nor contradicts a worst-case predictive-law packing result, whose
 quantifiers and guarantee differ from the empirical task. No result was
 reproduced. See FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md and P166.
+
+## Weighted-automata sequence-kernel access update
+
+Bellaouar's 2018 doctoral thesis provides an additional source lead for the
+GASWA weighted-automata framework described in the 2017 conference and 2021
+journal work. Search-indexed chapter excerpts identify all-subsequence
+features with gaps and pairwise kernel evaluation by automaton intersection.
+The HAL document endpoint was denied, and an author-uploaded public copy has
+corrupted text extraction. These excerpts do not support an equation-level
+equivalence claim. The existing family-level prior-art classification
+remains; no complete KSKBL model equivalence is asserted. See
+WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md and P167.
