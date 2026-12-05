@@ -255,7 +255,7 @@ claim.
   fixing findings without disabling rules.
 - Candidate disposition: K0–K13 unchanged; human originality review remains
   pending. Phases 4–6 remain incomplete.
-- Git commit: pending.
+- Git commit: 8351896 (RFSF-DP recurrence follow-up); provenance update follows.
 
 ## Research artifact provenance — KAPS-related eigenfunction-filter audit
 
