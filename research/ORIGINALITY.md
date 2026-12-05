@@ -1201,3 +1201,12 @@ shown equivalent to a token-history sequence-learning architecture. No
 K0–K16 status changed, no new candidate was opened, and no originality
 certification follows. Human review remains pending. See
 PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md.
+
+## Finite-state prediction formulation — 2026-12-05
+
+The finite-encoded kernel-predictor inclusion in `FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md`
+is a direct simulation argument, not a KSKBL algorithm or original theorem.
+The related Cifuentes et al. (2026) preprint is recorded only within its
+individual-sequence, binary 0–1 prediction-game scope. This screen opens no
+K17, changes no K0–K16 disposition, and makes no originality claim. Human
+review remains pending. See P172.

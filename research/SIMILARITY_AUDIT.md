@@ -3073,3 +3073,16 @@ learning rule, and the screen establishes no equivalence to a KSKBL
 candidate. This is adjacent mechanism-family prior art, not a novelty
 verdict on an unspecified KSKBL architecture. See
 PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md.
+
+## Finite-state kernel prediction problem screen
+
+An operative kernel predictor whose complete persistent state has at most
+2^S encodings is a subclass of the unrestricted deterministic 2^S-state
+transducer class, provided the update and readout are deterministic
+functions of the encoded state and current symbol. The resulting minimax
+inequality is elementary class inclusion and does not classify any K0–K16
+mechanism. It is not a new kernel result and does not cover exact-real states,
+compute, model description, or sample budgets. Cifuentes et al. (2026) is
+adjacent prior art for finite-state prediction under 0–1 miss rate, not an
+equivalence to KSKBL log-loss learning. No candidate status changed. See
+`FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md` and P172.

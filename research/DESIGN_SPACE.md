@@ -1559,3 +1559,15 @@ only on applying an operative kernel to streaming state updates. Any KSKBL
 candidate must distinguish its task, kernel domain, state semantics,
 objective, and resource profile. See
 PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md.
+
+## Finite-state prediction under a state-only budget
+
+When the complete persistent history state has at most 2^S encodings, any
+deterministic kernel predictor induces a finite transition table and
+distribution-valued readout. It therefore lies inside the unrestricted
+2^S-state predictor class. This gives no KSKBL-specific prediction bound:
+the comparator has uncharged transition-table description and computation.
+Exact-real states are excluded. Future work must define an additional
+resource budget and a restricted source family before a kernel-dependent
+advantage can be meaningfully tested. See
+`FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md` and P172.

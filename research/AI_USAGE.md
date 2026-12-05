@@ -1531,3 +1531,13 @@ mechanism-family prior art, not as an equivalent token-history sequence
 learner. No source code, data, or reported results were copied or reproduced.
 No KSKBL candidate or originality claim was generated. See
 PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md and P171.
+
+## Finite-state prediction boundary — 2026-12-05
+
+AI assistance was used to inspect the full arXiv v1 HTML of Cifuentes et
+al.'s prediction-game paper and compare its stated model/loss scope with the
+repository's finite-state screens. The class-inclusion proposition in
+`FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md` was derived directly from
+finite-state encoding; it is labeled elementary and non-original. No code,
+data, proofs, or reported results were copied or reproduced. No KSKBL
+candidate or originality claim was generated. See P172.

@@ -2945,3 +2945,27 @@ state semantics, objective, and update equations before classifying overlap.
 Record this as adjacent mechanism-family prior art where appropriate. Do not
 infer either complete-model equivalence or a KSKBL novelty gap from the
 shared use of a kernel in online state evolution.
+
+### P172: treating a finite-state class-inclusion bound as a kernel result
+
+**Trap.** Presenting the fact that a kernel predictor with an S-bit
+persistent state is simulable by an unrestricted finite-state transducer as
+a new KSKBL theorem, or as evidence that kernels cannot improve sequence
+learning.
+
+**Evidence.** Under a state-cardinality-only budget, every deterministic
+predictor whose complete persistent state has at most 2^S encodings induces
+a transition and readout table with at most 2^S states. Therefore its
+predictor class is contained in the unrestricted finite-state class. The
+minimax inequality follows from class inclusion and charges neither table
+description length nor compute. It says nothing about exact-real state,
+limited model description, operation budgets, restricted source families,
+or sample efficiency. The 2026 Cifuentes et al. preprint gives adjacent
+finite-state prediction results under binary 0–1 miss rate; it does not
+establish a log-loss theorem for exact-real neural recurrences. See
+FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md.
+
+**Control.** State the complete persistent-memory encoding and every resource
+budget before comparing predictors. Keep state-cardinality inclusion
+separate from compute-, description-length-, and sample-constrained claims.
+Do not open a candidate or claim kernel benefit from the inclusion result.

@@ -3878,3 +3878,19 @@ paper's narrower extension is the PrO path and its time- and law-dependent
 potential. Updated the mechanism classification and admission gate to avoid
 crediting KMED-PrO with originating particle KME transport. This changes no
 KSKBL candidate status and creates no new candidate.
+
+## Phase 1–2 problem screen — finite-state kernel prediction — 2026-12-05
+
+Checked the repository's finite-state and predictive-state records before
+external review, then inspected the full arXiv v1 HTML for Cifuentes,
+Figueira, Bendersky, and Moroni's 2026 prediction-game paper. Its theorems
+concern individual binary sequences and asymptotic 0–1 miss rate, not
+stationary-source log loss or exact-real neural state. For the proposed
+state-cardinality-only question, showed that any deterministic kernel
+predictor with an S-bit complete recurrent state is contained in the
+unrestricted finite-state predictor class with at most 2^S states. The
+minimax ordering is elementary class inclusion and says nothing about
+operation count, model description length, or sample efficiency. Rejected
+the problem formulation before candidate generation; no K17, algorithm,
+code, tests, or experiments were produced. See
+`FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md` and P172.

@@ -1770,3 +1770,16 @@ KSKBL candidate. The primary screens inspected the full arXiv HTML for the
 2024 KME and 2026 PrO papers, plus the 2024 KFR flow equations and official
 ICML record; experiments and code were not reproduced. See
 PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md.
+
+## Finite-state prediction and memory bounds
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL design space | Classification and access |
+| --- | --- | --- | --- |
+| Santiago Cifuentes, Santiago Figueira, Ariel Bendersky, and Martín Moroni, [“Probabilistic, Quantum, and Counter Automata Cannot Beat Deterministic Automata at Predicting Sequences”](https://arxiv.org/abs/2612.03834), arXiv:2612.03834v1 (2026) | For individual binary sequences, gives finite-prefix 0–1 miss-rate bounds comparing probabilistic finite-state predictors with finite-window Markov predictors, then proves equal asymptotic predictability for deterministic finite-state, probabilistic finite-state, finite-dimensional quantum, and fixed-number counter predictors. It also constructs a pushdown separation. The probabilistic bound is \(\pi_k^M(x)\leq\pi_S^{PFS}(x)+\sqrt{\log S/[2(k+1)]}+k/(2n)\). | Adjacent theory for finite-memory causal prediction. It motivates careful accounting of persistent state but does not define a token-history kernel, neural next-token learner, or prequential log-loss result for stationary ergodic sources. Exact-real recurrent state is outside its finite-state hypotheses. | Full arXiv v1 HTML inspected for predictor definitions, Proposition 1, Corollary 1, Theorem 1, and the stated scope. No proof extension, code, or experiments were reproduced. See FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md and P172. |
+
+The state-cardinality result in `FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md`
+is a direct class-inclusion argument, not an extension of the cited paper:
+an S-bit finite-state kernel subclass is contained in the unrestricted
+finite-state class. The cited prediction-game theorem uses binary 0–1
+miss-rate and individual sequences, and must not be relabeled as a
+stationary-source log-loss theorem.

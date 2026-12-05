@@ -1777,3 +1777,17 @@ establish a token-history sequence kernel or a neural next-token learner.
 No candidate was opened; K0–K16 remain rejected, Phase 3 remains open, and
 Phases 4–6 remain incomplete. See
 PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md and P171.
+
+## Phase 1–2 follow-up — finite-state prediction boundary — 2026-12-05
+
+Reviewed Cifuentes et al.'s arXiv v1 predictor definitions and finite-prefix
+result. Its prediction-game results use individual binary sequences and
+0–1 miss rate; they do not establish a stationary-ergodic prequential
+log-loss result for exact-real neural state. Independently scoped a
+state-cardinality-only comparison and proved the elementary inclusion of
+finite-encoded kernel predictors in the unrestricted finite-state class.
+This is not a candidate or KSKBL theorem and does not address compute,
+description length, or sample efficiency. No code, tests, or experiments
+were added or run. K0–K16 remain rejected; Phases 1–2 remain in progress,
+Phase 3 remains open, and Phases 4–6 remain incomplete. See
+`FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md` and P172.

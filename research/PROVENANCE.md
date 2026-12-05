@@ -1723,3 +1723,25 @@ used. No candidate, implementation, or test was created. See
 - Scope: targeted prior-art screen only. The papers' reported experiments,
   implementations, and code were not reproduced; no human originality
   certification follows.
+
+## Research artifact provenance — finite-state prediction problem screen
+
+- Artifacts: `FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md`, P172, and
+  cross-references in `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`,
+  `DESIGN_SPACE.md`, `PHASE_STATUS.md`, `ORIGINALITY.md`, `RESEARCH_LOG.md`,
+  and `AI_USAGE.md`.
+- Source: Santiago Cifuentes, Santiago Figueira, Ariel Bendersky, and
+  Martín Moroni, “Probabilistic, Quantum, and Counter Automata Cannot Beat
+  Deterministic Automata at Predicting Sequences,” arXiv:2612.03834v1,
+  <https://arxiv.org/abs/2612.03834>.
+- Work performed: inspected the arXiv v1 HTML for the model definitions,
+  probabilistic finite-state Proposition 1 and Corollary 1, asymptotic
+  Theorem 1, quantum result, and pushdown separation. Separately derived
+  the state-cardinality class inclusion and scoped its minimax consequence.
+- Result: recorded adjacent finite-state prediction theory and rejected the
+  state-cardinality-only research question before candidate generation. No
+  algorithm, code, test, or experiment was added.
+- Scope: the cited work's loss is 0–1 miss rate on individual binary
+  sequences. No extension to log loss, stationary ergodic laws, exact-real
+  neural states, or resource-matched compute was proved. Human originality
+  review remains pending.
