@@ -1155,7 +1155,9 @@ recursive Gram formula. Its reference [13] maps to that 2014 article, not
 to the 2011 conference precursor. A prior internal draft made that
 misattribution and it was corrected after checking the bibliography. The
 state recurrence was independently unrolled and the corrected double-sum
-partition derived under zero prehistory. The 2014 journal
+partition derived under zero prehistory. The compact common-upper-limit sum
+in 2011 Eq. (9) was reconciled with the 2017 split limits by Gram symmetry,
+index ordering, and zero prehistory. The 2014 journal
 follow-up was checked only through institutional records and abstracts; its
 full equations remain unreviewed. A follow-up search checked the UPM
 publication record and REDI repository record, which marks access as

@@ -3079,6 +3079,10 @@ et al. (2017): it corrects a missing summation in Tuia et al.'s 2014 journal
 recurrence and adaptively combines the per-tap kernels in batch and online
 learning. Independently unrolled the state recurrence and partitioned its
 Gram double sum to verify the corrected equation, assuming zero prehistory.
+Compared the 2011 Eq. (9) common-upper-limit form with the 2017 separate
+limits. For the symmetric Gram function, ordering indices as `m >= n` and
+using zero prehistory makes the second term vanish for `j >= n`; its
+effective limit is therefore `n - 1`, matching the explicit 2017 bound.
 Resolved the 2017 paper's reference [13] against its bibliography; it points
 to the 2014 journal paper, correcting an earlier internal misattribution to
 the 2011 conference precursor.

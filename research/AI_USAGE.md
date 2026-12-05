@@ -1104,12 +1104,14 @@ STABLE_KERNEL_SEQUENCE_SCREEN.md.
 AI-assisted research inspected the primary full text for Camps-Valls et
 al.'s 2009 kernel gamma-filters, the author-posted full text for Tuia et
 al.'s 2011 RKHS gamma-filter, and the primary EURASIP/arXiv 2017 recursive
-multikernel paper. It independently derived the corrected 2017 Gram
+multikernel paper. I independently derived the corrected 2017 Gram
 recurrence by expanding the RKHS state update and partitioning a finite
-double sum under zero prehistory. The equation-level overlap findings and a
-2017 proceedings page-number discrepancy were recorded. Resolving reference
-[13] against the 2017 bibliography corrected an earlier internal
-misattribution of the equation omission from the 2014 journal paper to the
+double sum under zero prehistory. It also reconciled the common upper limit
+in Tuia et al.'s 2011 Eq. (9) with the two 2017 sum limits using Gram
+symmetry, index ordering, and zero prehistory. The equation-level overlap
+findings and a 2017 proceedings page-number discrepancy were recorded.
+Checking reference [13] against the 2017 bibliography corrected an earlier
+internal misattribution of the equation omission from the 2014 journal paper to the
 2011 conference precursor. The 2014 journal
 follow-up remains abstract-level only. A targeted follow-up checked the UPM
 and REDI institutional records; REDI marks the article access as restricted.

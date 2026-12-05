@@ -2096,7 +2096,11 @@ summation is Eq. (13) in reference [13]. The 2017 bibliography maps [13] to
 Tuia et al.'s 2014 *IEEE Transactions on Neural Networks and Learning
 Systems* paper. Tuia et al.'s 2011 ICASSP paper is a separate conference
 precursor. A prior draft of this audit incorrectly attributed the correction
-to the 2011 paper.
+to the 2011 paper. The 2011 Eq. (9) instead writes both cross-boundary terms
+under a common `m - 1` upper limit. By Gram symmetry, take `m >= n`; zero
+prehistory then makes the second term vanish for `j >= n`, so its effective
+limit is `n - 1`. This matches the two explicit limits in the 2017 formula.
+The compact notation is not the correction cited by the 2017 footnote.
 
 **Control.** Resolve each numbered citation against the source bibliography
 before recording an erratum. Preserve the exact title, year, venue, and

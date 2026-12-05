@@ -108,6 +108,15 @@ term and the two one-dimensional sums. Thus the displayed recurrence is a
 Gram identity for the RKHS-valued gamma-filter state, not an arbitrary
 scalar kernel update.
 
+The author-posted 2011 text prints both cross-boundary terms under one
+summation ending at \(m-1\). Its Gram function is symmetric, so it is enough
+to evaluate the expression with \(m\ge n\). Under zero prehistory,
+\(\kappa^{i-1}(m-1,n-j)=0\) for \(j\ge n\); the second cross-boundary
+term therefore has effective upper limit \(n-1\). This makes the compact
+2011 convention equivalent to the two explicit bounds in the 2017 form.
+The 2017 footnote's missing-summation correction refers to Tuia et al.'s
+2014 journal Eq. (13), not to this 2011 convention.
+
 For any finite set of prefixes and coefficients \(c_n\), each tap Gram
 matrix obeys \(\sum_{m,n}c_m c_n\kappa^i(m,n)=
 \|\sum_n c_n\phi_n^i\|_{\mathcal H}^2\ge0\). Thus each per-tap kernel is

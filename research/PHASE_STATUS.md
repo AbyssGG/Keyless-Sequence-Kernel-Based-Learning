@@ -1236,8 +1236,10 @@ gamma-filter and per-tap Gram recurrence, and the full 2017 EUSIPCO paper
 that corrects a missing summation in Tuia et al.'s 2014 journal equation
 and adaptively combines those temporal kernels in batch and online settings.
 I independently unrolled the state under zero prehistory and derived the
-corrected Gram identity. Each tap Gram is positive semidefinite by the
-feature-map norm. Unconstrained stacking weights do not guarantee one
+corrected Gram identity. I also reconciled the compact 2011 Eq. (9) with the
+2017 split-sum form using Gram symmetry, `m >= n`, and zero prehistory. Each
+tap Gram is positive semidefinite by the feature-map norm. Unconstrained
+stacking weights do not guarantee one
 composite Mercer kernel. These findings rule out those generic mechanism
 families as novelty claims. They do not establish full-model equivalence to
 an unspecified KSKBL neural core. The 2014 journal follow-up remains
