@@ -1181,3 +1181,29 @@ implementation, test, or experiment was created or claimed. The 2024 paper
 states the theorem and cites Carlyle and Paz (1971) and Fliess (1974); the
 older full texts were not both independently reviewed at equation level.
 See FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+
+## Arbitrary-token Hankel extension and LPV prior art: 2026-12-05
+
+AI-assisted review inspected Mihály Petreczky, Roland Tóth, and Guillaume
+Mercère's arXiv:1601.02777 full text and the author manuscript of the 2017
+IEEE Transactions on Automatic Control article for its affine static
+scheduling model, impulse-response condition, Hankel-rank realization
+theorem, and minimality claim. A direct residual-function-space proof for
+arbitrary token sets was independently derived and recorded; it is an
+elementary algebraic extension, not a novelty claim. Bibliographic metadata
+was cross-checked against the Eindhoven University of Technology record.
+No third-party code, data, or figures were used. No implementation, test, or
+experiment was added for this derivation. See
+FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+
+## Kernelized LPV/bilinear subspace identification: 2026-12-05
+
+AI-assisted review inspected the Elsevier publisher record and abstract for
+Verdult and Verhaegen (2005), then checked the hosted article text for
+equations 1–8, the Gram-matrix formula, the least-squares and regularization
+steps, state-sequence reconstruction, and the conclusion. Publisher full-text
+access was restricted; the hosted copy supplied equation-level access.
+Reported simulations were not reproduced. No third-party code, data, or
+figures were used, and no implementation or test was added. The source is
+recorded as adjacent prior art, not complete-model equivalence or novelty
+evidence. See KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.

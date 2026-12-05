@@ -52,9 +52,14 @@ finite strings, finite Hankel rank is equivalent to an exact finite-dimensional
 weighted-automaton realization, and the rank is the minimum state dimension.
 An affine feature state with a symbol-specific update and linear readout
 homogenizes to this form. Thus finite-rank exact prefix-state closure is
-already within linear realization theory. This theorem does not supply a
-positive-definite kernel, a KSKBL learning objective, or equivalence to a
-nonlinear sequence learner. The derivation, assumptions, and scope are in
+already within linear realization theory. A residual-function argument
+extends this algebraic statement to an arbitrary token set, although it does
+not guarantee regularity or efficient parameterization of token-indexed
+matrices. Petreczky et al. (2017) independently give Hankel-rank minimal
+realization results for LPV systems with affine dependence on continuous
+scheduling variables. Neither result supplies a positive-definite kernel, a
+KSKBL learning objective, or equivalence to a nonlinear sequence learner.
+The derivation, assumptions, and scope are in
 FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
 
 ## Comparison boundary for KSKBL

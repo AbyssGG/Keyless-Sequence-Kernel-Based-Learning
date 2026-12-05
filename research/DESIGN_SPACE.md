@@ -1027,16 +1027,30 @@ definition. See
 
 ## Linear prefix states and Hankel rank
 
-The finite-alphabet, scalar-output case has a classical minimality result:
-the Hankel matrix \(H_f(p,s)=f(ps)\) has rank equal to the minimum dimension
-of an exact weighted-automaton realization of \(f\) (Carlyle and Paz, 1971;
-Fliess, 1974). For a row feature state with affine append maps
-\(z(pa)=z(p)A_a+b_a\) and linear output \(f(p)=z(p)c+d\), augmenting the
-state with a constant gives a weighted automaton of dimension at most
-\(H+1\), hence \(\operatorname{rank}(H_f)\leq H+1\). This is an existing
-realization boundary, not a new KSKBL theorem or candidate. It applies only
-to exact finite-alphabet linear realizations and does not establish a kernel
-learning rule. See FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+For finite alphabets, Carlyle and Paz (1971) and Fliess (1974) give the
+classical result that the Hankel rank of a scalar string function is the
+minimum exact weighted-automaton dimension. A direct residual-function
+argument extends finite-rank realization to any token set: prefix residuals
+span a finite-dimensional space invariant under prepending each token, so
+each token induces a linear transition on that space. For an \(H\)-dimensional
+row feature with \(z(px)=z(p)A_x+b_x\) and output \(f(p)=z(p)c+d\), adding a
+constant coordinate factors the Hankel matrix through \(H+1\) dimensions.
+Petreczky, Tóth, and Mercère (2017) also establish Hankel-rank realization
+and minimality for LPV state-space systems with affine static dependence on
+continuous scheduling variables, under their impulse-response assumptions.
+These are existing realization boundaries, not KSKBL candidates. The
+algebraic arbitrary-token result does not ensure a continuous, measurable, or
+efficient parameterization of the token-indexed transition family, nor does
+it provide a kernel learning rule. See
+FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+
+Kernel-assisted LPV/bilinear subspace identification is also established:
+Verdult and Verhaegen (2005) use sample-indexed Gram matrices and regularized
+least squares to recover an affine-scheduled state-space model. Their kernel
+computation is part of model identification; the screened inference model is
+the resulting LPV state-space system. This does not meet the project's
+inference-time kernel criterion by itself. See
+KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.
 
 ## Finite-feature Bayesian likelihood closure
 

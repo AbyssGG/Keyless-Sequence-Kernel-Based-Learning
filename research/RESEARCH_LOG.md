@@ -3115,3 +3115,42 @@ kernel use, a learning rule, or equivalence for nonlinear or continuous-input
 models. No candidate, implementation, test, or experiment was added.
 Phase 3 remains open; Phases 4–6 remain gated. See
 FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+
+### Arbitrary-token Hankel realization and LPV comparison — 2026-12-05
+
+Tested whether the finite-alphabet restriction leaves an originality gap for
+continuous-valued tokens. A direct residual-space proof shows that if
+\(H_f(p,s)=f(ps)\) has finite algebraic rank over histories on any token
+set, then prefix residuals form a finite-dimensional space invariant under
+each token-prepending operator. Choosing a basis yields one linear transition
+matrix per token and a fixed final linear functional; conversely, any such
+representation bounds the Hankel rank. Homogenizing a width-\(H\) affine
+append state gives rank at most \(H+1\). This is an elementary realization
+argument, not a new theorem or candidate; it imposes no continuity or
+efficient-parameterization guarantee on the token-indexed matrices.
+
+Inspected Petreczky, Tóth, and Mercère (2017) for the LPV state-space model
+with affine static scheduling dependence, its impulse-response assumptions,
+Hankel-rank realization criterion, and minimality result. This is direct
+prior art for affine dependence on continuous scheduling inputs, under its
+control-system semantics. It does not define a Mercer kernel or establish
+equivalence to a complete neural sequence learner. No candidate or code was
+added; no tests were added or run for the proof. Phase 3 remains open and
+Phases 4–6 remain gated. See
+FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+
+### Kernelized LPV/bilinear subspace identification — 2026-12-05
+
+Inspected Verdult and Verhaegen's 2005 Automatica article via the publisher
+abstract and a hosted full-text copy. Equations 1–8 and the conclusion show
+an affine-scheduled LPV/bilinear state-space model, kernel Gram computation
+over sample-indexed expanded regressors, regularized least-squares recovery
+of a state sequence, and subsequent estimation of state-space matrices.
+The deployed inference equations are the identified LPV recurrence; the
+screened kernel matrix is used during identification. This is adjacent prior
+art for kernel-assisted identification and affine input-conditioned
+recurrence, not a complete-model match to an inference-time kernel sequence
+learner. Publisher access to the full text was restricted, and the article's
+experiments were not reproduced. No numbered candidate was opened, and no
+code or tests were added. Phase 3 remains open; Phases 4–6 remain gated. See
+KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.

@@ -2120,9 +2120,49 @@ as weighted-automaton realizations and identifies Hankel rank with minimal
 state dimension. A state-induced Gram kernel is not necessarily used by the
 computation or learning objective.
 
-**Control.** State the alphabet, output function, transition class, and
-readout. Compare its exact Hankel rank and update with weighted automata.
-Separately prove that a specified positive-definite kernel materially
-participates in the causal computation and learning rule. Do not extend the
-linear finite-alphabet result to nonlinear or continuous-input models.
+**Control.** State the token set, output function, transition class, and
+readout. Compare its exact Hankel rank and update with linear realizations.
+For an arbitrary token set, the residual-function argument is algebraic and
+does not guarantee regularity or efficient parameterization of the
+token-indexed transitions. Separately prove that a specified
+positive-definite kernel materially participates in the causal computation
+and learning rule. Do not extend the result to nonlinear updates or readouts.
 See FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+
+### P135: treating continuous tokens as an escape from linear realization theory
+
+**Trap.** Claiming novelty for a fixed-width affine state only because its
+token-conditioned transition matrices are indexed by continuous-valued
+inputs rather than a finite alphabet.
+
+**Evidence.** For any token set, finite-dimensional prefix residuals are
+closed under prepending each token and therefore induce a linear transition
+operator per token. An affine state with a linear scalar readout has Hankel
+rank at most its width plus one. Petreczky, Tóth, and Mercère (2017) provide
+direct realization theory for LPV systems with affine static dependence on
+continuous scheduling variables, under stated system assumptions.
+
+**Control.** Compare token-conditioned linear updates with the arbitrary-set
+residual realization, and compare affine scheduling models with LPV prior art.
+State separately whether token-to-matrix maps are continuous, measurable,
+learned, and efficiently parameterized. The algebraic result does not cover
+nonlinear state transitions or nonlinear readouts. See
+FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+
+### P136: conflating training-time kernel identification with an inference kernel
+
+**Trap.** Treating a kernel Gram matrix used to identify a recurrent or
+state-space model as proof that the deployed sequence operator is
+Kernel-Based under the project's definition.
+
+**Evidence.** Verdult and Verhaegen (2005) use an \(N\times N\) Gram matrix
+and regularized least squares to recover state trajectories and affine-
+scheduled LPV/bilinear model matrices from data. Once identified, the
+inference equations are the LPV state-space recurrence; the screened paper
+does not specify a history kernel that participates in its inference update
+or readout.
+
+**Control.** Trace the kernel through the full training and inference
+computation graphs. State its domain, positive-definiteness conditions,
+retained memory, and inference-time role separately from any kernel used only
+to estimate parameters. See KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.

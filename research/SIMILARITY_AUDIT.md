@@ -2519,14 +2519,32 @@ assigned. See `KERNEL_GAMMA_FILTER_SCREEN.md`.
 
 ## Finite-rank prefix-state and Hankel-rank boundary: 2026-12-05
 
-For a finite alphabet, an affine append state \(z(pa)=z(p)A_a+b_a\) with a
+For a finite alphabet, an affine append state \(z(px)=z(p)A_x+b_x\) with a
 linear scalar readout \(f(p)=z(p)c+d\) homogenizes to a weighted-automaton
 representation. Therefore its Hankel matrix \(H_f(p,s)=f(ps)\) factors
 through at most \(H+1\) coordinates. Carlyle–Paz/Fliess characterize the
-converse: finite Hankel rank is equivalent to finite weighted-automaton
-realizability, with rank equal to minimal exact state dimension. This rules
-out finite-rank affine closure and a post-hoc state Gram kernel as stand-alone
-novelty claims. It does not establish Mercer-kernel participation, a learning
-objective, or equivalence for nonlinear/continuous-input models. No candidate
-was opened; no originality certification is made. Details and source-access
-limits are in FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+converse for finite alphabets: finite Hankel rank is equivalent to finite
+weighted-automaton realizability, with rank equal to minimal exact state
+dimension. A direct residual-function proof extends the algebraic
+realization statement to any token set; it does not ensure continuity,
+measurability, or efficient parameterization of the token-indexed matrices.
+This rules out finite-rank affine closure and a post-hoc state Gram kernel as
+stand-alone novelty claims. It does not establish Mercer-kernel
+participation, a learning objective, or equivalence for nonlinear updates or
+readouts. No candidate was opened; no originality certification is made.
+Details and source-access limits are in
+FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+
+## Kernelized LPV/bilinear identification: 2026-12-05
+
+Verdult and Verhaegen (2005) use sample-indexed Gram matrices and
+regularized least squares to recover an affine-scheduled LPV or bilinear
+state-space model from finite data. The kernel implementation avoids forming
+the large expanded regression matrices and reconstructs a state sequence up
+to a similarity transform; the resulting inference model is the identified
+state-space recurrence. This is prior art for kernel-assisted system
+identification and affine input-conditioned state models, but it is not
+complete-model equivalence to a KSKBL core whose specified positive-definite
+kernel operates during inference. No candidate was opened. The source-access
+scope and equation comparison are in
+KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.

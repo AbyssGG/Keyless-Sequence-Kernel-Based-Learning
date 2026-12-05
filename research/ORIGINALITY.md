@@ -821,13 +821,30 @@ No candidate was registered, and no originality certification is made. See
 
 ## Finite-rank prefix-state realization boundary: 2026-12-05
 
-The exact finite-alphabet affine-state/linear-readout family is covered by
-weighted-automaton realization theory. Its scalar Hankel rank gives the
-minimum exact linear state dimension; augmenting an affine state by one
-constant coordinate yields the corresponding upper bound. Consequently, a
-candidate cannot claim a distinct core mechanism from finite-rank append
-closure or a post-hoc state Gram kernel alone. Kernel-dependent inference and
-learning would need their own substantive derivation and prior-art comparison.
-This finding does not change K0–K15: all remain rejected as KSKBL cores, and
-no new candidate was opened. This is not human originality certification.
+The exact affine-state/linear-readout family has finite Hankel rank for any
+token set: finite-dimensional prefix residuals are invariant under each
+token's append operator, and an affine state adds at most one coordinate.
+The classical weighted-automaton theorem gives the finite-alphabet minimal
+dimension; a direct residual-space argument supplies the arbitrary-token
+algebraic extension. LPV realization theory separately covers affine static
+dependence on continuous scheduling variables under its system assumptions.
+Consequently, finite-rank append closure, continuous token indexing, or a
+post-hoc state Gram kernel alone cannot support a distinct-mechanism claim.
+Kernel-dependent inference and learning need their own substantive
+derivation and prior-art comparison. This finding does not change K0–K15:
+all remain rejected as KSKBL cores, and no new candidate was opened. This is
+not human originality certification.
 See FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+
+## Kernel-assisted LPV identification boundary: 2026-12-05
+
+Verdult and Verhaegen (2005) already use sample Gram matrices and
+regularized least squares to identify affine-scheduled LPV and bilinear
+state-space models. Their kernel computation reduces the cost of identifying
+the model from expanded data matrices; the resulting inference computation
+uses the identified LPV recurrence. Therefore, kernelized LPV/bilinear
+identification or affine input-conditioned state matrices alone are not
+KSKBL originality claims. This does not establish complete-model equivalence
+to a kernel whose role is part of inference and learning. No new candidate
+was opened; no originality certification is made. See
+KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.

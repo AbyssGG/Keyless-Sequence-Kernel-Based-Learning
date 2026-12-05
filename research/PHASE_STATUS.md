@@ -87,15 +87,15 @@ not contradict the scoped kernel claim.
 
 ## Phase 1–2 follow-up — 2026-12-05
 
-The finite-alphabet exact affine prefix-state direction was compared with the
-Carlyle–Paz/Fliess finite-Hankel-rank characterization of weighted automata.
-The derivation shows that an \(H\)-dimensional affine append feature with a
-linear scalar output has Hankel rank at most \(H+1\); the classical theorem
-identifies the minimum exact linear realization dimension. This is a
-prior-art constraint, not a candidate result. The theorem does not supply
-kernel-dependent learning and does not cover nonlinear updates, nonlinear
-readouts, continuous alphabets, or approximation. Phase 3 remains open;
-Phases 4–6 remain incomplete. No code or tests were added. See
+The exact affine prefix-state direction was compared with Hankel-rank
+realization theory. A residual-function proof extends the finite-rank
+linear-realization equivalence to arbitrary token sets; it does not ensure
+regularity or efficient parameterization of token-conditioned matrices.
+Petreczky, Tóth, and Mercère (2017) provide direct prior art for affine
+continuous-scheduling state-space realizations under their system assumptions.
+These results do not supply kernel-dependent learning or cover nonlinear
+updates and readouts. Phase 3 remains open; Phases 4–6 remain incomplete.
+No candidate, code, or tests were added. See
 FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
 
 
@@ -1273,3 +1273,14 @@ run checked existing diagnostic code and research regressions after
 documentation updates. It does not verify the Hankel-rank derivation, an
 admitted KSKBL core, or learning capability. Phases 5 and 6 remain
 incomplete.
+
+## Phase 1 follow-up — kernelized LPV identification, 2026-12-05
+
+The prior-art screen now covers kernelized LPV/bilinear subspace
+identification. The screened method uses sample-indexed Gram matrices to
+recover a finite-dimensional affine-scheduled state-space model, then uses
+that model for inference. This closes generic novelty claims around
+kernel-assisted LPV identification, but does not establish equivalence to a
+KSKBL kernel that materially participates in inference. No candidate or code
+was added. Phase 3 remains open and Phases 4–6 remain incomplete. See
+KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.

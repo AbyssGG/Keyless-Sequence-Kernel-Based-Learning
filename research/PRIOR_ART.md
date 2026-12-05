@@ -1359,3 +1359,27 @@ Hankel matrix has finite rank, with rank equal to the minimum state count.
 This is prior art for exact finite-state affine prefix computations after
 homogenization. It does not itself define a Mercer kernel or KSKBL learning
 objective. See FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md.
+
+Mihály Petreczky, Roland Tóth, and Guillaume Mercère, “Realization Theory
+for LPV State-Space Representations with Affine Dependence,” *IEEE
+Transactions on Automatic Control* 62(9), 4667–4674 (2017),
+[DOI 10.1109/TAC.2016.2629989](https://doi.org/10.1109/TAC.2016.2629989).
+The author manuscript was inspected for linear parameter-varying
+state-space models with affine static dependence on continuous scheduling
+variables, the impulse-response assumptions, the Hankel-rank realization
+condition, and the minimal-state result. This is direct control-theoretic
+prior art for that restricted input-conditioned linear mechanism, not a
+complete-model equivalence to a neural sequence learner or a Mercer-kernel
+learning rule.
+
+Vincent Verdult and Michel Verhaegen, “Kernel Methods for Subspace
+Identification of Multivariable LPV and Bilinear Systems,” *Automatica*
+41(9), 1557–1565 (2005),
+[DOI 10.1016/j.automatica.2005.03.027](https://doi.org/10.1016/j.automatica.2005.03.027).
+The publisher abstract and hosted article body were inspected. The method
+computes an \(N\times N\) sample Gram matrix to avoid explicitly constructing
+exponentially large LPV/bilinear regression matrices, uses regularized
+least-squares state-sequence reconstruction, and then estimates the
+state-space model. The kernel is used in identification; the inference
+equations are an LPV state-space recurrence. Its experiments were not
+reproduced. See KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.
