@@ -1148,11 +1148,21 @@ STABLE_KERNEL_SEQUENCE_SCREEN.md.
 AI-assisted research inspected the primary 2009 gamma-filter paper hosted by
 Universidad Carlos III de Madrid, including the `P`-tap recurrence, SVM
 support-vector readout, and sum, tensor-product, and cross-information
-composite kernels. Its reported experiments were not reproduced. For Tuia
-et al. (2014), only the EPFL and Wageningen institutional records and
-abstracts were accessible; the full equations were not reviewed, so the
-finding is limited to mechanism-family overlap. Mouattamid and Schaback's
-primary text was checked to identify its recursion as RKHS interpolation
-subspace construction, not temporal sequence processing. No candidate,
-implementation, data, test, or experiment was created. See
-`KERNEL_GAMMA_FILTER_SCREEN.md`.
+composite kernels. It also inspected the author-posted 2011 RKHS gamma-filter
+full-text OCR and the primary EURASIP/arXiv 2017 recursive multikernel paper.
+The latter corrects a missing summation in Tuia et al.'s 2014 journal
+recursive Gram formula. Its reference [13] maps to that 2014 article, not
+to the 2011 conference precursor. A prior internal draft made that
+misattribution and it was corrected after checking the bibliography. The
+state recurrence was independently unrolled and the corrected double-sum
+partition derived under zero prehistory. The 2014 journal
+follow-up was checked only through institutional records and abstracts; its
+full equations remain unreviewed. A follow-up search checked the UPM
+publication record and REDI repository record, which marks access as
+restricted. Direct IEEE Xplore access returned a JavaScript verification
+page, so no full text was retrieved. Bibliographic page numbers for the 2017
+conference paper conflict across sources and are omitted. Reported
+experiments were not reproduced. Mouattamid and Schaback's primary text was
+checked to distinguish interpolation-subspace kernel recursion from temporal
+sequence recursion. No candidate, implementation, data, test, or experiment
+was created. See `KERNEL_GAMMA_FILTER_SCREEN.md`.

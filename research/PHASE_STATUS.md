@@ -1231,10 +1231,21 @@ Screened Camps-Valls et al.'s primary 2009 kernel gamma-filter paper at the
 equation level. It defines a fixed multi-tap IIR memory state, kernel-SVM
 readout over filtered histories, and composite sum, product, and cross-scale
 kernels. This is direct prior art for multiscale causal state plus kernel
-learning. Screened Tuia et al.'s 2014 recursive RKHS filtering paper at the
-institutional abstract level; the full equations were inaccessible, so exact
-overlap remains unresolved. Also distinguished recursive RKHS interpolation
-kernels from temporal sequence recurrences. No K16 was opened. No code,
-tests, or experiments were added. Phase 1 remains non-exhaustive, Phase 3 has
-no admitted candidate, and Phases 4–6 remain incomplete. See
-`KERNEL_GAMMA_FILTER_SCREEN.md`.
+learning. Inspected the author-posted full text for Tuia et al.'s 2011 RKHS
+gamma-filter and per-tap Gram recurrence, and the full 2017 EUSIPCO paper
+that corrects a missing summation in Tuia et al.'s 2014 journal equation
+and adaptively combines those temporal kernels in batch and online settings.
+I independently unrolled the state under zero prehistory and derived the
+corrected Gram identity. Each tap Gram is positive semidefinite by the
+feature-map norm. Unconstrained stacking weights do not guarantee one
+composite Mercer kernel. These findings rule out those generic mechanism
+families as novelty claims. They do not establish full-model equivalence to
+an unspecified KSKBL neural core. The 2014 journal follow-up remains
+abstract-level only; its claim of
+dot-product recursion without a training dataset is a possible fixed-memory
+overlap, but its learned state and readout remain unspecified. Also
+distinguished recursive RKHS interpolation kernels from temporal sequence
+recurrences and recorded the finite-tap versus numeric-state distinction.
+No K16 was opened. No code, tests, or experiments were added. Phase 1 remains
+non-exhaustive, Phase 3 has no admitted candidate, and Phases 4–6 remain
+incomplete. See `KERNEL_GAMMA_FILTER_SCREEN.md`.

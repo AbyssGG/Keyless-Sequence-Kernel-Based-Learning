@@ -800,15 +800,21 @@ STABLE_KERNEL_SEQUENCE_SCREEN.md.
 ## Multiscale kernel filters and recursive RKHS recursions: 2026-12-05
 
 Camps-Valls et al. (2009) combine a causal multi-tap gamma-filter state with
-a kernel-SVM readout and explicitly define sum, product, and cross-scale
-composite kernels. This is direct prior art for kernelized multiscale
-sequence memory and nonlinear interactions between filter scales. Tuia et
-al. (2014) report explicit recursive and adaptive filtering in an RKHS,
-including a gamma-filter, but only the institutional abstract was accessible
-for equation review. Record the first as equation-level mechanism-family
-overlap and the second as abstract-level overlap with exact equations
-unresolved. Neither establishes complete-model equivalence to an unspecified
-KSKBL core. Mouattamid and Schaback's recursive kernels concern nested RKHS
-interpolation subspaces, not temporal sequence recurrences. No candidate
-was registered; human review remains pending. See
+a kernel-SVM readout and define sum, product, and cross-scale composite
+kernels. Tuia et al. (2011) give an RKHS-valued gamma-filter recurrence and
+recursive per-tap Gram kernels. Van Vaerenbergh et al. (2017) give a
+corrected form of that Gram recurrence and adaptively combine the per-tap
+kernels in batch and online learning. These are direct, equation-level
+prior art for multiscale causal filtering, RKHS recursion, recursive
+sequence Gram computation, and adaptive temporal-scale kernel weighting.
+Those mechanism families cannot be claimed as KSKBL innovations on their
+own. The 2014 journal follow-up's precise differences from its 2011
+conference precursor remain unreviewed. Its abstract's claim of dot-product
+recursion without a training dataset raises a possible fixed-memory overlap,
+but the available abstract does not specify the learned state or readout.
+None of these works establishes complete-model equivalence to an unspecified
+KSKBL neural core. The RKHS representer readout evaluates queries against
+stored examples and does not automatically satisfy the repository's
+operational Keyless rule.
+No candidate was registered, and no originality certification is made. See
 `KERNEL_GAMMA_FILTER_SCREEN.md`.

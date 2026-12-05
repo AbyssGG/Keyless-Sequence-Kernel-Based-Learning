@@ -1102,11 +1102,20 @@ STABLE_KERNEL_SEQUENCE_SCREEN.md.
 ## 2026-12-05 — kernel gamma-filter and recursive RKHS screen
 
 AI-assisted research inspected the primary full text for Camps-Valls et
-al.'s 2009 kernel gamma-filters and checked the primary institutional record
-and abstract for Tuia et al.'s 2014 explicit recursive RKHS filtering. The
-equations, multiscale composite-kernel families, support-vector readout, and
-source access limitations were recorded. The paper by Mouattamid and
-Schaback was separately checked to distinguish recursive interpolation
-kernels from temporal sequence recurrences. No candidate, code, test,
-dataset, experiment, or originality certification was produced. See
+al.'s 2009 kernel gamma-filters, the author-posted full text for Tuia et
+al.'s 2011 RKHS gamma-filter, and the primary EURASIP/arXiv 2017 recursive
+multikernel paper. It independently derived the corrected 2017 Gram
+recurrence by expanding the RKHS state update and partitioning a finite
+double sum under zero prehistory. The equation-level overlap findings and a
+2017 proceedings page-number discrepancy were recorded. Resolving reference
+[13] against the 2017 bibliography corrected an earlier internal
+misattribution of the equation omission from the 2014 journal paper to the
+2011 conference precursor. The 2014 journal
+follow-up remains abstract-level only. A targeted follow-up checked the UPM
+and REDI institutional records; REDI marks the article access as restricted.
+IEEE Xplore returned a JavaScript verification page. No full text was
+retrieved. The paper by Mouattamid and Schaback was separately checked to
+distinguish recursive interpolation kernels from temporal sequence
+recurrences. No candidate, code, test, dataset, experiment, or originality
+certification was produced. See
 `KERNEL_GAMMA_FILTER_SCREEN.md`.

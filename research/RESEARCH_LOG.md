@@ -3071,13 +3071,28 @@ STABLE_KERNEL_SEQUENCE_SCREEN.md.
 Inspected the primary full text of Camps-Valls et al. (2009). Its gamma
 filter has a fixed `P`-tap causal IIR state, and its kernel-SVM readout uses
 support vectors over filtered histories. The paper develops summation,
-tensor-product, and cross-information composite kernels across scales. This
-is direct prior art for multiscale kernel sequence readouts and cross-scale
-kernel interactions; the experiments were not reproduced. The 2014 Tuia et
-al. paper's institutional abstract reports recursive/adaptive RKHS filtering
-and recursively computed dot products without preimaging or a training set,
-with a gamma-filter example. Full equations were not accessible, so exact
-equivalence remains unresolved. Reviewed Mouattamid and Schaback's primary
-paper to distinguish recursive interpolation subspaces from temporal
-sequence recurrence. No K16, code, test, dataset, or experiment was created.
-See `KERNEL_GAMMA_FILTER_SCREEN.md`.
+tensor-product, and cross-information composite kernels across scales. Then
+reviewed the author-posted full text of Tuia et al. (2011), which defines the
+gamma-filter directly in an RKHS and gives recursive per-tap Gram kernels.
+Reviewed the primary EURASIP full text and arXiv record of Van Vaerenbergh
+et al. (2017): it corrects a missing summation in Tuia et al.'s 2014 journal
+recurrence and adaptively combines the per-tap kernels in batch and online
+learning. Independently unrolled the state recurrence and partitioned its
+Gram double sum to verify the corrected equation, assuming zero prehistory.
+Resolved the 2017 paper's reference [13] against its bibliography; it points
+to the 2014 journal paper, correcting an earlier internal misattribution to
+the 2011 conference precursor.
+Also checked positive definiteness of each per-tap Gram matrix from its RKHS
+feature-map norm; unconstrained stacking weights do not guarantee a single
+positive-definite composite kernel.
+This is equation-level prior art for those mechanisms, not proof of
+complete-model equivalence to an unspecified KSKBL neural architecture. The
+2014 journal follow-up remains abstract-level only; its claim of dot-product
+recursion without a training dataset is a possible fixed-memory overlap, but
+the available abstract leaves its learned state and readout unspecified. A
+targeted follow-up checked the UPM and REDI records; REDI marks access as
+restricted, and IEEE Xplore returned a JavaScript verification page. No full
+text was retrieved. The 2017 proceedings
+page number conflicts across records, so the research record omits it. The
+reported experiments were not reproduced. No K16, code, test, dataset, or
+experiment was created. See `KERNEL_GAMMA_FILTER_SCREEN.md`.

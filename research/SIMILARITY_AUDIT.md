@@ -2496,11 +2496,23 @@ kernel sequence learning. The kernel readout uses support vectors, so its
 per-token evaluation cost is distinct from and generally larger than the
 fixed tap-state update. The source's experiments were not reproduced.
 
-Tuia et al. (2014) report explicit recursive/adaptive filtering inside an
-RKHS, recursive dot-product computations without preimaging or a training
-set, and a gamma-filter example. Only the institutional abstract was
-available; exact equations and equivalence are unresolved. Mouattamid and
-Schaback (2009) recursively construct RKHS kernels for interpolation
-subspaces; that recursion is not temporal. No K16 or candidate was opened,
-and no complete-model equivalence or originality claim is assigned. See
-`KERNEL_GAMMA_FILTER_SCREEN.md`.
+Tuia et al. (2011) define an RKHS gamma-filter and per-tap recursive Gram
+kernels. Van Vaerenbergh et al. (2017) give the corrected Gram recurrence,
+note a missing sum in Tuia et al.'s 2014 journal equation, and adaptively
+combine the resulting time-scale kernels in batch and online learning. This
+is equation-level prior art for those mechanism families. It does not
+establish equivalence to an unspecified KSKBL neural model, a different state
+recursion, or a different learning objective. The gamma-filter state update
+does not retrieve token-indexed contents, but the prediction readout compares
+current filtered states with stored training states or a kernel dictionary.
+Under the repository's operational Keyless criterion, review this read as
+query-conditioned example-addressed retrieval. The state update alone does
+not establish a Keyless KSKBL core. The 2014 journal follow-up remains
+abstract-level only. Its statement that dot products can be computed without
+a training dataset raises a possible fixed-memory overlap, but its learned
+state and readout are unspecified in the available abstract. Its detailed
+differences from the accessible 2011 precursor are unresolved.
+Mouattamid and Schaback (2009) recursively construct RKHS kernels for
+interpolation subspaces; that recursion is not temporal. No K16 or candidate
+was opened, and no complete-model equivalence or originality claim is
+assigned. See `KERNEL_GAMMA_FILTER_SCREEN.md`.

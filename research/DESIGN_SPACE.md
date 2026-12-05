@@ -1167,13 +1167,17 @@ STABLE_KERNEL_SEQUENCE_SCREEN.md.
 ## Multiscale kernel filters and RKHS recursions
 
 Kernel gamma-filters already combine a fixed-size causal multi-tap IIR state
-with an SVM kernel readout. Their composite kernels include sums, products,
-and cross-information terms between different time scales. Therefore,
-neither a multiscale causal state nor a nonlinear kernel interaction across
-state scales is a distinct mechanism by itself. The SVM readout cost depends
-on support-vector count, which must be separated from the fixed tap-state
-cost. Explicit recursive and adaptive filtering in an RKHS, including a
-gamma-filter example, is also established prior art; exact equations were
-not accessible in this review. A candidate using RKHS recursion requires a
-full-text equation comparison before classification. See
+with an SVM kernel readout, including sum, product, and cross-information
+kernels across time scales. Tuia et al. (2011) also define the gamma-filter
+directly in an RKHS and derive recursive per-tap Gram kernels. Van
+Vaerenbergh et al. (2017) correct a missing term in Tuia et al.'s 2014
+journal formula and adaptively combine the resulting time-scale kernels in
+batch and online learning. These sources preclude novelty claims based only
+on multiscale causal memory, RKHS-valued recursive filtering, recursive Gram
+evaluation of these states, or learned linear weighting or selection of
+their time-scale kernels. These findings do not establish complete-model
+equivalence to an unspecified KSKBL neural layer. Any new candidate needs a
+distinct problem, update or learning rule,
+and a direct equation-level comparison. Keep support-dependent kernel
+readout cost separate from fixed-size state cost. See
 `KERNEL_GAMMA_FILTER_SCREEN.md`.

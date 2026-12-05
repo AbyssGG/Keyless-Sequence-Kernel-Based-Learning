@@ -1295,6 +1295,27 @@ on the support-vector set; it is not a support-independent fixed-size
 predictor. The paper's experiments were not reproduced. See
 `KERNEL_GAMMA_FILTER_SCREEN.md`.
 
+Devis Tuia, Gustavo Camps-Valls, and Manel Martínez-Ramón, “Explicit
+Recursivity into Reproducing Kernel Hilbert Spaces,” *ICASSP 2011*,
+[DOI 10.1109/ICASSP.2011.5947266](https://doi.org/10.1109/ICASSP.2011.5947266).
+The author-posted full text defines an RKHS gamma-filter and recursive
+per-tap Gram kernels. This is equation-level prior art for recursively
+filtered Hilbert-space sequence representations and their kernelized
+readout.
+
+Steven Van Vaerenbergh, Simone Scardapane, and Ignacio Santamaría,
+“Recursive Multikernel Filters Exploiting Nonlinear Temporal Structure,”
+*EUSIPCO 2017*,
+[arXiv:1706.03533](https://arxiv.org/abs/1706.03533),
+[conference full text](https://www.eurasip.org/Proceedings/Eusipco/Eusipco2017/papers/1570343448.pdf),
+[DOI 10.23919/EUSIPCO.2017.8081696](https://doi.org/10.23919/EUSIPCO.2017.8081696).
+The paper gives a corrected recursive Gram formula (noting a missing sum in
+Tuia et al.'s 2014 journal Eq. (13)) and adaptively combines the per-tap
+kernels in batch and online learning. This is direct prior art for adaptive
+weighting or selection of the RKHS gamma-filter's temporal scales. Page
+numbers conflict across the accessible proceedings PDF and catalog records,
+so they are omitted here. No source-reported experiment was reproduced.
+
 Devis Tuia, Jordi Muñoz-Marí, José Luis Rojo-Álvarez, Manel Martínez-Ramón,
 and Gustavo Camps-Valls, “Explicit Recursive and Adaptive Filtering in
 Reproducing Kernel Hilbert Spaces,” *IEEE Transactions on Neural Networks
@@ -1302,9 +1323,9 @@ and Learning Systems* 25(7), 1413–1419 (2014),
 [DOI 10.1109/TNNLS.2013.2293871](https://doi.org/10.1109/TNNLS.2013.2293871).
 The institutional abstract states that the work defines recursivity in an
 RKHS, recursively computes dot products without preimaging or a training
-dataset, and demonstrates the construction for a gamma-filter. The full
-equations were not accessible in the present review, so the classification
-is mechanism-family overlap only; exact equivalence is undetermined. See
+dataset, and demonstrates the construction for a gamma-filter. Its 2011
+conference precursor has accessible full equations, but the 2014 expanded
+journal article's exact changes remain unreviewed. See
 `KERNEL_GAMMA_FILTER_SCREEN.md`.
 
 Mouattamid and Schaback, “Recursive Kernels,” *Analysis in Theory and

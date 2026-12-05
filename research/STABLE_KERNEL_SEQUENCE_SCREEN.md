@@ -172,7 +172,8 @@ mechanisms.
 | van Waarde and Sepulchre | Kernel-based learning of causal input-output operators under nonexpansiveness and incremental dissipativity constraints | A fixed-size recurrent hidden state or a token-level neural sequence architecture |
 | Bainier et al. and Boyd–Chua | State-space fading-memory relations, stability implications under stated assumptions, and finite-dimensional or finite-window approximation of fading-memory operators | A kernel-defined, fixed-size, differentiable streaming update with bounded per-token compute |
 | Camps-Valls et al. | Fixed multi-tap gamma-filter state, kernel-SVM readout over filtered histories, and composite kernels for cross-scale nonlinear interactions | A support-independent learned readout or a KSKBL computation graph; see `KERNEL_GAMMA_FILTER_SCREEN.md` |
-| Tuia et al. | Abstract-reported recursive/adaptive filtering directly in an RKHS, including a gamma-filter example | Exact equation-level comparison; the full paper was not accessible in this review |
+| Tuia et al. (2011) | RKHS-valued gamma-filter state and recursively computed per-tap Gram kernels, inspected from author-posted full text | The exact changes in the 2014 journal follow-up; finite tap count does not imply a finite-dimensional numeric state |
+| Van Vaerenbergh et al. (2017) | Corrected per-tap recursive Gram equation and batch/online adaptive combination of those time-scale kernels | A fixed-size, support-independent neural recurrence or full-model equivalence to KSKBL |
 
 Consequently, a learned kernel functional over past sequence histories, an
 RKHS predictor with kernel-history readout, input-conditioned scalar

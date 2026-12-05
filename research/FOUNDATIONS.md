@@ -481,8 +481,16 @@ literature. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
 The gamma-filter literature combines finite tap-state recurrences with
 kernel-SVM readouts. Camps-Valls et al. (2009) explicitly construct
 composite sum, product, and cross-information kernels across gamma-filtered
-time scales. Tuia et al. (2014) report recursive filtering directly in an
-RKHS and recursive dot-product computation, with a gamma-filter example;
-only their institutional abstract was available for this screen. These
-works close off generic multiscale kernel memory and RKHS-recursive filtering
-as novelty claims. See `KERNEL_GAMMA_FILTER_SCREEN.md`.
+time scales. Tuia et al. (2011) define the filter directly in an RKHS and
+give recursively computed per-tap Gram kernels; Van Vaerenbergh et al. (2017)
+give the corrected recurrence and adaptively combine its time-scale kernels
+in batch and online learning. Generic multiscale kernel memory,
+RKHS-recursive gamma filtering, and adaptive time-scale kernel weighting are
+therefore occupied prior-art directions. This does not imply equivalence to
+an unspecified neural architecture or rule out distinct state and learning
+mechanisms. The exact changes in Tuia et al.'s 2014 journal follow-up remain
+unreviewed. The RKHS state update itself is non-addressing, but its representer
+readout compares against stored training states; under the project's
+operational Keyless rule, that read requires a separate query-address audit
+and is not automatically an admissible Keyless core. See
+`KERNEL_GAMMA_FILTER_SCREEN.md`.

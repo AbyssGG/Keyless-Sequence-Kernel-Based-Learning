@@ -1996,18 +1996,20 @@ readout or learned cross-scale kernel interactions a new KSKBL mechanism.
 **Evidence.** Camps-Valls et al. (2009) combine a recursive `P`-tap
 gamma-filter with an SVM kernel readout over filtered histories. Their
 composite kernels include sums, tensor products, and cross-information terms
-between filter scales, explicitly targeting nonlinear relationships across
-time scales. Tuia et al. (2014) additionally report recursive adaptive
-filtering directly in an RKHS with a gamma-filter example. The 2009 full
-paper was inspected; only the 2014 abstract was available, so the latter's
-equation-level relation remains undetermined. These sources establish
-mechanism-family prior art, not complete-model equivalence to KSKBL.
+between filter scales. Tuia et al. (2011) define a gamma-filter in an RKHS
+and give recursive per-tap Gram kernels. Van Vaerenbergh et al. (2017)
+correct a missing summation in the earlier Gram formula and adaptively
+combine the resulting kernels in batch and online learning. The exact
+equations added in Tuia et al.'s 2014 journal follow-up remain unreviewed.
+These sources establish mechanism-family prior art, not complete-model
+equivalence to KSKBL or an automatically Keyless readout.
 
 **Control.** Compare the exact state recursion, filter order, kernel,
 cross-scale terms, support-vector/readout cost, and learning objective.
-Separate fixed filter-state cost from support-dependent kernel evaluation.
-Obtain and inspect the full Tuia et al. equations before classifying exact
-overlap. See `KERNEL_GAMMA_FILTER_SCREEN.md`.
+Separate RKHS filtering state from support-dependent kernel readout; audit
+the latter against the project's operational Keyless criterion. Obtain the
+full 2014 journal equations before classifying journal-specific additions.
+See `KERNEL_GAMMA_FILTER_SCREEN.md`.
 
 ### P129: conflating recursive RKHS kernels with temporal kernel updates
 
@@ -2024,4 +2026,79 @@ and RKHS-filter papers define time-dependent input or state recursions.
 **Control.** Identify the recursion's domain and index before comparing
 equations: time step, sequence pair, training example, or interpolation
 subspace. Do not use a title match as evidence of algorithmic equivalence.
+See `KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+### P130: trusting an uncorrected recursive Gram equation
+
+**Trap.** Treating a published recursive kernel equation as correct without
+checking it against the underlying state recurrence and its boundary
+conditions.
+
+**Evidence.** Tuia et al. (2011) define an RKHS gamma-filter and derive
+per-tap Gram kernels. Van Vaerenbergh et al. (2017, Eq. 6 and footnote)
+state that Tuia et al.'s 2014 journal Eq. (13) omitted the sum over
+`j = 2, ..., n - 1`. The 2017 paper's bibliography reference [13] is that
+2014 journal article. An independent expansion of the state recurrence
+produces the corrected two-sided boundary sums.
+
+**Control.** Unroll the state, derive the Gram expression with explicit
+initial conditions and empty-sum conventions, and verify the paper's formula
+against that derivation before implementing or comparing it. Preserve
+published errata and corrections in the provenance record. See
+`KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+### P131: mistaking finite filter depth for a fixed numeric state budget
+
+**Trap.** Inferring that a finite number of recursive taps implies a
+fixed-size numeric memory or a support-independent sequence predictor.
+
+**Evidence.** In Tuia et al.'s 2011 representer formulation, each tap can be
+an infinite-dimensional feature vector and the readout uses kernels against
+training samples. Van Vaerenbergh et al.'s 2017 online KLMS variants use a
+kernel dictionary unless a separate budget or sparsification rule is
+imposed. These prediction functions compare current states with stored
+examples; a non-addressing state update does not establish a Keyless
+readout. The 2014 journal abstract claims dot-product recursion without a
+training dataset, but the model's complete memory and readout are unresolved.
+
+**Control.** Report tap count, feature-space dimension, stored representers or
+dictionary size, and per-token kernel evaluation cost separately. Compare
+this with any fixed-dimensional recurrent state under matched memory and
+compute budgets, and audit the readout's query-conditioned access to stored
+examples against the repository's operational Keyless criterion. See
+`KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+### P132: assuming arbitrary learned kernel weights preserve positive definiteness
+
+**Trap.** Treating any learned linear combination of valid kernels as one
+valid positive-definite kernel.
+
+**Evidence.** The per-tap RKHS Gram matrices are positive semidefinite by
+construction. A weighted sum preserves this property when its weights are
+nonnegative. The 2017 batch stacking procedure learns prediction-combination
+weights by least squares and discusses a simplex constraint as an optional
+restriction; unconstrained predictor weights alone do not prove that the
+combined predictor is represented by a Mercer kernel.
+
+**Control.** Distinguish a weighted ensemble of kernel predictors from a
+composite kernel. For a composite kernel, prove positive semidefiniteness
+under the actual coefficient constraints or inspect the resulting Gram
+matrix on the relevant domain. See `KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+### P133: assigning a cited equation correction to the wrong paper
+
+**Trap.** Reading a numbered citation in a footnote as though it identifies
+the immediately preceding conference precursor, without resolving that
+number in the citing paper's bibliography.
+
+**Evidence.** Van Vaerenbergh et al. (2017) state that the equation missing a
+summation is Eq. (13) in reference [13]. The 2017 bibliography maps [13] to
+Tuia et al.'s 2014 *IEEE Transactions on Neural Networks and Learning
+Systems* paper. Tuia et al.'s 2011 ICASSP paper is a separate conference
+precursor. A prior draft of this audit incorrectly attributed the correction
+to the 2011 paper.
+
+**Control.** Resolve each numbered citation against the source bibliography
+before recording an erratum. Preserve the exact title, year, venue, and
+equation number; distinguish a conference precursor from a journal follow-up.
 See `KERNEL_GAMMA_FILTER_SCREEN.md`.
