@@ -73,7 +73,7 @@ Before promoting any candidate, record a response for every relevant item:
   mechanisms; compare finite-state filters, recurrent kernel states, budgeted
   dictionaries, recursive high-order kernels, finite-rank limits, temporal
   reservoir kernels, and recurrent GP kernels.
-- [ ] P45–P116: inspect newer source-specific controls, including predictive
+- [ ] P45–P117: inspect newer source-specific controls, including predictive
   sufficiency, random-feature signatures, finite predictive-state witnesses,
   online kernel states, and experiment/provenance traps.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited
@@ -1728,3 +1728,21 @@ but associativity or scan execution alone is not a novelty distinction.
 evaluate it. Compare any specialized block statistics, state equations,
 adjoints, and objective against the established filtering operator. See
 `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+### P117: omitting the assumptions behind a fixed-design Gaussian identity
+
+**Trap.** Applying Gaussian conditioning with unspecified observation noise,
+or attributing a fixed-design auxiliary model's conditional law to the actual
+data distribution of a network whose features and values share inputs.
+
+**Evidence.** The KRA dual-read check requires Gaussian unit-variance noise
+independent of its OU latent process, fixed design features and clocks, and
+the initial regression state \(\Theta_0=0\), \(P_0=\lambda^{-1}I\).
+It proves the algebraic identity for that stated construction; it does not
+establish a Gaussian conditional model for the neural network's input data,
+or the same dual expression for arbitrary incoming states.
+
+**Control.** State the joint distribution, independence, design conditioning,
+initialization and scope whenever using a probabilistic derivation to check a
+deterministic recurrence. Separate the core state from any convolution or
+other auxiliary state. See `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`.

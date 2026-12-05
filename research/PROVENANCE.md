@@ -877,6 +877,21 @@ claim.
   remains in progress, Phase 2 has no admitted candidate, Phase 3 remains
   open, Phases 4–6 remain incomplete, and human review remains pending.
 
+## Research artifact provenance — finite-bit copy and KRA correction
+
+- Date: 2026-12-05.
+- Artifacts: `FINITE_BIT_COPY_RISK.md`, the fixed-design and initial-state
+  correction in `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`, P117, and
+  corresponding research log and phase-status notes.
+- Method: AI-assisted entropy argument and adversarial review. The uniform
+  copy baseline is a standard finite-state counting consequence, not a novel
+  KSKBL algorithm or a claim of a new information-theoretic theorem.
+- Sources: Feng and Meng, arXiv:2611.13760v1; proceedings abstracts for
+  Braverman et al. (ICML 2020) and Han et al. (COLT 2024); KRA primary
+  arXiv full text. Source-specific review limits are in the artifact.
+- No code, test, dataset, result, or figure was added or reproduced. Human
+  review remains pending. See Git history for the archival commit.
+
 ## Research artifact provenance — finite-horizon predictive-law dimension bound
 
 - Date: 2026-12-05.

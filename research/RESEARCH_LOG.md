@@ -2781,3 +2781,38 @@ AI-use, and pitfalls records. Human review remains pending.
 Sources: [Chen, Wang, and Xu, *Kernel Ridge Attention*](https://arxiv.org/html/2611.23896);
 [Särkkä and García-Fernández, *Temporal Parallelization of Bayesian
 Smoothers*](https://doi.org/10.1109/TAC.2020.2976316).
+
+## 2026-12-05 — Finite-bit copy baseline and KRA assumption correction
+
+Defined a uniform binary word copy protocol with a public position clock,
+teacher-forced previous copy bits, and a finite retained-state budget. Under
+the explicitly stated no-leakage and random-tape assumptions, conditional
+cross-entropy and entropy counting yield total copy loss at least
+\(d\ln 2-\ln M\). For \(M=2^b\), storing the first \(b\) bits attains
+\((d-b)\ln 2\), using deterministic predictions for those bits. This is an
+elementary information-theoretic baseline for the stated protocol, not an
+original theorem or a candidate kernel. The feedback bits are already part of
+the autoregressive joint distribution; the state bound is not charged again
+at every token. See `FINITE_BIT_COPY_RISK.md` for the proof, resource model,
+and source-access limits. No experiment was run.
+
+An independent review of the KRA screen found omitted assumptions in its
+Gaussian proof: the observation noise must be independent standard Gaussian,
+independent of the OU process, and the dual identity uses
+\(\Theta_0=0\), \(P_0=\lambda^{-1}I\). The derivation now explicitly uses
+a fixed-design auxiliary model and does not assert that the actual neural
+network data conditional distribution is Gaussian. The screen also separates
+the regression state from the convolution history and warns against treating
+every dual kernel expansion as key retrieval. Added P117. This corrects the
+audit's presentation without promoting a candidate or claiming a new result.
+No implementation, benchmark, training run, or test was added or executed.
+K0–K14 remain rejected and human review remains pending.
+
+The targeted prior-art follow-up also located Li and Príncipe's 2016
+KAARMA paper. Its authors' abstract describes recurrent kernel adaptive
+filtering and recurrent stochastic gradient learning; their later Functional
+Bayesian Filter paper discusses recurrent RKHS state and the growth of online
+kernel dictionaries. The original KAARMA journal full text was not reviewed
+in this pass, so it is a mechanism-family warning, not an equation-level
+equivalence or a fixed-total-memory claim. The bibliographic record and
+access limitation are in `PRIOR_ART.md`.

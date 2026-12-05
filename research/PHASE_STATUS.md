@@ -1044,3 +1044,11 @@ Phase 1 remains in progress; Phase 2 has no candidate admitted to the core;
 Phase 3 remains open; Phases 4–6 remain incomplete. Human review remains
 pending. See `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`, `PRIOR_ART.md`,
 and P115–P116 in `PITFALLS.md`.
+
+The follow-up `FINITE_BIT_COPY_RISK.md` specifies a finite-state uniform-word
+copy protocol and derives a tight total log-loss baseline when the state
+count is a power of two. It is an elementary resource constraint and does
+not define a kernel operator or an admitted candidate. The KRA dual-read
+derivation was also corrected to state Gaussian noise, independence,
+fixed-design, and initialization assumptions; see P117. No experiment or
+implementation was added, and the phase statuses above are unchanged.

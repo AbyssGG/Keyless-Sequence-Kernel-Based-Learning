@@ -51,7 +51,7 @@ A learned positive content rate \(\rho_t\) sets
 For \(\lambda>0\), the recurrent state consists of regression coefficients
 \(\Theta_t\in\mathbb{R}^{D\times d_v}\) and covariance
 \(P_t\in\mathbb{R}^{D\times D}\). The prediction and rank-one observation
-update are
+update start from \(\Theta_0=0\) and \(P_0=\lambda^{-1}I\) and are
 \[
 \begin{aligned}
   \bar\Theta_t&=\delta_t\Theta_{t-1},\\
@@ -89,14 +89,16 @@ filter.
 
 ### Independent verification of the dual read
 
-Condition on the realized feature and clock paths. For one value channel,
-let \(g(u)\in\mathbb{R}^D\) be a zero-mean stationary OU state with
+Fix the feature and clock paths as deterministic design inputs in an
+auxiliary Gaussian model. For one value channel, let
+\(g(u)\in\mathbb{R}^D\) be a zero-mean stationary Gaussian OU state with
 \[
   \operatorname{Cov}(g(u_i),g(u_j))=
   \lambda^{-1}e^{-|u_i-u_j|}I_D.
 \]
-Model each observed value as \(v_i=a_i^\top g(u_i)+\epsilon_i\), with
-independent unit-variance observation noise, and let the query output be
+Model each observed value as \(v_i=a_i^\top g(u_i)+\epsilon_i\), where the
+noise variables are independent \(N(0,1)\) and independent of the OU process,
+and let the query output be
 \(o_t=b_t^\top g(u_t)\). Then the observation covariance and
 query-observation cross-covariance are
 \[
@@ -113,8 +115,12 @@ The Gaussian conditional-mean formula gives
 Independent latent states give the same result for each value channel. The
 OU Markov prediction and linear Gaussian observation update yield the
 displayed \((\Theta_t,P_t)\) recurrence by the Kalman update, so this
-derivation checks the paper's recurrent/dual interpretation. It is a
-mathematical verification from the stated model, not an independent
+derivation checks the paper's recurrent/dual identity for the stated initial
+state. It need not hold in this form for arbitrary incoming recurrent states.
+The auxiliary model treats the realized design as fixed: in the network,
+features, clock, and values are functions of the input, so this calculation
+does not assert that the network's actual conditional data distribution is
+the Gaussian model. It is a mathematical check, not an independent
 implementation or experimental reproduction.
 
 For parallel training, the covariance state is summarized by composable
@@ -130,7 +136,7 @@ sequence mechanism or a Keyless readout.
 ## Keyless classification and overlap
 
 KRA does not retain an explicit token-by-token Transformer KV cache. Its
-recurrent primal state contains only \(\Theta_t\) and \(P_t\), and its
+core recurrent regression state contains \(\Theta_t\) and \(P_t\), and its
 implemented read is \(o_t=\Theta_t^\top b_t\); it does not need to
 materialize a token-indexed key table or the dense prefix Gram matrix at
 inference. It therefore passes the narrow storage test of having no explicit
@@ -146,6 +152,9 @@ Keyless. This classification concerns the represented operator; it does not
 claim that the implementation materializes \(C\), \(d_t\), or token-indexed
 addresses during inference. A recurrent implementation or the absence of a
 Transformer key-projection matrix alone does not change that classification.
+This classification uses KRA's specified key features and value regression;
+the mere existence of an arbitrary dual expansion is not by itself sufficient
+to classify every kernel read as key-addressed retrieval.
 
 The screen does not claim that KRA is mathematically identical to KSKBL as a
 complete architecture; no KSKBL core has been admitted for such a comparison.

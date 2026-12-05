@@ -880,6 +880,18 @@ experiment was created. The reported serial-recall result was not reproduced.
 Human review remains pending. See `TKRNN_PRIOR_ART_SCREEN.md` and P107 in
 `PITFALLS.md`.
 
+## 2026-12-05 — Finite-bit copy baseline and KRA assumption audit
+
+Codex and parallel review agents examined a finite-state copy protocol and
+the earlier KRA Gaussian verification. Codex recorded a conditional-entropy
+lower bound and its explicit power-of-two construction as a standard resource
+baseline, with public-clock, feedback, and no-leakage assumptions. A separate
+review identified missing Gaussian, independence, fixed-design, and initial
+state conditions in the KRA derivation; the artifact was corrected and P117
+records the failure. No code or experiment was created or run, and no
+candidate or originality claim follows. See `FINITE_BIT_COPY_RISK.md` and
+`KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`.
+
 ## 2026-12-05 research disclosure — HiPPO Functional Memory
 
 Codex inspected the official arXiv HTML for Guo and Feng's
