@@ -109,27 +109,57 @@ function. The block length must distinguish all state values.
 
 The random Fourier features are witness functions for state identification.
 The authors explicitly distinguish this role from the usual use of random
-features to approximate a kernel. Their estimator learns the conditional
-expectations with an RNN and models the next-observation distribution with a
-mixture-density network. The RNN update is a standard recurrent estimator
-over a fixed finite-lag input; it is not an RKHS kernel-state transition.
-The \(2p+1\) finite-witness argument is based on Amir et al.'s 2023 theorem
-for suitable analytic families. That theorem is a general embedding result,
-not a sequence-learning operator.
+features to approximate a kernel. Mathematically, however, the finite map
+\(\varphi\) induces the finite-rank positive-definite kernel
+\[
+k_\varphi(u,v)=\langle\varphi(u),\varphi(v)\rangle
+\]
+on future blocks. The conditional feature mean
+\(Z(h)=\mathbb{E}[\varphi(U)\mid h]\) in turn induces the positive-definite
+history kernel
+\[
+K_\varphi(h,h')=\langle Z(h),Z(h')\rangle
+=\mathbb{E}_{U\sim P_h,V\sim P_{h'}}[k_\varphi(U,V)],
+\]
+where the expectation uses the product of the two history-conditional laws.
+This kernel has rank at most \(k\) and is not generally characteristic on
+unrestricted families of future-block laws. The paper's assumptions make the
+feature mean injective on its predictive-state family, not on all histories
+or all probability laws. This induced-kernel reading is a mathematical
+inference under the project's feature-map criterion; it is not how the
+authors describe their use of random features.
+
+The injective map \(\Phi:s\mapsto Z\) also implies abstract recursive
+closure. On \(\mathcal{Z}=\Phi(\mathcal{S})\), define
+\[
+\widetilde{\tau}(z,x)=\Phi\!\left(\tau(\Phi^{-1}(z),x)\right).
+\]
+Then \(Z_{t+1}=\widetilde{\tau}(Z_t,X_{t+1})\) on the model state image.
+This is a conjugate reparameterization inferred from the paper's injectivity
+and latent-state assumptions, not a new transition mechanism or an
+implemented rule. It may require unknown \(\tau\) and \(\Phi^{-1}\). Their
+estimator learns the
+conditional expectations with an RNN and models the next-observation
+distribution with a mixture-density network; the practical RNN update is
+not obtained by evaluating \(k_\varphi\). The \(2p+1\) finite-witness
+argument is based on Amir et al.'s 2023 theorem for suitable analytic
+families. That theorem is a general embedding result, not a sequence-learning
+operator.
 
 Their convergence results impose stationarity, exponential beta-mixing, and
 function-class assumptions, and allow network widths to grow with sample
 size. The paper's synthetic and *C. elegans* experiments were not reproduced.
 
 This work is direct prior art for finite-dimensional predictive sufficiency
-with infinite-range process memory, finite random witnesses, recurrent
-estimation, and generative rollout. It does not establish complete-model
-equivalence to a KSKBL learner and does not supply a kernel-based sequence
-state update. Its use of random features must not be misreported as a
-random-feature approximation of a KSKBL sequence kernel. A surviving
-candidate must show a distinct kernel operator or update with a testable
-property beyond this work, HSE-PSR, PSRNN/RFF-PSR/RPSP, and kernel causal
-states. No candidate is opened by this screen.
+with infinite-range process memory, finite kernel-feature state embeddings,
+recurrent estimation, and generative rollout. The induced finite-rank
+history kernel and abstract conjugate recurrence make it strong prior art
+under the project's broad kernel-feature and keyless criteria. The paper
+does not present those objects as an explicit kernel algorithm, and this
+review does not establish complete-model equivalence to an unspecified
+KSKBL learner. A surviving candidate must show a distinct operator or
+resource-constrained property beyond this work, HSE-PSR, PSRNN/RFF-PSR/RPSP,
+and kernel causal states. No candidate is opened by this screen.
 
 ## Exact restricted mapping to K1-A
 

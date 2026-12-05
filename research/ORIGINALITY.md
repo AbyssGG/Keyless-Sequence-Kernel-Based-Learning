@@ -80,12 +80,17 @@ novelty claims and does not change K13's Rejected disposition. See
 RFSF_STREAMING_AUDIT.md.
 
 Wieck-Sosa and Shalizi's 2026 predictive-state study is additional
-task-level prior art for infinite-memory generative prediction from
-finite-dimensional recursively sufficient states. Its random Fourier
-features act as state-identification witnesses, while its estimator uses an
-RNN and MDN; it does not introduce a kernel-derived recurrent state update.
-No KSKBL candidate is opened, and this finding is not a complete-model
-equivalence claim. See PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md.
+strong prior art for infinite-memory prediction with finite recursively
+sufficient states. The authors frame their random Fourier features as
+identification witnesses, but the feature map induces a finite-rank positive-
+definite kernel on future blocks and a kernel on histories through conditional
+feature means. The injective embedding has an abstract conjugate transition,
+which is a coordinate change rather than a distinct update mechanism. The
+estimator uses an RNN to estimate the embedding and does not compute the
+conjugate transition explicitly. This is substantial overlap with KSKBL's
+keyless kernel-feature scope, but not a
+complete-model equivalence to an unspecified candidate. No KSKBL candidate is
+opened. See PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md.
 
 ## Consolidated originality finding: 2026-12-05
 

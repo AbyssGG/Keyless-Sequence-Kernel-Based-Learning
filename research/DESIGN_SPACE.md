@@ -617,13 +617,15 @@ boundary to infinite-memory stochastic processes. They use \(2p+1\) or more
 random Fourier witness functions of a finite future block to identify a state
 space with intrinsic Hausdorff dimension \(p\) under explicit geometric and
 analytic assumptions, then estimate it with an RNN and the conditional
-density with an MDN. In the paper, random features identify predictive
-states; they do not form a
-kernel-derived recurrent transition. This closes generic claims to
-finite-dimensional predictive sufficiency, random-feature witnesses, and
-recurrent generative prediction without a kernel-specific operator. Its
-\(2p+1\) witness count uses Amir et al.'s general finite-witness theorem, not
-a sequence-learning contribution specific to that model. See
+density with an MDN. The authors frame the random features as identification
+witnesses, not kernel approximations. However, the finite feature map induces
+a finite-rank positive-definite kernel on future blocks and a kernel on
+histories through conditional feature means. Injectivity also gives an
+abstract conjugate transition on the embedded state space; the estimator
+does not compute that transition. This is substantial prior art under the
+project's equivalent-feature-map and keyless criteria. Its \(2p+1\) witness
+count uses Amir et al.'s general finite-witness theorem, not a
+sequence-learning contribution specific to that model. See
 PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md.
 
 ## Finite-horizon minimax regret for infinite-memory prediction

@@ -1833,14 +1833,41 @@ general analytic-embedding result rather than a sequence update.
 The paper explicitly distinguishes the witness role of its random features
 from the usual kernel-approximation use and says it is a theoretical study of
 predictive-state modeling rather than a new architecture or training
-procedure. This is direct prior art for finite-dimensional predictive
-sufficiency and infinite-memory generative sequence modeling, but not a
-kernel-derived state update. Synthetic and *C. elegans* experiments were
-read as source claims and were not reproduced. Added prior-art rows for both
-the sequence paper and its finite-witness theorem source, similarity and
-design-space notes, the predictive-state screen entry, and P83.
+procedure. An independent audit derives the finite-rank kernel on future
+blocks and histories induced by the witness map. The source's injective
+embedding and latent transition also imply an abstract conjugate update, but
+the estimator does not compute it. This is substantial kernel-feature-state
+prior art under the project's broad definition, not a complete-model
+equivalence to an unspecified candidate. Synthetic and *C. elegans*
+experiments were read as source claims and were not reproduced. Added
+prior-art rows for both the sequence paper and its finite-witness theorem
+source, similarity and design-space notes, the predictive-state screen entry,
+and P83–P84.
 No candidate, core code, tests, or experiment was added; Phases 1–3 remain
 open and Phases 4–6 remain incomplete.
+
+## 2026-12-05 — correction: induced kernel in predictive-state witnesses
+
+The first pass recorded the authors' statement that their random Fourier
+features are witnesses rather than kernel approximations, but described the
+method too categorically as lacking a kernel-based state operator. This
+confused the paper's stated algorithmic framing with the mathematical
+consequences of its feature map. For the finite feature map \(\varphi\),
+\(k_\varphi(u,v)=\langle\varphi(u),\varphi(v)\rangle\) is positive
+definite, and the conditional feature means induce the history kernel
+\(K_\varphi(h,h')=\langle Z(h),Z(h')\rangle\). On the theorem's assumed
+predictive-state family, injectivity gives the abstract conjugate update
+\(\widetilde{\tau}(z,x)=\Phi(\tau(\Phi^{-1}(z),x))\). This is a coordinate
+reparameterization, not a new update, and the practical estimator does not
+compute it; it learns the feature means with an RNN.
+
+The corrected classification is substantial prior art for the project's
+keyless kernel-feature state scope, without complete-model equivalence to an
+unspecified KSKBL candidate. The finite-rank kernel is not generally
+characteristic beyond the assumed state family. Added P84 and corrected the
+similarity, prior-art, originality, design-space, and phase records. No
+candidate or implementation was admitted; Phase 3 remains open and Phases
+4–8 remain incomplete.
 
 ## 2026-12-05 — RFSF-TRP sequence-feature recurrence audit
 

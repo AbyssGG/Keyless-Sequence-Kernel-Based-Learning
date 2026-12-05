@@ -1232,25 +1232,44 @@ The \(2p+1\) finite-witness step is attributed by the paper to Amir et al.'s
 2023 finite-witness theorem for analytic families, a general embedding result
 that is not a sequential learning operator.
 
-The estimator learns conditional expectations of these witness functions
-using an RNN and estimates the next-observation density using an MDN. The
-paper explicitly says its purpose is theoretical analysis rather than
-introducing a new architecture or training procedure. Its random Fourier
-features serve as low-dimensional witnesses, not as a kernel approximation
-that defines the recurrent transition. The theory imposes stationarity,
-exponential beta-mixing, and network-class assumptions; widths may grow with
-sample size. Synthetic and *C. elegans* experiments are reported by the
-authors but were not reproduced.
+The finite feature map induces the positive-definite future-block kernel
+\(k_\varphi(u,v)=\langle\varphi(u),\varphi(v)\rangle\). Its conditional
+feature mean \(Z(h)=\mathbb{E}[\varphi(U)\mid h]\) induces a positive-
+definite kernel on histories,
+\[
+K_\varphi(h,h')=\langle Z(h),Z(h')\rangle
+=\mathbb{E}_{U\sim P_h,V\sim P_{h'}}[k_\varphi(U,V)],
+\]
+with rank at most \(k\). This kernel is not generally characteristic over
+unrestricted future-law families; Theorem 2 gives injectivity only on the
+specified predictive-state space under its assumptions. The authors frame
+the random features as witnesses rather than kernel approximations. The
+induced-kernel interpretation is an independent mathematical inference, not
+their stated algorithmic interpretation.
 
-This is direct task-level prior art for finite-dimensional predictive
-sufficiency and generative recurrence on infinite-memory processes. It is
-not complete-model equivalence to a KSKBL neural layer and does not define a
-kernel-based state update. Consequently, neither “fixed-dimensional
-predictive state,” “RFF probes of future blocks,” nor recursive generative
-prediction alone is an available novelty claim. A candidate still needs a
-distinct kernel operator/update and a falsifiable property beyond this work,
-PSRNN, HSE-PSR, RFF-PSR/RPSP, and kernel causal states. No candidate was
-opened. See P83 and PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md.
+Because \(\Phi:s\mapsto Z\) is injective almost surely and the latent state
+updates by \(S_{t+1}=\tau(S_t,X_{t+1})\), an exact transition on the image
+\(\mathcal{Z}=\Phi(\mathcal{S})\) can be defined by
+\[
+\widetilde{\tau}(z,x)=\Phi\!\left(\tau(\Phi^{-1}(z),x)\right).
+\]
+Thus \(Z_{t+1}=\widetilde{\tau}(Z_t,X_{t+1})\) is an abstract state
+reparameterization, not a distinct update mechanism. The paper's implemented
+estimator instead uses an RNN to estimate witness expectations and an MDN for
+the next-observation law;
+it does not compute this conjugate map or evaluate \(k_\varphi\) at runtime.
+The convergence analysis imposes stationarity, exponential beta-mixing, and
+network-class assumptions; widths may grow with sample size. The reported
+synthetic and *C. elegans* experiments were not reproduced.
+
+This is strong prior art for finite kernel-feature predictive states and
+keyless recurrent generative estimation under the project's broad feature-map
+criterion. It does not establish complete-model equivalence to an
+unspecified KSKBL architecture. “Predictive state,” “finite witnesses,” and
+“recurrent estimation” alone are not novelty claims; a candidate needs a
+distinct operator or resource-constrained property beyond this work, PSRNN,
+HSE-PSR, RFF-PSR/RPSP, and kernel causal states. No candidate was opened.
+See P83–P84 and PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md.
 
 ## Recurrent kernel machines for sequence modeling: 2026-12-05
 

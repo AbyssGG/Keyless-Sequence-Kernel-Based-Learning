@@ -512,16 +512,32 @@ expectations and an MDN
 estimates the next-observation density. The authors distinguish their random
 features from kernel approximation and state that the work analyzes existing
 predictive-state ideas rather than introducing an architecture or training
-procedure. This is strong predictive-state prior art, but not a
-kernel-derived state update or complete-model equivalence to KSKBL.
+procedure. Independently, the finite feature map induces a positive-
+definite kernel on future blocks and histories; its injectivity gives an
+abstract conjugate state transition. The estimator does not compute that
+transition. This is substantial prior art under KSKBL's broad feature-map
+criterion, without establishing complete-model equivalence.
 
 Updated the predictive-state screen, prior-art table, similarity audit,
-design-space constraints, originality summary, and P83. Traced the witness-
-count argument to Amir et al.'s 2023 general finite-witness theorem; this
-does not add a sequence-kernel mechanism. No candidate was
+design-space constraints, originality summary, and P83–P84. Traced the witness-
+count argument to Amir et al.'s 2023 general finite-witness theorem, then
+recorded the finite-rank induced kernel and abstract conjugate transition as
+independent mathematical inferences in P84. No candidate was
 opened, K0–K13 remain rejected, and no code or experiment was added or
 reproduced. Phase 1 remains in progress; Phase 2 remains in progress; Phase 3
 remains open; Phases 4–6 remain incomplete.
+
+## Phase 1–3 correction — induced kernel in predictive-state witnesses
+
+Corrected the initial characterization after deriving the finite-rank
+positive-definite kernel induced by the random witness map and the abstract
+state transition obtained by conjugating the latent update through the
+injective embedding. This is substantial prior art under KSKBL's broad
+kernel-feature and keyless definitions. The conjugate map is a coordinate
+reparameterization, not a new algorithm, and is not the estimator implemented
+in the paper. Added P84 and retained the distinction between the authors'
+stated role for random features and the equivalent kernel interpretation.
+No candidate passed Phase 3. Phases 4–8 remain incomplete or not started.
 
 ## Phase 1–2 follow-up — RFSF-TRP streaming recurrence audit, 2026-12-05
 

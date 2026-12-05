@@ -262,9 +262,11 @@ claim.
 - Date: 2026-12-05.
 - Artifacts: PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md, PRIOR_ART.md,
   SIMILARITY_AUDIT.md, DESIGN_SPACE.md, ORIGINALITY.md, PHASE_STATUS.md,
-  RESEARCH_LOG.md, and P83 in PITFALLS.md.
-- Type: Equation- and theorem-level prior-art review. No new candidate or
-  originality claim was created.
+  RESEARCH_LOG.md, and P83–P84 in PITFALLS.md.
+- Type: Equation- and theorem-level prior-art review, followed by an explicit
+  finite-rank-kernel derivation and conjugate-state inference. These are
+  independent mathematical interpretations of the cited assumptions, not
+  source-attributed claims. No new candidate or originality claim was created.
 - Sources: Michael Wieck-Sosa and Cosma Rohilla Shalizi, arXiv:2609.38524v4,
   revised 2026-11-17. Full arXiv HTML inspected for Eqs. 3–17, Theorems 1–5,
   Sections 2.1–2.4, and the stated assumptions and experiment setup. Tal Amir,
@@ -277,8 +279,9 @@ claim.
 - Repository tests: not run; no implementation changed.
 - Candidate disposition: K0–K13 unchanged; no candidate was opened. Human
   originality review remains pending. Phases 4–6 remain incomplete.
-- Git commit: f447522 (predictive-state and finite-witness prior-art review);
-  this commit records the source review, and this follow-up records its hash.
+- Git commits: f447522 (initial predictive-state source review), 8921e42
+  (provenance for the initial review), and pending for the corrected induced-
+  kernel interpretation recorded in P84.
 
 ## Research artifact provenance — KAPS-related eigenfunction-filter audit
 
