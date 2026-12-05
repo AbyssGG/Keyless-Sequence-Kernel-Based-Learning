@@ -1561,3 +1561,51 @@ art overlap. Its fixed-order state also discards information above degree
 tests, or experiments were added. This is not full-model equivalence to any
 single cited paper. See `candidates/K13/DERIVATION.md`, `PRIOR_ART.md`, and
 pitfall P25.
+
+## State-space “kernel” terminology audit — 2026-12-05
+
+### Source definition
+
+An anonymous manuscript marked under review at ICLR 2026, *On Structured
+State-Space Duality*, defines a time-varying SSM by
+
+\[
+h_t=A^t h_{t-1}+b_t x_t,\qquad y_t=c_t^\top h_t,
+\]
+
+and names its unrolled input-output coefficients
+
+\[
+M_{t,s}=\begin{cases}
+c_t^\top A^tA^{t-1}\cdots A^{s+1}b_s,&s\leq t,\\
+0,&s>t
+\end{cases}
+\]
+
+the “SSM kernel.” In context, \(M\) is a lower-triangular causal linear
+operator over time indices and its semiseparable rank is bounded by the
+state dimension. The source then relates this operator to masked-attention
+representations. Its word “kernel” does not by itself assert a Mercer kernel
+on a domain of sequence examples.
+
+### Two-step counterexample to positive definiteness
+
+Take a scalar state and two time steps with \(A^2=1\), \(b_1=1\),
+\(c_1=0\), \(b_2=0\), and \(c_2=1\). Then the coefficient matrix is
+
+\[
+M=\begin{bmatrix}0&0\\1&0\end{bmatrix}.
+\]
+
+It is not symmetric. A real positive-definite kernel must produce symmetric
+positive-semidefinite Gram matrices, so this valid SSM coefficient matrix is
+not such a Gram matrix. It is a causal impulse-response operator. Other
+parameter choices might yield symmetric positive-semidefinite matrices, but
+that property must be established separately and does not change the general
+classification.
+
+**Disposition:** This is a terminology and prior-art boundary, not a new
+KSKBL candidate. KSKBL's RKHS kernel gate continues to require a specified
+domain and symmetric positive-semidefinite finite Gram matrices (or a proven
+equivalent feature map). No implementation or experiment was warranted. See
+`FOUNDATIONS.md`, `PRIOR_ART.md`, and pitfall P75.

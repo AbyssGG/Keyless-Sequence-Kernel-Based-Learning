@@ -538,6 +538,18 @@ of the path-signature construction, while its readout is a standard learner.
 This is a scoped overlap finding, not a claim that all signature-based
 learning systems are equivalent.
 
+### State-space “kernel” terminology screen — 2026-12-05
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL | Conflict |
+| --- | --- | --- | --- |
+| Anonymous authors (double-blind review), 2026, [On Structured State-Space Duality](https://openreview.net/pdf?id=C9LAf2tlKj), manuscript marked “Under review as a conference paper at ICLR 2026” | Defines a causal linear state-space recurrence and calls its lower-triangular input-output coefficients \(M_{t,s}\) the “SSM kernel”; studies their semiseparable structure and equivalence to masked-attention forms. | Relevant prior art for the induced causal sequence operator and its state-space/attention representations. | In the paper's definition, \(M\) is an operator coefficient matrix over time indices, not a symmetric positive-definite Gram kernel on a domain of sequence examples. The anonymous manuscript status and authorship are recorded as shown in the primary PDF; no publication or acceptance is inferred. |
+
+The distinction is mathematical, not terminological: a Green's-function or
+impulse-response array can be called a kernel in operator theory while failing
+the symmetry and positive-semidefinite Gram conditions required by KSKBL's
+RKHS definition. See the explicit two-step counterexample in
+`SIMILARITY_AUDIT.md` and pitfall P75.
+
 ### Kernelized predictive distortion and recursive RKHS filtering screen — 2026-12-05
 
 | Work | Contribution and mathematical mechanism | Relation to the screened direction | Conflict |

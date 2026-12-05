@@ -484,3 +484,16 @@ a minimal-computation result. Added a derivation, equation-level audit, prior
 art row, and P25 clarification. No code, tests, training, or experiments were
 added or run. K0–K13 remain rejected; Phase 1 remains in progress, Phase 3
 remains open, and Phases 4–6 remain incomplete.
+
+## Phase 1–2 follow-up — SSM “kernel” terminology, 2026-12-05
+
+Screened an anonymous manuscript marked under review at ICLR 2026 that calls
+the unrolled SSM input-output coefficients an “SSM kernel.” Its matrix is a
+causal lower-triangular operator over time indices, not generally a symmetric
+positive-definite Gram matrix on sequences. A two-step scalar counterexample
+produces \(M=\begin{bmatrix}0&0\\1&0\end{bmatrix}\), so it fails symmetry.
+Clarified the project kernel definition and added the source, proof, and P75.
+This is a terminology and mathematical-property check, not a candidate or an
+originality finding. No code, tests, or experiments were added or run. K0–K13
+remain rejected; Phase 1 is still in progress, Phase 3 remains open, and
+Phases 4–6 remain incomplete.

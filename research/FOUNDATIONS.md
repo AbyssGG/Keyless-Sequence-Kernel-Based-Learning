@@ -45,6 +45,16 @@ called a kernel does not meet this condition. If a proposed function is not
 positive definite, its actual role must be named without claiming an RKHS
 kernel.
 
+Do not confuse a causal input-output coefficient array with a
+positive-definite kernel. For example, an SSM paper may call the lower-
+triangular impulse-response coefficients \(M_{t,s}\) an “SSM kernel.” This
+array maps the input time series to the output time series; it is not a Gram
+matrix on sequence examples. It is generally nonsymmetric and therefore is
+not a positive-definite kernel in the RKHS sense. A source's use of the word
+kernel does not replace a symmetry and finite-Gram PSD check. See the
+two-step counterexample in `SIMILARITY_AUDIT.md` and the source entry in
+`PRIOR_ART.md`.
+
 For a probability law \(Q\), the mean embedding
 \(\mu_Q=\mathbb{E}_{U\sim Q}[\phi(U)]\) requires Bochner integrability, for
 example \(\mathbb{E}[\sqrt{k(U,U)}]<\infty\). A kernel is characteristic on a

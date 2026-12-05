@@ -847,3 +847,24 @@ filters, predictive-state filters, and kernel conditional-embedding methods
 at matched process assumptions and state resources. Do not infer originality
 from a search that fails to find the same formula. No new K candidate is
 admitted by this screen.
+
+### P75: treating an SSM impulse-response matrix as an RKHS kernel
+
+**Trap.** Assuming a matrix called an “SSM kernel” is automatically a
+positive-definite kernel in the Mercer/RKHS sense. A causal SSM unrolls to a
+lower-triangular operator `M_{t,s}` from input-time indices to output-time
+indices. It need not be symmetric.
+
+**Evidence.** The anonymous 2026 manuscript *On Structured State-Space
+Duality* (marked under review at ICLR 2026 in its primary PDF) uses “SSM
+kernel” for these input-output coefficients. With two scalar steps,
+`A^2 = 1`, `b_1 = 1`, `c_1 = 0`, `b_2 = 0`, and `c_2 = 1`, its
+coefficient matrix is `M = [[0, 0], [1, 0]]`. This matrix is
+asymmetric, so it is not a real positive-definite Gram matrix. The object is
+a causal impulse-response operator under the source's terminology.
+
+**Control.** Identify the function's domain and argument pair, prove
+symmetry, and show that every finite Gram matrix is positive semidefinite
+before describing it as an RKHS kernel. If it is an operator kernel,
+Green's function, or impulse response, name that role precisely. See
+`FOUNDATIONS.md` and the equation-level audit in `SIMILARITY_AUDIT.md`.

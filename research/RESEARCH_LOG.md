@@ -1751,3 +1751,16 @@ distinct learner or process-specific capability emerged. Rejected before
 implementation. Added the full record in `candidates/K13/DERIVATION.md`,
 updated the candidate register and similarity/prior-art records, and extended
 P25. No code, tests, training, or experiments were added or run.
+
+## 2026-12-05 — Distinguishing SSM operator kernels from Mercer kernels
+
+Reviewed the anonymous OpenReview manuscript *On Structured State-Space
+Duality*, marked under review at ICLR 2026. It calls the lower-triangular
+input-output coefficient array of a causal SSM an “SSM kernel.” Derived a
+two-step scalar instance \(M=\begin{bmatrix}0&0\\1&0\end{bmatrix}\), which
+is asymmetric and therefore is not a real positive-definite Gram matrix.
+This establishes that the source's general coefficient object is an
+impulse-response operator, not an RKHS kernel on sequence examples; no claim
+is made about every individual parameterization. Updated `FOUNDATIONS.md`,
+`PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, and P75. No candidate, code, test, or
+experiment was created.

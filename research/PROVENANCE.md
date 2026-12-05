@@ -126,6 +126,23 @@ claim.
   rejected as cores; human review remains pending.
 - Git commit: `f03520c` (candidate derivation and audit records).
 
+## Research artifact provenance — SSM kernel terminology audit
+
+- Date: 2026-12-05.
+- Artifacts: `FOUNDATIONS.md`, `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`,
+  `PHASE_STATUS.md`, `RESEARCH_LOG.md`, and P75 in `PITFALLS.md`.
+- Type: Independent two-step counterexample verifying that a cited SSM
+  impulse-response coefficient matrix need not be a Mercer/RKHS kernel. This
+  is a terminology clarification and prior-art record, not a candidate or
+  originality claim.
+- Source: Anonymous, double-blind manuscript *On Structured State-Space
+  Duality*, OpenReview PDF marked “Under review as a conference paper at ICLR
+  2026”; equations 3.2–3.3 and the first-page abstract were inspected.
+- New/copied code, data, figures, and experiments: none.
+- Repository tests: not run; no implementation was changed.
+- Candidate dispositions: K0–K13 unchanged; human review remains pending.
+- Git commit: to be filled after the research-record commit.
+
 ## Research artifact provenance — kernel-core admission clarification
 
 - Date: 2026-12-05.
