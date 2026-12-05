@@ -942,3 +942,50 @@ the reported experiments were not reproduced. See
 RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md.
 
 Sakamoto and Sato also published “Compression Method for Deep Diagonal State Space Model Based on H2 Optimal Reduction,” IEEE Control Systems Letters 9 (2025), 2043–2048, DOI [10.1109/LCSYS.2025.3591023](https://doi.org/10.1109/LCSYS.2025.3591023), with an [accepted arXiv manuscript](https://arxiv.org/abs/2507.10078v2). It applies finite-time H2 model-order reduction to complex diagonal SSM blocks in deep diagonal SSMs and evaluates a resulting compression pipeline. This is direct prior art for neural SSM H2 reduction and compression. It is related to, but distinct in scope from, their layer-coupled deep output-error bound: the screened H2 paper targets individual SSM input/output approximation and does not itself establish the later whole-stack bound. Neither paper defines a kernel on token histories.
+
+### Predictive-law states and kernel causal-state evolution
+
+Brodu and Crutchfield, “Discovering Causal Structure with Reproducing-Kernel
+Hilbert Space ε-Machines,” *Chaos* 32, 023103 (2022), DOI
+[10.1063/5.0062829](https://doi.org/10.1063/5.0062829), represent histories by
+predictive equivalence classes and use RKHS embeddings to infer causal
+structure and state evolution. This is prior art for the semantic state
+“histories with the same conditional future law” together with kernel-based
+causal evolution. See the [full preprint](https://arxiv.org/abs/2011.14821).
+
+Boots, Gordon, and Gretton, “Hilbert Space Embeddings of Predictive State
+Representations,” UAI 2013, PMLR R11:45–54,
+[official proceedings](https://proceedings.mlr.press/r11/boots13a.html),
+represent predictive states with conditional RKHS embedding operators and
+use kernel methods to estimate, predict, and update those representations.
+This is prior art for a causal future-test embedding with observation-driven
+updates.
+
+K14's direct-sum cylinder feature is a specific, mathematically explicit
+choice of future-law embedding for a finite observation alphabet. This review
+does not claim that its exact cylinder kernel is identical to the particular
+kernels or empirical estimators in either paper. The overlap is at the
+predictive-law state semantics and causal conditioning/evolution mechanism;
+the additional Gaussian kernel on that embedding follows the standard
+Hilbert-space positive-definite construction of Schoenberg (1938), DOI
+[10.1090/S0002-9947-1938-1501980-0](https://doi.org/10.1090/S0002-9947-1938-1501980-0).
+K14 supplies no separate learning objective, finite-state update, or
+task-level guarantee. See the [K14 derivation](candidates/K14/DERIVATION.md)
+and the [kernel causal-state screen](KERNEL_CAUSAL_STATE_SCREEN.md).
+
+### Exact component overlap: weighted common-prefix kernel
+
+Hamzi and Hutter, “Category-Native Solomonoff Approximation: From Algorithmic
+Geometry to Kernels, Operators, and Induction,” *Entropy* 28(9), 1005 (2026),
+[DOI: 10.3390/e28091005](https://doi.org/10.3390/e28091005), Eq. 16, define
+the positive-semidefinite shared-prefix feature kernel
+\[
+  k(x,y)=\sum_{u\preceq x,y}2^{-|u|}.
+\]
+This is the same base feature-sum formula as K14's cylinder path kernel.
+K14 omits the empty prefix, which changes the kernel by the constant-one
+kernel, and extends the convergent series from finite strings to infinite
+paths. This is exact component-level overlap in the path kernel, not
+equivalence of the paper's broader Solomonoff–Gromov framework or learner to
+K14. This result was found in a targeted search for common-prefix kernels;
+the search is not exhaustive.

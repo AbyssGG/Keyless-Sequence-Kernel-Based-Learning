@@ -1465,3 +1465,33 @@ RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md.
 **Evidence.** Sakamoto and Sato's [arXiv:2510.14542v3](https://arxiv.org/abs/2510.14542) derives a bound for cascades of stable complex LQO blocks with residual connections and LayerNorm, using layerwise time-limited h^2 model-reduction errors and input, impulse-response, and Lipschitz factors. The authors state that the bound can be conservative. I checked the displayed recurrence unrolling for coefficient consistency, but did not fully audit the proof.
 
 **Control.** State the model class, finite horizon, signal norms, and LayerNorm assumptions. Keep deterministic output-error bounds separate from minimax statistical risk and kernel properties. Do not claim a KSKBL result or reproduce the paper's reported compression performance without a separate derivation and experiment.
+
+### P105: kernelizing predictive embeddings does not create a new update rule
+
+**Trap.** Defining a characteristic feature map of conditional future laws,
+then applying a Gaussian kernel to those features, and treating the result
+as a new keyless sequence learner without deriving a distinct state update
+or learning objective.
+
+**Evidence.** RKHS kernel epsilon-machines represent predictive-equivalence
+classes and model causal evolution over them. HSE-PSRs represent conditional
+embeddings of future tests and provide prediction/update operations. Hamzi
+and Hutter (2026, Eq. 16) also define the same weighted shared-prefix
+indicator kernel used by K14, up to the empty-prefix term and extension to
+infinite paths. A Gaussian kernel on the resulting embedding is a standard
+positive-definite transform; it does not by itself change those state
+semantics. For the cylinder embedding in K14, exact conditioning shifts every
+length-n coordinate from the length-(n+1) coordinate, so the exact
+representation is infinite. The even/odd parity construction shows that
+truncation at any finite horizon is not closed under this update for
+unrestricted processes.
+
+**Control.** Separate (1) the predictive equivalence relation, (2) the
+future-law feature map, (3) the causal update, (4) any radial kernel applied
+to the feature, and (5) the fitted prediction rule. Compare each component
+with prefix-tree kernels, kernel causal states, and HSE-PSRs. For a finite
+approximation, state
+the process class, memory and precision budget, and prove a closure or error
+guarantee. Do not treat a PSD wrapper or a finite tensor shape as evidence of
+a novel learner. See `candidates/K14/DERIVATION.md` and
+`KERNEL_CAUSAL_STATE_SCREEN.md`.

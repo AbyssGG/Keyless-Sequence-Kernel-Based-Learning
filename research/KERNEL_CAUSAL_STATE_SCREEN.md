@@ -234,6 +234,36 @@ equation- and scope-level screening findings, not a complete model
 equivalence proof and not a global novelty search. Human review remains
 pending.
 
+## K14 follow-up: predictive-law quotient kernel
+
+K14 tests the finite-alphabet future-law version of the question above. It
+uses the explicit kernel
+
+\[
+  k_{\mathrm{cyl}}(y,y')=\sum_{n\ge 1}2^{-n}
+  \mathbf{1}\{y_{1:n}=y'_{1:n}\}
+\]
+
+and embeds a conditional future law by its weighted cylinder probabilities.
+This is a valid characteristic embedding of future laws on the stated
+finite-alphabet path space. Its state semantics are the predictive
+equivalence relation already used in kernel ε-machines. Its exact causal
+update is conditioning on the observed symbol and shifting the cylinder
+index, which is the same class of predictive-state evolution studied by
+kernel causal-state methods and HSE-PSRs. The candidate's particular cylinder
+kernel is not asserted identical to the kernels used in those estimators;
+the complete algorithms are not asserted equivalent. The Gaussian
+kernelization is a standard Schoenberg transform and adds no distinct update
+or learning objective.
+
+The representation is countably infinite. For any finite cutoff m, the
+even/odd parity pair on m+1 binary symbols gives identical states through
+horizon m but different exact post-observation states. Thus K14 has no exact
+finite-horizon closed update for unrestricted processes. It is rejected
+before implementation. The derivation, parity proof, and complexity analysis
+are recorded in `candidates/K14/DERIVATION.md`; P105 records the recurrence
+trap. No test or experiment was run.
+
 ## Additional boundary: kernel scoring of output paths
 
 The broader objective axis is also occupied. Path-space scoring rules based
@@ -269,3 +299,15 @@ general KSKBL next-token model. Its Gram support is sample-history lookup,
 which differs from Transformer token-addressed KV retrieval and must be
 reported separately. See `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md` for
 equations, scope, and comparison limits.
+
+## K14 follow-up: exact base-kernel prior art
+
+A separate search for the candidate's shared-prefix feature formula found
+Hamzi and Hutter (2026, Eq. 16), which defines a native positive-semidefinite
+prefix-tree kernel by summing \(2^{-|u|}\) over shared prefixes. This matches
+K14's base cylinder-path kernel formula, except that K14 omits the empty
+prefix (a constant-one term) and extends the sum to infinite paths. This is
+exact component-level overlap, not full-model equivalence. It reinforces the
+K14 rejection independently of the predictive-state overlap above. See
+[the publisher article](https://www.mdpi.com/1099-4300/28/9/1005) and the
+candidate record.

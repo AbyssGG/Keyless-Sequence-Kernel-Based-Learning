@@ -3,7 +3,7 @@
 ## Summary
 
 The project has not completed Phase 6 for a KSKBL algorithm. The Phase 3
-originality gate remains open: K0–K13 have all been rejected as core
+originality gate remains open: K0–K14 have all been rejected as core
 candidates, and no human originality review has occurred. The later phases
 depend on admitting a candidate, so diagnostic code and tests do not count as
 completion of Phases 4–8.
@@ -13,11 +13,11 @@ completion of Phases 4–8.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K13 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kVNN polynomial-kernel Volterra layers, EWS, Volterra signature, K-prop temporal-filter gradient propagation, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, Kernel Analog Forecasting and streaming KAF, SPARE recurrent-state compression, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, Kernel Occupation Readout, kernel dynamical models, kernel state-space models, discrete history operators, and weighted-automata sequence kernels. The KAPS, multi-state recurrent kernel, FRACTAL, ICML 2026 group-composition, and weighted-automata full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
-| 2. Independent mathematical research | In progress | K0–K13 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
-| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K13 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
-| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11–K13 have no code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
-| 5. Correctness verification | Not complete | The current 68-test suite exercises diagnostic mechanisms and prior-art regressions only. K8–K10 NumPy witnesses check limited mathematical identities; K11–K13 have no core implementation. No test suite validates an accepted PyTorch KSKBL core. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K14 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kVNN polynomial-kernel Volterra layers, EWS, Volterra signature, K-prop temporal-filter gradient propagation, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, Kernel Analog Forecasting and streaming KAF, SPARE recurrent-state compression, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, Kernel Occupation Readout, kernel dynamical models, kernel state-space models, discrete history operators, weighted shared-prefix tree kernels including the Solomonoff prefix kernel, and weighted-automata sequence kernels. The KAPS, multi-state recurrent kernel, FRACTAL, ICML 2026 group-composition, and weighted-automata full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
+| 2. Independent mathematical research | In progress | K0–K14 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
+| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K14 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
+| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11–K14 have no code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
+| 5. Correctness verification | Not complete | The current 68-test suite exercises diagnostic mechanisms and prior-art regressions only. K8–K10 NumPy witnesses check limited mathematical identities; K11–K14 have no core implementation. No test suite validates an accepted PyTorch KSKBL core. |
 | 6. Learning verification | Not complete | The one-seed K0 lag-one probe is a rejected-candidate sanity check. No learning experiment has tested an accepted KSKBL mechanism. |
 
 ## Recorded test evidence
@@ -900,3 +900,44 @@ RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md and P103.
 Screened Sakamoto and Sato's arXiv:2510.14542v3 on output-error-bounded compression of deep state-space models. The source covers stable complex LQO layers with residual connections and LayerNorm and derives a finite-horizon sum of layerwise h^2 errors weighted by propagated gains. The displayed recurrence unrolling was checked for coefficient consistency; the full proof was not audited. The result is deterministic model-compression analysis, not a minimax prediction-risk theorem and not a sequence kernel. Reported evaluations were not reproduced. Added the source screen and P104. No candidate, implementation, test, benchmark, or experiment was added. Phase 1 remains in progress; Phases 4–6 remain incomplete; human review remains pending.
 
 The same source chase confirmed Sakamoto and Sato's 2025 IEEE Control Systems Letters paper on finite-time H2 reduction for deep diagonal SSM compression (DOI 10.1109/LCSYS.2025.3591023; arXiv:2507.10078v2). It is direct prior art for reducing SSM blocks inside neural sequence models, while its per-block objective is distinct from the later layer-coupled output-error bound. Neither is a sequence-kernel learner. Reported compression evaluations were not reproduced.
+
+## Phase 2–3 follow-up — K14 predictive-law quotient kernel, 2026-12-05
+
+Started from the distinction between histories that induce different future
+laws, rather than requiring a state to reconstruct complete history. For
+finite-alphabet future paths, the weighted direct sum of all finite
+cylinder-probability vectors is a well-defined Hilbert feature map and
+separates future laws. Its induced Gaussian Hilbert-space kernel is positive
+definite by Schoenberg's theorem. Conditioning on an observed symbol gives
+an exact shift-and-normalize update, but it requires the full infinite
+cylinder family. The even/odd parity witness shows that truncating to horizon
+m does not yield an exact closed update for unrestricted processes.
+
+The mechanism was compared with Brodu and Crutchfield's RKHS kernel
+epsilon-machines and Boots, Gordon, and Gretton's HSE-PSR conditional
+embedding/update rules. This is scoped mechanism-family overlap, not a claim
+that the complete estimators are algebraically identical. The Gaussian
+transform is a standard kernel construction, and K14 defines no distinct
+learning rule. K14 is rejected as a KSKBL core before implementation. Added
+`candidates/K14/DERIVATION.md` and cross-references in originality,
+similarity, prior-art, README, and pitfall records. No code, tests, benchmarks,
+training, or experiments were added or run. Phase 1 remains in progress,
+Phase 3 remains open, Phases 4–6 remain incomplete, and human review is
+pending. Primary sources: [KEM preprint](https://arxiv.org/abs/2011.14821),
+[HSE-PSR proceedings](https://proceedings.mlr.press/r11/boots13a.html),
+[Hamzi and Hutter (2026)](https://www.mdpi.com/1099-4300/28/9/1005), and
+[Schoenberg (1938)](https://doi.org/10.1090/S0002-9947-1938-1501980-0).
+
+## Phase 1 follow-up — exact shared-prefix kernel screen, 2026-12-05
+
+A targeted search for the K14 base kernel found Hamzi and Hutter's 2026
+shared-prefix indicator kernel in Equation 16. The weights \(2^{-|u|}\) and
+prefix feature sum match K14's cylinder-path kernel formula, apart from the
+empty-prefix constant and extension from finite strings to infinite paths.
+This upgrades the base-kernel relation to exact component-level prior art.
+It does not establish equivalence between the paper's broader
+Solomonoff–Gromov framework and K14. Combined with the kernel causal-state
+and HSE-PSR update overlap, the candidate remains rejected. No code, test, or
+experiment was added or run. Phase 1 remains in progress; Phase 3 remains
+open; Phases 4–6 remain incomplete; human review remains pending. Source:
+[publisher article](https://www.mdpi.com/1099-4300/28/9/1005).

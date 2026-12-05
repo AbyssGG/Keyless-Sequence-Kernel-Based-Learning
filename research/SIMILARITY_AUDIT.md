@@ -2106,3 +2106,42 @@ do not constitute a positive-definite similarity kernel on histories. The
 Sakamoto–Sato bound is not a minimax prediction-risk result; its theorem
 assumptions and proof require separate review before reuse. No candidate is
 admitted.
+
+## K14 — predictive-law quotient kernel
+
+K14 defines a future-path kernel from all finite cylinder-prefix indicators,
+embeds each conditional future law as its cylinder-probability vector in a
+weighted Hilbert direct sum, and applies a Gaussian kernel to the resulting
+embeddings. The cylinder mixture is positive definite, the embedding
+separates future laws on a finite alphabet, and the Gaussian transform is
+positive definite. These claims follow from the displayed feature map and
+the standard Hilbert-space Gaussian-kernel result; they establish validity
+of this kernel construction, not originality.
+
+The state semantics are predictive equivalence, already represented by
+kernel ε-machines. HSE-PSRs likewise represent conditional embeddings of
+future tests and update them after observations. K14's conditioning-and-shift
+equation is a direct update of the same conditional future law. The reviewed
+papers' complete estimation procedures are not asserted to be algebraically
+identical to K14, and K14's particular cylinder-prefix kernel is not claimed
+to equal their empirical kernels. The finding is substantive mechanism-family
+overlap, not full-model equivalence. Applying a Gaussian radial transform
+does not add a new transition or learning rule.
+
+There is also exact component-level overlap in the base kernel: Hamzi and
+Hutter (2026, Eq. 16) give the shared-prefix indicator feature sum with
+weights \(2^{-|u|}\). K14 drops the empty-prefix term and extends the same
+convergent formula to infinite paths. This is an exact kernel-component
+relation, while their complete framework is not equivalent to K14.
+
+There is a separate exact-memory obstruction: the all-cylinder feature is
+infinite, while truncation at horizon m fails exact recursive closure for
+unrestricted processes. Uniform even- and odd-parity laws on m+1 bits agree
+on every proper marginal but induce different remaining m-bit laws after
+conditioning on the first bit. No restricted process family, finite-state
+approximation theorem, or measurable task advantage was established.
+
+**Disposition:** Rejected before implementation. No code, tests, benchmark,
+or experiment was added. Human review remains pending. See
+`candidates/K14/DERIVATION.md`, `KERNEL_CAUSAL_STATE_SCREEN.md`, and P105 in
+`PITFALLS.md`.

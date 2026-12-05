@@ -2400,3 +2400,75 @@ Added RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md, P103–P104, and
 cross-references
 in prior art, similarity audit, design space, foundations, phase status,
 README, and the white paper. Source-reported results were not reproduced.
+
+## 2026-12-05 — K14 predictive-law quotient kernel
+
+### Research question
+
+Can a causal kernel learner preserve only the distinction between histories
+that induce different complete future laws, while maintaining a finite,
+recursively updateable state?
+
+### Independent derivation
+
+For a finite observation alphabet, define each history's future law through
+its finite-cylinder probabilities. The weighted Hilbert direct sum of these
+probability vectors is bounded in norm by one and separates the complete
+future law because cylinder sets generate the path sigma algebra. The
+associated prefix-match kernel is positive definite, and a Gaussian kernel
+over the resulting embeddings is positive definite by Schoenberg's theorem.
+Conditioning on the next observation shifts each length-n cylinder
+probability to a length-(n+1) probability and normalizes by the observed
+symbol's probability.
+
+The exact state therefore requires the infinite cylinder family. For a
+finite horizon m, uniform laws over even- and odd-parity strings of length
+m+1 agree on all proper marginals but produce different post-observation
+m-symbol future laws. This disproves exact closure of the truncated state for
+unrestricted processes. The proof does not exclude restricted process
+classes or approximate finite states.
+
+### Adversarial review and decision
+
+Kernel ε-machines already use predictive equivalence, RKHS future-law
+embeddings, and causal evolution over predictive states. HSE-PSRs use
+conditional RKHS embeddings of future tests with prediction and observation
+updates. K14's exact cylinder feature is a specific construction and is not
+claimed to be identical to those papers' empirical kernels or complete
+estimators. The overlap is in the core predictive-law state semantics and
+conditioning update. The Gaussian transform is standard; K14 defines no
+separate learning objective or update rule. The natural finite-horizon state
+is not closed, and no approximation theorem or task-specific advantage was
+derived. Decision: **Rejected as a KSKBL core before implementation**.
+
+### Provenance and validation
+
+Primary records checked: Brodu and Crutchfield (2022),
+[arXiv:2011.14821](https://arxiv.org/abs/2011.14821); Boots, Gordon, and
+Gretton (2013), [PMLR proceedings](https://proceedings.mlr.press/r11/boots13a.html);
+and Schoenberg (1938), DOI
+[10.1090/S0002-9947-1938-1501980-0](https://doi.org/10.1090/S0002-9947-1938-1501980-0).
+No complete-model equivalence is asserted. The search is targeted, not
+global. No code, test, benchmark, training, or experiment was added or run.
+The mathematical checks are analytic arguments recorded in
+`candidates/K14/DERIVATION.md`, not experimental evidence. Human review is
+pending. See P105 for the recorded failure constraint.
+
+### K14 prior-art extension: shared-prefix kernel
+
+A targeted search for the base path-kernel formula found Hamzi and Hutter's
+“Category-Native Solomonoff Approximation: From Algorithmic Geometry to
+Kernels, Operators, and Induction,” *Entropy* 28(9), 1005 (2026),
+[DOI 10.3390/e28091005](https://doi.org/10.3390/e28091005). Equation 16
+defines a PSD kernel by summing \(2^{-|u|}\) over prefixes shared by two
+strings. This is an exact component-level match to K14's cylinder-prefix
+feature sum after removing the empty-prefix constant; K14 uses the convergent
+extension to infinite paths. The comparison is limited to this kernel
+component, not the paper's complete framework or learning procedure.
+
+This new source strengthens, but does not replace, the earlier scoped
+comparison to kernel \u03b5-machines and HSE-PSRs. Combined, the evidence shows
+the base kernel formula itself and the predictive-law state/update family are
+already occupied. K14 remains rejected before implementation. No code, test,
+benchmark, or experiment was added or run. The targeted search is not a
+global novelty search, and human review remains pending.

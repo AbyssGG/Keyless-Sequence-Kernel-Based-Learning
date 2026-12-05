@@ -69,6 +69,15 @@ rejection; they do not validate a new candidate.
 | K11: RKHS prediction and innovation correction | Rejected | Pending | The generic Mercer-feature state prediction plus observation-innovation correction is already a core component of Ralaivola and d'Alché-Buc's 2003 kernel Kalman filter and has a later equation-level development in the Kernel Kalman Rule (Gebhardt et al., 2019). This is component-family overlap, not a finding that either complete state estimator is equivalent to a general neural token predictor. No task-level gap was specified, so no implementation or experiment was warranted. See `candidates/K11/DERIVATION.md` and `KERNEL_KALMAN_FILTER_2003_SCREEN.md`. |
 | K12: finite-group product state with kernel readout | Rejected | Pending | Marchetti et al. (ICML 2026) directly study finite-group cumulative products and construct a quadratic RNN whose decoded hidden outputs equal encoded prefix products (arXiv v2 Eqs. 19–21), plus a parallel tree construction. This is overlap in computed task/prefix map, not an assertion that the internal state parameterizations or arbitrary added kernel readouts are identical. The state kernel is a standard PSD pullback, and the product quotient loses histories that share a product. No distinct learning objective or capability was established. See candidates/K12/DERIVATION.md. |
 | K13: truncated path-signature state | Rejected | Pending | The finite-order tensor state, its chunk product, and its induced PSD kernel are standard truncated path-signature/signature-kernel constructions. K13 extends K3's order-two projection but does not change the core algebra. Király–Oberhauser (2019) and recurrent signature-feature learning (Tóth et al., 2025) are direct prior art. No distinct learner or task capability was established. See `candidates/K13/DERIVATION.md`. |
+| K14: predictive-law quotient kernel | Rejected | Pending | The direct-sum cylinder embedding is a valid characteristic feature map for future laws on a finite alphabet, and the Gaussian transform is PSD by Schoenberg's theorem. The state semantics and conditioning/shift update substantially overlap RKHS kernel causal states and HSE-PSRs; the radial transform adds no distinct update or learning rule. The exact feature is infinite, and finite-horizon truncation is not recursively closed for unrestricted processes (parity witness). No finite-state approximation guarantee or task-level capability was established. See `candidates/K14/DERIVATION.md` and `KERNEL_CAUSAL_STATE_SCREEN.md`. |
+
+K14's base future-path kernel also has an exact formula-level predecessor:
+Hamzi and Hutter's 2026 Solomonoff prefix-tree kernel sums the same shared
+prefix indicator features with weights \(2^{-|u|}\) (Eq. 16). K14 omits the
+empty-prefix feature and extends the convergent formula from finite strings
+to infinite paths. This is an exact base-kernel component overlap, not
+equivalence of their complete framework to K14. Combined with the predictive
+state and update overlap below, it leaves no distinct K14 core mechanism.
 
 RFSF-DP and RFSF-TRP are additional direct component prior art for causal
 signature-kernel features with diagonal or tensor random projection. Both
@@ -96,13 +105,13 @@ opened. See PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md.
 
 No candidate currently meets the project's originality gate. This is the
 working research conclusion, not a claim that a global literature or patent
-search has proved nonexistence. K0–K13 remain rejected as KSKBL core
-contributions. K0–K3 code and tests are diagnostic artifacts; K4–K13 were
+search has proved nonexistence. K0–K14 remain rejected as KSKBL core
+contributions. K0–K3 code and tests are diagnostic artifacts; K4–K14 were
 rejected before a core implementation. K4–K7 have no code; K8 has an
 isolated NumPy projection witness, K9 has a derivation plus an isolated NumPy
 equivalence witness, and K10 has an isolated NumPy pooling-identity witness.
 These diagnostics are not integrated into the core.
-No candidate is approved for integration.
+K11–K14 have no code. No candidate is approved for integration.
 
 The K3 recheck makes its mathematical relation more precise. Under the
 explicit convention that input tokens are increments of a piecewise-linear
