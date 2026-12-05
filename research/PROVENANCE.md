@@ -869,9 +869,10 @@ claim.
   in the paper and the published measurements are not KSKBL evidence.
 - Repository tests: not run because no implementation changed. Markdown
   references and `git diff --check` were reviewed.
-- Git: artifact was uncommitted at the time this provenance record was
-  written; record the archival commit after it is created. Do not invent or
-  backdate a commit identifier.
+- Git: the artifact set was first archived in commit `844725b`
+  (`docs(research): screen kernel ridge attention`). This provenance update
+  records that identifier; it does not backdate the research or imply that
+  KRA was a KSKBL candidate.
 - Candidate dispositions: K0–K14 remain rejected; no K15 was opened. Phase 1
   remains in progress, Phase 2 has no admitted candidate, Phase 3 remains
   open, Phases 4–6 remain incomplete, and human review remains pending.
