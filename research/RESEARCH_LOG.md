@@ -2218,3 +2218,29 @@ experiment was run. K0–K13 remain rejected; human review is pending. Phases
 1–2 remain in progress, Phase 3 remains open, and Phases 4–6 remain
 incomplete. Primary source: [Sp2Learn
 (PMLR)](https://proceedings.mlr.press/v57/arrivault16.html).
+
+
+## 2026-12-05 — Kernel Dynamical Modeling prior-art screen
+
+A targeted follow-up search found Ralaivola and d'Alché-Buc's NIPS 2003
+Kernel Dynamical Modeling paper, which had not been listed in the current
+KSKBL prior-art register. I inspected the official full paper, including
+Eqs. (2)–(8) and the Mackey–Glass and Santa Fe Laser evaluation sections.
+KDM embeds observed vectors with a Mercer feature map, estimates affine
+feature-space dynamics, projects the finite observed trajectory to an RKHS
+subspace, and learns a support vector preimage regressor for prediction.
+
+This is direct family-level prior art for causal prediction with an
+operative kernel feature state and no token-addressed retrieval of past
+sequence values under the project's operational Keyless definition. The
+paper's finite-sample basis and fixed-delay/vector domain do not establish
+complete-model equivalence to a general fixed-width neural token-sequence
+architecture. The paper's experimental results were not reproduced.
+
+Added `KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`, P98, and cross-references
+in prior-art, similarity, originality, foundations, design-space, README,
+white paper, and phase records. No candidate was opened; K0–K13 remain
+rejected. No code, test, benchmark, or experiment was added or run. Phase 1
+remains in progress, Phase 3 remains open, and Phases 4–6 remain incomplete.
+Primary sources: [official NIPS record](https://papers.nips.cc/paper_files/paper/2003/hash/8d09e4b85c783cbc30c9b8ae175f2d33-Abstract.html),
+[full paper](https://proceedings.neurips.cc/paper_files/paper/2003/file/8d09e4b85c783cbc30c9b8ae175f2d33-Paper.pdf).

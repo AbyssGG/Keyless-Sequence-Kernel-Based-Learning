@@ -614,3 +614,12 @@ linear representation; Sp2Learn and the existing K5 audit cover the adjacent
 Hankel/automata realization family. The count-feature counterexample also
 shows why exact closure does not establish order-sensitive task value. K0–K13
 remain rejected and human originality review remains pending.
+
+Ralaivola and d'Alché-Buc's Kernel Dynamical Modeling already uses a Mercer
+feature space as the hidden state for nonlinear time-series prediction, fits
+affine dynamics there, and decodes predictions with a learned preimage
+regressor. This blocks broad novelty claims for kernel-induced causal state
+dynamics under the project's Keyless definition. Their model is not asserted
+equivalent to a general KSKBL architecture because its domain, finite-sample
+state basis, and readout differ. See
+`KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.

@@ -725,3 +725,19 @@ any submission.
   remains pending; Phases 4–6 remain incomplete.
 - Primary source inspected: [Sp2Learn
   (PMLR)](https://proceedings.mlr.press/v57/arrivault16.html).
+
+
+### Phase 1: Kernel Dynamical Modeling prior-art screen, 2026-12-05
+
+- Used search to identify the NIPS 2003 paper, then inspected its complete
+  official PDF, including the RKHS transition, maximum-likelihood estimator,
+  finite-sample subspace construction, preimage SVR, and reported experiments.
+- Classified it as direct family-level prior art for keyless causal prediction
+  with an operative kernel feature state. Kept the conclusion scoped: the
+  fixed-delay/vector domain and finite-sample basis do not establish complete
+  equivalence to a general fixed-width KSKBL architecture.
+- Added a source screen, P98, and project-document cross-references. No
+  candidate, implementation, test, reproduction, or originality claim was
+  created. Human review remains pending; Phases 4–6 remain incomplete.
+- Primary sources: [official NIPS record](https://papers.nips.cc/paper_files/paper/2003/hash/8d09e4b85c783cbc30c9b8ae175f2d33-Abstract.html),
+  [full paper](https://proceedings.neurips.cc/paper_files/paper/2003/file/8d09e4b85c783cbc30c9b8ae175f2d33-Paper.pdf).

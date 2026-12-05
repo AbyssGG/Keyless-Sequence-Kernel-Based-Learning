@@ -46,6 +46,12 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
   implementation; the generic kernel-state prediction and feature-residual
   correction overlap the Kernel Kalman Rule. This is a component-level
   finding, not full-model equivalence to a neural token predictor.
+- Kernel Dynamical Modeling (Ralaivola and d'Alché-Buc, NIPS 2003) learns
+  affine dynamics in an RKHS observation feature space for nonlinear
+  time-series prediction. It blocks broad claims for keyless kernel state
+  dynamics, while its fixed-delay/vector domain and finite-sample basis do not
+  establish full-model equivalence to a general KSKBL architecture. See
+  `research/KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.
 - Continuation-aware kernel memory: screened against Alvarez (2026), which
   proves task-specific exact state bounds for kernel attention and ridge
   updates. The attention result uses token keys and values and is not a
@@ -64,12 +70,14 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
 - Phase 0–8 gate status: see research/PHASE_STATUS.md. Phases 4–8 are not
   complete for an accepted KSKBL core because no candidate passed Phase 3.
 - Working mathematical definition: research/FOUNDATIONS.md.
-- A KSKBL core must use a positive-definite kernel in its causal history/state
-  computation or learning objective and must not retrieve historical token
-  contents through token-indexed query-address lookup. Removing a Transformer
-  Key projection alone does not meet the originality gate.
+- A KSKBL core must use a positive-definite kernel that materially changes
+  causal state formation, state update, or prediction readout. A training-
+  only kernel does not meet this gate. The core must also avoid retrieval of
+  historical token contents through token-indexed query-address lookup.
+  Removing a Transformer Key projection alone does not meet the originality
+  gate.
 - Human originality review: Pending.
-- Diagnostic test suite: 67 passed on 2026-12-05. These tests do not verify
+- Diagnostic test suite: 68 passed on 2026-12-05. These tests do not verify
   an accepted KSKBL core.
 - K10 identity witness: direct, streamed, and chunked weighted pooling agreed
   within 2.3e-16 absolute error on one seeded float64 diagnostic; this does not

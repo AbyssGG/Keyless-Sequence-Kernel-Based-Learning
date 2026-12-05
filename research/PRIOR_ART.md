@@ -798,3 +798,21 @@ Source: Denis Arrivault, Dominique Benielli, François Denis, and Rémi Eyraud,
 for the Spectral Learning of Weighted Automata](https://proceedings.mlr.press/v57/arrivault16.html),
 PMLR 57, 105–119. The official publisher PDF was inspected for linear representations,
 Hankel rank, rank factorization, and transition construction.
+
+## Kernel Dynamical Modeling for nonlinear time series
+
+Liva Ralaivola and Florence d'Alché-Buc, “Dynamical Modeling with Kernels for
+Nonlinear Time Series Prediction,” *Advances in Neural Information
+Processing Systems 16* (NIPS 2003), 129–136,
+[official paper record](https://papers.nips.cc/paper_files/paper/2003/hash/8d09e4b85c783cbc30c9b8ae175f2d33-Abstract.html),
+[full paper](https://proceedings.neurips.cc/paper_files/paper/2003/file/8d09e4b85c783cbc30c9b8ae175f2d33-Paper.pdf).
+The paper embeds observed vectors with a Mercer feature map, learns affine
+dynamics in the RKHS feature space by maximum likelihood, projects a finite
+training trajectory into its feature span, and uses support vector regression
+to approximate the preimage for prediction. It reports Mackey–Glass and
+Santa Fe Laser time-series experiments. This is direct component-level prior
+art for an operative kernel feature state and causal dynamics. The paper's
+finite-sample basis and fixed-delay/vector domain do not establish an
+equivalence to a general fixed-width token-sequence architecture. The full
+paper was inspected; results were not reproduced. See
+`KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.

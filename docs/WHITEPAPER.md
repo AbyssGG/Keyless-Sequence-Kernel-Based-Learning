@@ -158,6 +158,14 @@ equivalent to an unspecified KSKBL learner. The observation kernel and the
 separate kernel over KSS models have different domains. See
 research/KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md.
 
+Kernel Dynamical Modeling (Ralaivola and d'Alché-Buc, NIPS 2003) is earlier
+prior art for nonlinear time-series prediction through affine dynamics in an
+RKHS observation feature space, followed by a learned preimage regressor.
+This blocks broad novelty claims for causal prediction from a kernel feature
+state. Its finite-sample basis and fixed-delay/vector domain do not establish
+complete-model equivalence to a general KSKBL architecture. See
+research/KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md.
+
 Exact realization of linear discrete history analyses is another relevant
 boundary. Zhou et al. characterize when a prescribed history projection is
 closed under transport, derive minimum linear state augmentations on finite

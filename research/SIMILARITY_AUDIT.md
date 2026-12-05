@@ -1989,3 +1989,16 @@ no originality status. A PSD feature kernel and closed recurrence still need
 an order-sensitive task argument, a learning objective, and comparison with
 recurrent kernel models. The count-feature example `k(p,q)=n(p)^T n(q)`
 collapses permutations and cannot distinguish `AB` from `BA` at readout.
+
+## Kernel feature-space dynamics
+
+Ralaivola and d'Alché-Buc's KDM already defines causal time-series dynamics
+in an RKHS observation feature space, estimates an affine transition, and
+learns a preimage predictor. This is direct mechanism-family overlap for
+kernel-driven recurrent state proposals, not a complete-model equivalence to
+an unspecified KSKBL model. Its input is a vector or fixed-delay embedding;
+its finite feature basis comes from the observed training trajectory, and its
+output uses a separately learned SVR preimage. A KSKBL distinction must
+specify and test its prefix domain, width scaling, transition, decoder, and
+learning rule. No candidate was opened. See
+`KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.

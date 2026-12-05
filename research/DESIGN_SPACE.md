@@ -922,3 +922,11 @@ collapsing `AB` and `BA`. Therefore finite rank, PSD, exact streaming closure,
 and Keyless operation do not by themselves imply order-sensitive prediction,
 task sufficiency, or a new kernel-learning mechanism. Do not extend the
 criterion to arbitrary infinite-rank kernels or nonlinear state encoders.
+
+An RKHS-valued affine state transition is also established in Kernel
+Dynamical Modeling for nonlinear time-series prediction. That model embeds
+the current observation or fixed-delay vector, fits feature-space dynamics,
+and learns a preimage readout. A prefix-kernel proposal is not distinguished
+from this family merely by describing its state as a kernel feature. Compare
+the domain, state width, update, decoder, and learning objective. See
+`KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.

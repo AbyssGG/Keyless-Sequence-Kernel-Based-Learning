@@ -344,3 +344,10 @@ a Phase 2 design constraint, not a new algorithm or originality result. Its
 finite-alphabet realization is structurally within weighted-automaton linear
 representations, and its count-feature counterexample shows that closure
 alone does not retain order or guarantee predictive value.
+
+Kernel Dynamical Modeling (Ralaivola and d'Alché-Buc, NIPS 2003) is direct
+prior art for causal prediction with an operative Mercer feature map and
+affine dynamics in the resulting RKHS. Its finite-sample coordinates and
+preimage regression differ from a general fixed-width prefix-state learner,
+but the broad “kernel feature state + causal dynamics” category is occupied.
+See `research/KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.

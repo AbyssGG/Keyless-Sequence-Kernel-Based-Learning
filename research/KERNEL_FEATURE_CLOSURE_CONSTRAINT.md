@@ -165,6 +165,14 @@ papers by Bellaouar et al. provide additional prior art for automata-based
 sequence-kernel evaluation, but their full equations remain unavailable in
 this audit; see `WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md`.
 
+Ralaivola and d'Alché-Buc's Kernel Dynamical Modeling separately provides a
+direct predecessor for affine dynamics in an RKHS observation feature space,
+with finite-sample subspace coordinates and a learned preimage readout. Its
+state is a feature of the current vector or fixed-delay embedding, rather
+than the finite-rank feature map of every growing prefix considered here.
+This is material family-level overlap, not exact equivalence to the closure
+criterion; see `KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.
+
 There is also a structural analogy to the nullspace-invariance condition in
 the discrete-history-operator audit: discarded directions must remain
 irrelevant after transport. The domains and operators differ. DHO studies

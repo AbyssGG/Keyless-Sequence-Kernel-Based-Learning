@@ -1332,3 +1332,21 @@ weighted automata and Hankel methods, and separately prove order sensitivity,
 task value, learning semantics, and a substantive distinction. Do not extend
 the criterion to arbitrary RKHS kernels or nonlinear state maps. See
 `KERNEL_FEATURE_CLOSURE_CONSTRAINT.md`.
+
+### P98: overlooking kernel dynamical models as keyless sequence prior art
+
+**Trap.** Claiming that a Mercer kernel used in a causal recurrent state is
+new because the model has no Transformer Key projection or token-addressed
+KV cache.
+
+**Evidence.** Ralaivola and d'Alché-Buc (NIPS 2003) embed observations in an
+RKHS, fit affine feature-space dynamics, and predict nonlinear time series
+through a learned preimage regressor. The kernel materially defines the
+causal state and prediction mechanism. Their finite-sample feature basis and
+fixed-delay/vector domain are narrower than a general KSKBL architecture, so
+the finding is family-level overlap rather than full-model equivalence.
+
+**Control.** Compare the kernel domain, exact transition, state width versus
+training-set size, preimage/readout, and learning objective. Do not make
+“first keyless kernel-based sequence predictor” claims. See
+`KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.
