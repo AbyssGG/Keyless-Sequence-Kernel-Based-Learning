@@ -683,3 +683,38 @@ claim.
   review remains pending. Phase 1 remains in progress; Phase 3 remains open;
   Phases 4–6 remain incomplete.
 - Git commit: `fae3e55` (artifact commit).
+
+
+## Research artifact provenance — Kernel Analog Forecasting screens
+
+- Date: 2026-12-05.
+- Artifacts: `KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md` and
+  `STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`, with updates to the prior-art
+  register, similarity audit, design space, foundations, phase status,
+  pitfalls, research log, AI usage, README, and white paper.
+- Type: AI-assisted primary-source research and scoped mathematical
+  mechanism comparison. No candidate, implementation, test, reproduction,
+  or originality claim was created.
+- Sources: Faheem Gilani, Dimitrios Giannakis, and John Harlim,
+  “Kernel-based prediction of non-Markovian time series,” *Physica D* 418
+  (2021), DOI 10.1016/j.physd.2020.132829, and arXiv:2007.04286; Dimitris
+  Giannakis, Amelia Henriksen, Joel A. Tropp, and Rachel Ward, “Learning to
+  Forecast Dynamical Systems from Streaming Data,” *SIAM Journal on
+  Mathematics of Data Science* 5(1) (2023), DOI 10.1137/21M144983X, and
+  arXiv:2109.09703. The full first preprint and the complete author-hosted
+  technical draft for the second paper were inspected, with publisher
+  metadata checked. Reported experiments were not reproduced.
+- Mathematical scope: The 2021 work is prior art for delay-window kernel
+  regression of future observables in partially observed non-Markovian
+  systems. The 2023 work is prior art for finite-feature streaming kernel
+  forecasting without inference-time training-sample lookup when approximation
+  dimensions are fixed. Under the project's operational restriction, this
+  inference path satisfies the no-token-address-lookup condition in its
+  forecasting setting. Neither screen asserts a kernel on arbitrary token
+  prefixes or complete-model equivalence to an unspecified KSKBL core.
+- Repository checks: `git diff --cached --check` passed. Tests were not run
+  because this change contains research documentation only.
+- Candidate disposition: K0–K13 remain rejected; no K14 was opened. Human
+  review remains pending. Phase 1 remains in progress; Phase 3 remains open;
+  Phases 4–6 remain incomplete.
+- Git commit: `af204c0` (artifact commit).
