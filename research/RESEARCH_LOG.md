@@ -1816,6 +1816,32 @@ similarity, K8, originality, design-space, phase, and provenance records. No
 candidate or code was created; no tests or experiments were run. The Phase 3
 gate remains open and Phases 4–6 remain incomplete.
 
+## 2026-12-05 — infinite-memory predictive-state prior-art review
+
+Reviewed the full arXiv v4 HTML for Wieck-Sosa and Shalizi's *Generative
+Sequence Modeling for Infinite Memory Processes via Predictive States*,
+revised 2026-11-17. Equations 3–17 and Theorems 1–3 define a recursively
+predictively sufficient state and identify it through conditional
+expectations of \(k\geq2p+1\) random Fourier functions on a finite future
+block, under explicit state-space, injectivity, and analytic assumptions.
+Theorem 1 extends one-step plus recursive predictive sufficiency to all
+future horizons on standard Borel spaces. The RNN estimates witness
+expectations; an MDN estimates the next-observation density. Traced the
+\(2p+1\) count to Amir et al.'s finite-witness theorem (NeurIPS 2023), a
+general analytic-embedding result rather than a sequence update.
+
+The paper explicitly distinguishes the witness role of its random features
+from the usual kernel-approximation use and says it is a theoretical study of
+predictive-state modeling rather than a new architecture or training
+procedure. This is direct prior art for finite-dimensional predictive
+sufficiency and infinite-memory generative sequence modeling, but not a
+kernel-derived state update. Synthetic and *C. elegans* experiments were
+read as source claims and were not reproduced. Added prior-art rows for both
+the sequence paper and its finite-witness theorem source, similarity and
+design-space notes, the predictive-state screen entry, and P83.
+No candidate, core code, tests, or experiment was added; Phases 1–3 remain
+open and Phases 4–6 remain incomplete.
+
 ## 2026-12-05 — RFSF-TRP sequence-feature recurrence audit
 
 Read Tóth, Oberhauser, and Szabó's full arXiv v2 HTML for Random Fourier

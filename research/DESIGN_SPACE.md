@@ -612,6 +612,20 @@ different task-level property and compare under matched prediction horizon,
 state dimension, parameter budget, and training objective. See
 KERNEL_CAUSAL_STATE_SCREEN.md.
 
+Wieck-Sosa and Shalizi (2026, arXiv:2609.38524v4) extend the predictive-state
+boundary to infinite-memory stochastic processes. They use \(2p+1\) or more
+random Fourier witness functions of a finite future block to identify a state
+space with intrinsic Hausdorff dimension \(p\) under explicit geometric and
+analytic assumptions, then estimate it with an RNN and the conditional
+density with an MDN. In the paper, random features identify predictive
+states; they do not form a
+kernel-derived recurrent transition. This closes generic claims to
+finite-dimensional predictive sufficiency, random-feature witnesses, and
+recurrent generative prediction without a kernel-specific operator. Its
+\(2p+1\) witness count uses Amir et al.'s general finite-witness theorem, not
+a sequence-learning contribution specific to that model. See
+PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md.
+
 ## Finite-horizon minimax regret for infinite-memory prediction
 
 Aggarwal (2026) gives a precise regret benchmark for a particular source

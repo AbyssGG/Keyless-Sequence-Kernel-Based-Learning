@@ -257,6 +257,28 @@ claim.
   pending. Phases 4–6 remain incomplete.
 - Git commit: 8351896 (RFSF-DP recurrence follow-up); provenance update follows.
 
+## Research artifact provenance — infinite-memory predictive-state review
+
+- Date: 2026-12-05.
+- Artifacts: PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md, PRIOR_ART.md,
+  SIMILARITY_AUDIT.md, DESIGN_SPACE.md, ORIGINALITY.md, PHASE_STATUS.md,
+  RESEARCH_LOG.md, and P83 in PITFALLS.md.
+- Type: Equation- and theorem-level prior-art review. No new candidate or
+  originality claim was created.
+- Sources: Michael Wieck-Sosa and Cosma Rohilla Shalizi, arXiv:2609.38524v4,
+  revised 2026-11-17. Full arXiv HTML inspected for Eqs. 3–17, Theorems 1–5,
+  Sections 2.1–2.4, and the stated assumptions and experiment setup. Tal Amir,
+  Steven J. Gortler, Ilai Avni, Ravina Ravina, and Nadav Dym, NeurIPS 36
+  (2023), DOI 10.52202/075280-1845. The official proceedings paper and
+  abstract were inspected to trace the finite-witness theorem that the 2026
+  paper applies. Proofs and reported 2026 experiments were not independently
+  reproduced.
+- New/copied code, data, figures, and experimental results: none.
+- Repository tests: not run; no implementation changed.
+- Candidate disposition: K0–K13 unchanged; no candidate was opened. Human
+  originality review remains pending. Phases 4–6 remain incomplete.
+- Git commit: pending.
+
 ## Research artifact provenance — KAPS-related eigenfunction-filter audit
 
 - Date: 2026-12-05.

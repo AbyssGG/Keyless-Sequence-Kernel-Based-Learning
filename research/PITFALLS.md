@@ -69,6 +69,28 @@ after structural edits, as for core code. Refactor shared validation logic
 when complexity grows; do not suppress style findings to preserve a quick
 prototype.
 
+### P83: treating random Fourier witnesses as a kernel sequence update
+
+**Trap.** Calling a predictive-state estimator kernel-based because it uses
+random Fourier features or conditional expectations of future-block probes.
+
+**Evidence.** Wieck-Sosa and Shalizi (2026, arXiv:2609.38524v4) use at least
+\(2p+1\) random Fourier test functions to identify a predictive-state space
+with intrinsic Hausdorff dimension \(p\) under stated geometric and analytic
+assumptions. They explicitly distinguish these witness functions from the
+usual use of random features to approximate a kernel. Their estimator uses
+an RNN to predict the conditional witness expectations and an MDN for the
+observation law; it does not define a kernel-derived recurrent state
+transition. The \(2p+1\) witness-count result applies Amir et al.'s 2023
+general finite-witness theorem, so do not attribute that mathematical tool
+solely to the sequence-model paper.
+
+**Control.** State whether random features serve as kernel approximations,
+state-identification probes, or model inputs. Define the domain and role of
+any Mercer kernel separately, and write the kernel-dependent state update
+explicitly. A finite witness embedding or predictive-sufficiency theorem
+alone is not a KSKBL kernel mechanism.
+
 ## Candidate review checklist
 
 Before promoting any candidate, record a response for every relevant item:
@@ -89,6 +111,9 @@ Before promoting any candidate, record a response for every relevant item:
   mechanisms; compare finite-state filters, recurrent kernel states, budgeted
   dictionaries, recursive high-order kernels, finite-rank limits, temporal
   reservoir kernels, and recurrent GP kernels.
+- [ ] P45–P83: inspect newer source-specific controls, including predictive
+  sufficiency, random-feature signatures, finite predictive-state witnesses,
+  online kernel states, and experiment/provenance traps.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited
   separately.
 - [ ] P13–P15: evidence, scope, limitations, and provenance are explicit.

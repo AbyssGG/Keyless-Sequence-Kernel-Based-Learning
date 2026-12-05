@@ -499,6 +499,30 @@ originality finding. No code, tests, or experiments were added or run. K0–K13
 remain rejected; Phase 1 is still in progress, Phase 3 remains open, and
 Phases 4–6 remain incomplete.
 
+## Phase 1–2 follow-up — infinite-memory predictive states, 2026-12-05
+
+Reviewed Wieck-Sosa and Shalizi's arXiv v4, revised 2026-11-17. The paper
+models infinite-memory stationary processes with recursively updated
+predictive states, proves that one-step sufficiency plus recursive closure
+implies all-horizon sufficiency, and identifies a state space with intrinsic
+Hausdorff dimension \(p\) using at least \(2p+1\) random Fourier witness
+functions of a finite future block under compact-semialgebraic, injectivity,
+and analytic-extension assumptions. An RNN estimates conditional witness
+expectations and an MDN
+estimates the next-observation density. The authors distinguish their random
+features from kernel approximation and state that the work analyzes existing
+predictive-state ideas rather than introducing an architecture or training
+procedure. This is strong predictive-state prior art, but not a
+kernel-derived state update or complete-model equivalence to KSKBL.
+
+Updated the predictive-state screen, prior-art table, similarity audit,
+design-space constraints, originality summary, and P83. Traced the witness-
+count argument to Amir et al.'s 2023 general finite-witness theorem; this
+does not add a sequence-kernel mechanism. No candidate was
+opened, K0–K13 remain rejected, and no code or experiment was added or
+reproduced. Phase 1 remains in progress; Phase 2 remains in progress; Phase 3
+remains open; Phases 4–6 remain incomplete.
+
 ## Phase 1–2 follow-up — RFSF-TRP streaming recurrence audit, 2026-12-05
 
 Reviewed Tóth, Oberhauser, and Szabó's 2025 Random Fourier Signature Features

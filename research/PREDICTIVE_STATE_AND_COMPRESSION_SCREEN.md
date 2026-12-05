@@ -81,6 +81,56 @@ form does use kernel comparisons and coefficients over a training-history
 support. That is sample-support dependence, not Transformer attention, and
 must be stated separately from any support-free fixed-state requirement.
 
+## Infinite-memory predictive-state estimation
+
+Wieck-Sosa and Shalizi study a stationary process with an unobserved
+finite-dimensional predictive state:
+\[
+X_{t+1}=G(\varepsilon_{t+1},S_t),\qquad
+S_t=\tau(S_{t-1},X_t)=R(X_{-\infty:t}).
+\]
+Their Theorem 1 states that one-step predictive sufficiency plus a recursive
+state update implies sufficiency for the whole future. This extends the
+Shalizi–Crutchfield result to standard Borel spaces.
+
+To identify a state space with intrinsic Hausdorff dimension \(p\), they
+choose a finite future block
+\(U_t=X_{t+1:t+m+1}\) and \(k\geq2p+1\) random Fourier witness functions
+\[
+\varphi_i(u)=\cos(\Omega_i^\top u+\alpha_i),\qquad
+Z_t=\mathbb{E}[\varphi(U_t)\mid\mathcal{F}_t].
+\]
+Under their stated conditions, the map from predictive state to \(Z_t\) is
+almost surely injective, and the one-step conditional law is determined by
+\(Z_t\). The conditions include a compact semialgebraic state space with
+Hausdorff dimension \(p\), injectivity of the finite-block future law in the
+state, and a jointly real-analytic extension of the relevant characteristic
+function. The block length must distinguish all state values.
+
+The random Fourier features are witness functions for state identification.
+The authors explicitly distinguish this role from the usual use of random
+features to approximate a kernel. Their estimator learns the conditional
+expectations with an RNN and models the next-observation distribution with a
+mixture-density network. The RNN update is a standard recurrent estimator
+over a fixed finite-lag input; it is not an RKHS kernel-state transition.
+The \(2p+1\) finite-witness argument is based on Amir et al.'s 2023 theorem
+for suitable analytic families. That theorem is a general embedding result,
+not a sequence-learning operator.
+
+Their convergence results impose stationarity, exponential beta-mixing, and
+function-class assumptions, and allow network widths to grow with sample
+size. The paper's synthetic and *C. elegans* experiments were not reproduced.
+
+This work is direct prior art for finite-dimensional predictive sufficiency
+with infinite-range process memory, finite random witnesses, recurrent
+estimation, and generative rollout. It does not establish complete-model
+equivalence to a KSKBL learner and does not supply a kernel-based sequence
+state update. Its use of random features must not be misreported as a
+random-feature approximation of a KSKBL sequence kernel. A surviving
+candidate must show a distinct kernel operator or update with a testable
+property beyond this work, HSE-PSR, PSRNN/RFF-PSR/RPSP, and kernel causal
+states. No candidate is opened by this screen.
+
 ## Exact restricted mapping to K1-A
 
 The representation-level relation can be made exact under a restricted
@@ -191,6 +241,19 @@ remains pending, and Phases 1–3 remain open; Phases 4–6 remain incomplete.
   DOI: [10.3390/e21070640](https://doi.org/10.3390/e21070640). The primary
   full text was inspected for the predictive rate-distortion definition,
   variational objective, LSTM encoder/decoder, and evaluation scope.
+- Michael Wieck-Sosa and Cosma Rohilla Shalizi, “Generative Sequence Modeling
+  for Infinite Memory Processes via Predictive States,” arXiv:2609.38524v4
+  (2026-11-17), [full arXiv HTML](https://arxiv.org/html/2609.38524). The
+  main text, theorem statements, assumptions, RNN/MDN estimator, and
+  experiment setup were inspected. Proofs, code, and reported experiments
+  were not independently reproduced.
+- Tal Amir, Steven J. Gortler, Ilai Avni, Ravina Ravina, and Nadav Dym,
+  “Neural Injective Functions for Multisets, Measures and Graphs via a Finite
+  Witness Theorem,” NeurIPS 36 (2023), DOI
+  [10.52202/075280-1845](https://doi.org/10.52202/075280-1845). The official
+  proceedings abstract and paper were inspected to trace the finite-witness
+  theorem used by Wieck-Sosa and Shalizi. No sequence-model equivalence is
+  claimed.
 
 No third-party code, data, figures, or experimental results were copied or
 reproduced.

@@ -79,6 +79,14 @@ an autoregressive neural learner. This evidence further narrows future
 novelty claims and does not change K13's Rejected disposition. See
 RFSF_STREAMING_AUDIT.md.
 
+Wieck-Sosa and Shalizi's 2026 predictive-state study is additional
+task-level prior art for infinite-memory generative prediction from
+finite-dimensional recursively sufficient states. Its random Fourier
+features act as state-identification witnesses, while its estimator uses an
+RNN and MDN; it does not introduce a kernel-derived recurrent state update.
+No KSKBL candidate is opened, and this finding is not a complete-model
+equivalence claim. See PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md.
+
 ## Consolidated originality finding: 2026-12-05
 
 No candidate currently meets the project's originality gate. This is the

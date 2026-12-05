@@ -1214,6 +1214,44 @@ parameter count, and learning objective. Their reported experiments were
 not reproduced; no new candidate, implementation, test, or performance
 claim was made.
 
+## Infinite-memory predictive-state estimation: 2026-12-05
+
+Wieck-Sosa and Shalizi's arXiv v4 model is
+\[
+X_{t+1}=G(\varepsilon_{t+1},S_t),\qquad
+S_t=\tau(S_{t-1},X_t)=R(X_{-\infty:t}),
+\]
+with a recursively updated state sufficient for the future. Theorem 1 shows
+that one-step predictive sufficiency plus recursive closure implies
+all-horizon sufficiency. Theorems 2–3 use \(k\geq2p+1\) random Fourier
+functions of a finite future block to identify a state space with intrinsic
+Hausdorff dimension \(p\) and its one-step conditional law, almost surely under
+compact-semialgebraic, state-identifiability, and analytic-characteristic-
+function assumptions.
+The \(2p+1\) finite-witness step is attributed by the paper to Amir et al.'s
+2023 finite-witness theorem for analytic families, a general embedding result
+that is not a sequential learning operator.
+
+The estimator learns conditional expectations of these witness functions
+using an RNN and estimates the next-observation density using an MDN. The
+paper explicitly says its purpose is theoretical analysis rather than
+introducing a new architecture or training procedure. Its random Fourier
+features serve as low-dimensional witnesses, not as a kernel approximation
+that defines the recurrent transition. The theory imposes stationarity,
+exponential beta-mixing, and network-class assumptions; widths may grow with
+sample size. Synthetic and *C. elegans* experiments are reported by the
+authors but were not reproduced.
+
+This is direct task-level prior art for finite-dimensional predictive
+sufficiency and generative recurrence on infinite-memory processes. It is
+not complete-model equivalence to a KSKBL neural layer and does not define a
+kernel-based state update. Consequently, neither “fixed-dimensional
+predictive state,” “RFF probes of future blocks,” nor recursive generative
+prediction alone is an available novelty claim. A candidate still needs a
+distinct kernel operator/update and a falsifiable property beyond this work,
+PSRNN, HSE-PSR, RFF-PSR/RPSP, and kernel causal states. No candidate was
+opened. See P83 and PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md.
+
 ## Recurrent kernel machines for sequence modeling: 2026-12-05
 
 Liang et al. (NeurIPS 2019) derive a sequence model from a recurrent kernel
