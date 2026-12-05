@@ -1,5 +1,33 @@
 # AI use disclosure
 
+## Phase 1 equation audit — NvoFDE variable-order operators — 2026-12-05
+
+AI assistance inspected the official AAAI-25 source equations and derived a
+counterexample to generic inversion between the displayed variable-order
+Caputo derivative and fractional integral. It differentiated a scalar
+composition analytically using beta and digamma identities and cross-checked
+the derivative with high-precision numerical quadrature. The conclusion is
+scoped to operator equivalence; the paper itself states that the general
+time-dependent-order branches differ. AI assistance also drafted the
+standalone diagnostic script; it does not contain a KSKBL algorithm. No
+KSKBL candidate, core code, KSKBL test, or reported experiment was produced.
+See P193 and
+`NVOFDE_VARIABLE_ORDER_OPERATOR_AUDIT.md`.
+
+## Phase 1 prior-art audit — LOFT-RNN — 2026-12-05
+
+AI-assisted research searched and reviewed the publisher record, Crossref
+metadata, KFUPM publication record, and a dated secondary abstract page for
+LOFT-RNN. It inspected the official AAAI-25 NvoFDE paper at equation level
+and checked the publisher record and indexed excerpts for Huang et al.'s
+2020 variable-order fractional recurrent network. It recorded the overlap
+in adaptive fractional memory, distinguished a causal lag operator from a
+PSD sequence-domain kernel, and documented the unresolved LOFT-RNN
+online-first date and full-text access limit. No code, tests, experiments,
+or reported results were produced or reproduced. No KSKBL candidate or
+originality certification was made. See P192 and
+`LOFT_RNN_PRIOR_ART_AUDIT.md`.
+
 ## Phase 1 prior-art and causality audit — Echo — 2026-12-05
 
 AI-assisted research inspected the primary arXiv v1 HTML equations for

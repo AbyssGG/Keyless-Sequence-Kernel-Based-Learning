@@ -1,5 +1,51 @@
 # Research provenance
 
+## 2026-12-05 — NvoFDE variable-order operator check
+
+- Artifact: `NVOFDE_VARIABLE_ORDER_OPERATOR_AUDIT.md`, P193, diagnostic
+  `diagnostics/nvofde_variable_order_inverse_witness.py`, and a scope
+  clarification in `LOFT_RNN_PRIOR_ART_AUDIT.md`; cross-references are in
+  the phase-status, research-log, pitfalls, and AI-use records.
+- Source: Cui et al., “Neural Variable-Order Fractional Differential
+  Equation Networks,” AAAI-25 (2025), official proceedings PDF, Section 3.1,
+  Eqs. (4), (6), and (7).
+- Work performed: used (x(t)=t) and (alpha_\varepsilon(t)=a+\varepsilon t)
+  to derive the variable-order Caputo derivative and the first derivative of
+  the proposed integral composition at constant order. Checked the analytic
+  derivative with high-precision quadrature and centered differences.
+- Result: (G'(0)=-\frac{a}{2}(\psi(2)+\frac12)\ne0), so no generic
+  variable-order inverse identity holds for these displayed operators. This
+  confirms, rather than contradicts, the paper's statement that general
+  variable-order differential and integral cases differ.
+- Scope: this does not invalidate the integral equation as a separate model,
+  does not establish full-model equivalence with LOFT-RNN or KSKBL, and opens
+  no candidate. The optional research dependency is isolated from runtime
+  code. No KSKBL core, test, or reported experiment was added or reproduced.
+  Human review remains pending.
+
+## 2026-12-05 — LOFT-RNN variable-order fractional memory screen
+
+- Artifact: `LOFT_RNN_PRIOR_ART_AUDIT.md`, P192, and cross-references in the
+  prior-art, similarity, originality, phase-status, design-space, pitfalls,
+  AI-use, research-log, and K9 derivation records.
+- Sources: Rajchakit et al., DOI `10.1016/j.neunet.2026.109537`; official
+  ScienceDirect and KFUPM records; Crossref metadata; an Ebiotrade page dated
+  2026-08-22; Cui et al., AAAI-25 and arXiv:2503.16207; Huang et al., DOI
+  `10.1016/j.cam.2019.112633`.
+- Work performed: compared the exposed state/input-conditioned Caputo order
+  with earlier adaptive variable-order fractional neural and recurrent
+  mechanisms; checked full-history cost and the KSKBL kernel admission rule;
+  separated DOI deposit, issue, and secondary abstract dates.
+- Result: adaptive fractional order is occupied component-family prior art.
+  The fractional lag operator alone is not a proved PSD sequence kernel.
+  LOFT-RNN's exact online-first date and full-text equations remain
+  unresolved; no complete-model equivalence or Keyless certification is
+  made. No KSKBL candidate was opened.
+- Scope: direct LOFT-RNN full-text access failed. The NvoFDE official paper
+  was inspected at equation level; the 2020 source was checked through its
+  publisher record and indexed excerpts. No code, data, figures, or reported
+  results were copied or reproduced. Human review remains pending.
+
 ## 2026-12-05 — Echo prior-art and causality audit
 
 - Artifact: `ECHO_PRIOR_ART_CAUSALITY_AUDIT.md`, P191, and

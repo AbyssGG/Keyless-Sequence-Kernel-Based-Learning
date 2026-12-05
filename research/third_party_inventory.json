@@ -381,8 +381,8 @@
     {
       "name": "mpmath",
       "version": "1.3.0",
-      "purpose": "Transitive dependency.",
-      "dependency_class": "transitive",
+      "purpose": "Optional high-precision quadrature for isolated research diagnostics.",
+      "dependency_class": "direct optional",
       "license": "BSD",
       "license_metadata_source": "License metadata",
       "official_project_url": "https://github.com/fredrik-johansson/mpmath",

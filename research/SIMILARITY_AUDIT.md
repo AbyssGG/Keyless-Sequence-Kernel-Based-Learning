@@ -1,5 +1,22 @@
 # Mathematical similarity audit
 
+## Adaptive fractional-order history — P192
+
+LOFT-RNN's accessible equations describe a state/input-conditioned order in
+a Caputo history recurrence. NvoFDE (AAAI-25, 2025) already uses an order
+depending on time and hidden features; Huang et al. (2020) provide earlier
+variable-order fractional recurrent-network prior art. This is component-
+family overlap and rules out treating “learn an order to adapt fractional
+memory” alone as a KSKBL novelty claim. It does not prove full-model
+equivalence. The LOFT-RNN source's exact publication timeline is unresolved,
+and direct full-text access failed. The available records do not show a PSD
+sequence-domain Gram kernel participating in the model; fractional history
+weights alone do not establish one. The abstract reports \(O(N^2d)\) direct
+untruncated history computation. See `LOFT_RNN_PRIOR_ART_AUDIT.md`.
+NvoFDE's variable-order Caputo and fractional-integral branches are not
+generically inverse; the operator-level counterexample is in P193 and
+`NVOFDE_VARIABLE_ORDER_OPERATOR_AUDIT.md`.
+
 ## Echo and constant-state kernel-ridge retrieval
 
 Echo (Sridhar and Johansen, CAIS 2026; DOI

@@ -137,6 +137,21 @@ coefficient appears to omit a Jacobian. The equation checks are recorded in
 `research/VORT_PRIOR_ART_AUDIT.md` and P151. They do not imply that corrected
 SOE approximation is impossible.
 
+Cui et al.'s NvoFDE (AAAI-25, 2025) occupies the broader adaptive
+fractional-order component: its order depends on time and hidden features,
+and its fractional integral update incorporates past hidden features.
+Huang et al. (2020) also study variable-order fractional discrete-time
+recurrent neural networks. These are not exact equivalence claims for K9's
+finite exponential bank or for the complete source models; they rule out
+treating adaptive fractional order alone as a new memory principle.
+LOFT-RNN is a further, temporally ambiguous adjacent source whose accessible
+abstract states an \(O(N^2d)\) untruncated-history cost. The source limits
+and comparison are recorded in `research/LOFT_RNN_PRIOR_ART_AUDIT.md` and
+P192. NvoFDE's variable-order Caputo and fractional-integral branches are
+not generic inverses; do not transfer their recurrence or solver claims
+across those formulations (P193,
+`research/NVOFDE_VARIABLE_ORDER_OPERATOR_AUDIT.md`).
+
 ### Sharp forecast-risk approximation for algebraic mode banks
 
 Song (2026, arXiv:2610.08816v2, revised 2026-11-25) proves matching
@@ -230,6 +245,9 @@ a uniform approximation bound nor tests learning, performance, or originality.
 - Tino (2020), [Dynamical Systems as Temporal Feature Spaces](https://jmlr.org/papers/v21/19-589.html), JMLR 21(44). Official full text inspected for recurrent state-induced sequence kernels.
 - Al-Shedivat et al. (2017), [Learning Scalable Deep Kernels with Recurrent Structure](https://jmlr.org/papers/v18/16-498.html), JMLR 18(82). Official full text inspected for learned recurrent embeddings in kernel methods.
 - Nabil Mlaiki (2026), [VORT: Adaptive Power-Law Memory for NLP Transformers](https://arxiv.org/abs/2605.08966v1), arXiv:2605.08966v1. Official arXiv v1 HTML inspected for the GL weight, SOE bank recurrence, routing, retrieval, and displayed theorem equations. The SOE truncation and coefficient equations have scoped inconsistencies documented in `research/VORT_PRIOR_ART_AUDIT.md`; results and experiments were not reproduced.
+- Wenjun Cui et al. (2025), [Neural Variable-Order Fractional Differential Equation Networks](https://arxiv.org/abs/2503.16207), AAAI-25. The official proceedings PDF was inspected for the time/hidden-feature-dependent order and history-integral update. Results were not reproduced.
+- Lan-Lan Huang, Ju H. Park, Guo-Cheng Wu, and Zhi-Wen Mo (2020), [Variable-order fractional discrete-time recurrent neural networks](https://doi.org/10.1016/j.cam.2019.112633), *Journal of Computational and Applied Mathematics* 370, 112633. The publisher record and indexed article excerpts were checked; the complete proof and implementation were not audited in this screen.
+- Grienggrai Rajchakit et al. (2027 issue), [Learnable-order fractional recurrent networks: Structured identification of memory in non-stationary sequences](https://doi.org/10.1016/j.neunet.2026.109537), *Neural Networks* 205, 109537. The accessible abstract describes a hidden/input-conditioned order and an \(O(N^2d)\) untruncated-history cost. DOI deposit and secondary abstract dates precede the issue date, but the publisher online-first date is unresolved and full-text access failed. See P192.
 - Yuheng Song (2026), [The Cost of Long Memory: State, Context, and Stability Complexity in Sequence Models](https://arxiv.org/abs/2610.08816v2), arXiv:2610.08816v2, revised 2026-11-25. Official v2 HTML inspected for Theorem 1, the finite-context linear-state class, and Appendix B.9. The target comparison here uses Theorem 1 after aligning K9's zero-based lag index with the one-based forecast index. Proofs, constants, and reported experiments were not independently reproduced.
 
 Searches were targeted at the identified mechanism and do not establish

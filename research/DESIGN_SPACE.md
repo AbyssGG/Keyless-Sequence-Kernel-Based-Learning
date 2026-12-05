@@ -1,5 +1,19 @@
 # Mathematical design space
 
+## Adaptive fractional order is occupied prior art
+
+Do not treat a state- or input-conditioned fractional order as an
+independent KSKBL contribution by itself. NvoFDE (AAAI-25, 2025) conditions
+fractional order on time and hidden features, and earlier work studies
+variable-order fractional recurrent networks. A candidate in this area must
+derive a separate sequence-level positive-definite kernel that materially
+changes causal state formation or readout, satisfy the project Keyless
+condition, and state the full-history or compressed-state cost. The
+fractional calculus lag operator alone does not supply a Mercer sequence
+kernel. LOFT-RNN's exact publication date and full-text details remain
+unresolved; this scope is recorded in P192 and
+`LOFT_RNN_PRIOR_ART_AUDIT.md`.
+
 ## Causal normalization must use only available history
 
 Echo's fixed-statistic kernel-ridge retrieval is adjacent prior art, but its

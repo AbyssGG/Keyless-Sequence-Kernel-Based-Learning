@@ -1,5 +1,48 @@
 # Research pitfalls and recurrence controls
 
+## P193: applying a constant-order inverse identity to variable order
+
+**Trap.** Treating a variable-order Caputo differential equation and a
+variable-order fractional integral equation as the same model by reusing the
+constant-order composition identity.
+
+**Evidence.** In NvoFDE's definitions, the outer integral at time \(t\) uses
+\(\alpha(t)\), while historical Caputo derivative values at time \(s\) use
+\(\alpha(s)\). For \(x(t)=t\) and \(\alpha_\varepsilon(t)=a+\varepsilon t\),
+the derivative of the proposed inverse composition at zero order variation
+is \(-\frac{a}{2}(\psi(2)+\frac12)\ne0\). The paper itself notes that the
+general variable-order differential and integral scenarios differ. See
+`NVOFDE_VARIABLE_ORDER_OPERATOR_AUDIT.md`.
+
+**Control.** Compare the operator definitions before comparing recurrences.
+Prove the composition identity for the actual order function, or treat the
+differential and integral equations as separate mechanisms. Keep each
+numerical scheme and theorem attached to the operator it analyzes.
+
+## P192: mistaking adaptive fractional memory for a KSKBL kernel
+
+**Trap.** Treating a state/input-conditioned fractional order as a new
+sequence mechanism, calling its lag weights an RKHS kernel without a
+sequence-domain positive-definiteness proof, or inferring public availability
+from a DOI deposit timestamp or issue date.
+
+**Evidence.** NvoFDE (AAAI-25, 2025) makes the order depend on time and hidden
+features and integrates past hidden features. Huang et al. (2020) study
+variable-order fractional discrete-time recurrent networks. LOFT-RNN's
+publisher record assigns it to January 2027, its Crossref DOI deposit is
+dated August 2026, and a secondary abstract page is dated August 22, 2026;
+the publisher online-first date remains unresolved. Its accessible abstract
+reports \(O(N^2d)\) untruncated history computation. The available sources do
+not establish a PSD sequence-level Gram kernel for these operators.
+
+**Control.** Audit the earliest public source separately from DOI creation,
+online-first publication, and issue date. Compare state/input conditioning,
+fractional discretization, addressing, state size, and full complexity with
+the closest earlier methods. Require a symmetric PSD sequence kernel and an
+operative inference-time role before admitting a Kernel-Based mechanism.
+Limit conclusions to the source material actually inspected. See
+`LOFT_RNN_PRIOR_ART_AUDIT.md`.
+
 ## P191: using a full-sequence normalization in causal training
 
 **Trap.** Treating exclusive-prefix statistics as sufficient to guarantee

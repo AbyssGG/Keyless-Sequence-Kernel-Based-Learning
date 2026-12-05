@@ -1,5 +1,26 @@
 # Originality review
 
+## Variable-order fractional memory prior art
+
+LOFT-RNN's accessible abstract describes an input/state-conditioned order
+for a type-I Caputo history recurrence. NvoFDE (AAAI-25, 2025) already
+defines a learnable order dependent on time and hidden features, while
+Huang et al. (2020) study variable-order fractional discrete-time recurrent
+networks. This is substantive component-family overlap for any candidate
+whose only distinction is an adaptive fractional memory order. It does not
+establish complete-model equivalence to a KSKBL mechanism.
+
+The LOFT-RNN article is assigned to a January 2027 issue, but its Crossref
+deposit and a secondary abstract page are dated August 2026. The exact
+publisher online-first date is unresolved, and direct full-text access
+failed. Its fractional lag operator is not, by itself, a symmetric
+positive-definite kernel on sequence histories. The available material does
+not establish a KSKBL operational sequence kernel or permit complete
+Keyless classification. No candidate status changed and no originality
+certification is made. See P192 and `LOFT_RNN_PRIOR_ART_AUDIT.md`.
+NvoFDE's differential and integral branches are not generally equivalent
+when the order varies; the equation-level boundary is recorded in P193.
+
 ## Echo prior-art boundary
 
 Echo is established adjacent prior art for fixed-state kernel-ridge

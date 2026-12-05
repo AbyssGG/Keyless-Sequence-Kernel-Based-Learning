@@ -19,6 +19,7 @@ environment packages:
 | --- | --- | --- | --- | --- |
 | [PyTorch](https://github.com/pytorch/pytorch) | 2.15.0+cpu | Compound license expression in wheel metadata; see inventory | Runtime tensor and autograd framework | No |
 | [NumPy](https://numpy.org) | 2.5.5 | Compound license expression in wheel metadata; see inventory | Optional environment support for PyTorch NumPy interoperability; not imported by the KSKBL core | No |
+| [mpmath](https://github.com/fredrik-johansson/mpmath) | 1.3.0 | BSD | Optional high-precision quadrature for isolated research diagnostics; not imported by the KSKBL core | No |
 | [Pytest](https://github.com/pytest-dev/pytest) | 9.2.0 | MIT | Optional test tooling | No |
 | [Pyink](https://github.com/google/pyink) | 26.5.1 | MIT | Optional Google-style formatter | No |
 | [Pylint](https://github.com/pylint-dev/pylint) | 4.1.5 | GPL-2.0-or-later | Optional static analysis | No |

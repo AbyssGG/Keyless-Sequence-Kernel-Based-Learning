@@ -1,5 +1,56 @@
 # Research log
 
+## Phase 1 equation audit — NvoFDE variable-order operators — 2026-12-05
+
+Inspected the official AAAI-25 NvoFDE equations for its variable-order
+Caputo derivative (Eq. 6) and variable-order fractional integral equation
+(Eq. 7). The paper explicitly notes that the general time-dependent-order
+branches differ. Independently set \(x(t)=t\) and
+\(\alpha_\varepsilon(t)=a+\varepsilon t\), evaluated the Caputo derivative,
+and differentiated the candidate inverse composition at \(\varepsilon=0\).
+The beta/digamma calculation gives
+\(G'(0)=-\frac{a}{2}(\psi(2)+\frac12)\ne0\), so the constant-order
+inverse identity does not hold generically. A high-precision quadrature and
+centered-difference calculation was used as a sanity check with a
+reproducible diagnostic script; the analytic derivation is the proof.
+
+This does not invalidate Eq. 7 as a separately defined model and does not
+contradict the paper's caveat. It means the Eq. 6 L1 discretization and Eq. 7
+ABM discretization are not interchangeable without additional assumptions.
+Added P193, `NVOFDE_VARIABLE_ORDER_OPERATOR_AUDIT.md`, and isolated
+diagnostic `diagnostics/nvofde_variable_order_inverse_witness.py`. No
+KSKBL candidate, core code, test, or learning experiment was added; no
+reported result was reproduced. K0–K18 remain rejected, Phase 3 has no
+admitted candidate, and Phases 4–6 remain incomplete. Human review remains
+pending.
+
+## Phase 1 prior-art timing and mechanism audit — LOFT-RNN — 2026-12-05
+
+Screened LOFT-RNN's publisher record, Crossref metadata, KFUPM record, and a
+dated secondary abstract page. The article is assigned to a January 2027
+volume, but Crossref records an August 2026 DOI deposit and the secondary
+page is dated August 22, 2026; no publisher online-first date was verified.
+I therefore record the chronology as unresolved and do not use the future
+volume date as proof of first availability.
+
+At mechanism level, the abstract describes a bounded fractional order
+conditioned on the current hidden state and input, a Caputo L1 history
+discretization, and direct untruncated-history cost \(O(N^2d)\). The earlier
+NvoFDE paper (AAAI-25, 2025) already makes fractional order depend on time
+and hidden features and integrates past hidden features; Huang et al. (2020)
+already study variable-order fractional discrete-time recurrent neural
+networks. This is adjacent component-family overlap, not complete-system
+equivalence. A fractional lag operator is not automatically a PSD sequence
+kernel, and the accessible material does not establish a Mercer sequence
+kernel or KSKBL's operational kernel role.
+
+Direct LOFT-RNN full-text access failed. Its full Keyless status, all
+equations, code, and results remain unaudited. No K19 or other candidate was
+opened, and no code, test, or experiment was added or run. K0–K18 remain
+rejected; Phase 1 remains targeted and non-exhaustive, Phase 3 has no
+admitted candidate, and Phases 4–6 remain incomplete. Added P192 and
+`LOFT_RNN_PRIOR_ART_AUDIT.md`; human review remains pending.
+
 ## Phase 1 prior-art and causality audit — Echo — 2026-12-05
 
 Inspected Sridhar and Johansen's primary arXiv v1 HTML for Echo, including

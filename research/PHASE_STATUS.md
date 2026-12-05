@@ -1,5 +1,23 @@
 # Phase 0–8 status
 
+P193 independently verifies that the variable-order Caputo derivative and
+the variable-order fractional integral equation in NvoFDE (AAAI-25, Eqs. 6
+and 7) are not generic inverses. The paper itself notes the general
+time-dependent-order cases differ. This narrows P192's NvoFDE comparison to
+family-level overlap; it does not invalidate the separately defined
+integral model or establish KSKBL novelty. No candidate was opened. See
+`NVOFDE_VARIABLE_ORDER_OPERATOR_AUDIT.md` and
+`diagnostics/nvofde_variable_order_inverse_witness.py`.
+
+P192 records LOFT-RNN as temporally ambiguous adjacent prior art for
+state/input-conditioned variable-order fractional history. Earlier NvoFDE
+(AAAI-25, 2025) and Huang et al. (2020) establish the broader variable-order
+fractional neural mechanism family. The available LOFT-RNN abstract reports
+quadratic direct full-history cost and does not establish an operative PSD
+sequence kernel. Full-text access failed; no complete-model equivalence,
+Keyless certification, or KSKBL novelty conclusion is made. No candidate or
+implementation was opened. See `LOFT_RNN_PRIOR_ART_AUDIT.md`.
+
 P191 screens Echo (Sridhar and Johansen, CAIS 2026) as adjacent prior art for
 constant-state kernel-ridge key-value retrieval. Its explicit query/key read
 fails the strict Keyless gate. An equation-level witness also shows that the

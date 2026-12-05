@@ -1,5 +1,27 @@
 # Prior-art investigation
 
+## Variable-order fractional recurrent dynamics
+
+Rajchakit et al., [“Learnable-order fractional recurrent networks: Structured
+identification of memory in non-stationary sequences”](https://doi.org/10.1016/j.neunet.2026.109537),
+describe a state/input-conditioned order for a type-I Caputo recurrent
+history operator. The publisher assigns the article to *Neural Networks*
+205 (January 2027), while Crossref records an August 2026 DOI deposit and a
+secondary abstract page is dated 2026-08-22; the exact publisher
+online-first date is unresolved. The abstract reports direct untruncated
+history cost \(O(N^2d)\). NvoFDE (Cui et al., AAAI-25, 2025) already makes a
+fractional order depend on time and hidden features and integrates past
+hidden features. Huang et al. (2020) study variable-order fractional
+discrete-time recurrent neural networks. These are adjacent mechanism-family
+prior art, not complete-model equivalence to KSKBL. A fractional lag
+operator is not automatically a Mercer kernel over ordered sequence
+histories; the accessible records do not establish that KSKBL requirement.
+NvoFDE's differential and integral branches are also not interchangeable
+under variable order; see P193.
+LOFT-RNN's full text was inaccessible, so its complete architecture and
+Keyless status remain unaudited. See P192 and
+`LOFT_RNN_PRIOR_ART_AUDIT.md`.
+
 ## Echo: constant-state kernel-ridge retrieval
 
 Sridhar and Johansen, [“Echo: KV-Cache-Free Associative Recall with Spectral
