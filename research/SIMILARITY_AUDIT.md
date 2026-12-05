@@ -2381,3 +2381,15 @@ setting is relevant prior art, not an equation-level match to the all-priors
 finite-moment obstruction. The K15 fixed-uniform-prior count predictor
 remains a restricted-family exception to any broader reading. No K16 was
 opened and no candidate originality status changed.
+
+Barndorff-Nielsen and Pedersen (1968) provide adjacent finite-sample
+sufficiency theory: under their assumptions, a continuous `k`-dimensional
+sufficient statistic for an IID sample of size `n > k` forces an
+exponential-family class (with the stated smoothness condition for general
+`k`). Their statistic maps the whole fixed sample to Euclidean coordinates;
+the present obstruction instead concerns exact Bayesian updates of a finite
+vector of linear prior moments for every prior. The objects and quantifiers
+differ, so this source is related theory rather than a matching theorem.
+The full-text theorem scope was obtained from an OCR-indexed reproduction
+because the publisher PDF is scanned; bibliographic fields were checked on
+the publisher page. See `PRIOR_ART.md` for the source-access detail.

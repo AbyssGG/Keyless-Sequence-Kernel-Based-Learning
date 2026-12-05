@@ -2945,3 +2945,25 @@ equation-level identity with this scoped proposition. The argument is an
 elementary operator-invariance application, not a novelty claim. No
 candidate, source code, test, or experiment was added. Phases 4–6 remain
 incomplete and human review remains pending.
+
+### Barndorff-Nielsen–Pedersen finite-sufficiency comparison
+
+Read the theorem scope in Barndorff-Nielsen and Pedersen (1968),
+“Sufficient Data Reduction and Exponential Families,” *Mathematica
+Scandinavica* 22, 197–202, DOI 10.7146/math.scand.a-10883. The article
+proves Fisher–Darmois–Koopman–Pitman-type results for continuous
+low-dimensional sufficient statistics of fixed-size IID samples under
+specified density regularity. This is related to finite-dimensional
+information reduction but is not the same object or quantifier as an exact
+likelihood update of finite prior moments for every prior. The official
+publisher PDF is scanned and not text-extractable in the current path; the
+theorem scope was inspected in an OCR-indexed reproduction, and bibliographic
+metadata was cross-checked against the journal record. This is recorded as
+adjacent prior art with an explicit access limitation, not as equivalence or
+novelty evidence. No code, candidate, test, or experiment was added.
+An explicit Bernoulli latent-parameter example further distinguishes the
+objects: the sample count is sufficient for the exponential-family likelihood,
+while an arbitrary prior's moments update by `m_j_next = m_(j+1) / m_1` and
+are not a fixed finite closed vector. A conjugate Beta restriction changes
+the prior family and does not change the all-priors quantifier. This example
+is a scope check, not a candidate or novelty claim.

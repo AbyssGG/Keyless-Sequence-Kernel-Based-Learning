@@ -1050,6 +1050,24 @@ model equivalence to K0 or an unspecified KSKBL learner. See
 
 ## Finite-dimensional filtering theory and moment closure
 
+Barndorff-Nielsen and Pedersen, “Sufficient Data Reduction and Exponential
+Families,” *Mathematica Scandinavica* 22, 197–202 (1968), [DOI:
+10.7146/math.scand.a-10883](https://doi.org/10.7146/math.scand.a-10883), prove
+Fisher–Darmois–Koopman–Pitman-type results for IID samples. Under their
+stated positivity, continuity, and sufficiency assumptions, a continuous
+fixed-sample statistic `T: X^n -> R^k`, with `k < n`, implies an
+exponential-family density class when `k = 1`; with continuously
+differentiable densities, the class has order at most `k`. This is related
+to finite-dimensional information reduction, but it does not state the
+all-priors Bayesian moment-update problem in
+`FINITE_FEATURE_BAYES_CLOSURE.md`: its objects are sufficient statistics of
+IID samples, not finite vectors of prior expectations updated by likelihood
+multiplication. The publisher PDF is a scanned image in the current access
+path. The theorem scope was read from an OCR-indexed reproduction, with the
+title, authors, date, and pagination checked against the publisher record;
+the OCR route is an access limitation. The result is related prior art, not
+an equation-level equivalence or evidence of novelty.
+
 Ferrante and Runggaldier, “On necessary conditions for the existence of
 finite-dimensional filters in discrete time,” *Systems & Control Letters*
 14(1), 63–69 (1990), [DOI: 10.1016/0167-6911(90)90083-7](https://doi.org/10.1016/0167-6911(90)90083-7),

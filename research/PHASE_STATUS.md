@@ -1131,3 +1131,15 @@ in `PRIOR_ART.md`.
 The existing pytest suite was rerun on 2026-12-05 and reported 68 passed in
 4.96 seconds. It does not exercise K15, the standalone copy witness, or an
 accepted KSKBL core; it does not close Phase 5.
+
+## Phase 1 follow-up — Barndorff-Nielsen–Pedersen sufficiency theory, 2026-12-05
+
+Added the 1968 Fisher–Darmois–Koopman–Pitman-type sufficient-data-reduction
+results to the finite-filter literature audit. The paper concerns continuous
+low-dimensional sufficient statistics of fixed-size IID samples and
+exponential-family restrictions. It is adjacent to the all-priors Bayesian
+moment-closure constraint, with different state objects and quantifiers.
+The publisher PDF is scanned; theorem scope was checked in an OCR-indexed
+reproduction and bibliographic metadata against the publisher. This improves
+the scoped prior-art record but does not resolve the wider literature search
+or admit a candidate. Phases 4–6 remain incomplete.

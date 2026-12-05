@@ -1022,3 +1022,12 @@ unresolved. These works were used to constrain scope, not as evidence that
 the derived proposition is novel or equivalent to their theorems. No code,
 data, tests, experiments, or third-party implementations were created or
 copied. Human review remains pending; no candidate was opened.
+
+For the finite-filter prior-art follow-up, AI-assisted web research located
+the 1968 Barndorff-Nielsen–Pedersen paper and inspected an OCR-indexed
+reproduction of its theorem statements. The official journal record and
+scanned publisher PDF were also checked. The theorem scope was recorded as
+adjacent IID sufficient-statistic theory, not as equivalent to the
+all-priors finite-moment closure constraint. The OCR access limitation is
+disclosed in `PRIOR_ART.md` and `PROVENANCE.md`. No candidate, source code,
+test, experiment, or originality certification was generated.

@@ -718,3 +718,11 @@ statistics on restricted reachable families, general latent transitions, or
 approximate filters. K0–K15 remain rejected and no new candidate was opened.
 The source scopes and limitations are recorded in `PRIOR_ART.md` and the
 dedicated note.
+
+Barndorff-Nielsen and Pedersen (1968) were added as adjacent IID sufficient-
+statistic theory. Their fixed-sample dimension-reduction theorem has
+different objects and quantifiers from the all-priors Bayesian moment-update
+constraint. Its scanned publisher PDF was not machine-readable in this
+environment; the theorem scope was checked against an OCR-indexed
+reproduction and publisher metadata. It is not treated as an equivalent
+result or as support for an originality claim.

@@ -1820,3 +1820,29 @@ finite-dimensional-filter prior art, including Sawitzki (1981), Ferrante
 and Runggaldier (1990), and Runggaldier and Spizzichino (2001), and disclose
 access limits. See
 `FINITE_FEATURE_BAYES_CLOSURE.md` and `candidates/K15/DERIVATION.md`.
+
+### P121: treating finite-sample sufficiency as Bayesian moment closure
+
+**Trap.** Treating the Fisher–Darmois–Koopman–Pitman results for fixed-size
+IID samples as the same theorem as exact Bayesian closure of finite prior
+moments, or claiming that the latter is new without checking the former.
+
+**Evidence.** Barndorff-Nielsen and Pedersen (1968) study a continuous
+low-dimensional sufficient statistic of an IID sample and derive
+exponential-family restrictions under regularity conditions. The closure
+constraint in `FINITE_FEATURE_BAYES_CLOSURE.md` instead quantifies over all
+prior measures and asks whether likelihood multiplication admits a
+deterministic update of a finite vector of prior expectations. These results
+share a broad finite-dimensional-reduction theme but have different state
+objects, assumptions, and quantifiers. The publisher PDF is scanned; the
+theorem scope was checked from an OCR-indexed reproduction, so the access
+route is not a primary machine-readable text.
+The Bernoulli latent-parameter example in `FINITE_FEATURE_BAYES_CLOSURE.md`
+shows the distinction concretely: a finite sample sufficient statistic does
+not make an arbitrary prior's finite moment vector closed under Bayes' rule.
+
+**Control.** Compare the statistic, probability family, sample model,
+regularity assumptions, and quantifiers before marking two finite-state
+results equivalent. Record OCR access limitations and avoid treating either
+adjacency or difference as a novelty proof. See `PRIOR_ART.md` and
+`FINITE_FEATURE_BAYES_CLOSURE.md`.

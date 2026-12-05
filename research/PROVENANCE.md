@@ -1063,6 +1063,8 @@ The abstract states an exponential-family characterization of finite-dimensional
 Reviewed Wolfgang J. Runggaldier and Fabio Spizzichino (2001), “Sufficient conditions for finite dimensionality of filters in discrete time: a Laplace transform-based approach,” *Bernoulli* 7(2), 211–221, DOI 10.2307/3318736. The Project Euclid article record and the University of Rome institutional catalog were checked; the full text used for equation-level reading was a non-publisher mirror.
 The paper defines a finite-dimensional filter by closure of a selected finite-parameter family of filter densities under the dynamic Bayes update, then gives sufficient constructions for selected models and exponential-family observations. This is direct background for restricted-family closure, but does not match the all-priors finite-moment quantifiers in `FINITE_FEATURE_BAYES_CLOSURE.md`. No code, data, tests, or experiments were added.
 
+Reviewed O. Barndorff-Nielsen and K. Pedersen (1968), “Sufficient Data Reduction and Exponential Families,” *Mathematica Scandinavica* 22, 197–202, DOI 10.7146/math.scand.a-10883. The official journal record and scanned publisher PDF were checked. The theorem statements were read from an OCR-indexed reproduction because the publisher PDF had no extractable text in the available path. The paper concerns low-dimensional continuous sufficient statistics for fixed-size IID samples under positivity, continuity, and differentiability assumptions; it is adjacent to, not equivalent with, the all-priors finite-moment update constraint. This source-access limitation and comparison are recorded in `PRIOR_ART.md`. No code, data, tests, or experiments were added.
+
 
 ### Proof-scope correction — infinite likelihood image
 

@@ -221,6 +221,31 @@ argument to its explicitly stated setting; it makes no novelty claim and
 does not establish a distinction from general finite-dimensional-filter
 theory.
 
+Barndorff-Nielsen and Pedersen (1968) prove related
+Fisher–Darmois–Koopman–Pitman-type results for a fixed-size IID sample. Their
+assumptions include strictly positive continuous densities and a continuous
+sufficient statistic `T: X^n -> R^k`, with `k < n`. They show that the
+density family is exponential of order one for `k = 1`, and of order at most
+`k` under the paper's continuously differentiable-density assumption. This
+theorem concerns data reduction by a sufficient statistic;
+the present note concerns exact one-step updates of finite prior moments
+over every prior under likelihood multiplication. The state objects and
+quantifiers differ, so the result is adjacent theory, not equation-level
+equivalence. The publisher PDF is scanned; the theorem scope was read from an
+OCR-indexed reproduction, while bibliographic metadata was checked against
+the publisher record. This access limitation is retained in the comparison.
+
+An elementary example separates the two notions. A Bernoulli observation
+with latent parameter `theta` has the one-dimensional exponential-family
+sufficient statistic given by the number of positive observations. For a
+single positive observation and an arbitrary prior on `[epsilon, 1]`, the
+posterior moments satisfy `m_j_next = m_(j+1) / m_1`, where
+`m_j = E[theta^j]`. Thus any fixed finite vector of ordinary prior moments
+requires a higher moment after the update. A restricted Beta prior family
+has a finite parameter update, but that is a reachable-family condition, not
+closure for every prior. This example illustrates the quantifier difference;
+it is not a new result or candidate.
+
 ## Research consequence
 
 Do not spend candidate iterations on a fixed-width vector of linear moments
@@ -239,6 +264,13 @@ remain incomplete.
 
 ## Sources reviewed
 
+- O. Barndorff-Nielsen and K. Pedersen. 1968. [Sufficient Data Reduction
+  and Exponential Families](https://doi.org/10.7146/math.scand.a-10883).
+  *Mathematica Scandinavica* 22, 197–202. The publisher record and scanned
+  PDF were checked; theorem statements were read from an OCR-indexed
+  reproduction because the publisher PDF was not text-extractable in this
+  access path. Its finite-sample sufficient-statistic result is adjacent to,
+  but not equivalent with, this note's all-priors moment-update proposition.
 - Michiel Hazewinkel, S. I. Marcus, and H. J. Sussmann. 1983.
   [Nonexistence of finite-dimensional filters for conditional statistics of
   the cubic sensor problem](https://ir.cwi.nl/pub/10178/10178D.pdf).
