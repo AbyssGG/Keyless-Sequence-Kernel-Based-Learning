@@ -1248,3 +1248,15 @@ for lower active-state capacity while retaining sequence-length memory.
 Neither source establishes a KSKBL core or a global novelty result. See
 `STREAMING_RECURRENT_MEMORY_PRIOR_ART_SCREEN.md` and
 `DYNAMIC_COMPRESSION_PRIOR_ART_SCREEN.md`.
+
+## Adaptive kernel dictionary centers — 2026-12-05
+
+Saide et al. (2015) adapt support centers in online kernel filters by
+gradient descent on instantaneous prediction error, with a coherence
+constraint, and integrate the update with KRLS, KAPA, and KNLMS. This is
+direct component-level prior art for online adaptation of kernel dictionary
+centers. It does not define a recurrent causal history state or establish
+complete-model equivalence to KSKBL. K8 and K17 remain rejected for their
+previously recorded reasons; this screen changes no candidate disposition
+and makes no originality claim. See
+`KERNEL_DICTIONARY_ADAPTATION_PRIOR_ART_SCREEN.md` and P181.

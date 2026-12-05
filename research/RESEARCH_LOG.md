@@ -4081,3 +4081,32 @@ originality claim is made.
   <https://proceedings.neurips.cc/paper_files/paper/2025/hash/c402501846f9fe03e2cac015b3f0e6b1-Abstract-Conference.html>.
 - Scope: primary-source equation and definition consistency review. No code,
   data, or reported experiment was copied or reproduced.
+
+## Phase 1 source screen — adaptive kernel dictionary centers — 2026-12-05
+
+Inspected Saide et al.'s publisher record and author-hosted full paper,
+including Sections 2–4 and Eqs. 5–9. The paper adapts selected kernel
+dictionary centers using the gradient of instantaneous squared prediction
+error, with a pairwise coherence constraint, and integrates the update with
+KRLS, KAPA, and KNLMS. This is direct component-level prior art for moving
+kernel support centers in online supervised filters. It does not define a
+positive-definite kernel over arbitrary ordered prefixes or a recurrent
+history-state transition. Its support read and memory requirements are
+therefore adjacent KSKBL concerns, not evidence of complete-model
+equivalence. The feasibility constraint ranges over all center pairs;
+enumerating it directly uses \(m(m-1)/2\) comparisons for \(m\) centers.
+This is a derived count, not a reported timing result.
+
+The source constrains proposals based on adaptive support points and moving
+kernel bases. It is not equation-level equivalent to K8's moving-subspace
+coordinate transport or K17's RKHS projection update. Added a focused prior-
+art screen, indexed the source, and recorded P181. K0–K17 remain rejected;
+no K18 was opened. No code, tests, or experiments were added or run. Phase 1
+remains targeted and non-exhaustive; Phase 3 remains open; Phases 4–6 remain
+incomplete. No originality claim is made.
+
+- Source: Saide et al. (2015), DOI <https://doi.org/10.1002/acs.2548>;
+  publisher record and author-hosted full paper are linked in
+  `KERNEL_DICTIONARY_ADAPTATION_PRIOR_ART_SCREEN.md`.
+- Scope: equation-level prior-art screen. Historical results were not
+  reproduced and no source code or figures were copied.

@@ -3129,3 +3129,21 @@ kernel-functional memory in adjacent prior-art screens. Do not infer either
 complete-history-kernel formalization or full-model equivalence unless the
 source establishes it. See `KERNEL_OPERATIONALITY_GATE.md` and
 `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
+
+### P181: treating adaptive kernel dictionary centers as a new sequence state
+
+**Trap.** Treating trainable support centers in an online kernel filter as
+an original recurrent sequence-state mechanism.
+
+**Evidence.** Saide et al. (2015) adapt kernel dictionary centers by a
+gradient of instantaneous squared prediction error while enforcing a
+pairwise coherence constraint. They integrate the update with KRLS, KAPA,
+and KNLMS. This is prior art for adaptive kernel centers, but it does not by
+itself define a causal prefix kernel or a recurrent history-state operator.
+
+**Control.** Separate support-center adaptation from history-state
+formation. Compare the full prediction, center-update, and coefficient
+equations; account for support storage and query-to-support kernel work; and
+audit any sequence adaptation against the project's Keyless gate. See
+`KERNEL_DICTIONARY_ADAPTATION_PRIOR_ART_SCREEN.md` and
+`KAPS_TRANSFER_AUDIT.md`.

@@ -80,6 +80,26 @@
   inference, not a classification stated by the source authors. No code,
   tests, or experiments were added or run. Human review remains pending.
 
+## Research artifact provenance — adaptive kernel dictionary screen
+
+- Artifacts: `KERNEL_DICTIONARY_ADAPTATION_PRIOR_ART_SCREEN.md`, P181, and
+  cross-references in `PRIOR_ART.md`, `DESIGN_SPACE.md`, `ORIGINALITY.md`,
+  `SIMILARITY_AUDIT.md`, `PHASE_STATUS.md`, `RESEARCH_LOG.md`, and
+  `AI_USAGE.md`.
+- Source: Chafic Saide, Régis Lengelle, Paul Honeine, Cédric Richard, and
+  Roger Achkar, “Nonlinear Adaptive Filtering Using Kernel-Based Algorithms
+  with Dictionary Adaptation,” *International Journal of Adaptive Control
+  and Signal Processing* 29(11), 1391–1410 (2015), DOI
+  <https://doi.org/10.1002/acs.2548>. The publisher record and
+  author-hosted full paper were inspected.
+- Work performed: checked Eqs. 5–9 for the supervised center adaptation
+  objective, gradient step, and coherence constraint; compared the operator
+  with K8 and K17 and screened its sequence-kernel and Keyless scope.
+- Result: recorded direct component-level prior art for adaptive kernel
+  support centers. No exact K8/K17 or complete-model equivalence is claimed.
+  The paper's experiments were not reproduced. No candidate, code, tests, or
+  originality claim was added; human review remains pending.
+
 ## Repository provenance
 
 - Project: Keyless Sequence Kernel-Based Learning (KSKBL).

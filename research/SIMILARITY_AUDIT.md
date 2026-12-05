@@ -3134,3 +3134,20 @@ tests were made. See `candidates/K17/DERIVATION.md`,
 `DELTAPRODUCT_PRIOR_ART_SCREEN.md`,
 `STREAMING_RECURRENT_MEMORY_PRIOR_ART_SCREEN.md`,
 `DYNAMIC_COMPRESSION_PRIOR_ART_SCREEN.md`, and P174–P175.
+
+## Adaptive kernel dictionary centers: 2026-12-05
+
+Saide et al. (2015) update selected kernel support centers by a gradient of
+the instantaneous supervised prediction error. A pairwise coherence bound
+constrains the adapted dictionary, and the method is combined with KRLS,
+KAPA, and KNLMS. This is direct component-level prior art for adaptive
+kernel centers. It does not define a causal kernel over arbitrary prefixes
+or a recurrent hidden-state transition. The paper's support expansion
+compares the current filter input to dictionary centers; it is not a
+Transformer KV cache, and no blanket Keyless pass or failure is inferred.
+
+This does not establish equation-level equivalence to K8's moving-subspace
+coordinate transport or K17's RKHS projection transition. The full-model
+relation to an unspecified KSKBL learner is not established. The source's
+tracking and error claims were not reproduced. See
+`KERNEL_DICTIONARY_ADAPTATION_PRIOR_ART_SCREEN.md`, `PRIOR_ART.md`, and P181.

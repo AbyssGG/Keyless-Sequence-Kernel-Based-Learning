@@ -512,6 +512,15 @@ kernel dictionaries alone as new. A neural sequence-layer distinction would
 need a different objective and operator with a falsifiable capability. See
 `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, and `KAPS_TRANSFER_AUDIT.md`.
 
+Saide et al. (2015) add a distinct but adjacent component: they move selected
+kernel dictionary centers by gradient steps on the instantaneous supervised
+filter error, subject to a coherence constraint, and combine this with KRLS,
+KAPA, or KNLMS. This is prior art for online adaptation of kernel centers.
+It does not define a kernel over arbitrary ordered prefixes or a recurrent
+history-state transition, and it is not equation-level equivalent to K8's
+coordinate transport or K17's RKHS projection recurrence. See
+`KERNEL_DICTIONARY_ADAPTATION_PRIOR_ART_SCREEN.md` and P181.
+
 ### Basis-transported kernel mean state
 
 K8 derived the coordinate update obtained by projecting the recursive

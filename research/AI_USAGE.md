@@ -57,6 +57,20 @@ candidate or originality certification. No code, data, or experiments were
 added or run. Sources: <https://arxiv.org/abs/2502.08736> and the [official
 NeurIPS 2025 proceedings record](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c402501846f9fe03e2cac015b3f0e6b1-Abstract-Conference.html).
 
+## Adaptive kernel dictionary screen — 2026-12-05
+
+AI assistance was used to inspect the publisher record and author-hosted full
+text for Saide et al. (2015), “Nonlinear Adaptive Filtering Using
+Kernel-Based Algorithms with Dictionary Adaptation.” The review checked the
+instantaneous squared-error objective, center-gradient equation, coherence
+constraint, and integration with KRLS, KAPA, and KNLMS (Eqs. 5–9). It
+classifies the work as component-level prior art for adaptive kernel support
+centers, while distinguishing it from K8's coordinate transport and K17's
+RKHS projection transition. This is not a candidate or originality
+certification. No code, source text, data, or figures were copied; no tests
+or experiments were run. Sources: [publisher record](https://onlinelibrary.wiley.com/doi/10.1002/acs.2548)
+and [author-hosted full paper](https://www.honeine.fr/paul/publi/15.sp.dictionary.pdf).
+
 ## Session record
 
 On 2026-12-04, an AI coding assistant (Codex) supported this Phase 0 session.

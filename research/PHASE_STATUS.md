@@ -13,11 +13,14 @@ feature/operator; a token kernel alone does not pass the KSKBL core gate. A
 follow-up audit records OHSVGP as broad prior art for kernel-dependent causal
 history functionals. The paper lacks a scalar kernel over observed complete
 histories; this does not remove the broad overlap or establish equivalence
-to a neural KSKBL architecture. No K18 was opened; K0–K17 remain rejected.
+to a neural KSKBL architecture. A separate source screen records 2015
+supervised adaptation of kernel dictionary centers as component prior art,
+without treating it as a recurrent sequence-state mechanism. No K18 was
+opened; K0–K17 remain rejected.
 Phase 1 remains in progress, Phase 3 remains open, and Phases 4–8 remain
 incomplete. See
 `PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md`, `FOUNDATIONS.md`,
-`KERNEL_OPERATIONALITY_GATE.md`, and P176–P180.
+`KERNEL_OPERATIONALITY_GATE.md`, and P176–P181.
 
 ## Summary
 
@@ -1850,3 +1853,15 @@ implementation; no code, tests, or experiments were made. Added three
 targeted prior-art screens and P174–P175. K0–K17 remain rejected; Phase 3
 remains open, and Phases 4–6 remain incomplete. See
 `candidates/K17/DERIVATION.md`.
+
+## Phase 1 follow-up — adaptive kernel dictionary centers — 2026-12-05
+
+Inspected Saide et al.'s publisher record and author-hosted full paper,
+including the center-gradient and coherence-constrained update in Eqs. 5–9.
+This is direct component prior art for moving kernel support centers in
+online supervised filters. It does not define a KSKBL-style recurrent
+history state, and no full-model equivalence to K8, K17, or an unspecified
+KSKBL learner is claimed. The source's filtering results were not
+reproduced. No candidate, code, tests, or experiments were added; K0–K17
+remain rejected, Phase 3 remains open, and Phases 4–6 remain incomplete.
+See `KERNEL_DICTIONARY_ADAPTATION_PRIOR_ART_SCREEN.md` and P181.
