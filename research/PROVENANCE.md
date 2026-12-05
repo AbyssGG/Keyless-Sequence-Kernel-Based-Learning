@@ -143,6 +143,24 @@ claim.
 - Candidate dispositions: K0–K13 unchanged; human review remains pending.
 - Git commit: `d8227bb` (definition, counterexample, prior-art, and audit records).
 
+## Research artifact provenance — Bai–Xue temporal-kernel screen
+
+- Date: 2026-12-05.
+- Artifacts: `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `PHASE_STATUS.md`,
+  `RESEARCH_LOG.md`, and P76 in `PITFALLS.md`.
+- Type: Scoped prior-art review of an attention-derived temporal-kernel
+  forecasting method. The exact mechanism remains unresolved because the
+  full article was not accessible. This is not an equivalence or originality
+  claim and did not open a KSKBL candidate.
+- Source: Bai and Xue (2025), *Knowledge-Based Systems* 320, 113623,
+  https://doi.org/10.1016/j.knosys.2025.113623. Inspected official publisher
+  metadata, abstract, introduction, and methodology summary only. Full
+  equations, code, and experimental results were not inspected or reproduced.
+- New/copied code, data, figures, and experiments: none.
+- Repository tests: not run; no implementation was changed.
+- Candidate dispositions: K0–K13 unchanged; human review remains pending.
+- Git commit: to be filled after the research-record commit.
+
 ## Research artifact provenance — kernel-core admission clarification
 
 - Date: 2026-12-05.

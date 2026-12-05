@@ -1764,3 +1764,16 @@ impulse-response operator, not an RKHS kernel on sequence examples; no claim
 is made about every individual parameterization. Updated `FOUNDATIONS.md`,
 `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, and P75. No candidate, code, test, or
 experiment was created.
+
+## 2026-12-05 — Bai–Xue temporal-kernel forecasting screen
+
+Added a scoped prior-art record for Weimin Bai and Hui Xue (2025), *A temporal
+kernel for time series forecasting*. The official publisher preview describes
+an attention-derived kernel machine, a spectral/arc-cos mixed kernel mapping,
+and Bayesian learning. The publisher preview does not expose complete
+equations or implementation, so exact Mercer conditions, inference-time
+keylessness, fixed-state streaming, and equivalence to KSKBL remain
+unresolved. Classified this as Potential Overlap at the broad component
+level; no candidate was opened and no originality conclusion was assigned.
+Updated `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `PHASE_STATUS.md`, and P76. No
+code, tests, experiments, or reproduction were added.

@@ -1609,3 +1609,28 @@ KSKBL candidate. KSKBL's RKHS kernel gate continues to require a specified
 domain and symmetric positive-semidefinite finite Gram matrices (or a proven
 equivalent feature map). No implementation or experiment was warranted. See
 `FOUNDATIONS.md`, `PRIOR_ART.md`, and pitfall P75.
+
+## Bai–Xue temporal-kernel forecasting screen — 2026-12-05
+
+The official publisher preview for Bai and Xue (2025) describes a forecasting
+method that derives a kernel machine from attention, builds a spectral mixed
+kernel mapping from spectral and arc-cos components, and trains a nonlinear
+temporal-kernel network with Bayesian learning. This is adjacent prior art
+for kernel-based sequence forecasting and attention-derived kernel mappings.
+
+The full article and its equations were not accessible in this review. The
+available abstract and introduction do not establish whether the method uses
+query-indexed token retrieval, whether its kernel meets the Mercer conditions
+on its stated domain, or whether it has a fixed-size causal streaming state.
+Therefore, neither keylessness nor mathematical equivalence to a KSKBL core
+can be decided from the accessible evidence. The result is **Potential
+Overlap** at the broad component level, with the exact mechanism pending
+full-text access. No candidate was opened and no originality conclusion is
+assigned to this source-level screen.
+
+Source: Weimin Bai and Hui Xue, “A temporal kernel for time series
+forecasting,” *Knowledge-Based Systems* 320, 113623 (2025),
+https://doi.org/10.1016/j.knosys.2025.113623. Only the publisher metadata,
+abstract, introduction, and methodology summary were inspected. Code,
+experiments, and full-text equations were not inspected or reproduced. See
+`PRIOR_ART.md` and pitfall P76.

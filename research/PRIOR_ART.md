@@ -550,6 +550,18 @@ the symmetry and positive-semidefinite Gram conditions required by KSKBL's
 RKHS definition. See the explicit two-step counterexample in
 `SIMILARITY_AUDIT.md` and pitfall P75.
 
+### Temporal-kernel forecasting screen — 2026-12-05
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL | Conflict and access limit |
+| --- | --- | --- | --- |
+| Weimin Bai and Hui Xue, 2025, [A temporal kernel for time series forecasting](https://doi.org/10.1016/j.knosys.2025.113623), *Knowledge-Based Systems* 320, 113623 | The publisher abstract describes an attention-derived kernel machine, a spectral mixed mapping combining spectral and arc-cos kernel mappings, and Bayesian learning for nonlinear temporal-kernel forecasting. | Directly relevant to kernel-based time-series prediction and attention-derived kernel mappings. | The available publisher preview does not expose the complete equations or implementation. It does not establish whether the method is keyless under KSKBL's operational definition or whether it maintains a fixed-size causal streaming state. No equation-level equivalence or non-equivalence conclusion is made. |
+
+The article is recorded as adjacent prior art with unresolved mechanism details.
+Only the publisher metadata, abstract, introduction, and methodology summary
+were accessible in this review; no full-text equations, code, data, or results
+were inspected or reproduced. See the scoped audit in `SIMILARITY_AUDIT.md`
+and pitfall P76.
+
 ### Kernelized predictive distortion and recursive RKHS filtering screen — 2026-12-05
 
 | Work | Contribution and mathematical mechanism | Relation to the screened direction | Conflict |

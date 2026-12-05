@@ -868,3 +868,23 @@ symmetry, and show that every finite Gram matrix is positive semidefinite
 before describing it as an RKHS kernel. If it is an operator kernel,
 Green's function, or impulse response, name that role precisely. See
 `FOUNDATIONS.md` and the equation-level audit in `SIMILARITY_AUDIT.md`.
+
+### P76: deciding kernel-sequence equivalence from an abstract
+
+**Trap.** Treating a paper's title or abstract as enough to decide that a
+temporal-kernel forecasting method is either KSKBL-equivalent or clearly
+unrelated. An abstract can establish the broad components while omitting
+whether inference uses query-addressed retrieval, a causal finite state, or a
+positive-definite kernel on a specified domain.
+
+**Evidence.** Bai and Xue (2025) describe an attention-derived temporal
+kernel, spectral and arc-cos kernel mappings, and Bayesian learning for time
+series forecasting. The publisher preview accessible during this screen did
+not expose the full equations or implementation. Those facts establish
+adjacent prior art, but do not decide KSKBL's operational keylessness,
+streaming-state, Mercer-kernel, or exact-equivalence questions.
+
+**Control.** Record the accessible source portions and leave exact mechanism
+classification unresolved until the equations can be inspected. Do not
+convert an access limitation into evidence of novelty or equivalence. See
+`PRIOR_ART.md` and the scoped review in `SIMILARITY_AUDIT.md`.
