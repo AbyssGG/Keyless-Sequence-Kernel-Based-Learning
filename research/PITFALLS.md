@@ -1911,3 +1911,79 @@ state-induced readout kernel from a kernel that determines the inference-time
 causal update. Compare against canonicalization and report training-support
 storage and streaming cost before registering a candidate. See
 `CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.
+
+### P125: treating contraction regularization as a new memory mechanism
+
+**Trap.** Combining kernel regression, a recurrent finite-lag state, and
+stability or contraction constraints, then treating the combination as a
+distinct KSKBL core without checking kernel-based stable system
+identification and causal operator learning.
+
+**Evidence.** Scandella, Bin, and Parisini learn finite-lag nonlinear kernel
+predictors and constrain kernel viability and RKHS norm to establish BIBS,
+ISS, and incremental stability properties. Van Waarde and Sepulchre use
+operator-valued RKHSs to identify causal, nonexpansive operators satisfying
+incremental dissipativity constraints. Separately, for a bounded state set
+of diameter \(R\), uniform same-input contraction factor \(q<1\), and
+state-Lipschitz readout constant \(L\), a one-token distinction has output
+influence at most \(LRq^k\) after \(k\) common tokens. Thus strict uniform
+contraction conflicts with a fixed positive recall margin over unbounded
+delays under these assumptions. This elementary bound is not a new theorem
+and does not equate BIBS stability with contraction.
+
+**Control.** Compare the full predictor, state, kernel, and stability
+equations against stable kernel identification and operator-learning work.
+Specify boundedness, contraction, readout regularity, task horizon, and
+required recall margin. Do not claim long-delay retention from stability
+alone or call a generic stability constraint a new sequence mechanism. See
+STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+### P126: treating a kernel on past histories as a new sequence mechanism
+
+**Trap.** Defining a positive-definite kernel over entire past sequences and
+learning a kernel readout from history to current output, then treating
+“kernel-based keyless sequence learning” as an original core.
+
+**Evidence.** Huo, Chaffey, and Sepulchre already learn a causal memory
+functional on a fading-memory-weighted Hilbert space of past inputs. Their
+kernel is defined on history pairs; regularized least squares yields a
+representer expansion over training histories; Lipschitz regularization can
+enforce incremental small gain. This is direct prior art for kernel-based
+sequence-history learning without token-addressed key/value retrieval.
+Boyd and Chua already show finite-window nonlinear moving-average
+approximations for discrete-time fading-memory operators. The reviewed
+kernel-history model does not provide a fixed-size recurrent state or
+support-independent streaming cost, but that resource difference alone is
+not an originality proof.
+
+**Control.** Compare history domain, fading norm, kernel, readout, training
+support, and per-token inference against the Huo et al. functional model.
+Then distinguish any proposed recurrent update with an equation-level
+result under explicit state and compute budgets. Screen it against reservoir
+kernels, Volterra and signature methods, recurrent kernel models, and
+finite-window approximation results before registering a candidate. See
+STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+### P127: relabeling an input-conditioned sequence-kernel recurrence
+
+**Trap.** Defining a paired-history scalar kernel update with a current-
+input source term and a current-input retention coefficient, then calling
+that recurrence a new causal kernel mechanism.
+
+**Evidence.** Wang (2026) derives
+\(\kappa_t=b(u_t,v_t)+a(u_t,v_t)\kappa_{t-1}\) for a specified quantum
+reservoir in a large-dimension, fixed-history-length limit. The coefficient
+functions are positive-semidefinite kernels, and the resulting sequence
+kernel is evaluated recursively in \(O(L)\) operations per history pair.
+The reported finite-dimensional RMS approximation is \(O(D^{-1})\) at fixed
+length, with length-dependent constants. This establishes the recursive
+sequence-kernel mechanism family, but not a trainable per-sequence neural
+state or a support-independent readout.
+
+**Control.** Derive the candidate's paired-history Gram function and
+compare its recurrence, coefficient kernels, initial condition, and special
+cases against Wang (2026), recurrent kernel machines, and reservoir kernels.
+State which quantum-model assumptions are removed and prove the resulting
+kernel remains positive semidefinite. Do not treat a change of notation or
+a parameter substitution as a new mechanism. See
+STABLE_KERNEL_SEQUENCE_SCREEN.md.

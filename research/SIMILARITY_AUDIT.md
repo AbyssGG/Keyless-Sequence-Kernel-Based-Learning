@@ -2435,3 +2435,53 @@ components. This is not full-model equivalence to any KSKBL candidate and does
 not establish finite state or bounded streaming cost. A generic pullback
 kernel/readout does not create a new state transition. See
 `CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.
+
+## Stable kernel prediction and operator-learning screen: 2026-12-05
+
+Scandella, Bin, and Parisini's finite-lag nonlinear kernel predictor uses
+past input/output windows, an RKHS predictor, a shift-register simulation,
+kernel viability constraints, and a norm bound to guarantee stability
+properties. Van Waarde and Sepulchre learn causal input-output operators in
+operator-valued RKHSs under nonexpansiveness and incremental dissipativity
+conditions. These are strong prior-art overlap for generic stable kernel
+sequence prediction and causal kernel operator learning. The first is not
+shown equivalent to a kernel-driven compressed recurrent state update; the
+second does not specify a fixed-size recurrent neural layer. No new candidate
+was supplied, so no full-model equivalence classification or candidate
+disposition is assigned. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## Kernel learning over fading-memory histories: 2026-12-05
+
+Huo, Chaffey, and Sepulchre directly learn a causal memory functional from
+entire past input histories in a fading-memory Hilbert space. Their
+positive-definite kernel defines the history similarity, regularized RKHS
+readout, and an incremental small-gain guarantee under stated conditions.
+This is direct mechanism-level prior art for kernel-based sequence-history
+learning and is closer to the KSKBL name and causal readout requirement than
+generic kernel system identification. The published model is not a
+fixed-size recurrent, support-independent streaming implementation: its
+representer expansion is indexed by training histories and its domain is the
+weighted entire past. A proposed finite-state recurrent kernel update could
+differ in resource realization, but that difference requires a derived
+update and a bounded approximation or capability result. No candidate was
+registered and no complete-model equivalence is claimed. Boyd–Chua fading-
+memory approximations and the state-space fading-memory results further
+show that finite-window or stable-state realizations are established
+approximation families. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## Recursive temporal kernel screen: 2026-12-05
+
+Wang (arXiv:2610.34430v1, 2026) derives a paired-history kernel recurrence
+\(\kappa_t=b(u_t,v_t)+a(u_t,v_t)\kappa_{t-1}\) in a specified quantum
+reservoir model's large-dimension limit. The local functions \(a\) and \(b\)
+are positive-semidefinite, making the scalar recurrence a valid kernel on
+sequence histories. Evaluation is \(O(L)\) per pair of length-\(L\) histories
+once local coefficients are available. Finite-dimensional RMS error is
+reported as \(O(D^{-1})\) for fixed length, with constants that may depend on
+length. This is direct prior art for input-conditioned recursive sequence
+kernels and memory-retention modulation. It does not give a trainable
+per-sequence neural state or a support-independent predictive readout. A
+future KSKBL candidate using the same recurrence or a reparameterization
+must be treated as overlapping; no candidate is currently specified and no
+full-model equivalence is asserted. The arXiv result was not reproduced. See
+STABLE_KERNEL_SEQUENCE_SCREEN.md.

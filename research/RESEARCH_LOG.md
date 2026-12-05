@@ -3016,3 +3016,52 @@ state-induced kernel” avenue at the component level. It does not provide a
 finite state or cheap streaming guarantee in general and is not full-model
 equivalence to KSKBL. No candidate was opened. Full comparison and access
 scope are recorded in `CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.
+
+### Stable kernel sequence prediction and contraction — 2026-12-05
+
+Reviewed Scandella, Bin, and Parisini's primary arXiv text for a finite-lag
+kernel predictor, shift-register simulation, viable kernel hyperparameters,
+and an RKHS norm constraint used to establish system stability properties.
+Verified its 2026 IEEE TAC DOI through institutional publication metadata.
+Also reviewed van Waarde and Sepulchre's primary full text for causal
+operator-valued RKHS learning with nonexpansiveness and incremental
+dissipativity constraints. These works overlap the generic combination of
+kernel-based sequence prediction and stability regularization, but neither
+is established as equivalent to a complete KSKBL core. Derived the scoped
+bound \(L R q^k\) for a bounded state, uniform same-input contraction, and
+Lipschitz readout; this excludes an unattenuated arbitrary-delay recall
+margin under those joint assumptions only. The estimate is elementary and
+not claimed as a new theorem. No K16, code, tests, datasets, or experiments
+were added. Phases 4–6 remain incomplete. Details are in
+STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+### Kernel learning on fading-memory histories — 2026-12-05
+
+A targeted follow-up found direct prior art for kernel-based learning over
+causal sequence histories: Huo, Chaffey, and Sepulchre define a fading-
+memory-weighted Hilbert space of past inputs, learn the causal memory
+functional in an RKHS, use kernel sections over training histories, and
+derive incremental small-gain conditions through regularization. This
+matches the broad kernel-history readout mechanism family, though not a
+fixed-size support-independent recurrent update. The screen also reviewed
+Bainier et al.'s state-space fading-memory theorem and Boyd–Chua's finite-
+window nonlinear moving-average approximation. No candidate was opened.
+These results narrow the next search to a specifically derived streaming
+state update and its bounded compute/approximation tradeoff; no novelty is
+established for that remaining question. See
+STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+### Input-conditioned recursive temporal kernel — 2026-12-05
+
+Inspected Wang's arXiv:2610.34430v1 primary text. Under its fixed-writer and
+independent-Haar-reservoir assumptions, the paper derives a paired-history
+positive-definite kernel recurrence with scalar update
+\(\kappa_t=b_t+a_t\kappa_{t-1}\), \(O(L)\) operations per sequence pair, and
+a fixed-length RMS finite-reservoir error of \(O(D^{-1})\) with constants
+that may depend on length. This blocks novelty claims based only on
+input-conditioned scalar sequence-kernel recurrence, retention/injection
+terms, or recursively evaluated temporal kernels. Its quantum model and
+kernel-ridge readout do not establish complete-model equivalence to an
+unspecified KSKBL recurrent neural layer. No candidate or code was added;
+the paper's experiment was not reproduced. See
+STABLE_KERNEL_SEQUENCE_SCREEN.md.

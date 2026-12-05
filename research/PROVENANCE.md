@@ -1099,3 +1099,46 @@ for *Journal of Geometric Mechanics* 13(4), 647–677, DOI
 10.3934/jgm.2021028. The review was targeted, not an independent proof audit.
 No candidate, code, data, test, or experiment was created. See
 `CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.
+
+## 2026-12-05 — stable kernel sequence prediction screen
+
+AI-assisted web research inspected the primary arXiv HTML for Scandella,
+Bin, and Parisini, including its finite-lag predictor, kernel viability
+restriction, RKHS-norm constraint, and stability results. IEEE publication
+metadata and DOI 10.1109/TAC.2026.3713076 were cross-checked against
+institutional records; the final publisher version was not separately
+equation-audited. The full arXiv HTML for van Waarde and Sepulchre was
+inspected for operator-valued RKHS learning, nonexpansiveness, causality, and
+incremental dissipativity; publication metadata was checked against an
+institutional record. An elementary uniform-contraction recall bound was
+derived directly from the stated Lipschitz assumptions and marked as a
+design constraint, not a new theorem. No candidate, source code, data, test,
+or experiment was created, and no third-party implementation was copied.
+See STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## 2026-12-05 — kernel history and fading-memory follow-up
+
+AI-assisted research inspected Huo, Chaffey, and Sepulchre's arXiv v4 full
+text for the fading-memory normed history domain, positive-definite kernel,
+regularized memory-functional readout, representer expansion, and incremental
+small-gain condition. The IEEE TAC DOI and issue metadata were cross-checked
+against institutional and bibliographic records; the arXiv manuscript was
+used for equation review. Boyd and Chua's primary 1985 paper was inspected
+for fading-memory definitions and finite-window nonlinear moving-average
+approximation. Bainier et al.'s primary arXiv v2 full text was inspected for
+the state-space fading-memory definition and the scoped delta-ISS implication.
+These sources were recorded as prior art, not as proof of KSKBL equivalence
+or originality. The contraction estimate remains an elementary corollary,
+not a new result. No candidate, code, data, tests, or experiments were
+created. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## 2026-12-05 — recursive temporal kernel screen
+
+AI-assisted research inspected Ce Wang's primary arXiv HTML
+(arXiv:2610.34430v1) for the reservoir update, paired-history kernel
+definition, positive-definiteness argument, scalar recurrence, asymptotic
+assumptions, and stated finite-dimension error. The paper's benchmark results
+were not reproduced. The mechanism was recorded as prior art for recursive
+sequence-kernel computation, not as equivalent to a complete KSKBL core.
+No candidate, implementation, test, or dataset was created or copied. See
+STABLE_KERNEL_SEQUENCE_SCREEN.md.

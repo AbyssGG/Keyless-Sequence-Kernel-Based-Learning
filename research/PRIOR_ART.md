@@ -1185,3 +1185,96 @@ does not by itself give a kernel-derived state transition, a finite bounded
 state, or a constant-cost streaming method. The equation-level comparison
 and access scope are recorded in
 `CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.
+
+## Stable kernel sequence prediction and causal operator learning
+
+Scandella, Bin, and Parisini, “Kernel-Based Learning of Stable Nonlinear
+Systems,” *IEEE Transactions on Automatic Control* (online 2026),
+[DOI 10.1109/TAC.2026.3713076](https://doi.org/10.1109/TAC.2026.3713076);
+the inspected primary text is [arXiv:2409.10212v2](https://arxiv.org/abs/2409.10212).
+They learn a nonlinear finite-lag predictor over past input/output values
+and the current input, simulate it as a shift-register state-space system,
+and constrain RKHS regularization and kernel hyperparameters to establish
+BIBS, ISS, and incremental stability guarantees. This is direct prior art
+for finite-lag kernel sequence prediction with stability constraints. It is
+not established as equivalent to a KSKBL kernel-driven compressed recurrent
+state update; support-vector inference cost is a separate issue.
+
+Van Waarde and Sepulchre, “Kernel-based models for system analysis,” *IEEE
+Transactions on Automatic Control* 68(9), 5317–5332 (2023),
+[DOI 10.1109/TAC.2022.3218944](https://doi.org/10.1109/TAC.2022.3218944),
+also available as [arXiv:2110.11735](https://arxiv.org/abs/2110.11735),
+learn causal input-output operators in operator-valued RKHSs and derive
+kernel conditions for nonexpansiveness and incremental dissipativity. Their
+scattering transformation reduces an incremental integral quadratic
+constraint to a small-gain learning condition. This is direct prior art for
+stable causal kernel operator learning, but not a specified fixed-size
+recurrent neural layer.
+
+These works rule out generic novelty claims based only on kernelized causal
+prediction, recurrent finite-lag simulation, or RKHS stability constraints.
+They do not establish complete-model equivalence to KSKBL without a
+candidate-specific computation graph. The equation-level comparison and
+scope limits are recorded in STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## Kernel learning on fading-memory sequence histories
+
+Huo, Chaffey, and Sepulchre, “Kernel Modeling of Fading Memory Systems,”
+*IEEE Transactions on Automatic Control* 71(3), 2046–2052 (2026),
+[DOI 10.1109/TAC.2025.3621991](https://doi.org/10.1109/TAC.2025.3621991);
+the equation-level text inspected is [arXiv:2403.11945v4](https://arxiv.org/abs/2403.11945).
+They model a time-invariant causal input/output system through its memory
+functional from the entire past input to the present output. They define an
+RKHS over a fading-memory-weighted Hilbert space of past inputs, learn the
+functional with regularized least squares, use a representer expansion over
+training histories, and derive conditions for incremental small gain through
+Lipschitz regularization. This is direct prior art for kernel-based
+sequence-history learning and causal kernel readout. The model does not
+provide a fixed-size recurrent state or support-independent streaming cost.
+This difference narrows the resource objective; it does not by itself prove
+a new algorithm.
+
+Bainier, Chaillet, Sepulchre, and Franci, “State-space fading memory,”
+[arXiv:2603.23814v2](https://arxiv.org/abs/2603.23814), is listed by the
+authors' institutional record as accepted by *IEEE Transactions on
+Automatic Control*. It defines state-space fading memory using a decaying
+memory kernel and proves a scoped implication from global delta-ISS to
+semi-global input-to-state fading memory for time-invariant systems under
+equibounded inputs and compact initial-state sets. It also applies classical
+fading-memory approximation results to those state-space systems.
+
+Boyd and Chua, “Fading Memory and the Problem of Approximating Nonlinear
+Operators with Volterra Series,” *IEEE Transactions on Circuits and Systems*
+32(11), 1150–1171 (1985),
+[Stanford record and paper](https://stanford.edu/~boyd/papers/fading_volterra.html),
+prove approximation results for fading-memory operators. In discrete time,
+the result includes approximation by finite-window nonlinear moving-average
+operators with polynomial readouts. These sources establish the general
+fading-memory functional, stability-to-fading-memory relations under stated
+conditions, and finite-window approximation as prior art. The equation-level
+comparison and access notes are in STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## Recursive positive-definite sequence kernels from reservoirs
+
+Ce Wang, “Emergent Recursive Kernels in Quantum Reservoir Computing,”
+[arXiv:2610.34430v1](https://arxiv.org/abs/2610.34430), posted
+2026-10-25. For a fixed input writer followed by an independently sampled
+Haar unitary reused across the sequence, the paper derives the large-
+reservoir-dimension, fixed-history-length recursion
+\(\kappa_t=b(u_t,v_t)+a(u_t,v_t)\kappa_{t-1}\), with zero initial kernel.
+The paired-input functions \(a\) and \(b\) are positive-semidefinite kernels,
+so the recurrence defines a positive-definite kernel on sequence histories.
+After the local coefficients are available, evaluation costs \(O(L)\) scalar
+operations per pair of length-\(L\) histories. For finite reservoir
+dimension, the paper gives a fixed-length root-mean-square error scaling of
+\(O(D^{-1})\), with constants that may depend on length. It then uses kernel
+ridge regression; it does not specify a trainable per-sequence neural state
+or remove support-history costs from the learned readout.
+
+This is direct prior art for scalar recursive temporal kernels with
+input-dependent retention and injection. It does not establish full-model
+equivalence to every KSKBL candidate, but a candidate with the same
+paired-history recurrence or a reparameterization of it cannot claim that
+recurrence as its core contribution. The paper is an arXiv preprint; its
+reported experiments were not reproduced. Equation-level scope and
+assumptions are recorded in STABLE_KERNEL_SEQUENCE_SCREEN.md.

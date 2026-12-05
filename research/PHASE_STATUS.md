@@ -1181,3 +1181,46 @@ of an existing state map is established prior art for readout estimation, not
 by itself a new causal transition. Canonical state dimension may be infinite,
 and the representer expansion depends on training examples. No candidate was
 opened; Phases 2–3 remain open and Phases 4–6 remain incomplete.
+
+## Phase 1–2 follow-up — stable kernel prediction, 2026-12-05
+
+Screened Scandella, Bin, and Parisini's finite-lag kernel predictor with
+stability constraints and van Waarde and Sepulchre's causal
+operator-valued-kernel learning with nonexpansiveness and incremental
+dissipativity conditions. These sources close off generic kernelized causal
+prediction plus stability constraints as a novelty claim, without proving
+complete-model equivalence to a KSKBL core that has not been specified.
+Derived a scoped contraction-versus-recall estimate from the recurrence
+Lipschitz inequality; it is a design constraint, not a new theorem or
+candidate. No K16 was opened. No code, tests, or experiments were added.
+Phase 1 remains targeted and non-exhaustive, Phase 3 remains open, and
+Phases 4–6 remain incomplete. Human originality review remains pending.
+
+## Phase 1 follow-up — direct kernel learning on histories, 2026-12-05
+
+The source audit found closer prior art than generic stable kernel
+identification: Huo, Chaffey, and Sepulchre learn the causal
+past-to-present memory functional directly with a positive-definite kernel
+on a fading-memory Hilbert space of histories, regularized RKHS readout, and
+incremental small-gain constraints. This directly occupies the broad
+kernel-based keyless sequence-readout mechanism family. Its representer
+expansion depends on training histories and it has no fixed-size recurrent
+state or support-independent streaming cost. Boyd–Chua finite-window
+approximations and Bainier et al.'s state-space fading-memory results further
+constrain any fading-memory candidate. No K16 was opened. No code, tests, or
+experiments were added. Phase 1 remains targeted and non-exhaustive; Phase 3
+has no admitted candidate and Phases 4–6 remain incomplete. Human review is
+pending.
+
+## Phase 1 follow-up — input-conditioned recursive sequence kernel, 2026-12-05
+
+Screened Wang's 2026 arXiv preprint, which derives a positive-definite
+paired-history kernel with scalar update
+\(\kappa_t=b(u_t,v_t)+a(u_t,v_t)\kappa_{t-1}\) under a fixed-writer,
+independent-Haar-reservoir limit. The paper gives \(O(L)\) evaluation per
+history pair and an \(O(D^{-1})\) fixed-length RMS finite-dimension error
+with length-dependent constants. This closes off the generic
+input-conditioned scalar kernel recurrence and retention/injection
+decomposition as novelty claims. It does not provide full-model equivalence
+to a KSKBL neural layer. No candidate, code, tests, or experiments were
+added. Phase 1 remains non-exhaustive; Phases 3–6 remain incomplete.

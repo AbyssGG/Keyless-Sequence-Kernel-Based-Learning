@@ -752,3 +752,47 @@ state-induced kernels. It does not establish equivalence to an unspecified
 KSKBL candidate, and the general canonical state need not be finite or cheap
 to compute. No candidate disposition changed; human review remains pending.
 See `CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.
+
+## Stable kernel sequence prediction: 2026-12-05
+
+Kernel-based finite-lag prediction with recurrent shift-register simulation
+and explicit BIBS, ISS, and incremental-stability constraints is established
+prior art (Scandella, Bin, and Parisini, 2025 preprint; IEEE TAC online 2026).
+Kernel learning of causal input-output operators with nonexpansiveness and
+incremental dissipativity guarantees is also established (van Waarde and
+Sepulchre, 2023). Therefore, neither “kernelized sequence predictor” nor
+“kernel model plus stability constraint” is a distinct contribution by
+itself. No complete KSKBL candidate exists for a full-model comparison, so
+these findings are mechanism-family overlap, not an equivalence verdict on a
+candidate. Human review remains pending. See
+STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## Direct kernel-history learning prior art: 2026-12-05
+
+Huo, Chaffey, and Sepulchre's kernel model learns the causal memory
+functional from the entire past input in a fading-memory Hilbert space. It
+uses a positive-definite history kernel, an RKHS representer readout over
+training histories, and Lipschitz regularization to impose incremental
+small gain. This is direct prior art for kernel-based sequence-history
+learning and means that the broad KSKBL mechanism cannot be claimed from
+kernelizing a causal history readout alone. The paper does not establish a
+fixed-size recurrent state with support-independent streaming cost; this is
+a resource difference, not by itself an originality proof. Boyd and Chua
+(1985) already establish finite-window polynomial approximations for
+discrete-time fading-memory operators, and Bainier et al. (2026) connect
+state-space fading memory to delta-ISS under scoped assumptions. No KSKBL
+candidate was specified for a full-model comparison, and human originality
+review remains pending. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## Recursive temporal kernels: 2026-12-05
+
+Wang (2026) derives an input-conditioned positive-definite sequence-kernel
+recurrence from a fixed quantum-reservoir model in a large-dimension limit.
+The scalar update \(\kappa_t=b(u_t,v_t)+a(u_t,v_t)\kappa_{t-1}\) and its
+\(O(L)\)-per-pair evaluation are established prior art for recursive kernel
+computation over sequences. Any candidate with this update or a
+reparameterized equivalent must be classified as overlap. The derivation's
+quantum-reservoir assumptions and kernel-ridge support readout do not prove
+equivalence to an unspecified finite-state KSKBL neural architecture. No
+candidate was registered; human originality review remains pending. See
+STABLE_KERNEL_SEQUENCE_SCREEN.md.

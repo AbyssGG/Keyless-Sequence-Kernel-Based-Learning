@@ -1106,3 +1106,60 @@ specified predictive quotient under an explicit state and compute budget,
 with a kernel that determines part of the causal update. Merely selecting a
 history-equivalence state or adding its pullback kernel to a recurrent model
 is insufficient.
+
+## Stability constraints and long-delay memory
+
+Stable kernel-based sequence prediction and kernel-based causal operator
+learning are established directions. Scandella et al. constrain a finite-lag
+RKHS predictor to obtain nonlinear system stability guarantees; van Waarde
+and Sepulchre constrain causal kernel operator learning through
+nonexpansiveness and incremental dissipativity. A KSKBL proposal cannot claim
+novelty from these components or their generic combination.
+
+There is also a direct design tension: if every same-input state transition
+contracts distances by a uniform factor below one, the reachable state set
+is bounded, and the readout is Lipschitz, then an old single-token
+distinction has output influence at most \(L R q^k\) after \(k\) common
+tokens. A nonvanishing, delay-independent recall margin is therefore
+incompatible with these joint assumptions over unbounded delays. This is an
+elementary recurrence bound, not a new theorem. It does not apply to BIBS
+stability alone, nor to nonuniform or selective retention. A future design
+must state its task horizon, robustness margin, state precision, and exact
+stability notion before selecting a state update. The derivation and scope
+are recorded in STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## Kernel memory functionals and fading-memory realizations
+
+The closest reviewed prior art for the broad “kernel-based sequence”
+description is Huo, Chaffey, and Sepulchre's kernel learning of a
+past-to-present memory functional. The kernel acts directly on entire
+past-input histories in a fading-memory Hilbert space, and the learned
+readout has a representer expansion over training histories. This meets the
+broad keyless causal sequence-kernel description, but it does not provide a
+fixed-size recurrent state or a support-independent per-token cost.
+Therefore, neither a kernel on sequence histories nor a kernel readout is
+enough to distinguish KSKBL.
+
+Boyd and Chua's classical results approximate time-invariant fading-memory
+operators by finite-dimensional LTI dynamics with polynomial readouts and,
+in discrete time, by finite-window nonlinear moving-average operators.
+Bainier et al. give a state-space fading-memory definition and relate it to
+delta-ISS under explicit assumptions. A future KSKBL candidate must derive
+how its kernel produces a recurrent online state update and establish a
+capability or approximation guarantee under a stated state, support, and
+compute budget. The current evidence does not establish that this remaining
+resource-constrained problem is novel. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## Input-conditioned scalar kernel recurrences
+
+A recent reservoir-derived construction gives a positive-definite
+sequence-history kernel through \(\kappa_t=b(u_t,v_t)+a(u_t,v_t)\kappa_{t-1}\).
+It has constant scalar update state per history pair and \(O(L)\) pairwise
+evaluation for length \(L\), under its kernel setup. Therefore, a recursive
+kernel over a sequence pair, input-conditioned retention, or an
+injection-plus-retention decomposition is not by itself a new KSKBL
+mechanism. A candidate must be compared against its exact positive-
+definiteness conditions, asymptotic reservoir assumptions, finite-dimension
+error, training-support readout, and compute budget. This source does not
+supply a per-sequence trainable recurrent network. See
+STABLE_KERNEL_SEQUENCE_SCREEN.md.

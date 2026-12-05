@@ -449,3 +449,29 @@ See `research/CANONICAL_RECURRENT_REALIZATION_SCREEN.md`. Any candidate based
 on predictive quotients, state-induced kernels, or implicit readout reduction
 must compare against this construction and account for the state dimension
 and training-sample support.
+
+## Direct prior art for kernel memory functionals
+
+Huo, Chaffey, and Sepulchre learn a time-invariant causal system by applying
+a positive-definite kernel to past input histories in a fading-memory
+Hilbert space, then fit the current-output memory functional in the
+associated RKHS. The representer expansion evaluates the current history
+against stored training histories. This directly satisfies the broad
+description “kernel-based learning on sequences” without token-addressed
+key/value retrieval. It does not give the fixed-size recurrent state and
+support-independent streaming cost required by the KSKBL engineering
+objective. Therefore, kernelization of a past-to-current readout alone is
+not a distinct KSKBL contribution. A candidate must derive a different
+causal state update and show its mathematical and resource distinction.
+See STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## Recursive kernel evaluation is established prior art
+
+Wang (2026) derives a positive-definite temporal kernel with the paired-
+history update \(\kappa_t=b(u_t,v_t)+a(u_t,v_t)\kappa_{t-1}\), where the
+coefficient functions are kernels arising from a particular quantum
+reservoir. This is an efficiently evaluated sequence kernel, not a new
+per-sequence neural recurrence. A KSKBL proposal using the same scalar
+recurrence, its constant-retention special case, or a variable change must
+compare its exact equations with this work and the existing reservoir-kernel
+literature. See STABLE_KERNEL_SEQUENCE_SCREEN.md.

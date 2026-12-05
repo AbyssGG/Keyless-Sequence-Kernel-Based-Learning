@@ -1063,3 +1063,38 @@ record. The result was recorded as prior art for minimal predictive states
 and pullback kernels, with no full-model equivalence or originality claim.
 No candidate, source code, test, dataset, or experiment was generated. See
 `CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.
+
+## 2026-12-05 — stable kernel sequence prediction screen
+
+AI-assisted web research inspected the primary arXiv text for Scandella,
+Bin, and Parisini's stable finite-lag kernel predictor and the full arXiv
+text for van Waarde and Sepulchre's causal kernel operator-learning
+framework. Publication metadata for both was cross-checked against
+institutional records. The comparison is recorded as mechanism-family
+prior art, not complete-model equivalence to KSKBL. A simple
+contraction/readout estimate was independently derived from its stated
+assumptions and labeled an elementary design constraint, not an original
+result. No candidate, code, test, dataset, experiment, or originality
+certification was produced. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## 2026-12-05 — kernel history and fading-memory follow-up
+
+AI-assisted web research inspected the primary arXiv full texts for Huo,
+Chaffey, and Sepulchre; Bainier, Chaillet, Sepulchre, and Franci; and the
+Stanford-hosted Boyd–Chua paper. It confirmed direct prior art for
+kernel-based learning of a causal past-to-present memory functional,
+scoped stability-to-fading-memory implications, and finite-window
+fading-memory approximation. These sources were recorded as prior art and
+scope constraints, not as equivalence to an unspecified KSKBL core or as
+originality evidence. No candidate, implementation, test, or experiment was
+generated. See STABLE_KERNEL_SEQUENCE_SCREEN.md.
+
+## 2026-12-05 — recursive temporal kernel screen
+
+AI-assisted web research inspected the primary arXiv source for Ce Wang's
+2026 recursive quantum-reservoir kernel. The recurrence, kernel conditions,
+large-dimension assumptions, finite-dimension error scope, and readout
+method were recorded as prior art. Reported experiments were not
+reproduced, and no quantum or third-party code was copied. No KSKBL
+candidate was registered and no originality certification was made. See
+STABLE_KERNEL_SEQUENCE_SCREEN.md.
