@@ -1582,3 +1582,21 @@ kernel core, but block generic claims that nonlinear RNN training must be
 sequential. Only the PR-LSTM abstract was inspected; no results were
 reproduced. No candidate or core code was added. See
 `NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md` and P158.
+
+## Phase 1 follow-up — recurrent signature-RKHS representation, 2026-12-05
+
+Inspected Fermanian et al.'s official NeurIPS 2021 paper. Under its stated
+assumptions, a broad class of RNN outputs has a signature-RKHS representation
+with an `O(1/T)` discretization bound. This blocks generic novelty claims
+based on describing Keyless recurrence as a sequence-kernel method alone; it
+does not supply an online fixed-size kernel state. No candidate, code, or
+originality disposition changed. See
+`RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md` and P159.
+
+The full diagnostic suite was rerun on 2026-12-05 using
+`.venv\Scripts\python.exe -m pytest -q`: 68 passed in 1.55 seconds on
+Python 3.14.7, PyTorch 2.15.0+cpu, Windows 11, CPU execution (24 PyTorch CPU
+threads; CUDA and XPU unavailable). The exact-integer polynomial diagnostic
+reported degrees 1, 2, 4, 8, 16, 32, 64, 128, and 256 for 0–8 updates, each
+with leading coefficient 1. These results validate existing regression and
+diagnostic code only; they do not validate or train an accepted KSKBL core.

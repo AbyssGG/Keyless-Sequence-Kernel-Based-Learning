@@ -1446,3 +1446,6 @@ Volterra signatures, and RFSF. This is a design constraint and not a KSKBL
 candidate. See `ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md` and P157.
 Training-path prior art is screened in
 `NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md` and P158.
+The generic interpretation of recurrent predictors as linear functionals in
+a signature RKHS is also established; it does not itself specify an online
+kernel-state computation. See `RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md`.

@@ -1078,3 +1078,13 @@ They are not full-model equivalents to an unspecified KSKBL architecture,
 but parallelization alone cannot distinguish a candidate. No originality
 disposition changed; human review remains pending. See
 `NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md` and P158.
+
+## Recurrent signature-RKHS representation — 2026-12-05
+
+Fermanian et al. (NeurIPS 2021) establish a conditional RKHS/signature
+representation of RNN outputs with a finite-discretization error bound.
+This blocks treating the generic recurrence-to-sequence-kernel connection as
+a new KSKBL contribution. It is not a bounded-memory kernel-state algorithm
+and is not a complete-model equivalent to a hypothetical KSKBL architecture.
+No candidate status changed; human review remains pending. See
+`RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md`.

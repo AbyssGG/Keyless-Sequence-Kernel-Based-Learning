@@ -1644,3 +1644,17 @@ computation, and only the abstract was inspected. These are prior art for
 parallel nonlinear recurrence, not positive-definite sequence kernels or
 complete KSKBL models. No reported results were reproduced. See
 `NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md`.
+
+## Recurrent models as signature-RKHS predictors — 2026-12-05
+
+Fermanian et al. (NeurIPS 2021) show, under smoothness and summability
+conditions, that outputs of a broad class of RNNs are approximated by linear
+functionals of time-augmented path signatures in an RKHS, with an
+`O(1/T)` discretization term. The induced signature kernel is PSD by its
+feature-map definition. This is prior art for broad claims that a Keyless
+recurrent sequence predictor can be framed as a kernel method. The result is
+a representation theorem, not a bounded-memory online kernel-state update or
+a complete KSKBL model. It must be considered alongside Tino's temporal
+feature-space analysis, recurrent kernel machines, and signature-kernel work.
+No KSKBL candidate or novelty conclusion follows. See
+`RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md` and the K13 records.

@@ -2907,3 +2907,14 @@ generic parallel training of nonlinear recurrence. Their reported results
 were not reproduced; only the PR-LSTM abstract was inspected. No candidate
 or originality claim follows. See
 `NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md` and P158.
+
+## Recurrent signature-RKHS representation — 2026-12-05
+
+Fermanian et al. (NeurIPS 2021) represent a broad class of recurrent-model
+outputs as linear functionals of time-augmented path signatures in an RKHS,
+under explicit assumptions and with an `O(1/T)` discretization bound. This
+is prior art for the generic “recurrent predictor as a sequence-kernel
+method” claim. It does not implement a fixed-size online kernel state, so no
+complete-model equivalence is asserted. A KSKBL candidate must distinguish
+an operative inference-time kernel from an induced feature-space
+interpretation. See `RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md`.

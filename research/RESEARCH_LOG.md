@@ -3616,3 +3616,17 @@ is not a general sequential-training lower bound. Only the PR-LSTM abstract
 was inspected; no experiments or code were reproduced. Added
 `NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md` and P158. No candidate or
 core code was added; Phases 4–6 remain incomplete.
+
+## Phase 1–2 follow-up — recurrent signature-RKHS representation, 2026-12-05
+
+Screened Fermanian et al.'s official NeurIPS 2021 paper as a direct check on
+the Kernel-Based part of KSKBL. It defines a PSD path kernel from the inner
+product of time-augmented signatures and proves that, under assumptions
+(A1)–(A2), outputs of a broad class of recurrent models are approximated by
+linear functionals in that signature RKHS with an `O(1/T)` discretization
+term. The PSD proof is the standard feature-map norm identity and adds no
+new result. This is representation-level prior art, not a bounded-memory
+online kernel-state implementation or a complete KSKBL equivalent. Added
+`RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md` and P159; no candidate was opened and
+no originality status changed. The search remains non-exhaustive; Phases
+4–6 remain incomplete.

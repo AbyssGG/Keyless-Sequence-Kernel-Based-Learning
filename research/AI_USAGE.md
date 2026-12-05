@@ -1392,3 +1392,13 @@ and tree-defined recurrence were checked against the primary texts. Only the
 Parallel Recursive LSTM abstract was inspected. No code or experiments were
 copied or reproduced, and no novelty conclusion was generated. See
 `NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md` and P158.
+
+## Recurrent signature-RKHS prior-art screen — 2026-12-05
+
+AI assistance was used to locate and inspect Fermanian et al.'s official
+NeurIPS 2021 paper, then transcribe its representation scope, assumptions,
+signature-kernel definition, and approximation bound into a prior-art
+comparison. The PSD statement was checked directly from the feature-map
+identity. No code, data, or experiments were copied or reproduced. No KSKBL
+candidate or novelty conclusion was generated. See
+`RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md` and P159.

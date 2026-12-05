@@ -1506,3 +1506,18 @@ used. No candidate, implementation, or test was created. See
 - Scope: no source implementation, code, data, benchmark, or result was
   copied or reproduced. The review establishes prior-art constraints, not a
   KSKBL candidate, equivalence result, or originality conclusion.
+
+## Research artifact provenance — recurrent signature-RKHS screen
+
+- Artifacts: `research/RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md`, P159, and
+  additions to phase status, research log, prior-art, originality, similarity,
+  design-space, pitfalls, AI-use, and provenance records.
+- Source: Adeline Fermanian, Pierre Marion, Jean-Philippe Vert, and Gérard
+  Biau, “Framing RNN as a Kernel Method: A Neural ODE Approach,” NeurIPS
+  2021, <https://proceedings.neurips.cc/paper_files/paper/2021/file/18a9042b3fc5b02fe3d57fea87d6992f-Paper.pdf>.
+- Work performed: recorded the signature feature map, PSD consequence, and
+  conditional RNN output representation; separated this mathematical
+  characterization from an online fixed-size kernel-state algorithm.
+- Scope: no source implementation, text, data, figures, or experiments were
+  copied or reproduced. This is prior-art analysis, not a KSKBL candidate,
+  equivalence finding, or originality conclusion.

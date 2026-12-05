@@ -2661,3 +2661,23 @@ training operator, convergence or approximation guarantee, compute and
 memory, and inference-time update separately. Do not use scan closure as a
 general lower bound. See
 `NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md`.
+
+### P159: treating an induced RKHS view as a new kernel algorithm
+
+**Trap.** Claiming a new kernel-based sequence mechanism solely because a
+recurrent predictor can be represented as a linear functional in a sequence
+RKHS.
+
+**Evidence.** Fermanian et al. show that, under stated smoothness and
+summability assumptions, a broad class of RNN outputs is approximated by a
+linear functional of a time-augmented path signature, with an
+`O(1/T)` discretization term. The induced signature kernel is an established
+positive-definite path kernel. The result characterizes the function class;
+it does not define a bounded-memory online kernel-state update. See
+`RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md`.
+
+**Control.** State whether the kernel is operational in the causal state
+update, retention law, or inference read, or whether it only supplies an
+RKHS representation. Compare operative signature-state computations with
+signature kernels, recurrent kernel machines, and recurrent signature
+features. Do not infer algorithmic novelty from a post hoc kernel view.
