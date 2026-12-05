@@ -1074,6 +1074,26 @@ suite was rerun after the script refactor: 68 passed in 2.43 seconds. The
 separate copy witness checked 87,380 cases with maximum log-loss error
 4.44e-16. Phases 4–6 remain incomplete.
 
+The K15 derivation now states the exact finite-dimensional coordinate
+conjugacy between its weighted kernel mean and raw Fourier-moment vector.
+This proves the kernel weights do not change a specified update/readout map;
+the unrestricted truncated update still does not exist by the prior-pair
+counterexample. It does not address kernel-dependent metric objectives, which
+K15 never defined. No candidate or core implementation was admitted.
+
+A separate restricted-process derivation fixes a uniform prior over the
+initial phase and
+\(\omega=0\). It gives an exact count-statistic Bayesian predictor and
+records that its integer state takes growing \(O(\log t)\) bits. This control
+case narrows the scope of the arbitrary-prior nonclosure result; it provides
+no kernel-based learning mechanism and changes no phase gate.
+The expanded quadrature witness checked the count likelihood and predictive
+ratio on 511 histories of lengths 0–8, with maximum discrepancy 3.55e-15.
+This is numerical support for the algebraic control, not a KSKBL experiment.
+The repository suite was rerun after this diagnostic extension: 68 passed in
+3.38 seconds. It does not exercise either standalone diagnostic or an
+accepted KSKBL core.
+
 The copy resource baseline now gives an exact average log-loss optimum for
 all integer state counts, with a modulo-state construction and a finite
 exhaustive diagnostic. It excludes the public clock and exact arithmetic

@@ -73,7 +73,7 @@ Before promoting any candidate, record a response for every relevant item:
   mechanisms; compare finite-state filters, recurrent kernel states, budgeted
   dictionaries, recursive high-order kernels, finite-rank limits, temporal
   reservoir kernels, and recurrent GP kernels.
-- [ ] P45–P118: inspect newer source-specific controls, including predictive
+- [ ] P45–P119: inspect newer source-specific controls, including predictive
   sufficiency, random-feature signatures, finite predictive-state witnesses,
   online kernel states, and experiment/provenance traps.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited
@@ -1757,7 +1757,9 @@ moment truncation remains closed under Bayesian conditioning.
 scaling. Its likelihood couples moment \(k\) to \(k\pm2\); two permitted
 priors with the same retained moments yield different updated moments.
 Fourier-based circular filtering with a positivity-preserving density
-representation has established prior art in Pfaff et al. (2015).
+representation has established prior art in Pfaff et al. (2015). The kernel
+mean vector is a diagonal invertible rescaling of the retained raw moments;
+this proves coordinate conjugacy only when an update exists on those moments.
 
 **Control.** Compare state and update after undoing coordinate changes,
 construct explicit equal-state histories or priors, and distinguish a general
@@ -1766,3 +1768,21 @@ NumPy witness checks the displayed prior-class example but does not establish
 reachable-history nonclosure for one fixed initial law. See
 `candidates/K15/DERIVATION.md` and
 `research/diagnostics/circular_moment_witness.py`.
+
+### P119: extending an arbitrary-prior counterexample to a fixed process
+
+**Trap.** Inferring from two distinct allowed priors that two reachable
+histories of one fixed data-generating process necessarily produce the same
+finite state and different futures.
+
+**Evidence.** K15's Fourier-moment collision quantifies over the unrestricted
+prior class. In the restricted \(\omega=0\), uniform-initial-phase model,
+reachable posteriors instead depend on the observed symbol counts. The
+counterexample does not establish a collision within that family.
+
+**Control.** State the quantifiers and process class. For a fixed-process
+claim, construct actual histories from the same initial law. Record the
+uniform-prior count filter as a restricted exact control, including its
+growing bit cost; do not present it as a kernel mechanism. The isolated
+quadrature script checks 511 short histories but does not replace the proof.
+See `candidates/K15/DERIVATION.md`.

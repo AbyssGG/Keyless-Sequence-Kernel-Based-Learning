@@ -978,3 +978,17 @@ learning performance. The KIT institutional record and primary-paper link
 were checked for bibliographic scope. No third-party code, data, figures, or
 reported experiment was copied. The witness is AI-assisted and requires
 researcher review; the K15 originality disposition remains Rejected.
+
+Codex also formalized the finite-feature coordinate conjugacy: positive
+Fourier kernel weights yield an invertible diagonal scaling, so a specified
+moment update and readout can be conjugated without changing predictions.
+The derivation is conditional on an update existing and does not construct
+one for unrestricted priors. No additional code or experiment was added.
+
+Codex derived a restricted reachable-family control for a fixed uniform
+prior over the initial phase and zero phase rotation. The resulting count
+sufficient statistic is standard Bayesian filtering. This documents the
+scope of K15's prior-class counterexample; it is not a novelty claim. The
+existing NumPy diagnostic was extended to check 511 histories from this
+restricted family. No third-party code, data, or external algorithm
+implementation was used.

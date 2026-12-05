@@ -10,7 +10,8 @@ mechanism is established. The prior-art comparison below is a scoped
 mechanism-family overlap, not full-model equivalence. Human review is
 pending. No K15 model implementation or learning experiment was run. A
 standalone numerical witness checks the stated prior-class counterexample;
-its scope and output are recorded in
+the same script also checks the restricted uniform-prior count filter on
+short histories. The scope and outputs are recorded in
 `research/diagnostics/circular_moment_witness.py` and `PHASE_STATUS.md`.
 
 ## Problem and assumptions
@@ -55,6 +56,22 @@ coordinate scalings. The stated filter and decoder can be expressed entirely
 in the unweighted moments, so this construction does not establish a
 load-bearing kernel-dependent causal operator.
 
+More precisely, set
+\(r_K(p)=(1,\operatorname{Re}m_1,\operatorname{Im}m_1,\ldots,
+\operatorname{Re}m_K,\operatorname{Im}m_K)\), and let
+\(T=\operatorname{diag}(1,\sqrt{2w_1},\sqrt{2w_1},\ldots,
+\sqrt{2w_K},\sqrt{2w_K})\). The kernel mean vector is exactly
+\(\mu_K(p)=T r_K(p)\), and \(T\) is invertible because every \(w_k>0\).
+If an exact update \(F\) on a restricted reachable family or an approximate
+update on these raw moments is specified, the corresponding kernel-coordinate
+update is \(F_K(u,x)=T F(T^{-1}u,x)\); a decoder \(g\) becomes
+\(g_K(u)=g(T^{-1}u)\). The observation-to-prediction map is unchanged under
+this conjugacy. This statement does not supply an update that is absent: the
+nonclosure counterexample below rules out an exact update on the truncated
+state for the unrestricted prior class. Kernel-induced distances can still
+depend on the \(w_k\); K15 defines no metric-dependent learning objective
+that would make those distances load-bearing.
+
 ## Nonclosure counterexample
 
 For any \(K\geq2\), choose \(\omega=0\), \(0<a\leq1/2\), and two valid
@@ -70,6 +87,39 @@ can be exact for both allowed priors. For \(K=2\), the two posteriors also
 give different next-bit probabilities. This is an unrestricted-prior
 counterexample; it does not prove that both priors arise from distinct
 histories of a single fixed initial process.
+
+### Restricted reachable process with a uniform initial law
+
+The reachability caveat matters. For the restricted case \(\omega=0\) with
+one fixed uniform prior over the initial phase, write
+\(c(\theta)=\cos2\theta\) and let
+\(n_+\) and \(n_-\) count the two observed symbols. Conditional independence
+gives
+\[
+ p(\theta\mid x_{1:t})=
+ \frac{(1+\varepsilon c(\theta))^{n_+}
+ (1-\varepsilon c(\theta))^{n_-}}
+ {2\pi Z_{n_+,n_-}},\qquad
+ Z_{a,b}=\int_0^{2\pi}(1+\varepsilon c(\theta))^a
+ (1-\varepsilon c(\theta))^b\,\frac{d\theta}{2\pi}.
+\]
+The two counts are sufficient for the posterior; the update increments one
+count according to the observed symbol. The exact next-positive-symbol
+probability is
+\[
+ P(X_{t+1}=+1\mid x_{1:t})=
+ \frac{Z_{n_++1,n_-}}{2Z_{n_+,n_-}}.
+\]
+This is a reachable, exact restricted-process filter with a fixed number of
+integer coordinates. Its counters need \(O(\log(t+1))\) bits, so it does
+not establish constant-bit memory. It uses ordinary Bayesian sufficient
+statistics, specifies no learned kernel operator, and does not show that the
+truncated Fourier-moment state itself closes. This control case prevents
+generalizing the arbitrary-prior counterexample to every restricted process.
+The numerical witness enumerates all 511 binary histories of lengths 0–8
+and checks the count likelihood and next-symbol ratio by periodic quadrature.
+Its maximum count-filter discrepancy is \(3.55\times10^{-15}\); this finite
+check supplements, but does not replace, the algebraic derivation.
 
 A truncated implementation needs an explicit closure approximation. A naive
 Fourier truncation may lose nonnegativity; no approximation-risk bound,

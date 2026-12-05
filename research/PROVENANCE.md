@@ -844,16 +844,18 @@ claim.
   Nazer, Ordentlich, and Polyanskiy, 2021 author manuscript, Section V.
 - The independent diagnostic `research/diagnostics/finite_bit_copy_witness.py`
   checks the separate copy task, not K15 or an accepted core. The diagnostic
-  `research/diagnostics/circular_moment_witness.py` checks K15's stated
-  prior-class counterexample by periodic quadrature; it does not prove a
-  reachable-history collision for a fixed process. The scripts' commands and
+  `research/diagnostics/circular_moment_witness.py` checks K15's prior-class
+  counterexample and the restricted uniform-prior count filter by periodic
+  quadrature. It does not prove a reachable-history collision for a fixed
+  process. The scripts' commands and
   finite results are in `FINITE_BIT_COPY_RISK.md`, `candidates/K15/DERIVATION.md`,
   and `PHASE_STATUS.md`. No model was trained and no external code, data, or
   experimental result was copied.
 - The suite `.venv\Scripts\python.exe -m pytest -q` reported 68 passed in
-  2.43 seconds. It does not exercise K15, either standalone witness, or an
-  accepted core. Both witness scripts were run separately; Pyink reported
-  both unchanged, Pylint rated both 10/10, and Mypy reported no issues.
+  3.38 seconds after the restricted-process diagnostic extension. It does
+  not exercise K15, either standalone witness, or an accepted core. Both
+  witness scripts were run separately; Pyink reported both unchanged,
+  Pylint rated both 10/10, and Mypy reported no issues.
 - K0–K15 are rejected as cores. Phase 3 remains open and Phases 4–6 remain
   incomplete. See Git history for the archival commit; human review remains
   pending.

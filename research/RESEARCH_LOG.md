@@ -2871,3 +2871,34 @@ error 4.44e-16. Pyink left both scripts unchanged and Pylint scored both
 2.43 seconds, but does not exercise either diagnostic or an accepted KSKBL
 core. K15 remains rejected;
 Phases 4–6 remain incomplete and human review remains pending.
+
+### K15 finite-feature coordinate-conjugacy proof
+
+For the finite Fourier feature map, wrote the kernel mean as a diagonal map
+\(\mu_K=T r_K\) of the raw real moment vector, with
+\(T=\operatorname{diag}(1,\sqrt{2w_1},\sqrt{2w_1},\ldots)\). Since the
+weights are strictly positive, any specified raw-moment update and decoder
+transform by \(F_K=TFT^{-1}\) and \(g_K=gT^{-1}\), preserving their
+input-output behavior. This does not create a missing finite update; the
+unrestricted-prior counterexample still applies. It also does not equate the
+weighted RKHS distance with the unweighted one or rule out future
+metric-dependent learning objectives. K15 remains rejected. This was an
+analytic derivation only; no additional test or implementation was needed.
+
+### K15 restricted reachable-family control
+
+To resolve the scope caveat without overstating the arbitrary-prior witness,
+fixed \(\omega=0\) and one uniform prior over the initial phase. The posterior
+is an exponential tilt determined by the positive/negative observation counts;
+the next-symbol probability is a ratio of the corresponding normalizers.
+This gives an exact reachable count filter for that restricted process. The
+count coordinates have fixed number but require growing \(O(\log t)\) bits,
+and the rule is ordinary Bayesian sufficient-statistic filtering without a
+kernel-dependent learning objective. This is a control case, not a KSKBL
+candidate. The existing NumPy witness was extended to enumerate the 511
+binary histories of lengths 0–8 and compare count likelihoods and predictive
+probabilities by periodic quadrature; its maximum discrepancy was
+3.55e-15. This checks finite arithmetic only and is not a learning experiment.
+The post-extension repository suite reported 68 passed in 3.38 seconds; it
+does not exercise the standalone witnesses or an accepted core. Pyink left
+both scripts unchanged, Pylint rated both 10/10, and Mypy reported no issues.

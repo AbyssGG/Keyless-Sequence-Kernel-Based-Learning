@@ -2331,7 +2331,19 @@ positive kernel weights can be removed by an invertible change of coordinates,
 and a stated pair of priors proves finite-moment nonclosure for its chosen
 task. These findings support rejection as a KSKBL core without claiming that
 all circular filters are equivalent. See `candidates/K15/DERIVATION.md`.
+For any specified finite-moment update, the kernel-weighted and raw-moment
+state maps are conjugate by the invertible diagonal feature scaling. This is
+a coordinate-equivalence proof; it does not imply that an exact update exists
+for the unrestricted prior family or that weighted kernel distances coincide.
 The standalone NumPy witness `research/diagnostics/circular_moment_witness.py`
 checks the retained-moment collision and update for orders 2–8; it is a
 numerical diagnostic of this counterexample, not an implementation of a
 filter or evidence of learning ability.
+For one fixed uniform initial law with \(\omega=0\), the restricted reachable
+process has an exact count-statistic predictor. The count state is an ordinary
+Bayesian sufficient statistic with growing bit width and no kernel learning
+rule; it shows why the unrestricted-prior counterexample must not be
+generalized to every process family. See `candidates/K15/DERIVATION.md`.
+The same diagnostic checks 511 short histories from this fixed uniform-prior
+process and reports a maximum count-filter discrepancy of 3.55e-15; this is
+a finite arithmetic check, not a new statistical result.
