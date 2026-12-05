@@ -3685,3 +3685,23 @@ features. Added `STATE_FEATURE_CONJUGACY_BOUNDARY.md`, extended
 representation result and project screening constraint, not a new algorithm
 or originality result. No candidate, code, test, training run, or experiment
 was added; Phase 2/3 remain open and Phases 4–6 remain incomplete.
+
+## Phase 1–2 follow-up — sparse online Koopman operator learning — 2026-12-05
+
+The focused search checked the current official arXiv v4 and the lead
+author's publication page for “Nonparametric Sparse Online Learning of the
+Koopman Operator.” The method applies stochastic operator gradient descent
+to consecutive Markov-state pairs, represents its CME/Koopman estimate by a
+double sum of RKHS sample features, and sparsifies this support expansion by
+a Hilbert-Schmidt projection-error threshold. Because the kernel directly
+determines the learned operator, this is genuine kernel-based online
+operator-learning prior art. The model receives a Markov physical state; it
+does not define a fixed-size summary of arbitrary token histories. Its
+adaptive dictionary is not subject to a hard size cap and uses query-to-
+support kernel evaluation in its native state domain. This is family-level
+overlap, not exact equivalence to a KSKBL candidate. Added
+`KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163, and cross-referenced
+`PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `DESIGN_SPACE.md`, `PHASE_STATUS.md`,
+`ORIGINALITY.md`, `PROVENANCE.md`, and `AI_USAGE.md`. No candidate, code,
+test, training run, benchmark, or experiment was added. Phase 1 remains in
+progress; Phase 3 remains open; Phases 4–6 remain incomplete.

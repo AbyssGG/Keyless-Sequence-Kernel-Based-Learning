@@ -2744,3 +2744,27 @@ injectivity or the quotient conditions on reachable states, and compare the
 resulting function, learning rule, and computational costs with the source
 system. A distinct efficiency or learning contribution requires separate
 evidence; PSD and operational dependence alone are insufficient.
+
+### P163: treating sparse online kernel-operator learning as fixed-size sequence memory
+
+**Trap.** Equating a sparse online RKHS operator estimate on streaming
+trajectory data with a fixed-size recurrent state for arbitrary token
+sequences.
+
+**Evidence.** Hou et al. learn a Koopman/conditional-mean-embedding operator
+from consecutive pairs of a Markov physical state. Their iterate is a double
+support expansion over retained input/next-state features. Sparsification
+projects the new estimate onto the old dictionary and adds a new pair when
+the projection error exceeds a threshold. The dictionary has no fixed
+maximum size, and its inputs are assumed to be Markov states rather than
+unrestricted token histories. Kernel evaluation is query-to-support in this
+state domain. This is direct prior art for sparse online kernel-operator
+learning, not a complete KSKBL architecture. See
+`KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md`.
+
+**Control.** Compare the modeled state semantics, exact operator expansion,
+support-addressing behavior, objective, sparsification rule, and memory
+guarantee. Separate an adaptive support dictionary from a fixed recurrent
+state bound. Do not claim exact equivalence to a general neural sequence
+architecture from this source alone; do not claim novelty for online
+kernelized operator learning or thresholded support pruning alone.

@@ -2940,3 +2940,19 @@ quotienting requires both readout consistency and successor-feature
 consistency on every fiber. This finding is not a complete-model comparison
 to any KSKBL candidate, and it changes no candidate disposition. See
 `STATE_FEATURE_CONJUGACY_BOUNDARY.md` and P162.
+
+## Sparse online Koopman operator learning — 2026-12-05
+
+Hou et al.'s arXiv v4 learns a kernelized Koopman/conditional-mean-embedding
+operator online from Markov transition pairs. Its estimate is a double
+expansion over a retained sample dictionary, and a projection-error threshold
+decides whether each new transition pair is added. The kernel is operative
+in the learned operator, so this is stronger prior art than a post-hoc state
+Gram interpretation. The support dictionary is adaptive and has no hard
+capacity limit; it is not a fixed-width recurrent state for arbitrary token
+histories. In its native setting the input is a physical Markov state, while
+interpreting the support as past sequence states yields query-to-support
+kernel evaluation. This is direct family-level overlap for kernelized online
+operator learning, not exact equivalence to an unspecified KSKBL architecture
+or proof about its originality. No results were reproduced. See
+`KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163.

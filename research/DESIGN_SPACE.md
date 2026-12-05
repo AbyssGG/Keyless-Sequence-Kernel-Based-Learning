@@ -1466,3 +1466,16 @@ in `STATE_FEATURE_CONJUGACY_BOUNDARY.md` and P162. It does not rule out
 contributions from constrained parameterizations, cheaper updates,
 approximation guarantees, or distinct learning objectives; those need
 separate evidence.
+
+## Sparse online Koopman operators
+
+Online RKHS operator learning from Markov trajectory pairs is established.
+Hou et al. learn a conditional mean embedding/Koopman operator with
+stochastic operator gradients and sparsify its sample-centered tensor
+expansion by a projection-error test. This is a kernel-dependent online
+operator estimator, but its adaptive support set has no hard size cap and
+the observation is assumed to be a Markov physical state. That differs from
+a fixed-size causal state for arbitrary token histories. A new mechanism
+must compare its objective, state semantics, support-addressing behavior, and
+memory bound directly; “online,” “kernel,” or “sparse” alone is not a
+distinction. See `KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163.

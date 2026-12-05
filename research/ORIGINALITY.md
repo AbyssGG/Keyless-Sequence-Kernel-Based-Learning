@@ -1110,3 +1110,15 @@ quotient only when readout and successor-feature values agree on each fiber.
 This is a standard representation argument and screening rule, not an
 original KSKBL theorem or candidate. K0–K16 remain Rejected; no originality
 disposition changed. See `STATE_FEATURE_CONJUGACY_BOUNDARY.md` and P162.
+
+## Sparse online Koopman operator learning — 2026-12-05
+
+Hou et al. provide direct prior art for an operative RKHS transition
+operator learned online from Markov trajectory pairs, with a sparse
+sample-centered operator representation. This closes off generic claims to
+online kernel operator regression or error-threshold dictionary pruning as
+new mechanisms. Their work is not an exact full-model equivalent to a
+specified KSKBL candidate: it assumes a physical Markov state and its
+adaptive support has no hard fixed-size cap. No KSKBL candidate status
+changed; no originality conclusion is made. Human review remains pending.
+See `KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163.

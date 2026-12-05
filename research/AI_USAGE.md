@@ -1422,3 +1422,14 @@ claim was checked by induction. This is standard coordinate conjugacy, not
 an original theorem. The screening note adds no candidate, implementation,
 test, experiment, or originality conclusion. See
 `STATE_FEATURE_CONJUGACY_BOUNDARY.md` and P162.
+
+## Sparse online Koopman operator prior-art screen — 2026-12-05
+
+AI assistance was used to locate and inspect the official arXiv v4 full text
+for Hou et al.'s sparse online Koopman operator method and the lead author's
+publication page. The RKHS objective, CME/Koopman relation, support
+expansion, thresholded sparsification, assumptions, and distinction from a
+fixed-size token-history state were checked against those sources. No source
+code, data, figure, or experimental result was copied or reproduced. No
+KSKBL candidate or originality conclusion was generated. See
+`KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163.

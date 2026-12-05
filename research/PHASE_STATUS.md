@@ -35,6 +35,14 @@ representation, SOE lower-tail estimate, and transformed quadrature weights
 have scoped equation inconsistencies; the paper's approximation guarantee
 is not used as verified evidence. See `VORT_PRIOR_ART_AUDIT.md` and P151.
 
+The latest Phase 1 screen inspected Hou et al.'s arXiv v4 on sparse online
+Koopman operator learning. Its kernelized operator regression and
+sample-dictionary sparsification are direct mechanism-family prior art, but
+the method learns dynamics on a supplied Markov state and has no fixed
+dictionary cap. It is not a fixed-width state learner for arbitrary token
+histories. No KSKBL candidate was opened; Phases 4–6 remain incomplete. See
+`KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163.
+
 ## Phase status
 
 | Phase | Status | Evidence and remaining condition |
@@ -1639,3 +1647,18 @@ argument, not a KSKBL contribution. It strengthens the kernel operationality
 check but admits no candidate. See
 `STATE_FEATURE_CONJUGACY_BOUNDARY.md` and P162. No implementation, tests, or
 experiment were added; Phases 4–6 remain incomplete.
+
+## Phase 1–2 follow-up — sparse online Koopman operator learning, 2026-12-05
+
+Inspected the latest accessible official arXiv v4 of Hou et al.'s
+“Nonparametric Sparse Online Learning of the Koopman Operator.” The paper
+learns a CME/Koopman operator from a single Markov trajectory by stochastic
+operator gradient descent, representing iterates with a double RKHS support
+expansion and projecting against a retained dictionary under an error
+threshold. The kernel is operational, but the observation is a Markov
+physical state and the adaptive support has no fixed capacity bound. This is
+family-level prior art, not exact equivalence to an arbitrary KSKBL sequence
+layer. No candidate or code was created; no tests, training runs, or
+experiments were run. K0–K16 remain Rejected; Phase 1 remains in progress,
+Phase 3 remains open, and Phases 4–6 remain incomplete. See
+`KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163.

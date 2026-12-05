@@ -1554,3 +1554,22 @@ used. No candidate, implementation, or test was created. See
 - Scope: this is a standard representation argument and a screening rule,
   not an original theorem, KSKBL candidate, or originality conclusion. No
   third-party code, data, or experiments were used.
+
+## Research artifact provenance — sparse online Koopman operator screen
+
+- Artifacts: `research/KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md`, P163, and
+  updates to `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `DESIGN_SPACE.md`,
+  `PHASE_STATUS.md`, `ORIGINALITY.md`, `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Source: Boya Hou, Sina Sanjari, Nathan Dahlin, Alec Koppel, and Subhonmesh
+  Bose, “Nonparametric Sparse Online Learning of the Koopman Operator,”
+  [arXiv:2405.07432v4](https://arxiv.org/abs/2405.07432v4), last revised
+  2026-04-15. The lead author's publication page lists it as to appear in
+  SICON 2026: <https://boyahou.github.io/>.
+- Work performed: inspected the RKHS/CME and Koopman relationship, the
+  regularized operator loss, the online sample-centered operator update,
+  error-threshold dictionary sparsification, and the stated convergence
+  scope. Compared the physical Markov-state assumption and adaptive support
+  against KSKBL's arbitrary-sequence and fixed-state requirements.
+- Scope: this records prior art, not a KSKBL algorithm, full-model
+  equivalence, or global originality conclusion. No code, data, figures,
+  tests, or experiments were copied, added, or run.
