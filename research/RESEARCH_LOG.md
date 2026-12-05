@@ -2577,9 +2577,9 @@ a next-token risk or streaming guarantee.
 The complete encoder applies masked query-key self-attention before the
 functional write. The FM component itself uses time coordinates for writing
 and reading rather than retrieving an individual past token by content
-address. This is component-level prior art for kernelized finite-rank
-functional memory, while the complete encoder does not meet the project's
-Keyless condition.
+address, so it is compatible with the operational Keyless criterion in
+isolation and is direct mechanism-level prior art for a kernel-dependent
+history operator. The complete encoder does not meet that criterion.
 
 The coordinate normalization uses the observed support minimum and range.
 Appending a point that changes the range changes the normalized coordinates

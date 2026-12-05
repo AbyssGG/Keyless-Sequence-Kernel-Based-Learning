@@ -25,6 +25,10 @@ t_{\min}=\min_i t_i,\quad
 s_P=\max_i t_i-t_{\min}.
 \]
 
+The displayed normalization requires \(s_P>0\). The inspected mathematical
+definition does not specify the all-equal-time boundary case, so this screen
+does not infer how an implementation handles it.
+
 It evaluates shifted Legendre basis functions on a reference grid and
 smooths those features with a positive-semidefinite kernel \(k_\theta\).
 Writing \(\Phi\) for the grid-by-basis matrix and \(K_\theta\) for the
@@ -67,28 +71,63 @@ explicit query, key, and value projections, then writes the resulting values
 into the functional memory. The functional-memory operator itself uses
 time-coordinate features for writing and coordinate queries for reading; it
 does not retrieve individual past token contents by comparing a current
-content query with token-indexed addresses. This distinction matters:
-the operator is relevant to keyless memory research, while the complete
-attention encoder does not meet the repository's Keyless condition.
+content query with token-indexed addresses. In isolation, this operator is
+compatible with the repository's operational Keyless condition. The full
+attention encoder does not meet that condition because its pre-write
+self-attention performs query-key retrieval.
+
+This means the functional-memory layer itself is direct prior art for a
+kernel-dependent, fixed-rank, coordinate-readable history representation
+that does not use token-address retrieval. Removing the self-attention block
+from the published model would isolate this existing mechanism; it would not
+make the functional-memory operator a new KSKBL contribution.
 
 ## Kernel and sequence-model interpretation
 
 The source's \(k_\theta\) is a positive-semidefinite kernel on time
 coordinates and directly affects the write and read feature maps. Its
 interdomain-feature formulation is based on established sparse
-Gaussian-process constructions and HiPPO projections. A deterministic map
-from an input history to its retained state also induces a positive-
-semidefinite history kernel by taking inner products between retained
-states. That generic feature-map fact is not an independent contribution.
+Gaussian-process constructions and HiPPO projections.
 
-The paper therefore supplies strong component-level prior art for
-kernelized finite-rank functional history storage and matched kernel-space
-reads. It does not, from the inspected equations, define a separate
-positive-definite similarity on complete histories as its learning
-objective, nor does it give a causal append-state update trained by
-next-token prediction. The distinction is about the specified operator and
-objective; it is not a claim that the source's functional memory is
-mathematically unrelated to all KSKBL formulations.
+For a fixed parameter setting, let \(H\) denote an observed history and set
+\(z_\theta(H)=\operatorname{vec}(B_H)\), where \(B_H\) is its retained
+functional state. The induced history similarity
+
+\[
+k_{\mathrm{state}}(H,H')
+=z_\theta(H)^\top z_\theta(H')
+\]
+
+is positive semidefinite because, for any histories \(H_1,\ldots,H_n\) and
+real coefficients \(c_1,\ldots,c_n\),
+
+\[
+\sum_{i,j=1}^n c_i c_j k_{\mathrm{state}}(H_i,H_j)
+=\left\|\sum_{i=1}^n c_i z_\theta(H_i)\right\|_2^2\geq0.
+\]
+
+This is an audit-derived, standard state-feature kernel, not a separate
+kernel-learning objective stated by the paper. The base time-coordinate
+kernel changes \(B_H\), so it also changes this induced history similarity
+and is load-bearing in inference.
+
+This is a genuine kernel-dependent functional memory operator, not a kernel
+term added only to a loss or final classifier. It is therefore close to
+KSKBL's kernel-load-bearing requirement. Its kernel is defined on time
+coordinates, while the induced history similarity is a standard state
+feature inner product; neither fact supplies the project's missing
+candidate-specific causal append update or next-token learning analysis.
+
+The paper therefore supplies strong mechanism-level prior art for a
+kernel-dependent, keyless functional-history operator, even though its
+complete encoder adds token-addressed self-attention. It does not state the
+induced state-feature kernel as a separate kernel-learning objective, and
+the inspected method does not give an exact causal append-state update
+trained by next-token prediction. For forecasting, the paper encodes only
+the permitted observed history, so its batch input/output mapping is causal
+with respect to that support. The limitation identified here is the lack of
+an exact incremental recurrence for the published state construction, not
+the absence of any causal use.
 
 ## Functional approximation bound
 
@@ -138,24 +177,27 @@ choice, but is not the recurrence specified in the paper.
 
 ## Adversarial comparison and disposition
 
-- **Not complete-model equivalent:** the source's full encoder includes
-  query-key self-attention; KSKBL excludes token-address retrieval as its
-  defining core mechanism.
+- **Full model does not meet Keyless:** the complete encoder includes
+  query-key self-attention. The functional-memory layer in isolation is
+  compatible with the repository's Keyless criterion, making it direct
+  mechanism-level prior art for that subset.
 - **Strong component overlap:** kernel-smoothed basis features, a Gram
   correction, fixed-rank history storage, and coordinate-dependent RKHS
   reads are established in this source, with related HiPPO-induced kernel
   memory in Online HiPPO Sparse Variational Gaussian Processes.
-- **Not an exact streaming recurrence:** the paper computes functionals over
+- **No exact streaming recurrence:** the method computes functionals over
   a supplied support and uses support-dependent coordinate normalization.
-  No token-by-token recurrence is established by the inspected method.
+  It can be applied causally to a permitted history, but no token-by-token
+  append recurrence is established by the inspected method.
 - **No candidate opened:** there is no K15 formula or implementation to
   compare. Missing streaming or causal-learning details in prior work do not
   by themselves establish a research gap or originality.
 
-**Disposition:** Record this as prior art and a design constraint. It
-eliminates generic “kernelized function-space compression” or
-“fixed-rank kernel history readout” as sufficient originality claims. It
-does not reject or admit an unspecified KSKBL learner. No code, test,
+**Disposition:** Record this as direct prior art for the standalone
+kernel-dependent functional-memory operator and as a design constraint. It
+eliminates the operator itself, or a version obtained only by removing its
+pre-write attention, as a sufficient originality claim. It does not reject
+or admit an unspecified KSKBL learner. No code, test,
 benchmark, training run, or experiment was created. Human review remains
 pending; the search is targeted rather than exhaustive.
 

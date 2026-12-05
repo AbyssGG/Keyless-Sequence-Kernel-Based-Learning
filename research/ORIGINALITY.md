@@ -640,11 +640,12 @@ equivalent to a general KSKBL architecture because its domain, finite-sample
 state basis, and readout differ. See
 `KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`.
 
-Guo and Feng's HiPPO Functional Memory (2026) adds strong component-level
-prior art for kernel-smoothed finite-rank history functions with
-Gram-corrected coordinate reads. Its complete encoder uses query-key
+Guo and Feng's HiPPO Functional Memory (2026) is direct mechanism-level
+prior art for the standalone kernel-smoothed, finite-rank, coordinate-
+readable history operator, which is compatible with the project's
+operational Keyless condition. Its complete encoder also uses query-key
 self-attention, and the inspected method does not specify append-state
 recurrence under its support-dependent time normalization. No K15 was
-opened; the source does not establish complete-model equivalence or an
-originality gap. See
+opened; this is not a complete-model equivalence result or an originality
+gap. See
 `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.

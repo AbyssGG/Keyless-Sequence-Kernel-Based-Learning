@@ -155,7 +155,10 @@ representation, and coordinate-based RKHS reads. Its complete encoder still
 uses query-key self-attention before the functional write. The published
 operator processes a supplied observation support; the inspected equations
 do not give an exact append recurrence for its support-dependent
-normalization. This is component overlap, not complete-model equivalence to
+normalization. The functional-memory operator itself uses coordinate-based
+reads rather than token-address retrieval and is direct mechanism-level prior
+art for a kernel-dependent Keyless history operator. The full encoder also
+uses query-key self-attention; this is not complete-model equivalence to
 KSKBL. ([Guo and Feng, 2026](https://arxiv.org/abs/2611.28465))
 
 Memory-weighted path signatures are an especially close boundary for the

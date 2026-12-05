@@ -1549,16 +1549,19 @@ the resulting coefficients through a Gram-corrected map.
 
 **Evidence.** HiPPO Functional Memory (Guo and Feng, arXiv:2611.28465,
 2026) combines kernel-smoothed HiPPO-Legendre features, a regularized Gram
-solve, fixed-rank retained coefficients, and coordinate reads. Its complete
-encoder also applies query-key self-attention before the write. The
-functional-memory component is strong prior art; the full model is not
-equivalent to a Keyless KSKBL core. The paper does not specify an exact
-token-by-token recurrence for its support-dependent coordinate
-normalization.
+solve, fixed-rank retained coefficients, and coordinate reads. Its
+functional-memory component is itself compatible with the operational
+Keyless definition and is direct prior art for this kernel-dependent
+history operator. The complete encoder also applies query-key self-attention
+before the write. The paper does not specify an exact token-by-token
+recurrence for its support-dependent coordinate normalization.
 
 **Control.** Compare the actual kernel domain, feature and Gram equations,
 history-state semantics, coordinate normalization, and read operator.
-Distinguish an encode-then-query functional memory from a causal append-state
-learner. Do not infer a new sequence kernel from the generic inner product
-between finite states. See
+Distinguish the existing encode-then-query operator from any proposed
+incremental state evolution. A state inner product is a valid
+positive-semidefinite history kernel, but it is a standard feature-map
+construction and is not automatically a novelty contribution. Removing the
+published operator's attention block does not make that operator original.
+See
 `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.

@@ -2177,6 +2177,17 @@ function in the specified RKHS and do not establish next-token risk or a
 streaming guarantee. The theorem and its scope are transcribed in
 research/HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md.
 
+For fixed parameters, the retained matrix \(B_H\) induces the history kernel
+\[
+k_{\mathrm{state}}(H,H')=
+\langle\operatorname{vec}(B_H),\operatorname{vec}(B_{H'})\rangle.
+\]
+Its Gram matrices are positive semidefinite by the usual squared-norm
+argument. This is an audit-derived consequence of the finite-state feature
+map, not a separate learning objective claimed by Guo and Feng. Because the
+base time kernel changes the retained state, it changes this induced history
+kernel and is load-bearing in the functional-memory operator.
+
 The complete encoder first performs masked query-key self-attention. The
 functional-memory component uses time-coordinate features rather than
 content-addressed retrieval of individual past tokens, but its complete
@@ -2184,6 +2195,15 @@ encoder therefore does not meet KSKBL's operational Keyless criterion.
 This is component-level prior art for kernelized finite-rank functional
 memory, not equation-level equivalence to an unspecified causal KSKBL
 learner.
+
+In isolation, the functional-memory write/read operator is compatible with
+the operational Keyless criterion: it reads a function at a time coordinate
+and does not compare a content query against token-indexed stored addresses.
+It is also genuinely kernel-dependent because the
+positive-semidefinite time kernel changes the write and read feature
+geometry. This makes the component a close
+mechanism-level precedent even though the full encoder and the operator's
+offline support formulation differ from a KSKBL causal append learner.
 
 There is a streaming complication in the published parameterization:
 \(a_P(t)=(t-t_{\min})/s_P\) depends on the observed support. When a new

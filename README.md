@@ -161,8 +161,9 @@ traces. Its temporal weighting profile is not a Mercer sequence kernel. See
 
 Guo and Feng's HiPPO Functional Memory (2026) is prior art for
 kernel-smoothed, fixed-rank function-space history memory and coordinate
-reads. Its complete encoder uses query-key self-attention, and its paper
-does not specify an exact append recurrence under support-dependent time
-normalization. See
+reads. The memory operator itself is compatible with KSKBL's operational
+Keyless condition and is direct mechanism-level prior art. The complete
+encoder also uses query-key self-attention, and the paper does not specify
+an exact append recurrence under support-dependent time normalization. See
 `research/HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md` and P108 in
 `research/PITFALLS.md`.

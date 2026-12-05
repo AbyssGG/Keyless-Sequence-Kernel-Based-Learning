@@ -980,8 +980,9 @@ Source: [Sutskever and Hinton (2010)](https://doi.org/10.1016/j.neunet.2009.10.0
 Inspected Guo and Feng's arXiv:2611.28465 equations for kernel-smoothed
 HiPPO-Legendre features, Gram-corrected fixed-rank memory, and coordinate
 reads. This is strong component-level prior art for kernelized finite-rank
-function-space history storage. The full encoder uses query-key
-self-attention, so it is not a complete Keyless KSKBL model. The method
+function-space history storage. In isolation, the functional-memory layer
+does not retrieve by token address and is a close kernel-dependent Keyless
+operator; the full encoder also uses query-key self-attention. The method
 operates on a supplied support and its normalized coordinates depend on that
 support; no exact append recurrence for changing coordinates was found in
 the inspected paper. This is not an impossibility result or a candidate
