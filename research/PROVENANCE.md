@@ -1220,3 +1220,16 @@ tensor-product feature map. No third-party code, data, or figures were used. The
 reported experiments and stability discussion were not reproduced. This is
 mechanism-family prior art, not complete-model equivalence or originality
 certification. See research/KERNEL_RTRL_PRIOR_ART_SCREEN.md.
+
+### KeRNL temporal eligibility screen: 2026-12-05
+
+Inspected Roth, Kanitscheider, and Fiete's ICLR 2019 primary manuscript and
+Marschall, Cho, and Savin's JMLR 2020 analysis. The review covered KeRNL's
+exponential eligibility trace, sensitivity-factor approximation to the recurrent
+influence tensor, perturbation-based learning of time scales, and fixed-width
+online memory. It also checked whether the displayed temporal filter satisfies
+the project's pairwise positive-definite kernel requirement and whether it
+affects inference. No code, data, or figures were used; reported experiments
+were not reproduced. This is adjacent prior art for a training rule, not a KSKBL
+forward-core equivalence or originality certification. See
+KERNL_PRIOR_ART_SCREEN.md.

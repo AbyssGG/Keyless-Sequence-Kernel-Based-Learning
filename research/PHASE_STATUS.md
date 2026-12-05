@@ -1331,3 +1331,15 @@ pass under the project's strict Keyless criterion; no Transformer equivalence is
 asserted. There is no complete-model comparison to an admitted KSKBL core. No
 candidate or code was added. Phase 3 remains open; Phases 4–6 remain incomplete.
 See research/KERNEL_RTRL_PRIOR_ART_SCREEN.md and P140.
+
+## Phase 1 follow-up — KeRNL temporal eligibility learning, 2026-12-05
+
+Screened KeRNL (Roth et al., ICLR 2019) and its equation-level treatment by
+Marschall et al. (JMLR 2020). KeRNL uses an exponential lag filter in an
+eligibility trace to approximate recurrent gradients. The lag filter is not
+specified as a symmetric positive-definite sequence kernel and does not affect
+the inference-time RNN. The work is adjacent prior art for online RNN learning
+and fixed-in-stream gradient state, not complete-model equivalence to a KSKBL
+core. No candidate or code was added; no experiments were reproduced. Phase 3
+remains open and Phases 4–6 remain incomplete. See KERNL_PRIOR_ART_SCREEN.md and
+P141.

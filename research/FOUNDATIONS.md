@@ -505,3 +505,13 @@ project's strict Keyless rule. The hidden vector has fixed width while the
 support expansion and KRTRL sensitivities grow over online updates, so the
 numeric state alone does not establish fixed total memory. See
 research/KERNEL_RTRL_PRIOR_ART_SCREEN.md and P140 in PITFALLS.md.
+
+### KeRNL eligibility filters are not the KSKBL sequence-kernel predicate
+
+KeRNL (Roth et al., 2019) calls its exponential lag weighting a temporal kernel,
+but the displayed object filters an eligibility trace in the RNN training rule.
+The paper does not define this one-lag function as a symmetric positive-definite
+kernel on histories, and it does not alter the inference-time recurrence. Under
+the project definition, it is prior art for online recurrent-gradient
+approximation, not a Kernel-Based sequence core. See KERNL_PRIOR_ART_SCREEN.md
+and P141 in PITFALLS.md.

@@ -2247,3 +2247,22 @@ sensitivities, and frozen-model support storage separately. Derive streaming
 cost in terms of both time and support count. Do not infer a constant-space
 algorithm from one fixed-width tensor. See
 research/KERNEL_RTRL_PRIOR_ART_SCREEN.md.
+
+### P141: treating an eligibility filter named kernel as a Mercer sequence kernel
+
+**Trap.** Classifying a model as Kernel-Based because its training rule calls a
+lag-weight sequence a temporal kernel, without checking whether it is a
+positive-definite pairwise function or affects inference.
+
+**Evidence.** KeRNL uses K(τ, γ) = exp(−γτ) to filter a recurrent eligibility
+trace and approximate the RTRL influence tensor. The displayed K takes a lag and
+a scale parameter; it is not defined as a symmetric pairwise function on
+sequence histories and has no Gram PSD condition. Its role is in training, while
+the forward RNN remains unchanged. A natural one-sided causal two-time matrix is
+nonsymmetric.
+
+**Control.** Identify the kernel's domain and distinguish a lag filter from a
+pairwise Mercer kernel. Check symmetry and finite-Gram positive
+semidefiniteness, then trace the object through the inference graph. If it only
+filters a learning signal, record it as a training mechanism rather than a
+kernel-based sequence core. See KERNL_PRIOR_ART_SCREEN.md.

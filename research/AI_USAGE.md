@@ -1183,3 +1183,14 @@ those equations. No third-party code, data, or figures were used. The source's
 experiments and stability claims were not reproduced. No candidate,
 implementation, test, benchmark, experiment, or originality certification was
 produced. See research/KERNEL_RTRL_PRIOR_ART_SCREEN.md.
+
+## KeRNL temporal eligibility screen: 2026-12-05
+
+AI-assisted web research located Roth et al.'s primary ICLR 2019 manuscript and
+the JMLR 2020 unified analysis of online RNN learning. I inspected the learning
+equations, algorithm, and reported complexities, and checked the temporal lag
+filter against the project's Mercer-kernel and inference-time requirements. The
+screen records KeRNL as adjacent RTRL-approximation prior art, not as a KSKBL
+sequence kernel. No code, data, figures, tests, benchmarks, or experiments were
+added or reproduced. No candidate or originality certification was produced. See
+KERNL_PRIOR_ART_SCREEN.md.

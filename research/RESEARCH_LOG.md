@@ -3262,3 +3262,20 @@ candidate, implementation, test, benchmark, or experiment was added. The
 source's reported experiments and stability claims were not reproduced. Phase 3
 remains open and Phases 4–6 remain incomplete. See
 research/KERNEL_RTRL_PRIOR_ART_SCREEN.md and P140.
+
+## Phase 1 follow-up — KeRNL temporal eligibility learning, 2026-12-05
+
+Inspected the primary KeRNL manuscript by Roth, Kanitscheider, and Fiete (ICLR
+2019) and the independent equation-level treatment by Marschall, Cho, and Savin
+(JMLR 2020). KeRNL approximates the RTRL influence tensor with a learned
+sensitivity factor and an eligibility trace filtered by an exponential function
+of lag. The filter is a training-time weighting and is not defined as a
+symmetric positive-definite kernel over sequence histories; the forward RNN is
+unchanged. The JMLR analysis reports O(n²) memory and computation for hidden
+width n. This is adjacent prior art for online recurrent-gradient approximation,
+not a KSKBL kernel-based inference operator. The primary paper reports poor Penn
+Treebank next-word performance; results were not reproduced. Updated prior-art,
+foundations, design-space, similarity, originality, phase, provenance, AI-use,
+and pitfall records. No candidate, implementation, test, benchmark, or
+experiment was added. Phase 3 remains open; Phases 4–6 remain incomplete. See
+KERNL_PRIOR_ART_SCREEN.md and P141.

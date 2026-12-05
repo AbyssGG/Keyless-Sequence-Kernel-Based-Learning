@@ -1419,3 +1419,20 @@ in that count. The support-indexed kernel read is not a clear pass under the
 project's strict Keyless criterion. This is not complete-model equivalence to an
 unspecified KSKBL core. Full equation-level scope and limits are in
 research/KERNEL_RTRL_PRIOR_ART_SCREEN.md; see P140.
+
+## Temporal eligibility traces and recurrent-gradient approximations
+
+Christopher Roth, Ingmar Kanitscheider, and Ila Fiete, 2019, [Kernel RNN
+Learning (KeRNL)](https://openreview.net/pdf?id=ryGfnoC5KQ), ICLR. KeRNL
+approximates the recurrent influence tensor by a learned sensitivity factor
+times an eligibility trace with a per-unit exponential lag filter. Its “kernel”
+K(τ, γ) = exp(−γτ) is used in the training rule; it is not defined as a
+symmetric positive-definite pairwise kernel on inputs, states, or histories, and
+it does not participate in the RNN's inference-time state update. It is adjacent
+prior art for online RNN learning and low-memory credit assignment, not a KSKBL
+kernel-based forward operator. Marschall, Cho, and Savin (2020) classify KeRNL
+as an implicit RTRL approximation with O(n²) memory and computation for hidden
+width n. Their peer-reviewed analysis was also inspected: [A Unified Framework
+of Online Learning Algorithms for Training Recurrent Neural
+Networks](https://jmlr.org/papers/volume21/19-562/19-562.pdf). See
+KERNL_PRIOR_ART_SCREEN.md and P141.

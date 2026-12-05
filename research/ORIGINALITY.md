@@ -899,3 +899,15 @@ to a KSKBL candidate because none has passed Phase 3. The source's reported
 stability and experiments were not independently verified. No originality status
 for a nonexistent candidate is assigned. See
 research/KERNEL_RTRL_PRIOR_ART_SCREEN.md, PRIOR_ART.md, and P140.
+
+## KeRNL (2019): temporal eligibility learning
+
+KeRNL is prior art for approximating recurrent gradients with a learned
+sensitivity factor and an exponential eligibility trace. Its temporal “kernel”
+is part of the training rule, not a pairwise Mercer kernel over histories or a
+kernel-dependent forward sequence operator. Marschall et al. (2020) provide an
+equation-level interpretation as an implicit RTRL approximation and report O(n²)
+memory and computation for fixed hidden width n. This screen constrains claims
+about eligibility filtering and online credit assignment, but does not establish
+complete-model equivalence to KSKBL. See KERNL_PRIOR_ART_SCREEN.md,
+PRIOR_ART.md, and P141.

@@ -1257,3 +1257,15 @@ compute. Any future kernel-recursive candidate must compare its full inference
 and learning equations with KRS/KRTRL and apply the project's strict Keyless
 criterion to the support lookup. See research/KERNEL_RTRL_PRIOR_ART_SCREEN.md
 and P140 in PITFALLS.md.
+
+## KeRNL and temporal eligibility filtering
+
+KeRNL (Roth et al., ICLR 2019) approximates the RTRL influence tensor with a
+sensitivity factor and an exponentially filtered eligibility trace. Its temporal
+kernel acts in the training update; the forward RNN is unchanged. Marschall et
+al. (JMLR 2020) place KeRNL among implicit RTRL approximations and report O(n²)
+memory and compute for hidden width n. This is adjacent prior art for online
+recurrent learning and fixed-in-stream credit assignment. It is not a Mercer
+sequence kernel under the project definition because the one-sided lag weighting
+is not specified as a symmetric pairwise PSD function and does not participate
+in inference. See KERNL_PRIOR_ART_SCREEN.md and P141.

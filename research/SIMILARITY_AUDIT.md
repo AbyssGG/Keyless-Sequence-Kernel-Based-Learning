@@ -2605,3 +2605,17 @@ despite having no Transformer QKV projection. No complete-model equivalence or
 conclusion about an unspecified KSKBL core is assigned. The source's stability
 and experimental results were not reproduced. See
 research/KERNEL_RTRL_PRIOR_ART_SCREEN.md and P140.
+
+## KeRNL: temporal eligibility filter versus inference kernel — 2026-12-05
+
+Inspected Roth et al.'s ICLR 2019 KeRNL equations and Marschall, Cho, and
+Savin's JMLR 2020 equation-level analysis. KeRNL approximates the recurrent
+influence tensor by a sensitivity matrix times a temporally filtered eligibility
+trace; the original exponential filter is K(τ, γ) = exp(−γτ). The term is a lag
+filter in the training rule, not a specified symmetric positive-definite
+pairwise sequence kernel, and it leaves the RNN's inference recurrence
+unchanged. The JMLR analysis classifies it as an implicit RTRL approximation
+with O(n²) memory and compute for hidden width n. This is adjacent learning-rule
+prior art, not complete-model equivalence to a KSKBL core. The original paper
+reports that KeRNL did not perform well on Penn Treebank next-word prediction;
+no results were reproduced. See KERNL_PRIOR_ART_SCREEN.md and P141.
