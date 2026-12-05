@@ -68,6 +68,26 @@
   third-party code/data or reported experiments were used or reproduced.
   Human review remains pending; no originality certification was made.
 
+## K16 streaming-hazard prior-art follow-up
+
+- Artifact: `research/K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md` and its
+  cross-references in `PRIOR_ART.md`, `ORIGINALITY.md`,
+  `SIMILARITY_AUDIT.md`, `DESIGN_SPACE.md`,
+  `PHASE_STATUS.md`, `RESEARCH_LOG.md`, `AI_USAGE.md`, and P154.
+- Sources: Douma, Mokkadem, and Pelletier (2018),
+  <https://doi.org/10.1016/j.jspi.2017.10.011>; Aurouet and Patilea (2025
+  preprint/2026 journal), <https://arxiv.org/abs/2503.08356> and
+  <https://doi.org/10.1007/s10985-025-09686-7>; Musta and Patilea (2026),
+  <https://arxiv.org/abs/2611.22477>.
+- Work performed: inspected the 2018 publisher abstract and indexed
+  introduction, the Aurouet–Patilea arXiv full text and publisher record,
+  and the Musta–Patilea arXiv full text. Distinguished recursive/one-pass
+  statistical estimators from token-level causal sequence state. The
+  2018 full text was unavailable; no exact equation comparison is claimed.
+- Disposition: K16 remains rejected. No candidate, implementation, test,
+  dataset, or learning experiment was added. No originality certification
+  was produced; human review remains pending.
+
 ## Human responsibility
 
 This is an AI-assisted working record, not an authorship determination or a

@@ -3525,3 +3525,23 @@ This checks only the displayed arithmetic, not a learned model. Added
 added P153. No model implementation, test suite, data, or learning experiment
 was made. Phase 3 remains open, K0–K16 are rejected, and Phases 4–6 remain
 incomplete. Literature review is non-exhaustive; human review is pending.
+
+## Phase 1 follow-up — recursive and streaming hazard estimation, 2026-12-05
+
+Screened whether a streaming or fixed-update rewrite could rescue K16's
+kernel-smoothed renewal-age hazard. Douma, Mokkadem, and Pelletier (2018)
+already introduce recursive kernel hazard estimation for censored IID
+observations. Their publisher abstract and indexed introduction were
+available, but the full paper equations were not, so this is method-family
+prior art rather than an equation-level equivalence result. Aurouet and
+Patilea (2025 preprint; 2026 journal paper) use recursive kernel smoothing
+for conditional hazard estimation. Musta and Patilea (2026 preprint) study
+time-uniform inference with one-pass kernel, series, and histogram learners.
+Their sample-arrival index is not an autoregressive token index, and their
+one-pass definition can use a growing number of scalar averages. Therefore,
+streaming alone neither creates a novel hazard estimator nor proves a
+fixed-size recurrent KSKBL state. K16 remains rejected; no K17 was opened.
+Added `K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`, updated the prior-art and
+originality records, and added P154. No code, test, data, or learning
+experiment was added. Phases 4–6 remain incomplete; literature review is
+non-exhaustive and human review is pending.

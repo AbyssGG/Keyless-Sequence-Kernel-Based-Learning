@@ -2833,3 +2833,19 @@ experiments were copied or reproduced. A separate standard-library
 diagnostic checks the hazard likelihood identity and age reset; it does not
 implement or train a model. See `candidates/K16/DERIVATION.md` and
 `research/diagnostics/renewal_hazard_identity.py`.
+
+## K16 recursive and streaming hazard follow-up — 2026-12-05
+
+Douma, Mokkadem, and Pelletier (2018) establish recursive kernel hazard
+estimation for right-censored IID samples; only the publisher abstract and
+indexed introduction were accessible, so their exact estimator was not
+compared equation by equation. Aurouet and Patilea (2025/2026) develop
+recursive kernel smoothing for conditional hazard estimation. Musta and
+Patilea (2026 preprint) develop one-pass, time-uniform inference using
+recursive kernel and other learners. These are prior-art constraints on
+generic recursive or streaming hazard claims, not complete-model equivalents
+to a token-level causal neural architecture. In the latter work, one-pass
+estimators can retain a growing number of averages; online processing alone
+does not establish fixed-size recurrent state. K16 remains Rejected. No new
+candidate, code, test, or learning experiment was made. See
+`K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`.

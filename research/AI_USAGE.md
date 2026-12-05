@@ -1343,3 +1343,17 @@ error was 5.55e-17 for the finite example; this is not a model or learning
 result. No KSKBL core implementation, test suite, data, or training
 experiment was created. No originality certification was made. See
 `candidates/K16/DERIVATION.md` and P153.
+
+## K16 recursive and streaming hazard follow-up — 2026-12-05
+
+AI-assisted web research inspected Douma et al.'s publisher abstract and
+indexed introduction, Aurouet and Patilea's arXiv full text and journal
+record, and Musta and Patilea's arXiv full text. I compared the scope of
+recursive and one-pass hazard estimators with K16's causal renewal-age
+prediction task. The 2018 paper's full equations were unavailable, so I
+recorded method-family overlap only. The 2026 preprint's one-pass estimator
+may store a growing number of scalar averages; I did not equate that setting
+with a fixed-size autoregressive sequence state. No candidate, source code,
+test, dataset, or experiment was added. K16 remains rejected, and no
+originality certification was made. See
+`K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md` and P154.

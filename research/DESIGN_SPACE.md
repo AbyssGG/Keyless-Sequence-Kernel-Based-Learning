@@ -1410,5 +1410,9 @@ risk-set estimator. The kernel is operative in the prediction readout, so
 this model should not be dismissed as merely a post-hoc state kernel. Its
 readout and renewal-state assumptions are nevertheless occupied by prior
 work, and its direct support storage grows with the number of distinct ages.
-A KSKBL proposal must identify a separate task-level gap. See
-`candidates/K16/DERIVATION.md`.
+Recursive and streaming kernel hazard estimators are also established.
+However, an online sample index is not a token index, and a one-pass
+estimator does not imply a fixed-size recurrent sequence state. Some one-pass
+estimators retain a growing number of scalar averages. See
+`candidates/K16/DERIVATION.md` and
+`K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`.

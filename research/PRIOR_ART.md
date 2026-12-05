@@ -1588,4 +1588,23 @@ Survival Analysis with an Accuracy Guarantee”](https://jmlr.org/papers/v25/22-
 kernel-weighted event count over a kernel-weighted at-risk count. These are
 direct prior-art constraints on a renewal-age kernel hazard. The comparison
 is at the state/hazard or estimator-component level; no full-model
-equivalence is asserted. See `candidates/K16/DERIVATION.md`.
+equivalence is asserted. Douma, Mokkadem, and Pelletier,
+[“Online estimation of hazard rate under random censoring”](https://doi.org/10.1016/j.jspi.2017.10.011),
+*Journal of Statistical Planning and Inference* 196, 87–104 (2018),
+introduce a recursive kernel hazard estimator for independently right-censored
+observations. The publisher abstract and indexed introduction were inspected;
+the full article equations were unavailable, so no equation-level equivalence
+is claimed. Aurouet and Patilea,
+[“Continuously updated estimation of conditional hazard functions”](https://doi.org/10.1007/s10985-025-09686-7),
+*Lifetime Data Analysis* 32(1), 5 (2026; arXiv:2503.08356), use recursive
+kernel smoothing for conditional hazard estimation. Musta and Patilea,
+[“Anytime-valid inference for conditional hazard and survival functions with
+streaming data”](https://arxiv.org/abs/2611.22477) (2026 preprint), develop
+one-pass inference for hazard functions using recursive kernel, series, and
+histogram learners. Their observations form a statistical data stream, not
+an autoregressive token history; one-pass estimators may retain a number of
+averages that grows with the sample count. These works constrain generic
+recursive/streaming hazard novelty claims but do not establish complete-model
+equivalence to a KSKBL neural sequence layer. See
+`candidates/K16/DERIVATION.md` and
+`K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`.

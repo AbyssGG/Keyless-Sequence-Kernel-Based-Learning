@@ -1525,3 +1525,14 @@ prior-art records. No model implementation, test suite, data, or learning
 experiment was made. Phase 3 remains open, K0–K16 are rejected, and Phases
 4–6 remain incomplete. Literature review is non-exhaustive; human review is
 pending.
+
+## Phase 1 follow-up — recursive and streaming hazard estimation, 2026-12-05
+
+Added prior-art coverage for recursive kernel hazard estimation and
+one-pass conditional-hazard inference. These methods constrain generic
+recursive/streaming versions of K16 but are not asserted equivalent to a
+token-level causal neural architecture. One-pass estimators may retain a
+growing number of scalar summaries, so one-pass processing does not imply a
+fixed-size recurrent state. K16 remains rejected; no candidate was opened,
+and Phases 4–6 remain incomplete. See
+`K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md` and P154.

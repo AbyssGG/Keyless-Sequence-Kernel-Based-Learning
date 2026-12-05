@@ -2553,3 +2553,24 @@ prediction readout from a post-hoc state kernel, then check whether that
 readout is itself new. Count model support storage as well as recurrent-state
 size, and count age-counter bits if maximum gaps are unbounded. See
 `candidates/K16/DERIVATION.md`.
+
+### P154: treating one-pass hazard estimation as fixed-state sequence learning
+
+**Trap.** Conflating a survival-analysis sample stream with the token history
+of an autoregressive sequence model, or assuming that an estimator that reads
+each sample once has memory independent of sample count.
+
+**Evidence.** Recursive kernel hazard estimators predate K16. More recent
+conditional-hazard work uses one-pass averages and may retain a growing
+number of scalar summaries; the kernel estimate on a continuum cannot in
+general be stored as a finite list of fixed-grid averages. These results
+establish statistical online estimation, not a fixed-size neural state over
+arbitrary token histories. They also block novelty claims based only on
+making K16's hazard estimate recursive.
+
+**Control.** State what the index represents: independent survival samples
+or causally dependent sequence tokens. Give total deployed memory as a
+function of both sample count and sequence length. Separate readout
+estimation from the recurrent history state, and compare the estimator
+equations before asserting overlap or novelty. See
+`K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`.

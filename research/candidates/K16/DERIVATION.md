@@ -126,6 +126,19 @@ sequence-history kernel or state transition.
    estimator pattern. This comparison is at the estimator/component level;
    the complete survival-kernet architecture and this restricted renewal
    predictor are not asserted to be equivalent.
+4. Douma, Mokkadem, and Pelletier (2018) introduce a recursive kernel
+   estimator for hazard rates under independent right censoring. The
+   publisher abstract and indexed introduction were inspected, but the full
+   article equations were unavailable; this is method-family prior art, not
+   an equation-level equivalence result.
+5. Aurouet and Patilea (2025 preprint; 2026 journal version) use recursive
+   kernel smoothing for continuously updated conditional hazard estimation.
+   Musta and Patilea (2026 preprint) give one-pass inference with recursive
+   kernel, series, and histogram learners. These operate on streaming
+   survival-analysis observations; they do not establish a neural
+   autoregressive sequence architecture. A one-pass estimator may also keep
+   a number of scalar averages that grows with sample count. See
+   `../../K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`.
 
 The strongest defensible classification is **Rejected** as a KSKBL core due
 to a standard renewal sufficient state and a standard kernel hazard
@@ -181,5 +194,7 @@ originality.
 
 The primary full texts above were inspected via PMC and JMLR; the Gámiz and
 Lindqvist publisher page was accessible as an abstract and bibliographic
-record only. No source code, data, or reported experimental results were
-copied or reproduced.
+record only. The Aurouet–Patilea arXiv full text was inspected. The Douma et
+al. publisher abstract and indexed introduction were accessible, but the full
+article was not. The Musta–Patilea arXiv full text was inspected. No source
+code, data, or reported experimental results were copied or reproduced.
