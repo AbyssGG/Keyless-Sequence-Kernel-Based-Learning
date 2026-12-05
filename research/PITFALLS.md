@@ -113,6 +113,26 @@ feature-map/kernel interpretation. Mark derived consequences as independent
 inferences, scope injectivity to its assumptions, and distinguish an abstract
 conjugate transition from a computable algorithm.
 
+### P85: treating a global sequence-kernel generator as a causal state model
+
+**Trap.** Equating linear-time sequence-level kernel generation or a
+tensor-network contraction with a causal, fixed-state next-token operator.
+
+**Evidence.** Spectral Mean Flows embeds the joint law of a fixed-length
+sequence in a tensor-product RKHS and applies an MMD vector field to all
+sequence coordinates. Its flow time is distinct from sequence position.
+The HMM spectral tensor-network factorization makes the global embedding
+tractable, but does not provide an observation-conditioned prefix update or
+a fixed-size recurrent history state. The modeled joint law may imply
+conditional distributions by disintegration under suitable assumptions; this
+does not establish an online fixed-size state implementation or show that
+such an implementation is impossible.
+
+**Control.** Specify whether the kernel acts on a complete sequence or a
+causal prefix, whether the output is unconditional generation or conditional
+next-step prediction, and what state is retained between observed tokens.
+Do not infer streaming from linear complexity in sequence length.
+
 ## Candidate review checklist
 
 Before promoting any candidate, record a response for every relevant item:
@@ -133,7 +153,7 @@ Before promoting any candidate, record a response for every relevant item:
   mechanisms; compare finite-state filters, recurrent kernel states, budgeted
   dictionaries, recursive high-order kernels, finite-rank limits, temporal
   reservoir kernels, and recurrent GP kernels.
-- [ ] P45–P84: inspect newer source-specific controls, including predictive
+- [ ] P45–P85: inspect newer source-specific controls, including predictive
   sufficiency, random-feature signatures, finite predictive-state witnesses,
   online kernel states, and experiment/provenance traps.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited

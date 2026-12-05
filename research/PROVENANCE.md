@@ -304,3 +304,30 @@ claim.
 - Candidate dispositions: K0–K13 unchanged; K8 remains Rejected and human
   originality review remains pending.
 - Git commit: 53c8fd5 (equation audit and prior-art record).
+
+## Research artifact provenance — Spectral Mean Flows screen
+
+- Date: 2026-12-05.
+- Artifacts: `SPECTRAL_MEAN_FLOW_SCREEN.md`, updates to `PRIOR_ART.md`,
+  `SIMILARITY_AUDIT.md`, `DESIGN_SPACE.md`, `ORIGINALITY.md`, `PITFALLS.md`,
+  `PHASE_STATUS.md`, `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Type: AI-assisted equation-level review of adjacent prior art, an
+  independently checked mathematical scope distinction, and documentation.
+  No KSKBL candidate or originality claim was created.
+- Sources: Jinwoo Kim, Max Beier, Petar Bevanda, Nayun Kim, and Seunghoon
+  Hong, “Sequence Modeling with Spectral Mean Flows,” NeurIPS 38 (2025),
+  DOI 10.52202/085713-4422. The official 37-page proceedings PDF and the
+  arXiv v1 HTML appendix were inspected for the sequence mean embedding,
+  product kernel, HMM conditional mean operators, spectral approximation,
+  tensor-network expression, flow-matching objective, complexity statement,
+  experiments, and limitations. The primary source is linked in the screen.
+- Scope: Classed as substantial adjacent prior art for global sequence-kernel
+  generation and operator factorization. No causal prefix-state equivalence
+  was identified in the inspected equations. This is not an exhaustive
+  literature search.
+- New/copied code, data, figures, and reproduced experimental results: none.
+- Repository tests: not run; no implementation changed.
+- Candidate disposition: K0–K13 unchanged; no candidate was opened. Human
+  originality review remains pending. Phase 3 remains open; Phases 4–6 remain
+  incomplete and Phases 7–8 remain not started.
+- Git commit: pending initial record commit; a follow-up will record its hash.

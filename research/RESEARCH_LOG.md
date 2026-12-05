@@ -1939,3 +1939,32 @@ Added P77 to record the distinction between computed-function overlap, latent
 state identity, and training convergence. Updated the candidate, prior-art,
 similarity, originality, provenance, and phase records. No tests were run
 because no code changed; Phases 4–6 remain incomplete.
+
+## 2026-12-05 — Spectral Mean Flows prior-art screen
+
+Inspected the full NeurIPS 2025 paper and arXiv v1 HTML appendix for
+*Sequence Modeling with Spectral Mean Flows*. The method uses a product kernel
+over fixed-length sequences, tensor-product RKHS mean embeddings, a rank-r
+spectral approximation of an HMM conditional transition operator, and a
+tensor-network contraction. It trains a sequence-level MMD vector field with
+conditional flow matching and samples by integrating an ODE over all sequence
+coordinates. The paper's flow time is distinct from sequence position.
+
+The work is substantial adjacent prior art for kernelized global sequence
+generation and spectral sequence-embedding factorization. It does not define
+a causal next-observation operator or fixed-size online prefix state, and the
+authors identify partial-observation conditioning as a limitation. A modeled
+joint law may yield conditional distributions by disintegration, but the
+published procedure does not supply an online fixed-size state realization.
+This screen does not establish equation-level equivalence to a causal KSKBL
+model, and it does not establish that causalization is impossible.
+As a scope check, recorded the elementary binary copy-process witness: at the
+midpoint, its (2^L) distinct point-mass future laws require (2^L) states
+for uniform total-variation error below (1/2), by the same packing argument
+as K2. This is not a new theorem. No candidate was opened, no source
+code/data/figure was copied, and the reported experiments were not
+reproduced. Added
+`SPECTRAL_MEAN_FLOW_SCREEN.md`, cross-references in prior-art, similarity,
+originality, design-space, and pitfall records, and P85. No code changed; no
+tests or experiments were run. Phase 1–2 remain in progress, Phase 3 remains
+open, Phases 4–6 remain incomplete, and Phases 7–8 remain not started.

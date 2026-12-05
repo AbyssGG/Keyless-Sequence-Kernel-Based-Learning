@@ -551,3 +551,22 @@ any submission.
   `FOUNDATIONS.md`, the predictive-sufficiency and prequential-score screens,
   and P69. No candidate, code, tests, or experiment was added. Human review
   remains pending.
+
+### Phase 1–2: Spectral Mean Flows prior-art screen, 2026-12-05
+
+- Used AI assistance to inspect the official NeurIPS 2025 full paper and the
+  arXiv v1 HTML appendix for the sequence-product kernel, tensor-product mean
+  embedding, HMM transition-operator spectral factorization, tensor-network
+  contraction, flow-matching objective, and stated conditioning limitation.
+- Classified the work as strong adjacent prior art for global sequence-kernel
+  generation, while limiting the comparison to the published whole-sequence
+  parameterization and inference procedure. Recorded that a joint law may
+  yield conditional distributions without thereby specifying a fixed-size
+  online state.
+- Added a binary copy-process example that instantiates K2's existing
+  finite-state packing argument. This is not a new theorem, candidate, or
+  originality claim. No code, tests, or experiments were added or run; the
+  paper's reported experiments were not reproduced. Human review remains
+  pending.
+- Primary sources: [NeurIPS proceedings paper](https://proceedings.neurips.cc/paper_files/paper/2025/file/c03b51b0d53f9d664572ddd37a876610-Paper-Conference.pdf)
+  and [arXiv v1](https://arxiv.org/html/2510.15366).

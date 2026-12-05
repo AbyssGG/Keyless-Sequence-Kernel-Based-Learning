@@ -527,3 +527,11 @@ not define a distinct core operator or learning contribution. It is rejected
 before implementation. This is a scoped overlap judgment, not full-model
 equivalence to any one paper and not a global originality certification.
 K0–K13 are rejected as KSKBL cores; human review remains pending.
+
+Spectral Mean Flows (Kim et al., NeurIPS 2025) is strong adjacent prior art
+for product-kernel embeddings of complete sequences, HMM transition-operator
+spectral factorization, tensor-network contraction, and MMD-flow generation.
+Its sequence-level vector field does not define a causal prefix state or
+next-observation update, so this is not complete-model equivalence to an
+unspecified KSKBL candidate. Do not claim novelty from those global sequence
+components. See SPECTRAL_MEAN_FLOW_SCREEN.md.

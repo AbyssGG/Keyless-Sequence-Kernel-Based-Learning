@@ -759,6 +759,22 @@ the recurrent decayed signature-feature, predictive-state, and kernel-state
 prior art. The recurrence and evidence limits are documented in
 RFSF_STREAMING_AUDIT.md.
 
+## Global sequence-kernel generation versus causal prediction
+
+Spectral Mean Flows (Kim et al., NeurIPS 2025) embeds a fixed-length joint
+sequence law with the product RKHS kernel, uses a spectral factorization of
+an HMM conditional-mean transition operator, and learns an MMD/flow-matching
+vector field over the entire sequence. The paper reports a tensor-network
+contraction linear in sequence length, but the flow state is the full
+sequence-valued sample, not a causal history state. It is strong prior art
+for kernel-based sequence generation and spectral operator factorization,
+but does not specify a causal next-token update. Its partial-observation
+conditioning is stated as future work; kernel Bayesian inference and
+conditional mean embeddings are already established. A KSKBL candidate must
+distinguish its prefix kernel and update from this global sequence kernel
+and from existing conditional-embedding filters. See
+SPECTRAL_MEAN_FLOW_SCREEN.md.
+
 ## Predictive-state and compression boundary
 
 Kernel-embedded predictive states with observation-conditioned recursive

@@ -1757,3 +1757,33 @@ https://doi.org/10.1016/j.knosys.2025.113623. Only the publisher metadata,
 abstract, introduction, and methodology summary were inspected. Code,
 experiments, and full-text equations were not inspected or reproduced. See
 `PRIOR_ART.md` and pitfall P76.
+
+## Spectral Mean Flows — 2026-12-05
+
+Kim et al. (NeurIPS 2025) embed a fixed-length sequence distribution in a
+tensor-product RKHS with product kernel
+\(k_N(x,y)=\prod_{n=1}^{N}k(x^n,y^n)\). For an HMM, they approximate the
+latent conditional transition operator by a rank-\(r\) spectral expansion,
+then contract the induced sequence mean embedding as a tensor network. A
+sequence-level MMD vector field is trained using conditional flow matching;
+sampling integrates an ODE over the complete sequence. The paper reports
+linear dependence on sequence length for its parameterization.
+
+This is substantial adjacent prior art for sequence-product kernels,
+conditional-embedding operators, spectral sequence-embedding factorization,
+and kernel-based sequence generation. Its equations do not specify a causal
+next-observation map, prefix-conditioned state transition, or fixed-size
+streaming history state. The ODE flow-time coordinate is not sequence time.
+A modeled joint law may be disintegrated into conditional laws under the
+relevant regularity conditions, but that does not supply the paper with an
+online fixed-size state realization. Therefore this is not equation-level
+equivalence to an unspecified KSKBL causal operator, and this audit does not
+prove that causalization is impossible. It does rule out novelty claims
+based on the listed global sequence-kernel components or their direct
+combination. No candidate was opened. The full paper and appendix were
+inspected, but code and reported experiments were not reproduced. See
+`SPECTRAL_MEAN_FLOW_SCREEN.md` and P85.
+
+**Source:** Kim, Beier, Bevanda, Kim, and Hong, “Sequence Modeling with
+Spectral Mean Flows,” NeurIPS 38 (2025),
+https://doi.org/10.52202/085713-4422.
