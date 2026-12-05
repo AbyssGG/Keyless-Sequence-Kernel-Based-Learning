@@ -2271,7 +2271,10 @@ The GP covariance acts on process inputs (time coordinates in the scalar
 time-series case), while history enters through the evolving inducing
 functionals; OHSVGP does not explicitly define a Mercer kernel between
 complete sequence histories. This scopes the overlap without erasing its
-kernel-dependent causal state computation.
+kernel-dependent causal state computation. An explicit pairwise kernel over
+observed complete histories is not required for the broad prior-art label
+when a method instead uses explicit causal kernel functionals; the stricter
+candidate-admission and model-equivalence questions remain separate.
 
 The online learning mechanism is explicit in Eq. 3: the new-batch expected
 log likelihood is combined with KL terms for the current inducing posterior

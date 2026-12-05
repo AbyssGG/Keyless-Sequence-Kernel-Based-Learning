@@ -662,7 +662,12 @@ Learning predicates by equation-level inference. It is direct prior art for
 the broad category, not a complete-equivalence result for an unspecified
 neural KSKBL architecture. The difference in model class and objective
 limits the scope of equivalence but does not erase mechanism overlap. The
-paper's Appendix E posterior-transport equations appear to omit inverse
+paper's GP kernel is over process/time inputs; explicit causal HiPPO
+functionals and their kernel covariances drive online posterior updates and
+prediction. It does not define a pairwise kernel over observed complete
+histories or an arbitrary observed-prefix lift. This is a scope distinction,
+not a reason to exclude it from broad prior art. The paper's Appendix E
+posterior-transport equations appear to omit inverse
 factors required by its main-text Gaussian definition; this uncertainty
 limits claims about the literal pseudocode, not the existence of the stated
 online GP mechanism. No KSKBL candidate is admitted from this comparison;

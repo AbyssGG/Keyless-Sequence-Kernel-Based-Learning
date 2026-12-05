@@ -107,8 +107,13 @@ variational learning. In its time-series setting, this satisfies the
 project's broad operational Keyless, Sequence, Kernel-Based, and Learning
 predicates by equation-level inference, although it is a probabilistic GP
 rather than the target neural architecture. Its kernel acts on process
-inputs and determines the inducing statistics; the paper does not define a
-pairwise kernel over complete histories. Its dense variational covariance
+inputs; explicit causal HiPPO functionals of the latent history and their
+kernel covariances determine recurrent posterior updates and prediction.
+The paper does not define a pairwise kernel over observed complete
+histories or an arbitrary observed-prefix feature lift. This does not erase
+its broad prior-art overlap, but it also does not establish a complete
+sequence-kernel neural architecture or model equivalence. Its dense
+variational covariance
 uses \(O(M^2)\) retained storage for \(M\) inducing variables. The paper's
 Appendix E posterior-transport equations also have an apparent missing-
 inverse inconsistency against its main-text Gaussian definition; see the

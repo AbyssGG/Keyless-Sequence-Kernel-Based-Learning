@@ -207,6 +207,20 @@ variational posterior. The paper does not define a pairwise Mercer kernel
 operational category overlap is not evidence of a complete-history kernel
 or of full-model equivalence to KSKBL.
 
+### Classification under the kernel operationality gate
+
+The gate allows an explicit causal history representation as an alternative
+to a scalar kernel over ordered prefixes. OHSVGP's time-varying interdomain
+variables are explicit functionals of the latent process history, and the
+kernel covariances of those functionals participate in online posterior
+updates and prediction. Therefore, the absence of a displayed pairwise
+history kernel is not a reason to exclude OHSVGP from broad kernel-dependent
+sequence-learning prior art. The paper does not, however, define an
+arbitrary observed-history feature lift or establish complete-model
+equivalence to the project's target neural learner. The broad category
+classification and the narrower candidate-admission/equivalence questions
+must remain separate.
+
 ## Variational state transfer and objective
 
 The recurrent kernel statistics are part of an online sparse variational

@@ -1060,8 +1060,13 @@ OHSVGP (Chen et al., NeurIPS 2025) already derives recurrent HiPPO
 interdomain kernel cross-covariance and inducing-covariance updates, with
 RFF-based covariance evolution in its practical method. Its online
 time-series setting also meets the broad operational Keyless, Sequence,
-Kernel-Based, and Learning criteria by equation-level inference; a neural
-model-class difference does not erase that category overlap.
+Kernel-Based, and Learning criteria by equation-level inference. Its GP
+kernel is defined over process/time inputs, while explicit causal HiPPO
+functionals of latent history and their kernel covariances drive posterior
+updates and prediction. It does not define a pairwise kernel over observed
+complete histories or an arbitrary observed-prefix feature lift. This
+narrows what the paper establishes, but does not erase its broad prior-art
+overlap or establish complete-model equivalence to a neural KSKBL learner.
 Neither detail establishes an originality gap: a future mechanism still
 needs its own task, kernel domain, causal update, learning objective, and
 equation-level comparison, including OHSVGP's exact equations and

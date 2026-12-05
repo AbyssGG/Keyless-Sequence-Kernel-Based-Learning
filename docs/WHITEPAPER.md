@@ -154,8 +154,11 @@ equation-level inference. It is direct prior art for that broad category,
 although its model is an online variational Gaussian process rather than
 the target deterministic neural architecture. This model-class distinction
 does not erase the shared recurrent kernel-functional mechanism. The GP
-kernel acts on process inputs rather than defining a pairwise kernel over
-complete histories. Its dense
+kernel acts on process inputs; explicit causal HiPPO functionals of latent
+history and their kernel covariances drive posterior updates and prediction.
+The paper does not define a pairwise kernel over observed complete histories
+or an arbitrary observed-prefix feature lift. This scopes the formalization
+without erasing the broad prior-art overlap. Its dense
 variational covariance requires \(O(M^2)\) retained storage for \(M\)
 inducing variables. In the [arXiv v4 full text](https://arxiv.org/abs/2502.08736),
 Appendix E Algorithm 2 also appears to omit inverse factors required by the

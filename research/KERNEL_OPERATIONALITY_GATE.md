@@ -97,6 +97,32 @@ universal non-representability.
 
 ## Relation to screened prior art
 
+### OHSVGP classification boundary
+
+OHSVGP ([Chen et al., NeurIPS 2025](https://arxiv.org/html/2502.08736v4))
+defines its Gaussian-process covariance on process inputs `x` and `x'`.
+In its scalar time-series setting, these inputs are timestamps. The paper
+does not define a scalar Mercer kernel `K(H, H')` on pairs of observed
+complete histories. It nevertheless gives explicit time-varying HiPPO
+interdomain functionals over the latent process history, defined by
+`u_m^(t) = integral f(x) phi_m^(t)(x) dx`. Kernel cross-covariances and
+inducing covariances participate in its recurrent posterior updates and
+prediction. This is not merely a post-hoc Gram matrix of an already-computed
+predictor.
+
+Accordingly, the temporal online setting is direct adjacent prior art for
+kernel-dependent causal history memory and meets the repository's broad
+operational Keyless, Sequence, Kernel-Based, and Learning predicates by
+equation-level inference. The lack of an explicit `K(H, H')` does not
+exclude it from that broad prior-art category. The distinction still
+matters: the paper does not define an arbitrary observed-prefix feature lift
+or a scalar kernel over arbitrary observed complete sequences. Record the
+kernel domain, latent-history representation, operational role, and model
+class separately. This broad prior-art classification is an
+equation-level inference, not a claim that the authors define KSKBL or that
+OHSVGP is complete-model equivalent to a deterministic neural KSKBL learner.
+See `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
+
 Fermanian et al. represent recurrent outputs as signature-RKHS functionals
 under specific assumptions, with a discretization bound. Tino analyzes
 temporal kernels induced by recurrent state-space features. Recurrent kernel

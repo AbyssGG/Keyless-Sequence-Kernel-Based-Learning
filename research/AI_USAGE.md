@@ -40,6 +40,23 @@ originality claim. No external literature, code, tests, or experiments were
 added or used in this audit. See `FOUNDATIONS.md`,
 `KERNEL_OPERATIONALITY_GATE.md`, and P179.
 
+## OHSVGP classification audit — 2026-12-05
+
+AI assistance was used to compare the repository's kernel operationality
+gate with Chen et al.'s official arXiv v4 full text and NeurIPS proceedings
+record for OHSVGP. The source defines a GP covariance over process inputs,
+uses time-varying HiPPO interdomain functionals of latent history, and
+updates kernel cross-covariances and inducing covariances for online
+posterior inference. The project records this as broad direct prior art for
+kernel-dependent causal sequence memory by equation-level inference. The
+paper does not define a pairwise Mercer kernel over observed complete
+histories or an arbitrary observed-prefix feature lift; that distinction
+does not remove the broad overlap and does not establish equivalence to a
+deterministic neural KSKBL architecture. This is a scope audit, not a
+candidate or originality certification. No code, data, or experiments were
+added or run. Sources: <https://arxiv.org/abs/2502.08736> and the [official
+NeurIPS 2025 proceedings record](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c402501846f9fe03e2cac015b3f0e6b1-Abstract-Conference.html).
+
 ## Session record
 
 On 2026-12-04, an AI coding assistant (Codex) supported this Phase 0 session.

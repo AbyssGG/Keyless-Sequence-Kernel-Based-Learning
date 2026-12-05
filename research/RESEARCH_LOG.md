@@ -4050,3 +4050,34 @@ added or run. Phase 1 and Phase 3 remain open; Phases 4–6 remain incomplete.
   `PHASE_STATUS.md`, `PROVENANCE.md`, and `AI_USAGE.md`.
 - Scope: internal consistency review against the supplied repository
   requirements; no external literature or implementation was used.
+
+## Phase 1 audit — OHSVGP classification under the kernel gate — 2026-12-05
+
+Rechecked the tightened sequence-kernel operationality gate against the
+official OHSVGP source. The paper defines its GP covariance over process
+inputs (time in the scalar forecasting setup), and defines time-varying
+HiPPO interdomain variables as functionals of the latent process history.
+Kernel cross-covariances and inducing covariances are recurrently updated
+and participate in online posterior prediction. These equations support the
+existing broad operational classification as direct prior art for
+kernel-dependent causal history memory. The source does not define a scalar
+Mercer kernel between arbitrary observed complete histories or a general
+observed-prefix feature lift. That distinction narrows the claim but does
+not exclude OHSVGP from the broad prior-art category or prove equivalence to
+a deterministic neural KSKBL architecture.
+
+The gate was clarified to keep kernel domain, history representation,
+operational role, and model class separate. Added P180 to prevent treating
+an explicit complete-history kernel as the only eligible form of adjacent
+kernel-sequence prior art. K0–K17 remain rejected; no K18 was opened. No
+candidate passed originality review, so no core implementation, tests, or
+learning experiment were started. Phase 1 remains targeted and
+non-exhaustive; Phase 3 remains open; Phases 4–6 remain incomplete. No
+originality claim is made.
+
+- Sources: Chen et al., “Recurrent Memory for Online Interdomain Gaussian
+  Processes,” official arXiv v4 full text
+  <https://arxiv.org/html/2502.08736v4> and official NeurIPS 2025 record
+  <https://proceedings.neurips.cc/paper_files/paper/2025/hash/c402501846f9fe03e2cac015b3f0e6b1-Abstract-Conference.html>.
+- Scope: primary-source equation and definition consistency review. No code,
+  data, or reported experiment was copied or reproduced.

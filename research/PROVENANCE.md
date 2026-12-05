@@ -57,6 +57,29 @@
   mathematical novelty claim. K0–K17 remain rejected; no core code or tests
   were added.
 
+## Research artifact provenance — OHSVGP gate classification audit
+
+- Artifacts: `KERNEL_OPERATIONALITY_GATE.md`,
+  `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`, `FOUNDATIONS.md`,
+  `PHASE_STATUS.md`, `PITFALLS.md` P180, and cross-references in
+  `DESIGN_SPACE.md`, `ORIGINALITY.md`, `SIMILARITY_AUDIT.md`,
+  `WHITEPAPER.md`, `AI_USAGE.md`, and `RESEARCH_LOG.md`.
+- Sources: Chen et al., “Recurrent Memory for Online Interdomain Gaussian
+  Processes,” official arXiv v4 full text at
+  <https://arxiv.org/html/2502.08736v4> and official NeurIPS 2025 record at
+  <https://proceedings.neurips.cc/paper_files/paper/2025/hash/c402501846f9fe03e2cac015b3f0e6b1-Abstract-Conference.html>.
+- Work performed: compared the source's process-input covariance, time-varying
+  HiPPO interdomain functionals, recurrent covariance updates, and online
+  variational inference with the project's tightened kernel-operationality
+  definition. Separated the broad operational prior-art classification from
+  the absence of an explicit pairwise kernel over observed complete histories
+  and from equivalence to a deterministic neural architecture.
+- Result: retained OHSVGP as direct broad prior art for kernel-dependent
+  causal history memory; made no complete-history Mercer-kernel, full-model
+  equivalence, or KSKBL originality claim. This is an equation-level project
+  inference, not a classification stated by the source authors. No code,
+  tests, or experiments were added or run. Human review remains pending.
+
 ## Repository provenance
 
 - Project: Keyless Sequence Kernel-Based Learning (KSKBL).

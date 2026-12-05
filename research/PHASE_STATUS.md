@@ -8,11 +8,16 @@ updates. Conditional-kernel discrepancies are also established. This
 materially narrows the direction;
 the exact RKHS/MMD diagnostic is not claimed to be equivalent to their full
 system, but no distinct KSKBL mechanism has been established. A definition
-audit now requires a sequence-level kernel or feature-map lift; a token
-kernel alone does not pass the KSKBL core gate. No K18 was opened; K0–K17
-remain rejected. Phase 1 remains in progress, Phase 3 remains open, and
-Phases 4–8 remain incomplete. See
-`PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md`, `FOUNDATIONS.md`, and P176–P179.
+audit now requires a sequence-level kernel or an explicit causal history
+feature/operator; a token kernel alone does not pass the KSKBL core gate. A
+follow-up audit records OHSVGP as broad prior art for kernel-dependent causal
+history functionals. The paper lacks a scalar kernel over observed complete
+histories; this does not remove the broad overlap or establish equivalence
+to a neural KSKBL architecture. No K18 was opened; K0–K17 remain rejected.
+Phase 1 remains in progress, Phase 3 remains open, and Phases 4–8 remain
+incomplete. See
+`PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md`, `FOUNDATIONS.md`,
+`KERNEL_OPERATIONALITY_GATE.md`, and P176–P180.
 
 ## Summary
 
@@ -1093,10 +1098,13 @@ kernel cross-covariance and covariance updates. In its time-series setting,
 equation-level review indicates that it meets the broad operational
 Keyless, Sequence, Kernel-Based, and Learning predicates; its GP model class
 does not erase this category overlap. Its GP kernel acts on process inputs,
-not complete histories. The source's cross-covariance
-equation has a row/column notation ambiguity, recorded separately from the
-dimensionally consistent interpretation. Its reported numerical-stability
-finding was not reproduced. The online variational objective confirms that
+while explicit causal HiPPO functionals of latent history and their kernel
+covariances drive recurrent posterior updates and prediction. The paper does
+not define a pairwise kernel over observed complete histories; that limits
+the formalization claim without erasing broad prior-art overlap. The source's
+cross-covariance equation has a row/column notation ambiguity, recorded
+separately from the dimensionally consistent interpretation. Its reported
+numerical-stability finding was not reproduced. The online variational objective confirms that
 learning is part of the method; dense full-covariance storage is
 quadratic in inducing dimension. A Gaussian-conditioning derivation also
 found inverse factors missing from the printed Appendix E Algorithm 2

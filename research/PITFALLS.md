@@ -3108,3 +3108,24 @@ kernel materially changes causal state formation, update, or readout, then
 audit the complete computation graph for token-addressed retrieval. Compare
 the resulting mechanism with recurrent sequence-kernel prior art before
 making any novelty claim.
+
+### P180: excluding kernel-functional history memory
+
+**Trap.** Treating an explicit pairwise kernel over observed complete
+histories as the only form of kernel-based sequence-learning prior art.
+This can miss methods in which a kernel on process inputs defines causal
+history functionals whose covariance drives online state and prediction.
+
+**Evidence.** OHSVGP defines its GP kernel on process inputs, then treats
+time-varying HiPPO projections as interdomain inducing variables. Its
+kernel cross-covariances and inducing covariances evolve recurrently and
+participate in online variational prediction. The paper does not define a
+pairwise Mercer kernel over observed complete histories, but that narrower
+fact does not negate its broad kernel-dependent sequence-memory overlap.
+
+**Control.** Record the kernel domain, the history representation, and the
+kernel's computational role separately. Include explicit causal
+kernel-functional memory in adjacent prior-art screens. Do not infer either
+complete-history-kernel formalization or full-model equivalence unless the
+source establishes it. See `KERNEL_OPERATIONALITY_GATE.md` and
+`HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
