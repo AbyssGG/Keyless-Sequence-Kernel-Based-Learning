@@ -498,7 +498,8 @@ claim.
 - Candidate disposition: K0–K13 unchanged; no K14 was opened. Human review
   remains pending. Phases 1–2 remain in progress; Phase 3 remains open;
   Phases 4–6 remain incomplete.
-- Git commit: recorded in the next provenance follow-up.
+- Git commit: `53bd155` (the source screen, mathematical audit, diagnostic
+  regression, and documentation updates).
 
 ## Research artifact provenance — kernel state-space model screen
 
