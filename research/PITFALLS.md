@@ -3048,7 +3048,8 @@ equality of the future laws conditioned on past alone versus past plus the
 current event, then propose reverse chunking and two future-state predictors
 to control an upper-level memory update. Broadbent et al. (NeurIPS 2025)
 define AMCMD and conditional distribution-compression methods, establishing
-conditional-kernel-discrepancy prior art. See
+conditional-kernel-discrepancy prior art; Fukumizu et al. (NIPS 2007) also
+establish kernel measures of conditional dependence. See
 `PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md`.
 
 **Control.** Keep surprisal, conditional mutual information, conditional
@@ -3060,3 +3061,33 @@ the reverse-chunker proposal, K4, K14, predictive-state methods, and
 conditional-kernel discrepancies before opening a candidate. Require an
 explicit bounded-state update, learning rule, and resource-matched
 task-level distinction; a diagnostic metric alone is not a candidate.
+
+### P177: trusting an internally inconsistent historical equation transcription
+
+**Trap.** Copying an equation from an HTML transcription without checking it
+against the surrounding prose and an independent primary version. The
+author-hosted 1993 Habilitation HTML says the RAAM update strength \(\tau\)
+increases with event information \(-\log P_j\), but its displayed example
+is \(\tau=P_j\), which decreases as event surprisal increases. The 1993
+*Continuous History Compression* paper instead gives \(\tau=1-P_j\), which
+is consistent with the stated monotonicity. The Habilitation example remains
+flagged as a source inconsistency; do not silently repair it or attribute a
+specific equation to that source without checking the original page image.
+
+**Control.** Verify equations in primary-source context, inspect a rendered
+page if extracted text is suspect, and record discrepancies rather than
+choosing whichever version best fits the narrative.
+
+### P178: treating historical reported experiments as reproduced evidence
+
+**Trap.** Describing a prior paper's experiment as if this project reran it,
+or using a historical benchmark result as evidence for KSKBL. The 1993
+Habilitation reports a RAAM result at delay \(m=20\) and failure beyond
+1,000-step delays after \(10^6\) training sequences. These remain claims
+reported by that source; neither the underlying Prelinger thesis nor an
+independent replication was obtained for this screen.
+
+**Control.** Attribute historical results to their source, preserve the
+reported setup and limits, and label them as unverified unless the original
+data or a faithful replication is available. Never transfer a baseline's
+result to KSKBL.

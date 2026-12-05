@@ -3921,6 +3921,14 @@ event independent of the suffix gives unbounded surprisal but zero
 future-law discrepancy, so the quantities are not interchangeable. This
 counterexample is elementary and is not an algorithmic contribution.
 
+For the expected squared MMD score Jκ(h), proved directly that zero score is
+equivalent to X being conditionally independent of the suffix F given h,
+provided the future-suffix kernel is characteristic and the embeddings
+exist. Compared it with I(X; F | H=h), the expected KL divergence from
+P(F | h, X) to P(F | h); both have the same zero-dependence condition under
+their assumptions but are not the same quantity. This is a diagnostic
+identity, not a new theorem or learning rule.
+
 Inspected Schmidhuber's official NIPS 1991 record and the full 1993
 Schmidhuber–Mozer–Prelinger paper. Section 5 directly defines irrelevant
 noise by equality of future laws conditioned on the past with and without
@@ -3929,8 +3937,9 @@ of its future state to control an upper-level memory update. The paper says
 small examples were implemented but notes that limitations were unclear;
 those examples were not independently reviewed or reproduced. Also inspected
 the full NeurIPS 2025 paper by Broadbent, Whiteley, Allison, and Lovett for
-AMCMD and conditional distribution compression, and cross-checked K4/K14
-and predictive-state screens. This is substantial overlap in problem and
+AMCMD and conditional distribution compression, and Fukumizu et al.'s full
+NIPS 2007 paper on kernel conditional dependence. Cross-checked K4/K14 and
+predictive-state screens. This is substantial overlap in problem and
 design direction; the sources do not establish equivalence between the
 complete models or the exact RKHS/MMD diagnostic. No distinct KSKBL
 mechanism, causal bounded-state update, or learning contribution was found.
@@ -3948,6 +3957,8 @@ remains pending.
   <https://home.cs.colorado.edu/~mozer/Research/Selected%20Publications/reprints/SchmidhuberMozerPrelinger1993.pdf>;
   Broadbent et al. (2025),
   <https://proceedings.neurips.cc/paper_files/paper/2025/hash/7283957fa5aa3bd79870ac8753f2f742-Abstract-Conference.html>.
+- Fukumizu et al. (2007),
+  <https://papers.nips.cc/paper_files/paper/2007/hash/3a0772443a0739141292a5429b952fe6-Abstract.html>.
 - Scope: targeted primary-source literature review and direct mathematical
   counterexample. No source code, data, figures, or reported experiments
   were copied or reproduced. No originality certification or performance
@@ -3973,3 +3984,38 @@ fixed-size but it retains and revisits raw history, so total historical
 memory grows. Added three source screens, the K17 derivation, cross-index
 updates, and pitfalls P174–P175. Phase 3 remains open; Phases 4–6 remain
 incomplete. No originality claim is made.
+
+## Phase 1 source-coverage follow-up — surprise-weighted history compression — 2026-12-05
+
+Expanded the primary-source screen after locating the author's 1993
+Habilitation thesis and HTML Chapter 7. The chapter's Sections 7.2 and 7.6
+describe prediction-error history compression and a continuous RAAM-based
+sequence representation with a next-input predictor and an update strength
+based on event information. This confirms that surprise-weighted recursive
+history updates are established prior art. It does not establish a Mercer
+kernel, a KSKBL core, or equivalence between the complete systems.
+
+The author-hosted Habilitation HTML says the update strength is monotone in
+\(-\log P_j\), but displays \(\tau=P_j\) as an example, which is
+mathematically decreasing in surprisal. The 1993 *Continuous History
+Compression* paper gives \(\tau=1-P_j\), consistent with the prose. The
+Habilitation equation is recorded as a source inconsistency and was not
+silently repaired or relied on. Its reported RAAM experiment (delay
+\(m=20\), fewer than 600 sequences; failure beyond 1,000-step delays within
+\(10^6\) sequences) is attributed to that source and was not independently
+reproduced. The cited Prelinger diploma thesis was not located in accessible
+full text.
+
+Updated the problem screen, prior-art index, similarity audit, phase status,
+provenance, AI-use disclosure, and pitfalls P177–P178. No K18 was opened;
+K0–K17 remain rejected. No code, tests, candidate, or experiment was added
+or run. Phase 1 remains targeted and non-exhaustive; Phase 3 remains open;
+Phases 4–6 remain incomplete. No originality claim is made.
+
+- Sources: Schmidhuber (1993), Habilitation thesis and Chapter 7,
+  <https://sferics.idsia.ch/pub/juergen/habilitation.pdf>;
+  <https://people.idsia.ch/~juergen/habilitation/node107.html>;
+  Schmidhuber, Mozer, and Prelinger (1993),
+  <https://home.cs.colorado.edu/~mozer/Research/Selected%20Publications/reprints/SchmidhuberMozerPrelinger1993.pdf>.
+- Scope: primary-source inspection and consistency audit. No source code,
+  data, figures, or historical result was copied or independently reproduced.

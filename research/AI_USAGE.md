@@ -2,18 +2,27 @@
 
 ## Predictive-relevance problem screen — 2026-12-05
 
-AI assistance was used to inspect the official NIPS 1991 record, the full
-author-hosted 1993 history-compression paper including Section 5, and the
-full official NeurIPS 2025 paper on conditional distribution compression.
+AI assistance was used to inspect the official NIPS 1991 record and paper,
+the author-hosted 1993 history-compression paper including Sections 3 and 5,
+Schmidhuber's 1993 Habilitation Chapter 7 in the author's HTML edition, the
+official NeurIPS 2025 paper on conditional distribution compression, and the
+official NIPS 2007 record and full paper on RKHS conditional dependence.
 Section 5 of the 1993 paper directly states the future-law noise criterion
 and proposes reverse chunking with a two-predictor comparison to control an
-upper-level memory update. The event-surprisal counterexample and
-conditional future-law MMD notation are elementary mathematical analysis,
-not a new theorem claim. No algorithm, source code, data, figure, or reported
-experimental result was copied or reproduced. No KSKBL candidate or
+upper-level memory update. Its Section 3 and the Habilitation chapter also
+describe surprise-weighted history compression through a RAAM. The
+Habilitation HTML's displayed \(\tau\) example conflicts with its monotonicity
+statement; the consistent \(1-P_j\) example appears in the 1993 paper. The
+discrepancy is recorded without silently correcting the Habilitation source.
+The event-surprisal counterexample and
+conditional future-law MMD notation and its zero-score conditional-
+independence property are elementary mathematical analysis, not a new
+theorem claim. No algorithm, source code, data, figure, or reported
+experimental result was copied or independently reproduced. Historical
+RAAM results are attributed to the source. No KSKBL candidate or
 originality claim was generated. The direction remains a problem/prior-art
 screen only. See
-`PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md` and P176.
+`PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md` and P176–P178.
 
 ## Session record
 
