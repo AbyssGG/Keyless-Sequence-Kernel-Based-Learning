@@ -240,6 +240,13 @@ Kernel attention remains a relevant boundary even when the similarity is a
 valid positive-definite kernel: if the current query evaluates the kernel
 against token-indexed historical keys and uses those scores to retrieve token
 values, the mechanism is not Keyless under this project's definition.
+Racioppo's 2026 Dynamical Kernel Attention (DKA) is a recent example: it derives
+attention scores from a stationary latent stochastic differential equation,
+but its algorithm still projects queries, keys, and values and reads values by
+scoring each query against historical keys. Its cache-eviction bound truncates
+that key-addressed computation; it does not establish a Keyless recurrent state.
+See `DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` for the equation-level
+screen and scope limits.
 Alvarez (2026) also shows that, for its specified strictly positive
 query-key score family, the normalized readout is not a
 continuation-sufficient state; the unnormalized numerator and denominator

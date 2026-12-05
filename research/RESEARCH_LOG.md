@@ -3296,3 +3296,23 @@ prior art for orthogonal fixed-slot updates, not complete-model equivalence
 to an admitted KSKBL core. No candidate, implementation, test, or experiment
 was added. Phase 3 remains open and Phases 4–6 remain incomplete. See
 `ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md` and P142.
+
+## Phase 1 follow-up — Dynamical Kernel Attention, 2026-12-05
+
+Reviewed the official arXiv v2 full text for Racioppo's DKA. The method
+derives attention scores from a stationary linear SDE, conditions transported
+past-token measurements on the current state, applies robust Student-t
+weights, and updates values through a null-slot information-form step. For a
+stable isotropic head, bounded values, and at most one token per integer lag,
+its proposition bounds cache-eviction change by
+\(B\theta(3+\theta)e^{-\mu T}\). The full computation still uses Q/K/V
+projections, query-to-key reads, and pairwise sequence interactions; its
+paper describes two \(N\times N\) matrix products and a tiled attention
+implementation. The attention score is not specified as a symmetric PSD
+kernel on histories. This is component-level prior art for dynamical robust
+attention and cache eviction, not a Keyless recurrent kernel mechanism or
+complete-model equivalence to KSKBL. The preprint reports one training run
+per model and does not report between-run variation; results were not
+reproduced. No KSKBL candidate, code, tests, or experiments were added. Phase
+3 remains open and Phases 4–6 remain incomplete. See
+`DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` and P143.

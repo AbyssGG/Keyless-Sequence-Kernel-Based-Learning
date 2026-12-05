@@ -2287,3 +2287,25 @@ Check cross-slot inner products and whether retraction preserves the desired
 property. Compare the full write and read equations against Lattice before
 proposing orthogonalized memory updates as a contribution. See
 `ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md`.
+
+### P143: equating a bounded attention cache with Keyless recurrent memory
+
+**Trap.** Treating a provable finite cache window or bounded attention evidence
+as proof that a model no longer retrieves token-indexed history or has a
+query-free fixed recurrent state.
+
+**Evidence.** Dynamical Kernel Attention (Racioppo, arXiv:2610.24026v2) derives
+query/key attention from a stationary SDE and proves that, for a stable
+isotropic head, bounded values, and at most one key per integer lag, evicting
+keys beyond lag T changes the update by at most
+`B * theta * (3 + theta) * exp(-mu * T)`. Its algorithm still projects Q/K/V
+and reads past values with query-to-key scores. The theorem bounds approximation
+error for a truncated attention read; it does not remove that read or create a
+recursive state summary. The score is not proved to be a PSD Mercer kernel on
+sequence histories.
+
+**Control.** Audit the read and write graph after eviction. Report the retained
+window, error assumptions, and whether token-address retrieval remains. Keep
+cache-window guarantees separate from recurrent-state complexity and the
+project's Keyless criterion. See
+`DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md`.

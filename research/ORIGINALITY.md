@@ -924,3 +924,16 @@ complete-model equivalence to KSKBL. It does mean that per-slot orthogonal
 state updates, by themselves, cannot be claimed as a KSKBL novelty. No global
 novelty conclusion is made; human review remains pending. See P142 and
 `ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md`.
+
+## Dynamical Kernel Attention — 2026-12-05
+
+No KSKBL candidate was opened. DKA (Peter Racioppo, arXiv:2610.24026v2) is
+direct prior art for deriving robust content/position attention from a
+stationary latent SDE, bounded per-head evidence, null-slot abstention, and
+parameter-derived cache-eviction bounds. Its explicit Q/K/V projections and
+query-to-token-key read fail the repository's strict Keyless criterion, and
+its displayed score is not established as a symmetric PSD kernel on sequence
+histories. This is not complete-model equivalence to KSKBL. Any future claim
+in these component areas needs a scoped distinction; no global novelty
+conclusion is made, and human review remains pending. See P143 and
+`DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md`.

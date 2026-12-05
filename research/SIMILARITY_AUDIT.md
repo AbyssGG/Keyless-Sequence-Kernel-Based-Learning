@@ -2635,3 +2635,19 @@ Keyless criterion. This is mechanism-family overlap for those components,
 not complete-model equivalence to an admitted KSKBL candidate; no such
 candidate exists. No KSKBL candidate or originality certification is created.
 See `ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md` and P142.
+
+## Dynamical kernel attention — 2026-12-05
+
+Racioppo's DKA (arXiv:2610.24026v2) derives robust pairwise attention scores
+from stationary linear SDE transport and observation uncertainty. It uses
+explicit query, key, and value projections, a causal query-to-past-key score,
+and a value update with a null prior slot. Its memory-window proposition gives
+an exponential evicted-update bound for a stable isotropic head under bounded
+values and at most one token per integer lag; this bounds a truncated KV read,
+not a query-free recurrent state. The paper describes two N-by-N matrix
+products for its pairwise attention. The displayed causal score is not
+specified as a symmetric PSD kernel on histories. DKA is direct prior art for
+dynamics-derived attention weighting and cache eviction, but is not a strict
+Keyless sequence kernel or complete-model equivalent to KSKBL. No KSKBL
+candidate is compared at the complete-model level. See
+`DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` and P143.

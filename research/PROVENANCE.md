@@ -1249,3 +1249,18 @@ reproduced. This is a targeted prior-art screen, not complete-model
 equivalence or an originality certification. No KSKBL candidate,
 implementation, test, benchmark, or experiment was created. See
 `ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md` and P142.
+
+## Dynamical Kernel Attention screen: 2026-12-05
+
+AI-assisted web research located and reviewed the official arXiv v2 HTML
+full text of Peter Racioppo's *Dynamical Kernel Attention: Estimating the
+Present from a Record of the Past* (arXiv:2610.24026v2). I inspected its SDE
+and stationary-prior derivation, robust attention logits, query/key/value
+path, null-slot update, cache-eviction proposition, complexity description,
+and experimental setup. The screen distinguishes a bounded cache-eviction
+error from a Keyless recurrent state and notes that the inference score is
+not established as a symmetric PSD history kernel. I did not reproduce the
+paper's experiments or use its code, data, or figures. No KSKBL candidate,
+implementation, test, benchmark, or experiment was created. This is a scoped
+prior-art review, not an originality certification. See
+`DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` and P143.

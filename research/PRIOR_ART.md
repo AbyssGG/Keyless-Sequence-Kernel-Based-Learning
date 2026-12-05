@@ -1454,3 +1454,20 @@ joint span of all memory slots. No complete-model equivalence to a KSKBL core
 is asserted. The arXiv v2 full text was inspected; results were not
 independently reproduced. See
 `ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md` and P142.
+
+## Dynamical kernel attention and bounded evidence
+
+Peter Racioppo, [*Dynamical Kernel Attention: Estimating the Present from a
+Record of the Past*](https://arxiv.org/abs/2610.24026), arXiv:2610.24026v2
+(2026). The paper derives query/key attention scores and value updates from a
+stationary linear SDE, with lag-dependent transport, covariance, robust
+Student-t weights, and a null slot. For stable heads it proves a bounded
+per-head cache-eviction error under bounded-value and lag-occupancy assumptions.
+The layer still uses explicit Q/K/V projections and query-to-token-key reads;
+its pairwise causal attention is not a fixed-state Keyless operator under the
+repository criterion. The displayed score is not defined or proved as a
+symmetric Mercer kernel on histories. DKA is direct prior art for dynamical
+attention weights, bounded evidence, abstention, and cache-window guarantees,
+not complete-model equivalence to KSKBL. The arXiv v2 equations were inspected;
+reported experiments were not reproduced. See
+`DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` and P143.

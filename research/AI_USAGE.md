@@ -1207,3 +1207,14 @@ limited to this mechanism family; it does not establish full-model equivalence
 or KSKBL originality. No code, data, figures, tests, benchmarks, or
 experiments were used or added. See
 `ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md` and P142.
+
+## Dynamical Kernel Attention screen: 2026-12-05
+
+AI-assisted browsing opened the official arXiv v2 full text for Racioppo's
+DKA. I reviewed the stationary SDE, conditional measurement covariance,
+Student-t score, null-slot update, cache-eviction error bound, and the
+projection/read path. I checked which assumptions support the memory bound
+and whether the attention score is specified as a PSD sequence kernel. No
+code, dataset, figures, tests, benchmarks, or experiments were used or
+reproduced. No KSKBL candidate or originality certification was produced. See
+`DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` and P143.

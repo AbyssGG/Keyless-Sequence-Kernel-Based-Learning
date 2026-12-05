@@ -1284,3 +1284,17 @@ orthogonal slot writes or their normalization as novelty. Any future candidate
 must state a different independently derived problem and operator, and must
 compare complete write/read equations. See
 `ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md` and P142.
+
+## Dynamical kernel attention and bounded cache windows
+
+DKA derives robust query/key weights from a stationary stochastic dynamical
+model and proves a per-head bound on the effect of evicting distant cached
+tokens. This occupies dynamical derivations of attention scores, bounded
+evidence, abstention through a null slot, and parameter-derived cache windows.
+The implementation still projects Q/K/V, compares current queries against
+past token keys, and aggregates token values. Its error bound therefore does
+not establish Keyless state formation or a fixed-size recurrent summary. The
+displayed attention scores are not specified as a symmetric PSD history
+kernel. Compare any content-lag kernel, bounded evidence, or cache-eviction
+claim to DKA without implying full-model equivalence. See
+`DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` and P143.

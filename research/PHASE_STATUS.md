@@ -1357,3 +1357,16 @@ the project's definition, and no complete-model equivalence to a KSKBL core
 is asserted. No candidate, code, test, or experiment was added. Phase 3
 remains open; Phases 4–6 remain incomplete. See
 `ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md` and P142.
+
+## Phase 1 follow-up — Dynamical Kernel Attention, 2026-12-05
+
+Screened Racioppo's arXiv v2 full text at equation level. DKA derives
+query/key attention and value updates from a stationary linear SDE and proves
+a parameterized per-head cache-eviction bound under stated stability,
+bounded-value, and lag-occupancy conditions. Its implementation retains
+Q/K/V, query-to-token-key reads, and pairwise sequence interactions; the
+theorem bounds a truncated attention cache and does not establish a Keyless
+recurrent summary. The displayed score is not specified as a PSD Mercer
+kernel on histories. No KSKBL candidate, code, test, or experiment was added.
+Phase 3 remains open and Phases 4–6 remain incomplete. See
+`DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md` and P143.
