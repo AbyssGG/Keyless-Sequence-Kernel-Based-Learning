@@ -1745,3 +1745,28 @@ Accordingly, the audit reads the result as failure of generic recurrent
 updates to factor through that endpoint-only process representation. The
 paper does not establish that recurrent state transitions fail to compose
 on their actual observation paths. See FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md.
+## PrO filtering via kernel mean embedding dynamics — 2026-12-05
+
+Wang and Nüsken, [“Measure Transport with Kernel Mean Embeddings”](https://arxiv.org/abs/2401.12967v2), derive KME-dynamics for transporting
+particle approximations along a tempered Bayesian path. Their kernelized
+continuity equation uses a positive-definite kernel on latent state values;
+the quadratic-kernel case recovers Kalman-Bucy filtering under stated
+assumptions. They also identify a special-case relation to the kernel
+Fisher-Rao flow of Maurais and Marzouk, [“Sampling in Unit Time with Kernel
+Fisher-Rao Flow”](https://proceedings.mlr.press/v235/maurais24a.html), whose
+RKHS velocity ansatz transports samples along a geometric Fisher-Rao path.
+These 2024 works establish kernel-dependent particle transport for
+distribution inference.
+
+Wang, Nüsken, and Oates, [“PrO Filtering via Kernel Mean Embedding
+Dynamics”](https://arxiv.org/abs/2611.34809v1), submitted 2026-11-25, adapt
+this transport family to a predictively oriented filtering homotopy. Their
+positive-definite latent-state kernel determines particle velocities and a
+regularized particle-coupling solve. The PrO-specific filtering extension
+is not a token-history Mercer kernel, neural next-token learner, or
+fixed-width token-state update. The 2024 transport mechanisms and 2026 PrO
+extension are adjacent prior art, not established equivalences to any
+KSKBL candidate. The primary screens inspected the full arXiv HTML for the
+2024 KME and 2026 PrO papers, plus the 2024 KFR flow equations and official
+ICML record; experiments and code were not reproduced. See
+PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md.

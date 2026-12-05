@@ -112,6 +112,18 @@ quotient condition, and limits of this inference are in
 `STATE_FEATURE_CONJUGACY_BOUNDARY.md`. This is a representation check, not a
 claim that all kernel recurrences are coordinate changes.
 
+Kernel mean embedding dynamics (Wang and Nüsken, 2024) and the related kernel
+Fisher-Rao flow (Maurais and Marzouk, 2024) already use RKHS velocity fields
+to transport particle distributions along Bayesian target paths. The 2026
+PrO filtering paper adapts that family to a predictively oriented homotopy.
+These methods provide adjacent prior art for a genuinely operative kernel
+in online state evolution, but their domain is a latent-state posterior and
+their state is a particle ensemble; they do not establish a token-history
+kernel or a fixed-width neural sequence operator. Thus operational kernel
+dependence is necessary for KSKBL eligibility, but far from sufficient for
+a distinct sequence-learning mechanism. See
+`PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md`.
+
 ## Research status
 
 The PSD constructions above are elementary feature-map consequences and are

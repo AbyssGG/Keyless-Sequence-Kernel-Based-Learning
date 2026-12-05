@@ -1545,3 +1545,17 @@ complete KSKBL equivalent. Do not open a candidate by changing the SSM's
 input taps, rotation parameterization, rank, or chunk size; a candidate must
 derive an operative sequence kernel and a measurable property beyond these
 known components. See `MAMBA3_PRIOR_ART_SCREEN.md`.
+## Kernel mean embedding dynamics for online filtering
+
+Wang and Nüsken's 2024 KME-dynamics and the related Maurais–Marzouk 2024
+KFR flow already use RKHS velocity fields to transport particle
+distributions along Bayesian target paths. Wang, Nüsken, and Oates' 2026
+KMED-PrO work adapts this family to a predictively oriented update path. Its
+kernel acts on latent state values and determines kernel-gradient particle
+interactions; the current observation enters through a likelihood ratio.
+This does not establish a token-history kernel, a neural sequence learning
+rule, or a fixed-width token state. It excludes broad novelty claims based
+only on applying an operative kernel to streaming state updates. Any KSKBL
+candidate must distinguish its task, kernel domain, state semantics,
+objective, and resource profile. See
+PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md.

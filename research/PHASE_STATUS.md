@@ -1765,3 +1765,15 @@ generic non-functoriality of recurrent sequence learners. This is a
 mathematical boundary, not a KSKBL candidate. No code or tests were added;
 K0–K16 remain rejected and Phases 4–6 remain incomplete. See
 FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md and P168.
+## Phase 1 prior-art screen — KMED-PrO — 2026-12-05
+
+Inspected Wang, Nüsken, and Oates' full arXiv v1 for PrO filtering via
+kernel mean embedding dynamics and traced its update to Wang and Nüsken's
+2024 KME-dynamics and Maurais and Marzouk's 2024 KFR flow. The 2024 works
+already use RKHS kernel-gradient particle transport; the 2026 paper adapts
+it to a PrO filtering homotopy. This narrows broad claims to kernel-driven
+streaming state updates. These latent-state filtering mechanisms do not
+establish a token-history sequence kernel or a neural next-token learner.
+No candidate was opened; K0–K16 remain rejected, Phase 3 remains open, and
+Phases 4–6 remain incomplete. See
+PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md and P171.

@@ -1519,3 +1519,15 @@ contained the source records and P34/P38; the current indexed sources did
 not expose new full equations. The search changed no candidate or originality
 status. P170 records the process correction to inspect local coverage before
 starting a broad external source search.
+## KMED-PrO prior-art screen — 2026-12-05
+
+AI assistance was used to inspect the full arXiv HTML for Wang, Nüsken, and
+Oates' “PrO Filtering via Kernel Mean Embedding Dynamics,” then trace its
+equations to Wang and Nüsken's 2024 KME-dynamics and Maurais and Marzouk's
+2024 KFR flow. The 2024 KME kernelized continuity equation and RKHS velocity
+ansatz establish the underlying particle-transport family; the 2026 paper
+applies it to a PrO filtering homotopy. The result is recorded as adjacent
+mechanism-family prior art, not as an equivalent token-history sequence
+learner. No source code, data, or reported results were copied or reproduced.
+No KSKBL candidate or originality claim was generated. See
+PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md and P171.

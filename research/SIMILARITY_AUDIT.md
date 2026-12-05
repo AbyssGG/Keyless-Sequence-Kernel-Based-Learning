@@ -3055,3 +3055,21 @@ Therefore the source narrows K9 and related state-recurrence directions but
 does not establish full-model equivalence to a KSKBL candidate. No candidate
 status changed. See
 `MAMBA3_PRIOR_ART_SCREEN.md` and `PRIOR_ART.md`.
+## PrO filtering via kernel mean embedding dynamics — 2026-12-05
+
+Wang and Nüsken's 2024 KME-dynamics already match an RKHS mean-embedding
+rate to a kernelized continuity equation for transporting samples along a
+tempered Bayesian path. Maurais and Marzouk's 2024 KFR flow provides a
+related RKHS velocity construction along a geometric Fisher-Rao path; the
+KME paper gives a parameter setting under which its dynamics reduce to KFR
+flow. Wang, Nüsken, and Oates (arXiv:2611.34809v1) apply KME-dynamics to a
+PrO filtering homotopy with a time- and law-dependent likelihood-ratio
+potential, then discretize the flow over a particle ensemble. The kernel is
+operational in online state evolution, so generic claims to kernel-driven
+particle transport are occupied. The state is a particle approximation to
+a latent posterior under supplied transition and likelihood models. These
+papers do not define a token-history Mercer kernel or neural sequence
+learning rule, and the screen establishes no equivalence to a KSKBL
+candidate. This is adjacent mechanism-family prior art, not a novelty
+verdict on an unspecified KSKBL architecture. See
+PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md.

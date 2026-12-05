@@ -2925,3 +2925,23 @@ fill an identified citation, access, or equation gap. Update the audit only
 when primary-source evidence changes the mathematical comparison, access
 status, or provenance; otherwise record that the check confirmed existing
 coverage without opening another candidate.
+### P171: conflating kernelized latent-state filtering with sequence-kernel learning
+
+**Trap.** Treating every online filter whose state update uses a positive-
+definite kernel as a token-sequence learner, or treating such filtering work
+as equivalent to a kernel over causal token histories.
+
+**Evidence.** Wang and Nüsken's 2024 KME-dynamics and the related
+Maurais–Marzouk 2024 KFR flow already use RKHS velocity fields for particle
+transport along Bayesian target paths. Wang, Nüsken, and Oates' 2026
+KMED-PrO adapts that family to a PrO filtering path. These methods use a
+differentiable positive-definite kernel on latent state values, but their
+task is latent-state filtering under supplied transition and observation
+models. They do not define a token-history Mercer kernel or a neural
+next-token learning rule. See PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md.
+
+**Control.** Compare the input/output problem, kernel domain, persistent
+state semantics, objective, and update equations before classifying overlap.
+Record this as adjacent mechanism-family prior art where appropriate. Do not
+infer either complete-model equivalence or a KSKBL novelty gap from the
+shared use of a kernel in online state evolution.

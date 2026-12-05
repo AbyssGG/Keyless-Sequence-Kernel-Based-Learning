@@ -3854,3 +3854,27 @@ changed. This check exposed a process error: the repository index should be
 searched before launching an external family-level search. Added P170 to
 prevent duplicate literature work. No code, tests, or experiments were
 added.
+## Phase 1 prior-art screen — KMED-PrO — 2026-12-05
+
+Inspected the full arXiv HTML for Wang, Nüsken, and Oates, “PrO Filtering
+via Kernel Mean Embedding Dynamics” (arXiv:2611.34809v1), including the
+filtering objective, PrO homotopy, kernel-gradient particle equations,
+Algorithm 1, cost discussion, and limitations. The method uses a
+positive-definite kernel on latent state values to transport an equally
+weighted empirical posterior ensemble. It is adjacent prior art for
+kernel-dependent online state evolution. Its latent-distribution filtering
+task and supplied observation/transition models do not define a token-history
+kernel or neural next-token learning rule. No equivalence to a KSKBL
+candidate was established. Added the source screen and P171; no candidate,
+code, tests, training, or experiment was added. K0–K16 remain rejected;
+Phase 1 remains in progress and Phases 4–6 remain incomplete.
+
+The source lineage was then checked against Wang and Nüsken's 2024 KME-
+dynamics full HTML and Maurais and Marzouk's 2024 KFR-flow full HTML plus
+official ICML record. The 2024 KME paper gives the kernelized continuity
+equation and RKHS velocity ansatz, its quadratic-kernel Kalman-Bucy case,
+and its stated reduction to KFR flow for specified parameters. The 2026
+paper's narrower extension is the PrO path and its time- and law-dependent
+potential. Updated the mechanism classification and admission gate to avoid
+crediting KMED-PrO with originating particle KME transport. This changes no
+KSKBL candidate status and creates no new candidate.

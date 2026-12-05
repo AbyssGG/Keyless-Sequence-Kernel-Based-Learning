@@ -1189,3 +1189,15 @@ Mercer sequence kernel or kernel-dependent learning rule, so full-model
 equivalence to KSKBL is not established. No new candidate was opened, no
 candidate status changed, and no originality certification follows. Human
 review remains pending. See `MAMBA3_PRIOR_ART_SCREEN.md`.
+## KMED-PrO adjacent prior-art boundary — 2026-12-05
+
+Wang and Nüsken's 2024 KME-dynamics and the related Maurais–Marzouk 2024
+KFR flow establish RKHS kernel-gradient transport for particle distributions
+along Bayesian target paths. Wang, Nüsken, and Oates' 2026 PrO filtering
+paper adapts this family to a predictively oriented filtering homotopy. The
+source family limits broad novelty claims about kernel-driven streaming
+updates. Its latent-state filtering objective and particle ensemble are not
+shown equivalent to a token-history sequence-learning architecture. No
+K0–K16 status changed, no new candidate was opened, and no originality
+certification follows. Human review remains pending. See
+PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md.

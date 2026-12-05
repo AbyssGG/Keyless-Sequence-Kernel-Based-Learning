@@ -1698,3 +1698,28 @@ used. No candidate, implementation, or test was created. See
   limits; it did not change candidate status or support an originality claim.
 - Scope: coverage recheck only. No equations were inferred from snippets,
   and no code, tests, data, or experiments were copied or reproduced.
+## Research artifact provenance — KMED-PrO prior-art screen
+
+- Artifacts: PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md, P171, and updates to
+  PRIOR_ART.md, SIMILARITY_AUDIT.md, DESIGN_SPACE.md, PHASE_STATUS.md,
+  ORIGINALITY.md, RESEARCH_LOG.md, AI_USAGE.md, and
+  KERNEL_OPERATIONALITY_GATE.md.
+- Source: Linfeng Wang, Nikolas Nüsken, and Chris J. Oates, “PrO Filtering
+  via Kernel Mean Embedding Dynamics,” arXiv:2611.34809v1,
+  <https://arxiv.org/abs/2611.34809>; Linfeng Wang and Nikolas Nüsken,
+  “Measure Transport with Kernel Mean Embeddings,” arXiv:2401.12967v2,
+  <https://arxiv.org/abs/2401.12967>; Aimee Maurais and Youssef Marzouk,
+  “Sampling in Unit Time with Kernel Fisher-Rao Flow,” ICML 2024,
+  <https://proceedings.mlr.press/v235/maurais24a.html>.
+- Work performed: inspected the 2026 PrO paper's full arXiv HTML for
+  Sections 2.1–2.5, Algorithm 1, cost, and limitations; inspected the KME v2
+  full HTML and the KFR-flow v3 full HTML for their update equations and
+  relationship. Compared the particle-transport family with KSKBL's stated
+  sequence-learning task and kernel criteria.
+- Result: recorded adjacent mechanism-family prior art for kernel-dependent
+  online state evolution. No equation-level equivalence to K0–K16 or an
+  unspecified KSKBL core was established. No candidate, code, test, or
+  experiment was added.
+- Scope: targeted prior-art screen only. The papers' reported experiments,
+  implementations, and code were not reproduced; no human originality
+  certification follows.
