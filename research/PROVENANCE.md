@@ -225,4 +225,4 @@ claim.
 - Repository tests: not run; no implementation changed.
 - Candidate dispositions: K0–K13 unchanged; K8 remains Rejected and human
   originality review remains pending.
-- Git commit: pending.
+- Git commit: 53c8fd5 (equation audit and prior-art record).
