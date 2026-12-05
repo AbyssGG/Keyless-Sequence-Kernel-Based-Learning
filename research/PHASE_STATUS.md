@@ -510,3 +510,30 @@ Potential Overlap at the broad component level only; no candidate was opened
 and no originality conclusion was assigned. Added a scoped similarity note
 and P76. No code, tests, or experiments were added or run. Phase 1 remains in
 progress, Phase 3 remains open, and Phases 4–6 remain incomplete.
+
+## Phase 1–2 follow-up — KAPS-related eigenfunction-filter audit, 2026-12-05
+
+Inspected the full authors' 2025 arXiv v1 paper *Spectral Eigenfunction
+Decomposition for Kernel Adaptive Filtering* and the publisher-indexed
+abstract/introduction for their 2026 KAPS journal article. Their exact version
+relationship was not verified, so the 2025 equations are not attributed to
+the journal version. The related paper specifies a finite Gram-eigenvector
+kernel feature map, rank-one Gram eigensystem updates, scalar LMS/RLS
+filtering, and a growing sample dictionary with optional novelty control.
+These components constrain novelty claims around adaptive RKHS subspaces and
+kernel filtering, but do not define a fixed-size causal state over arbitrary
+sequence histories.
+
+An exact linear-kernel counterexample shows that the 2025 paper's zero-padding
+and nearest-neighbor weight-transfer choices do not preserve a predictor even
+when the old and new feature maps coincide. This is a scoped mathematical
+audit of the transfer equations, not an experiment and not a finding about the
+2026 article. The full Hallgren–Northrop 2018 arXiv HTML was checked and added
+as direct component prior art for incremental kernel-PCA eigensystem and
+Nyström updates; the cited Bunch–Nielsen–Sorensen rank-one update paper was
+metadata-checked but its full text was not reviewed. Added KAPS_TRANSFER_AUDIT.md,
+P78, and P79. P79 records and prevents recurrence of a LaTeX escaping defect
+found during document inspection. Updated prior-art, similarity, K8,
+originality, design-space, log, and provenance records. No candidate or code
+was added; tests and experiments were not run. Phase 3 remains open;
+Phases 4–6 remain incomplete.

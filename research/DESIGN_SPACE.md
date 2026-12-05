@@ -473,14 +473,16 @@ record, no equation-level equivalence is claimed. See `PRIOR_ART.md` and
 
 KAPS uses dominant eigenfunctions of the kernel operator to form an explicit
 low-dimensional RKHS representation, updates that basis incrementally from
-new samples, transports online filter coefficients across basis changes, and
-uses novelty selection to limit its dictionary. These are established
-mechanisms for online kernel adaptive filtering. A KSKBL proposal cannot claim
-adaptive eigenspaces, online kernel-basis transport, or novelty-selected
+new samples, proposes filter-weight transport across basis changes, and uses
+novelty selection to limit its dictionary. These are established mechanisms
+for online kernel adaptive filtering. The related 2025 arXiv v1 paper's
+transfer equations were inspected and fail exact predictor preservation in a
+one-dimensional linear-kernel example; the full 2026 journal equations remain
+unavailable, so the counterexample is version-scoped. A KSKBL proposal cannot
+claim adaptive eigenspaces, online kernel-basis updates, or novelty-selected
 kernel dictionaries alone as new. A neural sequence-layer distinction would
-need a different objective and operator with a falsifiable capability; the
-KAPS update equations were not inspected here, so exact equivalence is not claimed.
-See `PRIOR_ART.md` and `SIMILARITY_AUDIT.md`.
+need a different objective and operator with a falsifiable capability. See
+`PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, and `KAPS_TRANSFER_AUDIT.md`.
 
 ### Basis-transported kernel mean state
 

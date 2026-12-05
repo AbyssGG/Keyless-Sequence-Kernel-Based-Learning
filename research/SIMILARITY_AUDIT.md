@@ -583,21 +583,33 @@ creates no K8 candidate or code. See `PRIOR_ART.md` and P40 in
 Li and Príncipe's KAPS paper describes a compact Euclidean representation of
 an RKHS formed from dominant eigenfunctions of the kernel operator. Its
 iSPEED algorithm incrementally updates the kernel eigenspace from each new
-sample using a rank-one Gram eigendecomposition update and transports filter
-coefficients to keep the represented filter consistent. siSPEED adds a
-novelty criterion to control the dictionary; the resulting features are used
-with LMS or RLS filtering.
+sample using rank-one Gram eigensystem updates and proposes to transfer filter
+weights across basis changes. siSPEED adds a novelty criterion to control the
+dictionary; the resulting features are used with LMS or RLS filtering.
+
+The authors' related 2025 arXiv v1 paper is available in full and was inspected
+equation by equation. Its eigenmap is the normalized Gram-eigenvector feature
+map, and the rank-one updates cite established symmetric-eigenproblem and
+incremental kernel-PCA methods. The related paper's Algorithm 4 offers zero
+padding or a nearest-neighbor approximation for the new dictionary coordinate.
+An exact linear-kernel example shows that either option can change predictions
+even when the old and new feature maps are identical. This bounds what can be
+claimed about exact function-preserving transfer in that version. It does not
+invalidate the filtering method or establish that the 2026 journal article
+uses the same equations.
 
 This is direct prior art for proposals centered on a data-adaptive kernel
 principal subspace, online eigenbasis evolution, novelty-selected support
-sets, or this generic combination in a bounded-cost online kernel learner.
-It is not an exact-equivalence finding for a vector-valued neural sequence
-architecture: the stated task is online kernel adaptive filtering, and the
-exact update equations were not inspected. The publisher record is for an
-August 2026 issue and its indexed abstract/introduction were inspected; the
-paper's exact equations, full error analysis, and experiments were not
-independently reviewed or reproduced. No K8 candidate or code was created.
-See `PRIOR_ART.md` and P41 in `PITFALLS.md`.
+sets, or this generic combination in an online kernel learner. It is not an
+exact-equivalence finding for a vector-valued neural sequence architecture:
+the stated task is online scalar-response kernel filtering, not a general
+causal history-state update. The official 2026 publisher record and
+abstract/introduction were inspected. Exact equations were inspected only in
+the related 2025 arXiv v1 paper; the final journal article's equations and
+experiments were not independently reviewed or reproduced. The related paper's
+weight-transfer limitation is recorded in `KAPS_TRANSFER_AUDIT.md` and P78.
+No K8 candidate or code was created. See `PRIOR_ART.md` and P41 in
+`PITFALLS.md`.
 
 ## K8 basis-transported kernel mean state: 2026-12-05
 
@@ -657,7 +669,9 @@ incremental eigenspace updates, coefficient transport, and novelty-selected
 dictionaries for online kernel filtering. Recursive kernel mean embedding
 work occupies the ambient statistic itself. These are mechanism overlaps,
 not an assertion that K8 is equation-level equivalent to the complete KAPS
-algorithm. K8 also gives no objective or task-level evidence that the
+algorithm. The related 2025 arXiv v1 transfer choices do not preserve the
+predictor in the counterexample in KAPS_TRANSFER_AUDIT.md; the 2026 journal
+equations remain unavailable. K8 also gives no objective or task-level evidence that the
 coordinate-change issue is an unmet research problem.
 **Decision: Rejected** as a KSKBL core. Full derivation is in
 `candidates/K8/DERIVATION.md`. The NumPy script is an isolated

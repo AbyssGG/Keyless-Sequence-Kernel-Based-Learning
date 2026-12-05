@@ -303,7 +303,21 @@ were not inspected in this pass.
 
 | Work | Contribution and mathematical mechanism | Relation to KSKBL design space | Classification and access |
 | --- | --- | --- | --- |
-| Kan Li and José C. Príncipe, [Online filtering in kernel adaptive principal subspace](https://doi.org/10.1016/j.sigpro.2026.110552), *Signal Processing* 245, article 110552 (2026) | The publisher abstract and introduction describe KAPS, which represents RKHS functions with a compact Euclidean subspace based on dominant kernel-operator eigenfunctions. Its iSPEED procedure incrementally updates the eigenbasis after new samples using a rank-one Gram-matrix eigendecomposition update while keeping filter coefficients consistent; siSPEED adds a novelty-selected compact dictionary. The subspace features feed classical LMS or RLS filtering. | Direct prior art against claiming adaptive RKHS principal subspaces, online eigenspace/kernel-feature updates, novelty-selected kernel dictionaries, or their generic use in online filtering as a KSKBL contribution. KAPS addresses online scalar kernel adaptive filtering and is not asserted identical to a differentiable vector-valued neural sequence architecture. | ScienceDirect publisher-indexed abstract and introduction inspected on 2026-12-05. The issue is dated August 2026. The method equations were not inspected in this review, so no equation-level equivalence or independent complexity verification is claimed. |
+| Kan Li and José C. Príncipe, [Online filtering in kernel adaptive principal subspace](https://doi.org/10.1016/j.sigpro.2026.110552), *Signal Processing* 245, article 110552 (2026); related author paper: [Spectral Eigenfunction Decomposition for Kernel Adaptive Filtering](https://arxiv.org/abs/2501.08989), arXiv v1 (2025) | The journal abstract and introduction describe KAPS: dominant kernel-operator eigenfunctions provide finite data-dependent coordinates for scalar-response LMS/RLS filtering; iSPEED incrementally updates the Gram eigensystem, and siSPEED uses novelty to control its dictionary. The related paper's Eqs. 18–19 give \(\widetilde\phi_D(x)=\Lambda_m^{-1/2}V_m^\top k_D(x)\), a finite empirical kernel-PCA/Nyström eigenmap. Its two rank-one eigensystem updates use methods attributed to established symmetric-eigenproblem and incremental-kernel-PCA work. Its zero-padding and nearest-neighbor coefficient-transfer options do not preserve the predictor in an exact one-dimensional linear-kernel example; see KAPS_TRANSFER_AUDIT.md. | Direct component prior art against adaptive RKHS principal subspaces, online kernel eigenspace updates, dictionary novelty selection, and linear kernel filtering in those features. It does not establish a fixed-size causal state update over arbitrary sequence histories or a complete-model equivalence to a KSKBL neural sequence layer. | The official 2026 publisher-indexed abstract/introduction and the authors' Jan. 2025 arXiv v1 full HTML were inspected. The journal article's full equations were inaccessible; the counterexample applies only to the inspected 2025 paper and is not attributed to the 2026 article. Experiments and code were not reproduced or run. |
+
+### Incremental kernel PCA and Nyström approximation
+
+Fredrik Hallgren and Paul Northrop, [Incremental kernel PCA and the Nyström
+method](https://arxiv.org/abs/1802.00043), arXiv:1802.00043v1 (2018),
+derive an incremental kernel principal component analysis procedure based on
+rank-one updates to the kernel-matrix eigendecomposition, including the
+feature-mean adjustment, and extend it to incremental Nyström approximation.
+The full arXiv HTML was reviewed, including its rank-one decompositions,
+update algorithm, complexity discussion, and numerical analysis. This is
+direct component prior art for online kernel eigenspace updates and cannot be
+recast as a new KSKBL mechanism. It does not define a trainable fixed-size
+causal state for arbitrary sequences. No implementation or experiments were
+reproduced in this audit.
 
 ## Volterra and next-generation reservoir kernels
 

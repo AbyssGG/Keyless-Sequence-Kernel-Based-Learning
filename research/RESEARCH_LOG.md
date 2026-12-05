@@ -1060,8 +1060,8 @@ occupies online adaptive RKHS eigenspaces and filter-coefficient transport.
 The motivating record did not demonstrate that existing methods fail at a
 task-level objective; the stated difficulty was coordinate bookkeeping
 created by basis changes.
-The KAPS exact equations were not inspected, so no equation-level identity with
-that complete algorithm is asserted. K8 is rejected as a KSKBL core before
+At this initial K8 screen, the KAPS exact equations had not been inspected,
+so no equation-level identity with that complete algorithm was asserted. K8 is rejected as a KSKBL core before
 implementation. Added `candidates/K8/DERIVATION.md`, updated the originality,
 similarity, provenance, phase, and design-space records, and added P42–P44 to
 `PITFALLS.md`. Added the isolated diagnostic script; no PyTorch core
@@ -1781,6 +1781,40 @@ unresolved. Classified this as Potential Overlap at the broad component
 level; no candidate was opened and no originality conclusion was assigned.
 Updated `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `PHASE_STATUS.md`, and P76. No
 code, tests, experiments, or reproduction were added.
+
+## 2026-12-05 — equation audit of the KAPS-related eigenfunction filter paper
+
+Read the authors' January 2025 arXiv v1 full HTML for *Spectral Eigenfunction
+Decomposition for Kernel Adaptive Filtering* and compared its scope with the
+official publisher-indexed abstract/introduction for their 2026 KAPS journal
+article. The relationship between the two versions was not verified, so
+equations from the 2025 paper are not attributed to the journal version.
+
+The related paper's feature map is the normalized Gram-eigenvector
+kernel-PCA/Nyström map. Its rank-one Gram eigensystem update cites existing
+symmetric-eigenproblem and incremental-kernel-PCA work. The algorithm
+processes scalar-response kernel-filter examples and stores a sample
+dictionary; its eigenmap requires n kernel evaluations and an m-by-n
+projection, while dictionary/eigensystem costs scale with n. This is adjacent
+prior art for adaptive kernel subspaces, not a fixed-size causal state for
+arbitrary raw sequence histories.
+
+Independently derived a finite linear-kernel counterexample to exact
+function-preserving weight transport in the 2025 paper's Algorithm 4. With
+the dictionary changing from (1) to (1, 2), the one-dimensional feature map
+remains exactly x; the zero-padding transfer changes the predictor x to x/5,
+and the nearest-neighbor option gives 3x/5. This is a symbolic audit of those
+two transfer choices, not a reproduction, not a judgment of the full filter,
+and not a finding about the 2026 journal equations. Added
+KAPS_TRANSFER_AUDIT.md and P78. The full Hallgren–Northrop 2018 arXiv HTML was
+also checked: its rank-one kernel-PCA updates and incremental Nyström method
+are direct component prior art. It cites Bunch–Nielsen–Sorensen for the
+rank-one eigensystem primitive; the original 1978 full text was not
+independently reviewed. Repaired LaTeX corruption in the audit note and
+recorded the source-escaping pitfall as P79. Refined the prior-art,
+similarity, K8, originality, design-space, phase, and provenance records. No
+candidate or code was created; no tests or experiments were run. The Phase 3
+gate remains open and Phases 4–6 remain incomplete.
 
 ## 2026-12-05 — K12 full-text equation-level review
 

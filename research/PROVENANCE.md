@@ -204,3 +204,25 @@ claim.
 - Repository tests: not run; no implementation changed.
 - Candidate disposition: K12 remains Rejected; human review remains pending.
 - Git commit: b95d067 (equation-level review); this provenance update follows.
+
+## Research artifact provenance — KAPS-related eigenfunction-filter audit
+
+- Date: 2026-12-05.
+- Artifacts: KAPS_TRANSFER_AUDIT.md, PRIOR_ART.md, SIMILARITY_AUDIT.md,
+  DESIGN_SPACE.md, K8 derivation, ORIGINALITY.md, PHASE_STATUS.md, RESEARCH_LOG.md,
+  and P78–P79 in PITFALLS.md.
+- Type: Equation-level review of a related prior-art paper and an independent
+  finite-dimensional counterexample for its weight-transfer choices. No
+  KSKBL candidate or originality claim was created.
+- Sources: Li and Príncipe, arXiv:2501.08989v1 full HTML, Eqs. 18–38 and
+  Algorithms 1–5; official publisher-indexed abstract/introduction for the
+  2026 KAPS article. The exact version relationship was not verified, and the
+  2026 article's full equations were inaccessible. The audit compares the
+  preprint equations only. Hallgren and Northrop's incremental kernel-PCA
+  paper and Bunch, Nielsen, and Sorensen's rank-one eigenproblem paper were
+  checked as cited antecedents.
+- New/copied code, data, figures, and reproduced experiments: none.
+- Repository tests: not run; no implementation changed.
+- Candidate dispositions: K0–K13 unchanged; K8 remains Rejected and human
+  originality review remains pending.
+- Git commit: pending.

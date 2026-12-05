@@ -48,7 +48,7 @@ prove global originality or guarantee that every future mistake is prevented.
 | P38 | Treating a change from previous-output feedback to kernel-hidden-state feedback, or joint tuning of recurrent and kernel weights, as a new mechanism without a separate capability. | Fan and Song (2014) describe recurrent-gradient reuse and error-dependent sparse online updates; Fan et al. (2015) explicitly describe kernel-state feedback and joint online adaptation, contrasting them with their earlier LRKOL method. | Compare feedback object, state transition, objective, parameter update, and convergence result. Do not claim equation-level equivalence without the full equations; do not claim novelty from these generic distinctions alone. |
 | P39 | Treating multiple delayed outputs, random Fourier kernel features, and normalized online weight updates as a new sequence-learning core. | Zhao et al. (2024) formulate an online scalar time-series filter using `d_{r,i} = [d_{i-1}, ..., d_{i-r}]^T`, separate Gaussian random Fourier feature maps for current input and delayed outputs, a concatenated feature vector, and a normalized LMS weight update. | Compare the exact feature map, feedback signal at training and inference, objective, update, and state/resource semantics. A different downstream architecture is not automatically equivalent, but the combination alone is not a novelty claim. The indexed source does not replace full-paper review. |
 | P40 | Treating multi-state recurrent kernel feedback or a robust kernel loss as a new core by themselves or by combining them. | Zhao, Chen, and Li describe an online multi-state recurrent kernel learner with feedback from multiple previous hidden states, a generalized maximum correntropy objective, joint kernel/recurrent weight adaptation, and Lyapunov convergence analysis. | Compare the feedback state and update, kernel estimator, objective, adaptation equations, and process/model class. The indexed source does not establish equation-level identity with a general KSKBL architecture; obtain and review full equations before claiming equivalence or distinction. Do not claim the generic component combination as novel. |
-| P41 | Treating a data-adaptive RKHS principal subspace or online kernel eigenspace update as an unoccupied fixed-memory sequence mechanism. | Li and Príncipe (2026) describe KAPS, with dominant kernel-operator eigenfunction features, incremental rank-one eigenspace updates (iSPEED), novelty-selected dictionary updates (siSPEED), and LMS/RLS filtering. | Compare the kernel operator, sample dictionary, eigenbasis update, coefficient transport, learning objective, and sequence/state semantics. This is direct prior art for adaptive kernel subspaces in online filtering, but not equation-level equivalence to a general neural sequence layer; review full equations before stronger claims. |
+| P41 | Treating a data-adaptive RKHS principal subspace or online kernel eigenspace update as an unoccupied fixed-memory sequence mechanism. | Li and Príncipe (2026) describe KAPS, with dominant kernel-operator eigenfunction features, incremental rank-one eigenspace updates (iSPEED), novelty-selected dictionary updates (siSPEED), and LMS/RLS filtering. The authors' 2025 arXiv v1 precursor was reviewed equation by equation. | Compare the kernel operator, sample dictionary, eigenbasis update, coefficient transport, learning objective, and sequence/state semantics. This is direct prior art for adaptive kernel subspaces in online filtering, but not equation-level equivalence to a general neural sequence layer. The full 2026 journal equations remain unavailable; see P78 and KAPS_TRANSFER_AUDIT.md. |
 | P42 | Treating orthogonal basis transport around a recursive kernel mean as a new ordered-sequence state update. | K8's update is the standard empirical kernel mean recursion expressed in a moving basis; its moment-derived state maps `(a, b)` and `(b, a)` to the same value. Recursive kernel mean embeddings and adaptive RKHS subspaces are established. | Derive the ambient-space statistic before interpreting the coordinate recurrence. Check permutation behavior, projection residuals, basis invariance, and recursive KME prior art. Do not treat coordinate transport or a PSD inner product as a new learning mechanism. |
 | P43 | Treating a difficulty created by a chosen representation, such as changing basis coordinates, as an unmet foundational research problem without evidence. | K8 identified coordinate inconsistency after changing an RKHS basis, but gave no task-level failure of existing methods; KAPS already describes online eigenspace and coefficient updates. | State a concrete capability gap and a falsifiable failure under a defined comparison budget. If only coordinate bookkeeping remains, use the standard transformation and do not promote it as a new sequence-learning problem. |
 | P44 | Applying a one-step error identity for an oracle-projected input state to a recursively compressed rollout. | In K8, the local discarded-residual formula assumes `z_t = U_t* mu_t`; after recursive compression, the actual coordinate error depends on accumulated ambient state error. | Define the recursive reconstruction error explicitly, derive its transition, and unroll the residual terms. Label oracle-reset comparisons separately from deployed rollout behavior. |
@@ -910,3 +910,45 @@ streaming-state, Mercer-kernel, or exact-equivalence questions.
 classification unresolved until the equations can be inspected. Do not
 convert an access limitation into evidence of novelty or equivalence. See
 `PRIOR_ART.md` and the scoped review in `SIMILARITY_AUDIT.md`.
+
+### P78: treating a right-inverse weight transport as exact function preservation
+
+**Trap.** Assuming that mapping a filter vector through the right inverse of
+one data-dependent kernel eigenmap and then into a newly updated eigenmap
+preserves the predictor.
+
+**Evidence.** In the authors' related 2025 arXiv v1 paper on spectral
+eigenfunction kernel filtering, Algorithm 4 zero-pads the new dictionary
+coordinate or estimates it from a nearest neighbor. With the linear kernel
+$k(x,z)=xz$, changing the dictionary from $D_1=(1)$ to $D_2=(1,2)$ leaves the
+one-dimensional eigenmap $\widetilde{\phi}(x)=x$, but zero-padding transfers
+an old weight $w=1$ to $w'=1/5$, changing predictions from $x$ to $x/5$. The
+nearest-neighbor option yields $3x/5$. This is a symbolic counterexample to
+exact function preservation for the inspected 2025 version. The full
+equations of the 2026 KAPS journal article were unavailable, so this finding
+is not attributed to that version. See KAPS_TRANSFER_AUDIT.md.
+
+**Control.** State which function a coefficient vector represents. Derive
+the old and new feature maps and verify
+$w'^\top\widetilde{\phi}_{\mathrm{new}}(x)
+=w^\top\widetilde{\phi}_{\mathrm{old}}(x)$
+on the declared domain before calling a transport exact. Label zero-padding
+and nearest-neighbor completion as approximations unless an error guarantee
+is proved.
+
+### P79: preserving mathematical notation in generated research files
+
+**Trap.** Writing LaTeX commands through a string layer that interprets
+backslash escapes. Sequences such as \t, \b, or \f can become tab, backspace,
+or form-feed characters, silently damaging equations while leaving ordinary
+text readable.
+
+**Evidence.** A review of KAPS_TRANSFER_AUDIT.md caught corrupted matrix,
+transpose, and fraction commands in an earlier draft. The corrected note was
+rewritten and its rendered source was inspected. Whitespace checks alone
+cannot detect every such control character.
+
+**Control.** Use a raw literal or correctly escaped string when generating
+mathematical Markdown. After writing, inspect the full source and scan for
+unexpected control characters; run a diff check and verify the displayed
+equations before recording the derivation as reviewed.
