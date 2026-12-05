@@ -1816,6 +1816,31 @@ similarity, K8, originality, design-space, phase, and provenance records. No
 candidate or code was created; no tests or experiments were run. The Phase 3
 gate remains open and Phases 4–6 remain incomplete.
 
+## 2026-12-05 — RFSF-TRP sequence-feature recurrence audit
+
+Read Tóth, Oberhauser, and Szabó's full arXiv v2 HTML for Random Fourier
+Signature Features and checked the SIAM publisher record. Equation 38 defines
+the tensor-random-projected feature through a sum over increasing subsequence
+indices. Independently partitioned the tuples by whether the newest increment
+is selected, deriving a descending-degree fixed-width recurrence. Its
+finite-feature inner product is positive semidefinite; the source's
+approximation guarantees retain their stated regularity and moment assumptions.
+
+This is direct component prior art for keyless ordered sequence features,
+signature-kernel approximation, random tensor projection, and
+linear-in-sequence-length construction. It is not complete-model equivalence
+to a neural autoregressive learner: the paper evaluates an SVM over fixed
+sequence features. An independent seeded NumPy diagnostic compared explicit
+subsequence enumeration and recurrence at all 8 prefixes (maximum absolute
+error 1.776e-15) and checked one realized Gram matrix (minimum eigenvalue
+0.6419). This is a finite identity/PSD diagnostic, not theorem verification,
+learning evaluation, or benchmarking.
+
+No candidate was admitted and K0–K13 remain rejected as KSKBL cores. Added
+RFSF_STREAMING_AUDIT.md, its diagnostic script, and cross-references in the
+prior-art, similarity, design-space, phase, and pitfall records. No core code
+changed; the repository test suite was not run. Phases 4–6 remain incomplete.
+
 ## 2026-12-05 — K12 full-text equation-level review
 
 Continued the K12 prior-art audit after locating the authors' arXiv v2 full

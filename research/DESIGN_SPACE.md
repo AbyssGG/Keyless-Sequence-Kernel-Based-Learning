@@ -724,6 +724,24 @@ quadratic in ensemble size before generator/backward costs. This is relevant
 to the project's minimal-computation objective, but it is not a KSKBL
 benchmark or a measured end-to-end speed result.
 
+## Randomly projected signature-kernel features
+
+RFSF-TRP already combines independent random Fourier lifts across ordered
+signature levels, tensor random projection, an explicit finite feature map,
+and a positive-semidefinite sequence kernel. Its feature equation admits an
+exact causal recurrence with fixed state for fixed truncation and projection
+width. Consequently, adding random projection to a signature state, deriving
+its online update, or claiming linear sequence-length feature construction
+does not define an unoccupied KSKBL mechanism.
+
+The reported RFSF learner is an SVM over fixed sequence features. This leaves
+the complete autoregressive learner question open, but that scope difference
+alone is not a novelty argument. Any future candidate must state a task and
+resource budget, then prove a property beyond this feature construction and
+the recurrent decayed signature-feature, predictive-state, and kernel-state
+prior art. The recurrence and evidence limits are documented in
+RFSF_STREAMING_AUDIT.md.
+
 ## Predictive-state and compression boundary
 
 Kernel-embedded predictive states with observation-conditioned recursive

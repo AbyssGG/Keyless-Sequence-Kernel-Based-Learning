@@ -196,7 +196,13 @@ or competitive latency.
    Bayesian model is not equivalent to K13, but their recurrence makes the
    broader claim “a keyless recurrent signature feature state with a learned
    readout” unavailable as a new core direction.
-4. K3 is the degree-two antisymmetric projection of ordered tensor/path
+4. Tóth, Oberhauser, and Szabó (2025) develop Random Fourier Signature
+   Features and diagonal or tensor-random-projected variants. Their
+   RFSF-TRP sequence feature admits a fixed-size online recurrence derived
+   from their Eq. 38; see RFSF_STREAMING_AUDIT.md. Random projection of a
+   signature feature state therefore does not by itself escape the prior-art
+   boundary. This is component overlap, not complete-model equivalence.
+5. K3 is the degree-two antisymmetric projection of ordered tensor/path
    signature features. K13 extends the truncation order but does not change
    the underlying algebraic state mechanism. It therefore cannot rehabilitate
    K3 or establish a distinct core.

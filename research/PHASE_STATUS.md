@@ -499,6 +499,32 @@ originality finding. No code, tests, or experiments were added or run. K0–K13
 remain rejected; Phase 1 is still in progress, Phase 3 remains open, and
 Phases 4–6 remain incomplete.
 
+## Phase 1–2 follow-up — RFSF-TRP streaming recurrence audit, 2026-12-05
+
+Reviewed Tóth, Oberhauser, and Szabó's 2025 Random Fourier Signature Features
+paper using its full arXiv v2 HTML and publisher metadata. Equation 38 defines
+the RFSF-TRP feature as projected Fourier increments summed over increasing
+index tuples. An independent partition-by-last-index derivation gives an
+exact descending-degree online recurrence. For fixed truncation and
+projection width, it has fixed recurrent state and linear sequence-length
+work, while the projection contributes quadratic cost in its width. The
+induced realized feature kernel is positive semidefinite.
+
+This is direct prior art for random-projected, keyless ordered sequence-kernel
+features and their fixed-state causal evaluation. The paper's reported SVM
+learner is not a complete-model equivalent to a neural autoregressive
+architecture. An independently written NumPy diagnostic matched explicit
+enumeration on 8 prefixes with maximum absolute error 1.776e-15 and produced
+a minimum Gram eigenvalue of 0.6419 for one seeded instance. This does not
+verify concentration guarantees, learning quality, or performance.
+
+No candidate was opened or admitted; K0–K13 dispositions are unchanged.
+Updated the prior-art, similarity, design-space, and pitfall records and added
+RFSF_STREAMING_AUDIT.md plus its diagnostic script. The diagnostic was run;
+the repository test suite was not run because no core implementation changed.
+Phase 1 remains in progress, Phase 2 remains in progress, Phase 3 remains
+open, and Phases 4–6 remain incomplete.
+
 ## Phase 1 follow-up — Bai–Xue temporal-kernel forecasting, 2026-12-05
 
 Added the 2025 publisher record for Bai and Xue's attention-derived temporal

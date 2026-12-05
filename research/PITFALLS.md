@@ -952,3 +952,26 @@ cannot detect every such control character.
 mathematical Markdown. After writing, inspect the full source and scan for
 unexpected control characters; run a diff check and verify the displayed
 equations before recording the derivation as reviewed.
+
+### P80: treating random projection of signature features as an unoccupied mechanism
+
+**Trap.** Proposing fixed-width random projections of ordered signature
+features, their positive-semidefinite inner-product kernel, or a streaming
+update as a new core contribution.
+
+**Evidence.** Tóth, Oberhauser, and Szabó's RFSF-TRP construction (2025,
+arXiv:2311.12214v2, Eq. 38) uses independently lifted Fourier increments,
+tensor random projections, and a finite feature map with linear-in-sequence-
+length construction cost for fixed dimensions. Partitioning its increasing-
+index sums by the last selected increment yields an exact fixed-width causal
+recurrence. The independent NumPy identity check is recorded in
+RFSF_STREAMING_AUDIT.md. The paper evaluates an SVM over fixed sequence
+features; it is not established as complete-model equivalence to an
+autoregressive neural learner.
+
+**Control.** Search signature-kernel approximation and random-feature
+literature before proposing a sketch or recurrence. Compare feature equations,
+state updates, and kernel properties. State whether the overlap is at the
+feature, kernel, or complete-model level. Do not use the difference in
+downstream learner alone to claim a distinct core; require a separately
+specified task-level capability and a falsifiable comparison.

@@ -205,6 +205,33 @@ claim.
 - Candidate disposition: K12 remains Rejected; human review remains pending.
 - Git commit: b95d067 (equation-level review); this provenance update follows.
 
+## Research artifact provenance — RFSF-TRP streaming recurrence audit
+
+- Date: 2026-12-05.
+- Artifacts: RFSF_STREAMING_AUDIT.md,
+  diagnostics/rfsf_trp_streaming_identity.py, PRIOR_ART.md,
+  SIMILARITY_AUDIT.md, DESIGN_SPACE.md, PHASE_STATUS.md, RESEARCH_LOG.md,
+  and P80 in PITFALLS.md.
+- Type: Equation-level prior-art review and independent derivation of an
+  online recurrence from the published RFSF-TRP feature equation. No new
+  KSKBL candidate or originality claim was created.
+- Sources: Tóth, Oberhauser, and Szabó, Random Fourier Signature Features,
+  SIAM Journal on Mathematics of Data Science 7(1), 329–354 (2025),
+  DOI 10.1137/23M1620478; full arXiv:2311.12214v2 HTML inspected, including
+  Eqs. 17–26 and 37–42, Theorems 3, 6, and 9, Remarks 4, 7, and 10, and
+  Algorithms 1–3. Publisher full text was access-restricted. Author code and
+  reported experiments were not reproduced.
+- New/copied code, data, and figures: The diagnostic script was written
+  independently and uses NumPy only; no third-party code or data was copied.
+- Diagnostic: Seeded enumeration/recurrence identity over 8 prefixes had
+  maximum absolute error 1.776e-15; one realized feature Gram matrix had
+  minimum eigenvalue 0.6419. This is not a test-suite, theorem, learning, or
+  performance result.
+- Repository tests: not run; no core implementation changed.
+- Candidate disposition: K0–K13 unchanged; human originality review remains
+  pending. Phases 4–6 remain incomplete.
+- Git commit: pending.
+
 ## Research artifact provenance — KAPS-related eigenfunction-filter audit
 
 - Date: 2026-12-05.
