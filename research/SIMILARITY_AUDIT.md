@@ -262,6 +262,17 @@ establish a distinct mechanism. The full RKM-LSTM is not identical to K0, and
 K0's channelwise decay remains a diagonal parameterization already covered by
 linear recurrence and state-space families. See [Liang et al. (2019)](https://papers.nips.cc/paper_files/paper/2019/file/7e9e346dc5fd268b49bf418523af8679-Paper.pdf).
 
+A one-coordinate intersection also follows from Zhou, Gao, and Li's 2026
+discrete history operator (DHO) Meixner realization. Its Proposition 5.6
+reduces at state order \(N=1\) to
+\(p_{t+1}=\sigma p_t+(1-\sigma)u_{t+1}\). Setting
+\(p_t=(1-\sigma)s_t\) maps this update exactly to K0's scalar recurrence
+\(s_{t+1}=\sigma s_t+u_{t+1}\) for \(0<\sigma<1\). This is a state-update
+equivalence up to an invertible output scaling, not complete-model
+equivalence between K0 and the DHO paper. It adds no originality to K0 and
+does not make the DHO a kernel-learning method. See
+`DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`.
+
 ### Similarity by audit area
 
 | Area | Finding |
@@ -269,7 +280,7 @@ linear recurrence and state-space families. See [Liang et al. (2019)](https://pa
 | Formula and state update | Exact instance of diagonal first-order LTI state-space recurrence. |
 | Aggregation kernel | Exponential causal kernel, a standard impulse response of the same recurrence. |
 | Parameter organization | One learned decay per channel; a restrictive diagonal parameterization. |
-| Prior-art relation | Exact restricted case of a 2017 sequence-kernel-derived recurrent module; shared-decay case also fits the linear memory update in a 2019 recurrent kernel machine. It is a diagonal LTI recurrence and, after invertible per-channel scaling, simple exponential smoothing. |
+| Prior-art relation | Exact restricted case of a 2017 sequence-kernel-derived recurrent module; shared-decay case also fits the linear memory update in a 2019 recurrent kernel machine; its scalar case matches the order-one Meixner history update after invertible state scaling. It is a diagonal LTI recurrence and, after invertible per-channel scaling, simple exponential smoothing. |
 | Parallel training | Associative affine composition is available in principle; this is a standard scan of affine maps. The reference code is sequential. |
 | Recurrent inference | Fixed vector state; standard recurrent execution. |
 | Code | Written in this repository for the audit; no third-party source copied. |

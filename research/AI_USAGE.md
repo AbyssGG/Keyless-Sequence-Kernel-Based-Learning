@@ -680,3 +680,15 @@ any submission.
 - Primary sources: [2014 conference DOI](https://doi.org/10.1109/ICME.2014.6890330),
   [2017 journal DOI](https://doi.org/10.1109/TCSVT.2016.2606998), and the
   cited antecedent [Chan and Vasconcelos (2005)](https://doi.org/10.1109/CVPR.2005.279).
+
+### Phase 1–2: discrete history operator screen, 2026-12-05
+
+- Used search to locate the recent preprint, then inspected the complete
+  primary arXiv text for exact closure, minimum state augmentation, Meixner
+  realization, and conditioning statements.
+- Independently checked the linear kernel-inclusion condition and the
+  invertible scaling between the order-one Meixner recurrence and K0.
+- No KSKBL candidate was created. One isolated test checks only that
+  algebraic identity; no KSKBL learning experiment or performance claim was
+  made. Human review remains pending.
+- Primary source: [arXiv:2611.07396](https://arxiv.org/abs/2611.07396).

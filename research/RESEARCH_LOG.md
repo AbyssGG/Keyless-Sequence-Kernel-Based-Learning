@@ -2084,6 +2084,32 @@ candidate was opened; K0–K13 remain rejected. No code, tests, or experiments
 were added or run. Phase 1–2 remain in progress, Phase 3 remains open, and
 Phases 4–6 remain incomplete.
 
+## 2026-12-05 — exact discrete history realization screen
+
+Read the full primary arXiv text of Zhou, Gao, and Li, “Discrete History
+Operators: Exact State-Space Realization for Sequence Memory”
+(arXiv:2611.07396). For a prescribed linear state \(x_k=K_kh_k\) and
+history transport \(h_{k+1}=S_kh_k+E_{k+1}u_{k+1}\), checked the exact
+closure condition \(K_{k+1}S_k=A_kK_k\) and, under surjectivity, its
+equivalent kernel-inclusion criterion. The direct well-definedness argument
+shows that discarded history directions must remain irrelevant after
+transport. The paper's finite-horizon augmentation is scoped to linear
+realizations; it does not cover nonlinear state encoders.
+
+Inspected the stationary Meixner recurrence and verified its one-state
+update \(p_{t+1}=\sigma p_t+(1-\sigma)u_{t+1}\). The rescaling
+\(p=(1-\sigma)s\) makes it the same state update as K0. The paper's
+\(O(N)\) cost is per input at fixed state width; its coordinate scaling has
+condition number \(\sigma^{-(N-1)/2}\), with no uniform floating-point
+error bound established. The DHO paper defines no Mercer kernel or learning
+objective, so its exact history realization is prior art for linear memory
+design but not a KSKBL core. Added
+`DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`, the K0 relation, P95, and
+cross-references. No K14 or accepted candidate was created. One diagnostic
+regression test checks the K0/Meixner rescaling; it cannot establish
+originality or learning ability. Phase 1–2 remain in progress; Phase 3
+remains open; Phases 4–6 are incomplete and Phases 7–8 remain gated.
+
 ## 2026-12-05 — kernel state-space model family screen
 
 Inspected the full author-hosted ICME 2014 and IEEE TCSVT 2017 papers on

@@ -76,6 +76,14 @@ Reference: Kevin Liang, Guoyin Wang, Yitong Li, Ricardo Henao, and Lawrence
 Carin. 2019. [Kernel-Based Approaches for Sequence Modeling: Connections to
 Neural Methods](https://papers.nips.cc/paper_files/paper/2019/file/7e9e346dc5fd268b49bf418523af8679-Paper.pdf).
 
+The one-coordinate Meixner realization in Zhou, Gao, and Li (2026,
+Proposition 5.6) gives \(p_{t+1}=\sigma p_t+(1-\sigma)u_{t+1}\). With
+\(p_t=(1-\sigma)s_t\), this is K0's scalar update
+\(s_{t+1}=\sigma s_t+u_{t+1}\). This is another restricted state-update
+overlap up to an invertible output scaling; it is not complete-model
+equivalence and does not change K0's rejected disposition. See
+`../DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`.
+
 ## Causality and boundaries
 
 The output y_t depends only on x_1, ..., x_t and s_0. Inputs after t cannot

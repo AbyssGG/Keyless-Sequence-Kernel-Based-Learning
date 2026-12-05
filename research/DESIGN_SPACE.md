@@ -876,3 +876,19 @@ observation lift, or a sequence/model kernel alone. The exact application
 system is not complete-model equivalent to an unspecified KSKBL model, so
 any comparison must state the candidate's actual learning objective and
 readout. See `KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md`.
+
+## Exact realization of linear history statistics
+
+For a prescribed linear history map \(x_k=\mathcal{K}_k h_k\) and transport
+\(h_{k+1}=\mathcal{S}_k h_k+\mathcal{E}_{k+1}u_{k+1}\), exact state closure
+requires \(\mathcal{K}_{k+1}\mathcal{S}_k=A_k\mathcal{K}_k\). Under the
+paper's surjectivity assumption, this is equivalent to
+\(\ker\mathcal{K}_k\subseteq\ker(\mathcal{K}_{k+1}\mathcal{S}_k)\).
+Zhou et al. (2026) also characterize minimum linear augmentations and give a
+structured Meixner realization. A KSKBL proposal based on linear history
+projections must compare against this exact-closure result and cannot claim
+novelty from a generic projected recurrence. The source has no Mercer kernel
+or sequence-learning objective, so it does not by itself meet KSKBL's
+Kernel-Based gate. Its scalar Meixner case intersects K0 up to invertible
+scaling; the larger state has a conditioning cost that must be considered.
+See `DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`.

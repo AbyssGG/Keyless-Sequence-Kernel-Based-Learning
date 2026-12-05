@@ -57,3 +57,26 @@ def test_k0_tied_decay_matches_linear_recurrent_kernel_memory_case() -> None:
 
     torch.testing.assert_close(outputs, torch.stack(reference_outputs, dim=1))
     torch.testing.assert_close(final_state, reference_state)
+
+
+def test_k0_matches_order_one_meixner_update_after_state_scaling() -> None:
+    """The order-one Meixner recurrence is a rescaled K0 state update."""
+    module = ConstantDecayFilter(hidden_size=1, initial_decay=0.63).double()
+    generator = torch.Generator().manual_seed(0)
+    inputs = torch.randn(2, 8, 1, dtype=torch.double, generator=generator)
+    initial_state = torch.randn(2, 1, dtype=torch.double, generator=generator)
+    outputs, final_state = module(inputs, initial_state)
+
+    decay = module.decay.detach()
+    input_scale = 1.0 - decay
+    meixner_state = input_scale * initial_state
+    meixner_outputs = []
+    for token in inputs.unbind(dim=1):
+        meixner_state = decay * meixner_state + input_scale * token
+        meixner_outputs.append(meixner_state)
+
+    torch.testing.assert_close(
+        input_scale * outputs,
+        torch.stack(meixner_outputs, dim=1),
+    )
+    torch.testing.assert_close(input_scale * final_state, meixner_state)

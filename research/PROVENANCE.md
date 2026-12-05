@@ -463,6 +463,43 @@ claim.
 - Git commit: c83762c (initial source screens and audit updates); this
   follow-up records the artifact commit.
 
+## Research artifact provenance — discrete history operator screen
+
+- Date: 2026-12-05.
+- Artifacts: `research/DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`,
+  updates to `research/PRIOR_ART.md`, `research/SIMILARITY_AUDIT.md`,
+  `research/DESIGN_SPACE.md`, `research/FOUNDATIONS.md`,
+  `research/ORIGINALITY.md`, `research/PITFALLS.md`,
+  `research/PHASE_STATUS.md`, `research/RESEARCH_LOG.md`,
+  `research/AI_USAGE.md`, `research/candidates/K0/DERIVATION.md`,
+  `tests/test_prior_art_equivalence.py`, and `docs/WHITEPAPER.md`.
+- Type: AI-assisted primary-source review, independent closure-condition
+  argument, K0 state-rescaling derivation, diagnostic regression test, and
+  documentation. No KSKBL candidate was created.
+- Source: Bin Zhou, Rong Gao, and Zhao-Yan Li, “Discrete History Operators:
+  Exact State-Space Realization for Sequence Memory,” arXiv:2611.07396
+  (2026). The primary arXiv full text was inspected. No source code, data,
+  figures, or reported results were copied or reproduced.
+- Mathematical scope: The source establishes exact realization results for
+  prescribed linear history analyses in its stated admissible class. The
+  order-one Meixner recurrence is K0's scalar exponential smoother up to
+  invertible state/output scaling. The paper defines no Mercer kernel or
+  kernel-learning objective; no complete-model equivalence to KSKBL is
+  claimed.
+- Test: `.venv\Scripts\python.exe -m pytest -q
+  tests/test_prior_art_equivalence.py` reported 3 passed in 2.41 seconds
+  with Python 3.14.7 and PyTorch 2.15.0+cpu (24 CPU threads). This checks
+  diagnostic prior-art identities only. After seeding the witness inputs,
+  the rerun reported 3 passed in 2.26 seconds; Pyink left the test unchanged
+  and Pylint rated it 10.00/10.
+- Full-suite regression: `.venv\Scripts\python.exe -m pytest -q` reported
+  68 passed in 2.25 seconds on Python 3.14.7 and PyTorch 2.15.0+cpu. This
+  suite covers diagnostics and audit tests, not an accepted KSKBL core.
+- Candidate disposition: K0–K13 unchanged; no K14 was opened. Human review
+  remains pending. Phases 1–2 remain in progress; Phase 3 remains open;
+  Phases 4–6 remain incomplete.
+- Git commit: recorded in the next provenance follow-up.
+
 ## Research artifact provenance — kernel state-space model screen
 
 - Date: 2026-12-05.

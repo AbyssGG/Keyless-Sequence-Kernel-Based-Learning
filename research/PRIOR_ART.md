@@ -733,3 +733,30 @@ a kernel between modeled sequences is not an available KSKBL novelty claim.
 Do not conflate the observation Mercer kernel \(\kappa(y,y')\) with the
 separate kernel comparing complete KSS models. No K14 was opened, and no
 KSKBL candidate or global novelty claim was created.
+
+## Exact state-space realization of discrete history analyses
+
+Bin Zhou, Rong Gao, and Zhao-Yan Li, “Discrete History Operators: Exact
+State-Space Realization for Sequence Memory,”
+[arXiv:2611.07396](https://arxiv.org/abs/2611.07396) (2026), characterize
+when a prescribed bounded linear analysis of a transported causal history
+admits an exact finite-dimensional recurrence. Under surjectivity, exact
+closure is equivalent to the factorization
+\(\mathcal{K}_{k+1}\mathcal{S}_k=A_k\mathcal{K}_k\), equivalently the
+history directions erased now must remain erased after transport. For a
+fixed finite horizon, the authors characterize minimum exact augmentations
+by a backward-invariant row-space envelope and separately treat minimum
+reachable state dimensions for specified future linear tasks. Their
+stationary Meixner specialization gives an \(O(N)\) per-input arithmetic
+update at fixed state order, while its coordinate scaling has condition
+number \(\sigma^{-(N-1)/2}\); no uniform floating-point error guarantee is
+established. The \(N=1\) update is the scalar exponential-smoothing
+recurrence, matching K0 under an invertible state/output rescaling.
+
+This is direct prior art for exact realization and compression of linear
+history analyses. It does not define a Mercer kernel, kernel-dependent
+learning objective, or trainable sequence architecture. A PSD Gram kernel
+formed afterward from any finite state is only a generic feature kernel.
+See `DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md` for the exact scope,
+independent closure argument, and KSKBL admission boundary. No K14 was
+opened.

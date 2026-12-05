@@ -158,6 +158,16 @@ equivalent to an unspecified KSKBL learner. The observation kernel and the
 separate kernel over KSS models have different domains. See
 research/KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md.
 
+Exact realization of linear discrete history analyses is another relevant
+boundary. Zhou et al. characterize when a prescribed history projection is
+closed under transport, derive minimum linear state augmentations on finite
+horizons, and give a Meixner specialization with an \(O(N)\) per-input
+update. The result does not define a positive-definite kernel or a learning
+objective, so it is prior art for state realization rather than a complete
+KSKBL learner. Its order-one update is a rescaled exponential smoother; its
+coordinate condition number increases with state order. See
+research/DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md.
+
 ## K0 mathematical diagnostic
 
 Let B be batch size, N sequence length, D input and output width, H state
@@ -351,6 +361,8 @@ claim of originality or performance advantage.
   Recognition With Multiple Cameras](https://doi.org/10.1109/TCSVT.2016.2606998).
 - Antoni B. Chan and Nuno Vasconcelos. 2005. [Probabilistic Kernels for the
   Classification of Auto-Regressive Visual Processes](https://doi.org/10.1109/CVPR.2005.279).
+- Bin Zhou, Rong Gao, and Zhao-Yan Li. 2026. [Discrete History Operators:
+  Exact State-Space Realization for Sequence Memory](https://arxiv.org/abs/2611.07396).
 - Albert Gu, Karan Goel, and Christopher Ré. 2021. [Efficiently Modeling Long
   Sequences with Structured State Spaces](https://arxiv.org/abs/2111.00396).
 - Ankit Gupta, Harsh Mehta, and Jonathan Berant. 2022. [Simplifying and

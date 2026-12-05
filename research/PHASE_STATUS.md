@@ -13,11 +13,11 @@ completion of Phases 4–8.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K13 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kVNN polynomial-kernel Volterra layers, EWS, Volterra signature, K-prop temporal-filter gradient propagation, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, and Kernel Occupation Readout. The KAPS, multi-state recurrent kernel, FRACTAL, and ICML 2026 group-composition full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K13 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kVNN polynomial-kernel Volterra layers, EWS, Volterra signature, K-prop temporal-filter gradient propagation, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, Kernel Occupation Readout, kernel state-space models, and discrete history operators. The KAPS, multi-state recurrent kernel, FRACTAL, and ICML 2026 group-composition full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
 | 2. Independent mathematical research | In progress | K0–K13 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
 | 3. Originality review | In progress | The candidate register and similarity audit classify K0–K13 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
 | 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11–K13 have no code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
-| 5. Correctness verification | Not complete | The 67 passing tests exercise earlier diagnostic mechanisms and prior-art regressions. K8–K10 NumPy witnesses check limited mathematical identities only; K11–K13 have no implementation. None is a Phase 5 suite for an accepted PyTorch core. |
+| 5. Correctness verification | Not complete | The current 68-test suite exercises diagnostic mechanisms and prior-art regressions only. K8–K10 NumPy witnesses check limited mathematical identities; K11–K13 have no core implementation. No test suite validates an accepted PyTorch KSKBL core. |
 | 6. Learning verification | Not complete | The one-seed K0 lag-one probe is a rejected-candidate sanity check. No learning experiment has tested an accepted KSKBL mechanism. |
 
 ## Recorded test evidence
@@ -735,3 +735,31 @@ complete-model equivalence to an unspecified KSKBL model. Added the equation-
 level screen and P94. K0–K13 remain rejected; no candidate or code was added,
 and tests/experiments were not run. Phase 1–2 remain in progress; Phase 3
 remains open; Phases 4–6 are incomplete and Phases 7–8 remain gated.
+
+## Phase 1–2 follow-up — discrete history operators, 2026-12-05
+
+Inspected Zhou, Gao, and Li's primary arXiv paper on exact realization of
+discrete history operators. Independently checked the kernel-inclusion
+criterion: exact closure requires every current-history direction erased by
+the prescribed linear state to remain erased after transport. The paper also
+gives finite-horizon minimum linear augmentations and a fixed-order Meixner
+update with \(O(N)\) arithmetic per input; its order-one case is K0's scalar
+exponential smoother after invertible scaling. The source does not define a
+Mercer kernel or a learning objective. Added the source screen, P95, and K0
+equivalence record. No K14, core implementation, or experiment was created.
+Added and ran one isolated regression test for the algebraic K0 identity; it
+is not a Phase 5 test for an admitted KSKBL core. Phase 1–2 remain in
+progress, Phase 3 remains open, and Phases 4–8 remain incomplete or gated.
+
+The focused command `.venv\Scripts\python.exe -m pytest -q
+tests/test_prior_art_equivalence.py` reported 3 passed in 2.26 seconds with
+Python 3.14.7, PyTorch 2.15.0+cpu, and 24 PyTorch CPU threads. The added test
+uses a fixed generator seed and checks the K0/Meixner state rescaling in the
+rejected diagnostic. Pyink reports the file unchanged and Pylint rates it
+10.00/10. This does not validate an admitted KSKBL algorithm or its learning
+ability.
+
+The full documented command `.venv\Scripts\python.exe -m pytest -q` reported
+68 passed in 2.25 seconds on Python 3.14.7 and PyTorch 2.15.0+cpu. The suite
+contains diagnostic-candidate and audit regression tests only; it still does
+not satisfy Phase 5 for an accepted KSKBL core.

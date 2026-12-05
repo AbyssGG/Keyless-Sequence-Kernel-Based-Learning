@@ -1271,3 +1271,25 @@ addresses from fixed support examples used to represent an RKHS subspace.
 Do not claim “first keyless kernel sequence model”; state a narrower,
 falsifiable distinction if one is supported. See
 `KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md`.
+
+### P95: treating exact history realization as a new kernel learner
+
+**Trap.** Claiming novelty for a finite linear history projection, its exact
+closure recurrence, a minimum state augmentation, or a PSD inner product
+formed from the resulting state; or describing an \(O(N)\) state update as
+constant work independent of state width and numerically stable.
+
+**Evidence.** Zhou, Gao, and Li (2026) give factorization and kernel-inclusion
+conditions for exact closure of prescribed linear history analyses, a
+finite-horizon minimum-augmentation result, and a stationary Meixner update
+that uses \(O(N)\) arithmetic per input. The paper defines no Mercer kernel
+or learning objective. Its one-state Meixner case is exponential smoothing,
+equivalent to K0 under invertible scaling. Its scaled-coordinate condition
+number is \(\sigma^{-(N-1)/2}\), and it proves no uniform floating-point
+error bound.
+
+**Control.** Apply the exact-closure condition before claiming a new linear
+history recurrence. Separate state width from sequence length, report
+conditioning, and check a kernel's role before calling the model
+Kernel-Based. Do not claim a nonlinear realization result from this linear
+theory. See `DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`.

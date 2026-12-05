@@ -320,3 +320,13 @@ used for retrieval. This classification is a scope finding, not a novelty
 claim. It rules out generic claims based on “kernel + fixed causal state +
 no Transformer keys.” See
 `research/KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md`.
+
+For any candidate that represents a linear statistic of the full history,
+exact streaming closure has a sharper test than “the state is small.” Under
+the surjectivity assumptions in Zhou et al. (2026), every history direction
+discarded by the current state must remain invisible to the next analysis
+after history transport. Their factorization and minimum-augmentation
+results apply to linear realizations; they do not automatically cover
+nonlinear state encoders. A finite state's induced Gram kernel also does not
+turn this history realization into a kernel-learning mechanism. See
+`research/DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`.

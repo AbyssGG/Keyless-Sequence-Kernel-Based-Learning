@@ -46,7 +46,7 @@ An absolute global originality guarantee is not supportable from finite
 literature searches. The enforceable commitment is to avoid copying or
 intentionally adopting known third-party core mechanisms, disclose any
 overlap found, and reject candidates that fail the mathematical audit. The
-two tests in tests/test_prior_art_equivalence.py encode known K0 overlaps for
+Tests in tests/test_prior_art_equivalence.py encode known K0 overlaps for
 rejection; they do not validate a new candidate.
 
 ## Candidate register
@@ -591,3 +591,9 @@ kernel used to compare modeled sequences. The 2014/2017 human-interaction
 systems are not asserted to be complete-model equivalents to an unspecified
 KSKBL model. No K14 was opened. See
 `KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md`.
+
+Zhou et al.'s discrete history operators add direct prior art for exact
+finite-state realization of linear history analyses and minimum linear
+state augmentation. Their result is not a Mercer-kernel learning algorithm.
+The Meixner order-one recurrence is a rescaled K0 smoother. No candidate was
+opened; see `DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`.
