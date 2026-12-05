@@ -811,3 +811,15 @@ the feature inner product, but this is not a new kernel-update algorithm.
 Do not claim novelty from gated signature interactions, dense/diagonal CDE
 state choices, random reservoir features, or the induced feature kernel
 alone. See `SELECTIVE_SSM_ROUGH_PATH_SCREEN.md`.
+
+## Kernel embeddings of recurrent state occupations
+
+Inui et al. (JSAI 2026) apply a kernel mean embedding to the empirical
+occupation measure of an oscillatory RNN's hidden-state trajectory and use a
+linear classifier. Gaussian random Fourier features make the readout a
+finite-dimensional average, while retaining only the hidden-state
+distribution and not the order of states within that trajectory. This is
+direct prior art for kernelized recurrent trajectory readouts and phase-robust
+sequence classification. It does not define a causal next-token state
+transition. A prefix-wise running mean is the same empirical-KME recurrence,
+not a new sequence operator. See `KERNEL_OCCUPATION_READOUT_SCREEN.md`.

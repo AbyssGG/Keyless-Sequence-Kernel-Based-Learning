@@ -635,3 +635,24 @@ kernel/readout interpretations of recurrent reservoirs. It is not complete-
 model equivalence to an unspecified KSKBL architecture. Relevant main
 sections and theorem statements were inspected; results and code were not
 reproduced. See `SELECTIVE_SSM_ROUGH_PATH_SCREEN.md`.
+
+## Kernel occupation readout for recurrent trajectories
+
+Yuto Inui, Masahiro Ikeda, Takuya Konishi, and Yoshinobu Kawahara,
+“Kernel Occupation Readout for Oscillatory Recurrent Neural Networks,”
+Proceedings of the 40th Annual Conference of the Japanese Society for
+Artificial Intelligence (2026), session 4M4-GS-2e-03,
+[DOI 10.11517/pjsai.JSAI2026.0_4M4GS2e03](https://doi.org/10.11517/pjsai.JSAI2026.0_4M4GS2e03). The paper embeds the empirical
+occupation measure of recurrent hidden states with a positive-definite
+kernel mean embedding and uses a linear classification readout. Its Gaussian
+kernel implementation averages fixed random Fourier features, allowing an
+end-to-end trained recurrent model and linear classifier. The reported task
+is whole-sequence classification with oscillatory RNNs, including an
+evaluation of phase-shift robustness. This is direct prior art for kernel
+embeddings of recurrent trajectories and sequence-classification readouts;
+it is not a causal next-token state-transition model or complete-model
+equivalence to KSKBL. The exact occupation embedding is invariant to
+permutations of the hidden-state list, although the RNN can encode input
+ordering in its states. The full four-page official J-STAGE paper was
+inspected; its experiments were not reproduced. See
+`KERNEL_OCCUPATION_READOUT_SCREEN.md`.

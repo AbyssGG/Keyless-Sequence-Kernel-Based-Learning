@@ -2031,3 +2031,33 @@ readout, or learning rule; it does not require pairwise kernel evaluation in
 every valid implementation. No candidate was opened; K0–K13 are unchanged.
 No code, tests, or experiments were added or run. Phase 1–2 remain in
 progress, Phase 3 remains open, and Phases 4–6 remain incomplete.
+
+## 2026-12-05 — kernel occupation readout prior-art screen
+
+Inspected the full four-page official J-STAGE conference paper by Inui et al.
+on Kernel Occupation Readout for oscillatory recurrent neural networks. The
+method embeds the empirical distribution of recurrent hidden states with a
+kernel mean embedding and trains a linear classification readout. Its
+Gaussian-kernel implementation averages fixed random Fourier features and
+can train the recurrent model and classifier end to end.
+
+Derived the exact trajectory kernel
+\(K_{\mathrm{occ}}(h,h')=(TS)^{-1}\sum_{t=1}^{T}\sum_{s=1}^{S}
+k(h_t,h'_s)\). For any permutation of the hidden-state list, the empirical
+occupation measure and its exact or finite-RFF mean embedding are unchanged.
+The resulting collision concerns the readout; the upstream RNN may still
+encode input order. Exact pairwise trajectory-kernel evaluation includes a
+double sum over positions and the paper reports quadratic storage in the
+training-sequence count. The finite RFF feature map has dimension \(2M\);
+its feature projection costs \(O(Md_h)\) per hidden state, with an
+\(O(M)\) accumulated feature vector for fixed \(M\). These are equation-
+derived operation counts, not benchmarks.
+
+This is direct prior art for kernel embeddings of recurrent trajectories and
+sequence-classification readouts, not a causal next-token state transition.
+A prefix-wise running mean is the standard empirical-KME update, not a new
+operator. K0–K13 remain rejected; no candidate was opened. Added
+KERNEL_OCCUPATION_READOUT_SCREEN.md, prior-art/similarity/design-space
+entries, P89, and cross-references. No code, tests, or experiments were added
+or run; the paper's reported results were not reproduced. Phase 1–2 remain
+in progress, Phase 3 remains open, and Phases 4–6 remain incomplete.

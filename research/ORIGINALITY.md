@@ -553,3 +553,13 @@ operator. The paper's dense/diagonal expressivity results apply only under
 their stated path-domain and gate assumptions. No complete-model equivalence
 to a KSKBL candidate is asserted; no candidate was opened. See
 `SELECTIVE_SSM_ROUGH_PATH_SCREEN.md`.
+
+Inui et al. (JSAI 2026) provide direct prior art for kernel mean embeddings of
+recurrent hidden-state trajectories, Gaussian random Fourier occupation
+features, and linear sequence-classification readouts. The method addresses
+phase-shift robustness for oscillatory RNNs. Its occupation readout discards
+the order of hidden states as a multiset statistic; the upstream recurrent
+dynamics may still encode input order. This is a readout-level relation, not
+complete-model equivalence to a causal KSKBL operator. No candidate or
+originality claim was created. See
+`KERNEL_OCCUPATION_READOUT_SCREEN.md`.

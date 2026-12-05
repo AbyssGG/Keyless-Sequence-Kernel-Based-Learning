@@ -384,3 +384,30 @@ claim.
   remains open and Phases 4–6 remain incomplete.
 - Git commit: 38425fb (initial source and audit record); this provenance
   follow-up records its hash.
+
+## Research artifact provenance — kernel occupation readout screen
+
+- Date: 2026-12-05.
+- Artifacts: KERNEL_OCCUPATION_READOUT_SCREEN.md and updates to
+  PRIOR_ART.md, SIMILARITY_AUDIT.md, DESIGN_SPACE.md, ORIGINALITY.md,
+  PITFALLS.md, PHASE_STATUS.md, RESEARCH_LOG.md, AI_USAGE.md, and
+  docs/WHITEPAPER.md.
+- Type: AI-assisted primary-source review, an independently derived
+  occupation-kernel identity and order-invariance check, and documentation.
+  No KSKBL candidate or originality claim was created.
+- Source: Yuto Inui, Masahiro Ikeda, Takuya Konishi, and Yoshinobu Kawahara,
+  “Kernel Occupation Readout for Oscillatory Recurrent Neural Networks,”
+  Proceedings of the 40th Annual Conference of the Japanese Society for
+  Artificial Intelligence (2026), session 4M4-GS-2e-03, DOI
+  10.11517/pjsai.JSAI2026.0_4M4GS2e03. The official four-page J-STAGE paper
+  was inspected. Code, data, figures, and reported results were not copied
+  or reproduced.
+- Mathematical scope: The exact occupation KME induces a PSD kernel on
+  hidden-state trajectories and is invariant to permutations of the hidden
+  state list. This does not show permutation invariance of the upstream RNN,
+  a causal next-token operator, or novelty.
+- Repository tests: not run; no implementation changed.
+- Candidate disposition: K0–K13 unchanged; no candidate was opened. Human
+  originality review remains pending. Phase 1–2 remain in progress; Phase 3
+  remains open and Phases 4–6 remain incomplete.
+- Git commit: pending.

@@ -1841,3 +1841,30 @@ features, or their feature-kernel pullback. See
 
 **Source:** NeurIPS 37 (2024),
 https://doi.org/10.52202/079017-4041; official proceedings full text.
+
+## Kernel occupation readout for oscillatory RNNs — 2026-12-05
+
+Inui et al. (JSAI 2026) define the empirical occupation measure of a hidden
+trajectory as \(\rho_T=T^{-1}\sum_t\delta_{h_t}\), then apply a kernel mean
+embedding \(\mu_T=T^{-1}\sum_t\phi(h_t)\) and a learned linear classifier.
+For a Gaussian state kernel, they approximate \(\phi\) with fixed random
+Fourier features and train the recurrent model and classifier end to end.
+The induced sequence kernel between two trajectories is
+\(K_{\mathrm{occ}}(h,h')=(TS)^{-1}\sum_{t=1}^{T}\sum_{s=1}^{S}k(h_t,h'_s)\).
+
+This is direct prior art for kernelized recurrent-trajectory readouts. The
+kernel domain is a hidden state, and its mean embedding summarizes a complete
+trajectory for classification; the paper does not introduce a causal
+next-token state transition. For every permutation of the hidden-state list,
+\(\rho_T\) and \(\mu_T\) are unchanged. Thus this readout loses temporal
+ordering among the hidden states, although the RNN's state trajectory can
+encode order in the state values. A prefix-wise RFF sum is an exact
+finite-feature online realization of the same empirical mean, not a new
+mechanism. It is not complete-model equivalence to a KSKBL architecture or
+to K10's itemwise pooling. The official four-page paper was inspected; its
+reported experiments were not reproduced. See
+`KERNEL_OCCUPATION_READOUT_SCREEN.md`.
+
+**Source:** Proceedings of the 40th Annual Conference of the Japanese Society
+for Artificial Intelligence (2026), DOI
+https://doi.org/10.11517/pjsai.JSAI2026.0_4M4GS2e03; official J-STAGE paper.

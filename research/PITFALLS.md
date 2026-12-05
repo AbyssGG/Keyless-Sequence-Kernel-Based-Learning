@@ -73,7 +73,7 @@ Before promoting any candidate, record a response for every relevant item:
   mechanisms; compare finite-state filters, recurrent kernel states, budgeted
   dictionaries, recursive high-order kernels, finite-rank limits, temporal
   reservoir kernels, and recurrent GP kernels.
-- [ ] P45–P88: inspect newer source-specific controls, including predictive
+- [ ] P45–P89: inspect newer source-specific controls, including predictive
   sufficiency, random-feature signatures, finite predictive-state witnesses,
   online kernel states, and experiment/provenance traps.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited
@@ -1140,3 +1140,24 @@ or prediction readout from that kernel or from a constrained feature map
 defined as part of the model, and specify a consistent learning rule. Label
 post-hoc state inner products as induced kernels and do not use them alone to
 satisfy the project's kernel-core gate.
+
+### P89: treating a kernel mean of recurrent states as an ordered sequence kernel
+
+**Trap.** Applying a characteristic kernel to the empirical distribution of
+recurrent hidden states and assuming the resulting mean embedding preserves
+the order of the trajectory or defines a new causal sequence operator.
+
+**Evidence.** Inui et al. (JSAI 2026) propose Kernel Occupation Readout for
+oscillatory RNN sequence classification. Its feature is
+\(T^{-1}\sum_t\phi(h_t)\), the kernel mean embedding of the empirical
+occupation measure. Any permutation of the same hidden-state list gives the
+same embedding, and the paper uses a linear classification readout rather
+than a causal next-token update. The upstream RNN can still encode input
+order; the collision concerns the readout of its hidden-state multiset.
+
+**Control.** Distinguish the trajectory generator from the readout and the
+full classifier from the KME operator. State whether the kernel acts on
+individual hidden states, complete paths, or prefixes. Prove order behavior
+for the exact representation and compare any streaming mean with recurrent
+kernel and signature-feature prior art. Do not treat characteristicness on
+state distributions as preservation of path order.

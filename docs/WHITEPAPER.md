@@ -63,6 +63,16 @@ preprint, in addition to established attention and state-space families. The
 search remains incomplete and does not establish global novelty. The KRA
 preprint's experimental claims have not been independently reproduced.
 
+Inui et al. (2026) apply a kernel mean embedding to the empirical occupation
+measure of oscillatory recurrent hidden states and classify complete
+sequences with a linear readout. Gaussian random Fourier features provide a
+finite representation. This is prior art for kernelized recurrent-trajectory
+readouts and phase-shift robustness; it does not specify a causal next-token
+state transition. The occupation embedding is invariant to reordering the
+hidden-state list, even though the recurrent dynamics may encode input order.
+The official short conference paper was inspected, but its experiments were
+not reproduced.
+
 Other prior work approaches sequence learning through recurrent kernel
 machines. Liang et al. derive a fixed-decay memory update in the linear-kernel
 case and obtain an LSTM-like model with input-dependent gates. Under tied
@@ -352,6 +362,11 @@ claim of originality or performance advantage.
   Markov-adapted Recurrent Kernels for Dynamic Operator Conditioning in State
   Space Models](https://arxiv.org/abs/2610.09092). arXiv v3; not independently
   reproduced.
+- Yuto Inui, Masahiro Ikeda, Takuya Konishi, and Yoshinobu Kawahara. 2026.
+  [Kernel Occupation Readout for Oscillatory Recurrent Neural
+  Networks](https://doi.org/10.11517/pjsai.JSAI2026.0_4M4GS2e03). Proceedings
+  of the 40th Annual Conference of the Japanese Society for Artificial
+  Intelligence, session 4M4-GS-2e-03.
 - Xin Gao and Xingming Xu. 2026. [Keyless Attention: Value-Space Routing and
   Value-Only Caching for Efficient Transformers](https://arxiv.org/abs/2606.21848).
 - Naoki Kiyohara, Harrison Bo Hua Zhu, Riccardo El Hassanin, Zhuo Sun, Wenlong

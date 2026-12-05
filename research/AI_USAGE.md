@@ -605,3 +605,19 @@ any submission.
   created. Human review remains pending.
 - Primary sources: [official NeurIPS proceedings paper](https://proceedings.neurips.cc/paper_files/paper/2024/file/e6231c5f46598cfd09ff1970524e0436-Paper-Conference.pdf)
   and [proceedings record](https://proceedings.neurips.cc/paper_files/paper/2024/hash/e6231c5f46598cfd09ff1970524e0436-Abstract-Conference.html).
+
+### Phase 1–2: kernel occupation readout prior-art screen, 2026-12-05
+
+- Used AI-assisted web search to locate the official J-STAGE proceedings record
+  and inspect the full four-page conference paper by Inui et al.
+- Independently derived the trajectory occupation-kernel equation and the
+  exact permutation-invariance consequence of the empirical KME. Operation
+  counts were derived from the published finite RFF formula; they are not
+  measured performance results.
+- Classified the paper as prior art for kernel embeddings of recurrent
+  trajectories and sequence-classification readouts. No complete-model
+  equivalence or KSKBL originality result was asserted.
+- No candidate, code, test, experiment, or reproduction of the reported
+  results was created. Human review remains pending.
+- Primary sources: [official J-STAGE paper](https://doi.org/10.11517/pjsai.JSAI2026.0_4M4GS2e03)
+  and [full proceedings PDF](https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_4M4GS2e03/_pdf/-char/ja).
