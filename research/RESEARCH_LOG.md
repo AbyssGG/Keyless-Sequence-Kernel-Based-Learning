@@ -4166,3 +4166,31 @@ no candidate, code, tests, or experiments were added or run. Added P184 and
 a focused prior-art screen. K0–K18 remain rejected; Phase 1 remains targeted,
 Phase 3 remains open, and Phases 4–6 remain incomplete. Human review is
 pending. See `RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md`.
+
+## Phase 1–2 follow-up — ordinary Hankel rank and nonlinear state width — 2026-12-05
+
+Followed the explicit limitation in P184 by testing whether ordinary
+word-Hankel rank can be read as a state-dimension bound for a nonlinear
+sequence recurrence. For the scalar exact-integer recurrence over binary
+inputs \(s_t=2s_{t-1}+x_t\) with readout \(f(w)=\exp(s_T^2)\), I formed
+the submatrix indexed by prefixes with binary value \(i\) and equal-length
+suffixes with value \(j\). For suffix length \(r\), appending gives
+\(s(p_iq_j)=2^r i+j\); after nonzero row/column scaling the submatrix is
+\(M_{ij}=\exp(2^{r+1}ij)\), a Vandermonde matrix with nonzero determinant
+at every finite size. The recurrence has one state coordinate but its
+ordinary word-Hankel matrix has infinite rank. It is order-sensitive; its
+exact integer state can require \(T\) bits after \(T\) inputs, so this is
+not a fixed-bit memory result.
+
+Checked this scope against Arbib and Manes' generalized Hankel framework
+(the 1980 SIAM abstract and 1977 author technical report), Fliess' cited
+bilinear-Hankel work, Sussmann's 1976 nonlinear minimal-realization abstract,
+and Kotta et al.'s 2018 publisher abstract. These sources confirm that
+realization/minimality notions depend on the system class; the ordinary-rank
+counterexample does not contradict generalized Hankel theory. The full 1980
+SIAM paper and full nonlinear-realization papers were not available in this
+pass. Added `NONLINEAR_REALIZATION_HANKEL_BOUNDARY.md` and P185 and updated
+the research indexes. No K19 was opened, no candidate passed the KSKBL gate,
+and no code, tests, experiments, or performance measurements were added or
+run. K0–K18 remain rejected; Phase 1 and Phase 3 remain open; Phases 4–6
+remain incomplete. This is not a novelty claim; human review is pending.

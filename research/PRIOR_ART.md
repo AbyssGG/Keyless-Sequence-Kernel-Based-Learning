@@ -1891,3 +1891,18 @@ to gated recurrent and n-gram neural operations. This is broader adjacent
 prior art for kernel-derived sequence architectures, not a claim of complete
 equivalence to KSKBL. See
 `RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md` and P184.
+
+## Nonlinear realization and generalized Hankel boundaries
+
+Ordinary word-Hankel rank characterizes the realization dimension only for
+the associated linear representation class; it is not a general coordinate
+count for nonlinear recurrent models. Arbib and Manes' generalized Hankel
+framework treats linear, bilinear, automata, and other adjoint systems, and
+notes that the linear shift identity does not directly transfer to the
+nonlinear setting. Fliess' bilinear Hankel construction and later nonlinear
+minimal-realization work are additional established context. A direct
+one-state nonlinear-readout counterexample in
+`NONLINEAR_REALIZATION_HANKEL_BOUNDARY.md` has infinite ordinary word-Hankel
+rank. It is a scope check, not a KSKBL mechanism or originality claim. The
+1980 SIAM full text and the full nonlinear minimal-realization papers were
+not inspected in this pass; source access limits are recorded in the screen.

@@ -3217,3 +3217,26 @@ Gram kernel. Keep claims about nonlinear or input-dependent systems outside
 the LTI theorem unless separately proved. See
 `RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md`,
 `DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`, and P184.
+
+### P185: applying ordinary Hankel rank to nonlinear state machines
+
+**Trap.** Treating ordinary word-Hankel rank as the minimum numeric state
+dimension for every recurrent sequence function. That rank criterion is tied
+to a particular linear realization class.
+
+**Evidence.** Over the fixed binary alphabet, the scalar recurrence
+\(s_t=2s_{t-1}+x_t\), \(f(w)=\exp(s_T^2)\), has one state coordinate.
+Choose prefixes whose binary values are \(i\) and equal-length suffixes
+whose values are \(j\). Appending a suffix of length \(r\) gives
+\(s(p_iq_j)=2^r i+j\); after row and column scaling, the ordinary
+word-Hankel submatrix is \(M_{ij}=\exp(2^{r+1}ij)\), a Vandermonde matrix
+of full rank for every finite size. Thus the ordinary word-Hankel matrix
+has infinite rank. Generalized Hankel and nonlinear realization theories
+use class-specific constructions; the example does not contradict them.
+The exact integer state can require \(T\) bits after \(T\) binary inputs.
+
+**Control.** State the transition/readout class before using Hankel rank or
+minimal-realization arguments. Keep ordinary word-Hankel rank, generalized
+nonlinear realization invariants, numeric state dimension, and finite-bit
+memory distinct. Do not treat this counterexample as a KSKBL candidate or
+novelty claim. See `NONLINEAR_REALIZATION_HANKEL_BOUNDARY.md` and P185.

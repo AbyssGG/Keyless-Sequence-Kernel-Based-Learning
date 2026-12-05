@@ -561,6 +561,17 @@ or attaching a post-hoc state Gram kernel. It does not extend to nonlinear,
 input-dependent recurrence maps. No K19 was opened. See
 `RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md` and P184.
 
+## Nonlinear realization boundary after P184
+
+Do not extend the LTI Markov-parameter rank argument to arbitrary nonlinear
+recurrences. A one-coordinate recurrence with a nonlinear readout can have
+an infinite-rank ordinary word-Hankel matrix; generalized Hankel and
+nonlinear minimal-realization results depend on the selected system class.
+This scope correction is not a candidate and gives no KSKBL kernel or
+learning rule. Exact-real state dimension must also be separated from
+finite-bit memory. See
+`NONLINEAR_REALIZATION_HANKEL_BOUNDARY.md` and P185.
+
 ### Basis-transported kernel mean state
 
 K8 derived the coordinate update obtained by projecting the recursive

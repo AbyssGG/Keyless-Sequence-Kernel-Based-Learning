@@ -3217,3 +3217,15 @@ realization family. This does not imply that nonlinear or input-dependent
 KSKBL mechanisms are equivalent to LTI systems. No K19 was opened, and no
 candidate, code, test, or experiment was added. See
 `RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md` and P184.
+
+## Ordinary word-Hankel rank versus nonlinear state width — P185
+
+For a specified linear realization class, Hankel rank can characterize
+minimal linear state dimension. It does not characterize the coordinate
+count of every nonlinear state machine. The one-coordinate recurrence and
+nonlinear readout in `NONLINEAR_REALIZATION_HANKEL_BOUNDARY.md` yield
+arbitrarily large full-rank ordinary word-Hankel submatrices. Generalized
+Hankel constructions and nonlinear minimal-realization results are prior
+art, so this is a scope correction rather than a new theorem or candidate.
+It supplies no positive-definite sequence kernel, learning mechanism, or
+KSKBL originality evidence. No K19 was opened; K0–K18 remain rejected.

@@ -1673,3 +1673,18 @@ standard realization theorem is attributed to the cited systems literature;
 it is not claimed as original. No code, data, figures, or experiment results
 were copied or reproduced; no tests or experiments were run. Human review
 remains pending. See `RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md` and P184.
+
+## Nonlinear realization boundary — 2026-12-05
+
+AI assistance was used to derive the exact one-coordinate recurrence and
+factor its ordinary word-Hankel submatrices into a Vandermonde matrix, then
+to compare the scope with the inspected generalized-Hankel and nonlinear
+realization sources. The calculation demonstrates only that ordinary
+word-Hankel rank is not a universal nonlinear state-coordinate bound; it
+does not contradict class-specific generalized realization theory. The
+example uses an exact integer-valued scalar state whose bit length grows
+with the input length; it is not a constant-bit memory claim. No
+KSKBL candidate, source code, data, figure, test, or experiment was produced
+or copied. No originality claim is made. Full-text access limits are
+recorded in `NONLINEAR_REALIZATION_HANKEL_BOUNDARY.md`; human review remains
+pending.

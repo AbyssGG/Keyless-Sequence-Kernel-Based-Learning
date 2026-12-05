@@ -1309,3 +1309,14 @@ classify nonlinear or input-dependent recurrences. No K19 was opened and no
 candidate disposition changed. This is not a global originality
 determination. Human review remains pending. See
 `RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md` and P184.
+
+## Nonlinear realization boundary — 2026-12-05
+
+A one-coordinate exact-real recurrence with a nonlinear readout can have
+infinite ordinary word-Hankel rank. This shows that P184's LTI rank/minimal-
+dimension criterion cannot be used as a universal nonlinear state-width
+bound. Generalized Hankel and nonlinear realization theory are established
+and class-dependent. No K19 was opened, no candidate was evaluated, and no
+originality disposition changed. This elementary counterexample is not a
+KSKBL contribution. Human review remains pending. See
+`NONLINEAR_REALIZATION_HANKEL_BOUNDARY.md` and P185.

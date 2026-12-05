@@ -1983,3 +1983,30 @@ used. No candidate, implementation, or test was created. See
 - Scope: targeted prior-art review. No code, tests, experiments, data,
   figures, or historical results were copied or reproduced. Human review
   remains pending.
+
+## Research artifact provenance — nonlinear realization boundary
+
+- Artifact: `NONLINEAR_REALIZATION_HANKEL_BOUNDARY.md`, P185, and cross-
+  references in `PRIOR_ART.md`, `DESIGN_SPACE.md`, `ORIGINALITY.md`,
+  `SIMILARITY_AUDIT.md`, `PHASE_STATUS.md`, `RESEARCH_LOG.md`,
+  `AI_USAGE.md`, and `PITFALLS.md`.
+- Sources: Arbib and Manes, “Generalized Hankel Matrices and System
+  Realization,” *SIAM Journal on Mathematical Analysis* 11(3) (1980),
+  405–424, DOI <https://doi.org/10.1137/0511038>; their 1977 UMass report
+  version; Fliess, “Matrices de Hankel” (1974), as cited there; Sussmann,
+  “Existence and Uniqueness of Minimal Realizations of Nonlinear Systems,”
+  DOI <https://doi.org/10.1007/BF01683278>; and Kotta, Moog, and Tõnso,
+  “Minimal Realizations of Nonlinear Systems,” DOI
+  <https://doi.org/10.1016/j.automatica.2018.05.007>.
+- Work performed: derived an exact scalar streaming recurrence and an
+  arbitrarily large full-rank family of ordinary word-Hankel submatrices;
+  checked the claim's scope against generalized Hankel and nonlinear
+  realization prior art. Distinguished scalar-state coordinate count from
+  finite-bit storage.
+- Result: P184's LTI rank result is not extended to general nonlinear
+  recurrence. This is a scope correction, not a candidate or originality
+  claim. K0–K18 remain rejected; no K19, code, tests, or experiments were
+  added.
+- Access limits: the publisher exposed the 1980 SIAM abstract, not its full
+  text. Sussmann's and Kotta et al.'s abstracts/records were inspected, not
+  their full papers. Fliess' full paper was not inspected.
