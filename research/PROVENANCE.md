@@ -2056,3 +2056,26 @@ used. No candidate, implementation, or test was created. See
 - Access limits: the publisher exposed the 1980 SIAM abstract, not its full
   text. Sussmann's and Kotta et al.'s abstracts/records were inspected, not
   their full papers. Fliess' full paper was not inspected.
+
+## Initial-state sensitivity kernel direction screen — 2026-12-05
+
+- Artifact: `INITIAL_STATE_SENSITIVITY_KERNEL_SCREEN.md`, P188, and
+  cross-references in `PRIOR_ART.md`, `DESIGN_SPACE.md`, `ORIGINALITY.md`,
+  `SIMILARITY_AUDIT.md`, `PHASE_STATUS.md`, `RESEARCH_LOG.md`, `AI_USAGE.md`,
+  and `PITFALLS.md`.
+- Sources: Tino, “Dynamical Systems as Temporal Feature Spaces,” JMLR
+  21(44):1–42 (2020), official JMLR record and paper;
+  Alemohammad et al., “The Recurrent Neural Tangent Kernel,” ICLR 2021,
+  official OpenReview proceedings PDF and arXiv full text.
+- Work performed: defined the initial-state Jacobian feature and proved its
+  Frobenius Gram is PSD; derived its exact dependence on sequence length for
+  additive LTI transitions; derived the full input Jacobian in that class;
+  distinguished this derivative from state features and parameter-gradient
+  RNTK features.
+- Result: the direction was rejected before K19 registration because the
+  bare kernel has no learner or inference-time operator and has an exact
+  content-blind LTI subfamily. This is not a theorem about all nonlinear
+  sensitivity features and not a global originality assessment.
+- Scope: targeted prior-art review. No code, tests, experiments, datasets,
+  figures, or reported results were copied or reproduced. Human review
+  remains pending.

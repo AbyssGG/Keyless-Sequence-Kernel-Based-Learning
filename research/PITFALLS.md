@@ -1,5 +1,29 @@
 # Research pitfalls and recurrence controls
 
+## P188: treating a sensitivity Gram kernel as a content representation
+
+**Trap.** Taking the Jacobian of a recurrent terminal state with respect to
+its initial state, forming a Frobenius Gram kernel, and assuming that positive
+definiteness implies a useful sequence representation or a new learner.
+
+**Evidence.** For an additive linear time-invariant recurrence
+\(s_t=As_{t-1}+Bx_t+c\), the initial-state Jacobian after \(N\) steps is
+\(A^N\), independent of token values. The resulting kernel is constant on
+all pairs of equal-length sequences. Its input Jacobian is also independent
+of token values. Nonlinear transitions can depend on content, but this alone
+does not prove predictive sufficiency or distinguishability. Recurrent
+state-induced temporal kernels and parameter-gradient RNTKs are established
+adjacent families; neither is asserted to be exactly the same feature map.
+
+**Control.** Prove what variables the feature depends on before calling it a
+sequence representation. Test content blindness on additive LTI systems;
+state the scope of any counterexample; distinguish derivatives with respect
+to state, inputs, and model parameters; and specify an operative causal
+learning rule before candidate registration. A PSD identity alone does not
+pass the KSKBL kernel-operationality gate. See
+`INITIAL_STATE_SENSITIVITY_KERNEL_SCREEN.md`, `FOUNDATIONS.md`, P147, and
+P179.
+
 ## P187: mistaking online RKHS optimization for a sequence operator
 
 **Trap.** Replacing each online example with the current causal prefix and

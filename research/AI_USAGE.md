@@ -1,5 +1,18 @@
 # AI use disclosure
 
+## Initial-state sensitivity-kernel screen — 2026-12-05
+
+AI assistance was used to formalize an initial-state Jacobian feature for a
+causal recurrent transition, prove the standard PSD Gram identity, and derive
+an additive LTI counterexample in which the feature ignores all token values
+at fixed sequence length. The screen checked official primary sources for
+state-induced temporal kernels and recurrent parameter-gradient kernels, and
+kept their mathematical objects distinct from the screened feature. The
+direction was rejected before candidate registration; no global originality
+claim is made. No code, data, figures, or experimental results were copied
+or reproduced. No tests or experiments were run. Human review remains
+pending. See `INITIAL_STATE_SENSITIVITY_KERNEL_SCREEN.md` and P188.
+
 ## Online RKHS prefix-learning boundary — 2026-12-05
 
 AI assistance was used to derive the standard RKHS online gradient update

@@ -1,5 +1,27 @@
 # Mathematical similarity audit
 
+## Initial-state sensitivity Gram — 2026-12-05
+
+For a sequence \(u=(x_1,\ldots,x_N)\), let \(F_u\) be the composition of
+its causal state transitions and \(J_u=DF_u(s_\star)\). The proposed
+similarity \(K_J(u,v)=\operatorname{tr}(J_u^\top J_v)\) is PSD by the
+ordinary feature-map Gram identity. This proves kernel validity only.
+
+For the additive LTI recurrence \(s_t=As_{t-1}+Bx_t+c\), \(J_u=A^N\),
+so \(K_J\) is independent of token values and collapses all equal-length
+sequences. The full input Jacobian is likewise determined by \(A,B,N\), not
+the realized values. This counterexample is scoped to additive LTI systems;
+it is not a no-go theorem for nonlinear transitions.
+
+Tino's temporal reservoir kernel uses the state as a temporal feature, while
+the RNTK uses parameter gradients of recurrent outputs. Those features differ
+from the proposed derivative with respect to the initial state. They are
+adjacent kernel families, not established equation-level equivalence. The
+bare sensitivity feature supplies neither a learning rule nor an
+inference-time operator, so the direction is rejected before candidate
+registration under the existing kernel-operationality gate. See
+INITIAL_STATE_SENSITIVITY_KERNEL_SCREEN.md and P188.
+
 ## Online RKHS gradient descent over causal prefixes — 2026-12-05
 
 For a PSD sequence kernel \(K\), applying regularized online gradient descent

@@ -1,5 +1,9 @@
 # Prior-art investigation
 
+## Sensitivity-derived sequence kernels
+
+Tino, [“Dynamical Systems as Temporal Feature Spaces”](https://jmlr.org/papers/v21/19-589.html), *JMLR* 21(44):1–42 (2020), treats recurrent states as temporal features and the readout as a kernel machine. Alemohammad et al., [“The Recurrent Neural Tangent Kernel”](https://openreview.net/forum?id=3T9iFICe0Y9), ICLR 2021, define a kernel from parameter gradients of recurrent outputs on sequence inputs. These works establish adjacent state-feature and Jacobian-Gram sequence-kernel families. The initial-state Jacobian feature screened in P188 is not equation-level equivalent to either construction. In an additive LTI recurrence it is content-blind for fixed-length sequences, and no learner or inference operator was specified. See `INITIAL_STATE_SENSITIVITY_KERNEL_SCREEN.md`, P147, and P188.
+
 ## Online RKHS learning over prefix examples
 
 Kivinen, Smola, and Williamson, [“Online Learning with Kernels”](https://papers.nips.cc/paper_files/paper/2001/file/bd5af7cd922fd2603be4ee3dc43b0b77-Paper.pdf), NIPS 2001, derive online RKHS updates for classification, regression, and novelty detection. Their representer expansion can grow with the number of examples; under bounded loss-gradient and kernel-section assumptions, their truncation proposition bounds the tail error geometrically.

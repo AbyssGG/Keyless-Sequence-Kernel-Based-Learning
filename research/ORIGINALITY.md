@@ -16,6 +16,19 @@ Distinct Candidate would mean only that the documented search found a
 substantive difference; it would not establish global novelty. The project
 owner must review a candidate before any publication or novelty claim.
 
+## P188 initial-state sensitivity direction screen
+
+The Frobenius Gram kernel of initial-state Jacobians is PSD by the standard
+feature-map identity. The additive LTI counterexample shows that this feature
+depends only on sequence length, not token values. The nonlinear case remains
+open in general, but no predictive learning rule or inference operator was
+derived. Tino's state-induced temporal kernel and the parameter-gradient
+RNTK are adjacent prior art with different feature maps; exact equivalence is
+not claimed. The direction was rejected before K19 registration for failing
+the project mechanism gate, not certified as globally non-original. Human
+review remains pending. See
+INITIAL_STATE_SENSITIVITY_KERNEL_SCREEN.md and SIMILARITY_AUDIT.md.
+
 ## P186 direction screen
 
 The collision-probability function built from randomized polynomial prefix

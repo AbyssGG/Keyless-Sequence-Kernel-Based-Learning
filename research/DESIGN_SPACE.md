@@ -6,6 +6,20 @@ This note records structural tests for rejecting superficial candidates before
 implementation. It does not propose a KSKBL algorithm or establish global
 novelty.
 
+## Initial-state sensitivity features
+
+The Frobenius Gram of terminal-state Jacobians is PSD by the usual feature
+identity, but the identity alone provides no content guarantee. For an
+additive LTI transition, \(D_{s_0}s_N=A^N\) and the full input Jacobian is
+independent of input values. A nonlinear transition can make sensitivity
+content-dependent, but a learning rule, predictive sufficiency argument, and
+resource advantage still need to be derived. Keep derivatives with respect
+to initial state, token inputs, and model parameters distinct; the last is
+the RNTK construction, while Tino's temporal reservoir kernel uses the
+state feature itself. P188 rejects the bare sensitivity-Gram direction before
+candidate registration. See
+INITIAL_STATE_SENSITIVITY_KERNEL_SCREEN.md, P147, and P179.
+
 ## Online optimization over sequence-kernel features
 
 Applying RKHS stochastic gradient descent to complete causal prefixes is a

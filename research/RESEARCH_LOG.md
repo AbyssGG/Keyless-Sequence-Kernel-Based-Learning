@@ -1,5 +1,19 @@
 # Research log
 
+## Phase 1/2 direction screen — initial-state sensitivity kernel — 2026-12-05
+
+Defined the terminal-state sensitivity feature \(J_u=DF_u(s_\star)\) and
+proved that its Frobenius Gram is PSD by the feature-map identity. Derived
+the exact additive LTI result \(J_u=A^N\), with content blindness for
+same-length sequences, and derived the value-independent input Jacobian for
+that class. Compared the feature's derivative variable with Tino's
+state-induced temporal kernel and the parameter-gradient RNTK; no exact
+equivalence was asserted. Rejected the bare direction before K19 because
+the feature alone specifies neither a causal learning rule nor an
+inference-time kernel operator. This does not classify all nonlinear
+sensitivity constructions. Added P188. No code, tests, or experiments were
+run.
+
 ## Phase 1–3 follow-up — online RKHS learning over causal prefixes — 2026-12-05
 
 Revisited the existing bounded-support kernel-classifier boundary P106 at
