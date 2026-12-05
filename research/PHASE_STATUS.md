@@ -1383,3 +1383,19 @@ Keyless but does not pass KSKBL's independent Kernel-Based gate. No KSKBL
 candidate, code, test, or experiment was added. Phase 3 remains open and
 Phases 4–6 remain incomplete. See
 `ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md` and P144.
+
+## Phase 1/2 follow-up — Constant-memory linear attention, 2026-12-05
+
+Screened Liu, Du, and Eriksson's 2026 article at equation level. Its
+fixed-size feature state unrolls to a decayed query-to-historical-key read,
+so it is established linear attention and does not pass the project's strict
+Keyless criterion. The paper's stated LayerNorm(softplus(Wx)) map does not
+guarantee nonnegative final features under standard centered LayerNorm; a
+two-coordinate reversal yields a negative feature inner product while
+preserving Gram PSD. Epsilon clamping does not restore positive normalized
+attention weights in that case. A small NumPy calculation verified the
+two-coordinate sign example and positive-semidefinite Gram spectrum; the
+source's experiments were not reproduced. No KSKBL candidate, core code,
+test suite, or learning experiment was added. Phase 3 remains open and
+Phases 4–6 remain incomplete. See
+`CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.

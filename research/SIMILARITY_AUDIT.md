@@ -2665,3 +2665,19 @@ The model is keyless under the project's no-token-addressed-retrieval test,
 but it does not satisfy the separate Mercer-kernel gate. No full-model
 equivalence to KSKBL is asserted; no candidate is admitted. See
 `ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md`.
+
+## Constant-memory linear attention — 2026-12-05
+
+Liu, Du, and Eriksson (2026) use a decayed or gated feature state
+`S_t = gamma * S_(t-1) + phi(k_t) v_t^T` and read
+`phi(q_t)^T S_t`. Unrolling yields
+`sum_(j<=t) gamma^(t-j) <phi(q_t), phi(k_j)> v_j`, so the fixed-size
+primal is exactly a query-to-historical-key read. This is linear-attention
+prior art, not a strict Keyless KSKBL operator. The paper's feature map
+applies LayerNorm after softplus. Standard centered LayerNorm can map two
+positive vectors to opposite mixed-sign vectors, making their feature inner
+product negative even though the induced Gram matrix remains PSD. Thus the
+stated positive-coordinate and positive-normalizer implication does not
+follow from the displayed map. The paper's reported experiments were not
+reproduced. No KSKBL candidate was opened. See
+`CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.

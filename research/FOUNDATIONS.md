@@ -256,6 +256,14 @@ The recurrence is operationally Keyless, but that property alone does not
 satisfy the Kernel-Based requirement. See
 `ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md`.
 
+Liu et al. (2026) give a recent constant-memory linear-attention example.
+Its recurrent feature state is fixed in size, but the read expands exactly
+to a query-to-historical-key weighted value sum, so it remains addressed
+under this project's full-function Keyless test. Their stated feature map
+also applies centered LayerNorm after softplus; softplus before centering does
+not guarantee nonnegative final feature coordinates or a positive kernel
+normalizer. See `CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.
+
 Alvarez (2026) also shows that, for its specified strictly positive
 query-key score family, the normalized readout is not a
 continuation-sufficient state; the unnormalized numerator and denominator

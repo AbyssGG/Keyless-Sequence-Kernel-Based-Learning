@@ -1310,3 +1310,15 @@ positive-definite sequence function under the KSKBL definition. A candidate
 must distinguish any finite-order transport, conjugacy, or Givens-based
 parameterization from AP-D/AP-Q and independently specify a load-bearing PSD
 kernel. See `ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md`.
+
+## Constant-size feature-attention states
+
+The 2026 constant-memory linear-attention paper uses a fixed recurrent state
+but reads it by `phi(q_t)^T S_t`, which unrolls to query-to-key kernel
+weights over past token values. It therefore does not meet the strict
+Keyless rule. Its learned feature map, decay/gating, and parallel-to-recurrent
+reformulation lie in the established linear-attention family; no KSKBL
+candidate or global novelty conclusion follows. Audit feature-map positivity
+after every normalization: PSD of `<phi(q), phi(k)>` does not imply
+nonnegative scores or a positive normalization sum. See
+`CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.

@@ -2327,3 +2327,27 @@ kernel. Check symmetry and finite-Gram PSD, then trace whether that object
 changes inference-time state formation, transition, or readout. Compare
 finite-order operators and orthogonal conjugacies with AP-D/AP-Q. See
 `ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md`.
+
+### P145: conflating a PSD kernel with nonnegative attention weights
+
+**Trap.** Assuming that positive-semidefinite kernel scores are pointwise
+nonnegative, or that applying softplus before a normalization preserves
+positive feature coordinates afterward.
+
+**Evidence.** In the 2026 constant-memory linear-attention paper, the stated
+map is LayerNorm(softplus(Wx)). Under standard centered LayerNorm, take
+two-dimensional pre-softplus inputs (0, 1) and (1, 0), with W = I.
+Softplus produces unequal positive coordinates; LayerNorm produces opposite
+vectors (-a, a) and (a, -a), for some a > 0. Their inner product is
+`-2a^2 < 0`, although the kernel induced by the feature map remains PSD. The
+paper clamps the normalization sum against epsilon, which avoids division by
+a nonpositive scalar but does not recover a normalized positive-weight
+average for such cases. The same paper's recurrent state read unrolls to
+query-to-key retrieval, so constant state size alone does not pass the
+project's Keyless criterion.
+
+**Control.** Check the final feature map after every centering, affine
+normalization, and projection. Prove pointwise nonnegativity separately from
+Gram PSD and from denominator positivity. Expand recurrent state reads before
+classifying them as Keyless. See
+`CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md`.

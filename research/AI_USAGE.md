@@ -1229,3 +1229,14 @@ against the project's Mercer-kernel definition. No source code, data, figures,
 tests, benchmarks, or experiments were used or reproduced. No KSKBL candidate
 or originality certification was produced. See
 `ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md` and P144.
+
+## Constant-memory linear attention screen: 2026-12-05
+
+AI-assisted browsing reviewed the publisher full text by Liu, Du, and
+Eriksson. I independently expanded its recurrent state read into a
+query-to-key sum and checked its LayerNorm-after-softplus positivity claim
+with a two-coordinate counterexample. A local NumPy calculation checked the
+counterexample's score and Gram eigenvalues. No third-party code, data,
+figures, tests, benchmarks, or reported experiments were used or reproduced.
+No KSKBL candidate or originality certification was produced. See
+`CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.

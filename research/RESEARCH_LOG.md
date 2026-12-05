@@ -3332,3 +3332,21 @@ recurrence and conjugacy, not complete-model equivalence. No candidate, code,
 test, or experiment was added; reported results were not reproduced. Phase 3
 remains open and Phases 4–6 remain incomplete. See
 `ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md` and P144.
+
+## Phase 1/2 follow-up — Constant-memory linear attention, 2026-12-05
+
+Reviewed the publisher text of Liu, Du, and Eriksson's 2026 article. The
+feature state `S_t = gamma * S_(t-1) + phi(k_t) v_t^T` expands to a
+query-to-historical-key weighted value sum, so fixed sequence-length storage
+does not make the read Keyless under the repository criterion. The paper's
+`LayerNorm(softplus(Wx))` map also fails to guarantee nonnegative final
+coordinates under standard centered LayerNorm. For the two-dimensional
+pre-softplus inputs (0, 1) and (1, 0), the feature vectors are opposites,
+giving a negative inner product even though their Gram matrix is PSD.
+Clamping the denominator to
+epsilon does not restore convex normalized weights for that case. Reported
+results were not reproduced. A Python 3.14 / NumPy 2.5.2 float64 sanity
+check with epsilon 1e-5 returned cross-score -1.999792 and Gram eigenvalues
+approximately 0 and 3.999584. No KSKBL candidate, core code, or learning
+experiment was added. Phase 3 remains open; Phases 4–6 remain incomplete. See
+`CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.

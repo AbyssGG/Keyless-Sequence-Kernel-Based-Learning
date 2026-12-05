@@ -1278,3 +1278,16 @@ sequence kernel and limits the overlap to fixed-state recurrent-operator
 constraints. I did not use its code, data, or figures or reproduce its
 experiments. No KSKBL candidate or implementation was created. See
 `ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md` and P144.
+
+## Constant-memory linear attention screen: 2026-12-05
+
+AI-assisted web research located the publisher page and full text for Liu,
+Du, and Eriksson's 2026 article, “Achieving Constant Memory Complexity in
+Long Context Transformers Through Linear Attention.” I inspected its
+feature-state recurrence, query-state read, feature-map definition, and
+normalization claim. I derived the query-key expansion and a two-coordinate
+centered-LayerNorm counterexample to the stated positivity implication. I did
+not use its code, data, or figures or reproduce its reported experiments. A
+local NumPy sanity check evaluated only the counterexample's scores and Gram
+eigenvalues. No KSKBL candidate or implementation was created. See
+`CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.

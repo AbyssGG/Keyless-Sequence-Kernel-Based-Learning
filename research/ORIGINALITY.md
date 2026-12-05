@@ -950,3 +950,16 @@ comparison, not full-model equivalence or a global novelty conclusion. Any
 future finite-order transport or orthogonal-conjugacy claim needs an explicit
 distinction. Human review remains pending. See P144 and
 `ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md`.
+
+## Constant-memory linear attention — 2026-12-05
+
+No KSKBL candidate was opened. Liu et al.'s feature-map state is fixed in
+sequence length, but its read expands to query-key weighted retrieval over
+past values and therefore fails the repository's strict Keyless criterion.
+The state algebra, learnable feature map, and decayed/gated variant are within
+the established linear-attention family already audited for K10. The
+paper-specific LayerNorm-after-softplus description also does not support its
+claim that all final feature coordinates are positive; P145 gives a scoped
+counterexample. This does not assess the complete paper as equivalent to
+KSKBL and is not a global novelty conclusion. Human review remains pending.
+See `CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.

@@ -1489,3 +1489,24 @@ is prior art for trainable finite-order recurrent operators and orthogonal
 conjugacy, not a strict KSKBL Kernel-Based core or complete-model equivalence.
 The publisher full text was inspected; experiments were not reproduced. See
 `ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md`.
+
+## Constant-memory linear attention with learned features
+
+Zeyuan Liu, Haoxiang Du, and Jonas Eriksson, “Achieving Constant Memory
+Complexity in Long Context Transformers Through Linear Attention,” *Academic
+Journal of Applied Sciences* 1(3) (2026), published 2026-05-19,
+[doi:10.54097/drkv6s13](https://doi.org/10.54097/drkv6s13). The paper uses a
+learned feature map, recurrent key-value sufficient statistics, a decay or
+data-dependent gate, state normalization, and a fixed local window. Its
+state read `phi(q_t)^T S_t` expands to
+`sum_{j<=t} gamma^(t-j) <phi(q_t), phi(k_j)> v_j`. The underlying
+non-decayed feature-state and query-read identity already appears in
+Katharopoulos et al.'s [ICML 2020 derivation](https://proceedings.mlr.press/v119/katharopoulos20a.html).
+This is established linear-attention algebra, not a new KSKBL core. The state
+is fixed in sequence length, but its query-conditioned read is token-key-addressed
+under the repository's full-function Keyless criterion. The feature inner
+product is PSD, which does not ensure nonnegative scores. In the stated
+LayerNorm(softplus(.)) map, centered LayerNorm can produce mixed-sign
+coordinates, so the text's softplus-based positive-normalizer claim does not
+follow as written. The paper's benchmark results were not reproduced. See
+`CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and P145.
