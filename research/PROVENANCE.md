@@ -44,6 +44,7 @@
 | K14: predictive-law quotient kernel | 2026-12-05 | Preserve only distinctions between finite-alphabet histories that change the entire conditional future law; construct a positive-definite kernel over those laws. | Rejected before implementation: the base weighted shared-prefix kernel has exact component-level prior art in Hamzi and Hutter (2026, Eq. 16), up to the empty-prefix term and extension to infinite paths. Predictive-law state semantics and conditioning/shift evolution also overlap kernel causal states and HSE-PSRs. The embedding distance is standard MMD under that kernel, and the Gaussian is a standard radial transform. The exact feature is infinite; finite truncation is not recursively closed for unrestricted processes. A follow-up derives the standard lower bound H >= q^m - 1 for a continuous exact encoder of every q-symbol horizon-m law; it is a scoped design constraint, not a new theorem or candidate. See `candidates/K14/DERIVATION.md` and the provenance note below. | `8912f63` (K14 derivation and audit); `599513a` (MMD decomposition and prior-art extension). |
 | K15: circular predictive moments | 2026-12-05 | Track posterior information about a latent circular phase for causal next-symbol prediction, then test whether a finite positive kernel embedding yields a closed state update. | Rejected before implementation: the moment recurrence is circular Bayesian filtering, finite Fourier circular filters are established, positive kernel weights are removable coordinate scalings, and unrestricted finite moments are not closed. A restricted uniform-prior count filter is an exact Bayesian control with growing bit width, not a kernel mechanism. No learning experiment or core code was produced. See `candidates/K15/DERIVATION.md`; human review remains pending. | `72d9ce91df537078589fb61fb5f504cd01bb81b4` (candidate and initial diagnostics); `9cf1659fd5a2bd492d9bff79838a0822b8f72429` (conjugacy proof and restricted-process control). |
 | K16: kernel-smoothed renewal-age hazard | 2026-12-05 | Predict the next event of an intermittent binary sequence from its elapsed time since the previous event, with an age-domain Mercer kernel. | Rejected before implementation: renewal age and discrete hazard are standard; kernel-smoothed renewal hazard and kernel-weighted risk-set estimation are prior art. The kernel is operative in prediction readout, but no new estimator or transition was found. Direct support storage and work scale with distinct training ages; no task-level novelty was established. See `candidates/K16/DERIVATION.md`. | Current research record; no implementation commit. |
+| K17: RKHS projection transition | 2026-12-05 | Seek a norm-bounded, order-sensitive causal transition by projecting onto the current token's normalized RKHS section. | Rejected before implementation: its finite-feature transition is the generalized Householder family in DeltaProduct and matches SRM's tracking-channel equation under matched maps; exact infinite-RKHS support can grow with sequence length. No distinct task or learning contribution was established. See `candidates/K17/DERIVATION.md`. | Research artifact commit recorded in the section below; no implementation commit. |
 
 ## K16 candidate provenance
 
@@ -1766,3 +1767,34 @@ used. No candidate, implementation, or test was created. See
   zero-one loss. No log-loss theorem or resource-matched finite-state
   baseline was derived. No proof, code, or experiment was independently
   reproduced; human originality review remains pending.
+
+## Research artifact provenance — K17 and adjacent prior-art screens
+
+- Artifacts: `candidates/K17/DERIVATION.md`,
+  `DELTAPRODUCT_PRIOR_ART_SCREEN.md`,
+  `STREAMING_RECURRENT_MEMORY_PRIOR_ART_SCREEN.md`,
+  `DYNAMIC_COMPRESSION_PRIOR_ART_SCREEN.md`, P174–P175, and cross-references
+  in `ORIGINALITY.md`, `SIMILARITY_AUDIT.md`, `PRIOR_ART.md`, `DESIGN_SPACE.md`,
+  `PHASE_STATUS.md`, `RESEARCH_LOG.md`, `AI_USAGE.md`, and `PITFALLS.md`.
+- Sources: Siems et al., “DeltaProduct: Improving State-Tracking in Linear
+  RNNs via Householder Products,” NeurIPS 2025,
+  [DOI 10.52202/085713-5141](https://doi.org/10.52202/085713-5141) and
+  [arXiv:2502.10297v7](https://arxiv.org/abs/2502.10297); Elsayed et al.,
+  [“Streaming Recurrent Memory”](https://arxiv.org/abs/2610.34833),
+  arXiv:2610.34833v1; Pari et al., [“Dynamic Compression in Recurrent
+  Networks”](https://arxiv.org/abs/2608.17896), arXiv:2608.17896v1; and
+  Mhammedi et al., [“Efficient Orthogonal Parametrisation of Recurrent Neural
+  Networks Using Householder Reflections”](https://proceedings.mlr.press/v70/mhammedi17a.html),
+  ICML 2017.
+- Work performed: derived K17 from an RKHS projection constraint and then
+  compared the exact state transition with primary-source equations. Audited
+  finite-feature and exact-RKHS storage costs, KSKBL Keyless and kernel gates,
+  and raw-history re-scanning memory.
+- Result: K17 was rejected before implementation because the finite-feature
+  transition is a known generalized Householder family and the exact
+  infinite-dimensional realization has no demonstrated bounded state or
+  distinct task contribution. The sources are component/adjacent prior art;
+  complete-model equivalence is not claimed.
+- Scope: targeted literature review only. No code, tests, experiments,
+  source data, figures, or results were copied or reproduced. Human review
+  remains pending. First archival commit: to be filled after commit creation.

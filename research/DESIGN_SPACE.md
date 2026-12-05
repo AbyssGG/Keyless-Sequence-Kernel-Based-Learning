@@ -1585,3 +1585,24 @@ an increasing expert set. It does rule out broad claims of universal
 individual-sequence superiority for a fixed computable KSKBL model. A
 candidate must target a narrower source family, loss, and resource budget.
 See `PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md` and P173.
+
+## Input-dependent Householder state transitions
+
+An RKHS projection onto the current token's normalized section gives the
+rank-one update (f_t=(I-\beta_tP_{x_t})f_{t-1}). In a finite feature
+space this is the generalized Householder recurrence. DeltaProduct uses
+products of the same factors, and SRM has the same factor on a separate
+tracking channel. The norm bound and noncommutativity are established
+properties, not novelty claims. An exact infinite-RKHS section expansion may
+grow with sequence length; finite explicit features retain fixed state but
+remain within the known transition family. See `candidates/K17/DERIVATION.md`
+and the equation-level screens in `DELTAPRODUCT_PRIOR_ART_SCREEN.md` and
+`STREAMING_RECURRENT_MEMORY_PRIOR_ART_SCREEN.md`.
+
+## Active-state width versus total history memory
+
+Selective re-scanning can reduce active recurrent-state capacity by retaining
+and revisiting a raw prefix. This exchanges added compute for memory and does
+not satisfy a fixed total-history-memory requirement. Count raw tokens,
+indices, replay buffers, and active state in resource claims. See
+`DYNAMIC_COMPRESSION_PRIOR_ART_SCREEN.md`.

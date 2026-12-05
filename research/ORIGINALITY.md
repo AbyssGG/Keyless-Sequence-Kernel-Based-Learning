@@ -72,6 +72,7 @@ rejection; they do not validate a new candidate.
 | K14: predictive-law quotient kernel | Rejected | Pending | The direct-sum cylinder embedding is a valid characteristic feature map for future laws on a finite alphabet, and the Gaussian transform is PSD by Schoenberg's theorem. Its state semantics and conditioning/shift update substantially overlap RKHS kernel causal states and HSE-PSRs; the radial transform adds no distinct update or learning rule. Exact universal continuous encoding of all horizon-m laws needs at least q^m - 1 real coordinates, by a standard invariance-of-domain argument; this is a design constraint, not a new theorem. The exact all-horizon feature is infinite, and finite-horizon truncation is not recursively closed for unrestricted processes (parity witness). No task-level capability was established. See `candidates/K14/DERIVATION.md` and `KERNEL_CAUSAL_STATE_SCREEN.md`. |
 | K15: circular predictive moments | Rejected | Pending | The update is Bayesian circular filtering in Fourier coordinates, with established finite-Fourier circular-filtering prior art. Positive kernel weights are invertible moment-coordinate scalings, and unrestricted finite moments are not closed under the update. A fixed uniform prior also admits an ordinary count sufficient statistic with growing bit width; it supplies no kernel-learning rule. No task-level kernel advantage was established. No core implementation was made. See `candidates/K15/DERIVATION.md`. |
 | K16: kernel-smoothed renewal-age hazard | Rejected | Pending | The renewal age and discrete hazard are standard; the next-event likelihood is the ordinary discrete hazard likelihood. The proposed age-kernel estimator is a kernel-weighted conditional event rate, within established kernel hazard estimation and kernel-weighted risk-set methods. Recursive and one-pass kernel hazard estimators are also prior art. The kernel is operative in the prediction readout for this task; the deterministic age transition is not itself kernel-dependent. These are estimator-level/component overlaps, not equivalence of complete architectures. Direct support evaluation grows with the number of distinct training ages; one-pass estimation alone does not imply a fixed-size sequence state. No core implementation or experiment was made. See `candidates/K16/DERIVATION.md` and `K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`. |
+| K17: RKHS projection transition | Rejected | Pending | For finite features, the transition is a generalized Householder rank-one recurrence; the same factor occurs in DeltaProduct and the same vector equation occurs in SRM's tracking channel. This is scoped transition/component overlap, not full-model equivalence. The exact infinite-RKHS form can require growing section support, and no distinct task or learning rule was established. No implementation or tests were made. See `candidates/K17/DERIVATION.md`. |
 
 K14's base future-path kernel also has an exact formula-level predecessor:
 Hamzi and Hutter's 2026 Solomonoff prefix-tree kernel sums the same shared
@@ -1219,3 +1220,26 @@ screen restricts its claims to individual-sequence zero-one loss and notes
 the master's unbounded resource profile. It rules out no task-specific
 kernel contribution and establishes no originality result. No K17 was
 opened; K0–K16 remain rejected; human review remains pending. See P173.
+
+## K17 review — RKHS projection transition — 2026-12-05
+
+K17 follows an independent derivation of a rank-one RKHS projection update,
+then an equation-level search. In finite features its transition is the
+generalized Householder family used by DeltaProduct and matches SRM's
+separate tracking-channel form under matched feature and gate maps. This is
+component-level overlap, not full-model equivalence. The exact infinite-RKHS
+state can require growing kernel-section support; no fixed-size realization,
+distinct sequence task, or learning contribution was established. K17 is
+rejected before implementation. No code, tests, or experiments were made.
+Human review remains pending. See `candidates/K17/DERIVATION.md` and
+`DELTAPRODUCT_PRIOR_ART_SCREEN.md`.
+
+## Adjacent streaming-memory prior art — 2026-12-05
+
+The SRM screen distinguishes its query-addressed associative content memory
+from its separate Householder tracking channel. The Dynamic Compression
+screen records that re-reading the raw prefix trades additional computation
+for lower active-state capacity while retaining sequence-length memory.
+Neither source establishes a KSKBL core or a global novelty result. See
+`STREAMING_RECURRENT_MEMORY_PRIOR_ART_SCREEN.md` and
+`DYNAMIC_COMPRESSION_PRIOR_ART_SCREEN.md`.

@@ -128,8 +128,19 @@ a distinct sequence-learning mechanism. See
 
 The PSD constructions above are elementary feature-map consequences and are
 not claimed as original mathematics. They establish a project-specific
-screening rule, not a KSKBL algorithm. No candidate was opened, no originality
-status changed, and no core code was added. K0–K16 remain Rejected; K0 remains
-a diagnostic baseline only. Phases 2 and 3 remain open, and Phases 4–6 remain
-incomplete pending an independently derived candidate that passes the
-mathematical and prior-art gates.
+screening rule, not a KSKBL algorithm. At the time this note was first
+written, K0–K16 remained rejected and no candidate had passed review. K17
+was subsequently derived and rejected after its finite-feature transition
+was matched to generalized Householder prior art. No accepted core code has
+been added. K0–K17 remain Rejected; K0 remains a diagnostic baseline only.
+Phases 2 and 3 remain open, and Phases 4–6 remain incomplete. See the K17
+record below.
+
+K17 tests a distinct boundary case: a token-domain Mercer feature changes an
+input-conditioned state transition, so the kernel is operational, but the
+finite-feature operator is a generalized Householder recurrence with direct
+transition prior art. Its induced kernel on completed sequences is not an
+independent learning mechanism. An exact infinite-RKHS lift does not itself
+provide fixed-size state. Operationality remains necessary and is not
+sufficient for novelty; see `candidates/K17/DERIVATION.md` and
+`DELTAPRODUCT_PRIOR_ART_SCREEN.md`.

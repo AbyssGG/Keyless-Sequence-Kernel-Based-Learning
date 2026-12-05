@@ -3,7 +3,7 @@
 ## Summary
 
 The project has not completed Phase 6 for a KSKBL algorithm. The Phase 3
-originality gate remains open: K0–K16 have all been rejected as core
+originality gate remains open: K0–K17 have all been rejected as core
 candidates, and no human originality review has occurred. The later phases
 depend on admitting a candidate, so diagnostic code and tests do not count as
 completion of Phases 4–8.
@@ -43,6 +43,15 @@ dictionary cap. It is not a fixed-width state learner for arbitrary token
 histories. No KSKBL candidate was opened; Phases 4–6 remain incomplete. See
 `KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md` and P163.
 
+K17 was independently derived from an RKHS projection constraint and then
+rejected after equation-level comparison with DeltaProduct and the separate
+Householder tracking channel in Streaming Recurrent Memory. Its finite-feature
+transition is established Householder recurrence; an exact infinite-RKHS
+expansion can grow with sequence length. A separate screen records raw-prefix
+re-scanning as a compute–memory tradeoff that does not satisfy fixed total
+history memory. No code or tests were made. See `candidates/K17/DERIVATION.md`,
+`DELTAPRODUCT_PRIOR_ART_SCREEN.md`, and P174–P175.
+
 The Mamba-3 screen inspects its exponential-trapezoidal prior/current-input
 write, complex-state rotation, MIMO recurrence, and SSD/chunk equations. These
 are component-level SSM prior art, not a Mercer sequence-kernel learning
@@ -69,11 +78,11 @@ kernel or KSKBL learning rule. No candidate was opened. See
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K16 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kVNN polynomial-kernel Volterra layers, EWS, Volterra signature, K-prop temporal-filter gradient propagation, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, Kernel Analog Forecasting and streaming KAF, SPARE recurrent-state compression, adaptive forgetting, fractional-memory mode banks, fractional HiPPO/SSM projections, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, Kernel Occupation Readout, kernel dynamical models, kernel state-space models, discrete history operators, weighted shared-prefix tree kernels including the Solomonoff prefix kernel, weighted-automata sequence kernels, finite-Fourier circular filtering, general finite-dimensional discrete-time filtering, Dynamical Kernel Attention, and fixed-state finite-order recurrent operators, discrete renewal hazards, and kernel survival estimators. Access limits for the KAPS journal equations, MSRKGMC equations, and weighted-automata thesis are recorded in their individual screens. The ICML 2026 finite-group composition source was reviewed through the official proceedings record and the authors' arXiv v2 full text; it is not an access-limited source in the same sense. FRACTAL's official arXiv v1 full HTML was inspected; its displayed matrix derivation has scoped equation-level issues in `FRACTAL_PRIOR_ART_AUDIT.md`, while its intended regularized construction and reported experiments were not reproduced. This turn cross-compared RKM, EWS, Volterra signatures, and RFSF for kernel/state/scan overlap; the search remains non-exhaustive and human review is required. |
-| 2. Independent mathematical research | In progress | K0–K16 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. K14 has a scoped continuous-encoding dimension bound. K15's finite Fourier moments are not closed for unrestricted priors. The finite-feature Bayesian closure constraint also excludes exact updates of normalized finite-feature moment vectors for all priors. K2 records a standard worst-case finite-block log-loss-to-TV corollary. A standard conditional-Fano finite-state bound for independent-value recall and an exact scan-summary condition with a scoped quadratic degree-growth witness are recorded as constraints; neither opens a candidate. No candidate has survived. |
-| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K16 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
-| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11–K16 have no core code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
-| 5. Correctness verification | Not complete | The current 68-test suite exercises diagnostic mechanisms and prior-art regressions only. K8–K10 NumPy witnesses check limited mathematical identities; K11–K16 have no core implementation. No test suite validates an accepted PyTorch KSKBL core. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K17 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kVNN polynomial-kernel Volterra layers, EWS, Volterra signature, K-prop temporal-filter gradient propagation, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, Kernel Analog Forecasting and streaming KAF, SPARE recurrent-state compression, adaptive forgetting, fractional-memory mode banks, fractional HiPPO/SSM projections, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, Kernel Occupation Readout, kernel dynamical models, kernel state-space models, discrete history operators, weighted shared-prefix tree kernels including the Solomonoff prefix kernel, weighted-automata sequence kernels, finite-Fourier circular filtering, general finite-dimensional discrete-time filtering, Dynamical Kernel Attention, fixed-state finite-order recurrent operators, discrete renewal hazards, kernel survival estimators, generalized Householder recurrences, streaming recurrent memory, and dynamic compression by raw-history re-scanning. Access limits for the KAPS journal equations, MSRKGMC equations, and weighted-automata thesis are recorded in their individual screens. The ICML 2026 finite-group composition source was reviewed through the official proceedings record and the authors' arXiv v2 full text; it is not an access-limited source in the same sense. FRACTAL's official arXiv v1 full HTML was inspected; its displayed matrix derivation has scoped equation-level issues in `FRACTAL_PRIOR_ART_AUDIT.md`, while its intended regularized construction and reported experiments were not reproduced. The search remains non-exhaustive and human review is required. |
+| 2. Independent mathematical research | In progress | K0–K17 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. K14 has a scoped continuous-encoding dimension bound. K15's finite Fourier moments are not closed for unrestricted priors. The finite-feature Bayesian closure constraint also excludes exact updates of normalized finite-feature moment vectors for all priors. K2 records a standard worst-case finite-block log-loss-to-TV corollary. A standard conditional-Fano finite-state bound for independent-value recall and an exact scan-summary condition with a scoped quadratic degree-growth witness are recorded as constraints; neither opens a candidate. No candidate has survived. |
+| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K17 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
+| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11–K17 have no core code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
+| 5. Correctness verification | Not complete | The current 68-test suite exercises diagnostic mechanisms and prior-art regressions only. K8–K10 NumPy witnesses check limited mathematical identities; K11–K17 have no core implementation. No test suite validates an accepted PyTorch KSKBL core. |
 | 6. Learning verification | Not complete | The one-seed K0 lag-one probe is a rejected-candidate sanity check. No learning experiment has tested an accepted KSKBL mechanism. |
 
 ## Recorded test evidence
@@ -1805,3 +1814,17 @@ claims and candidate task scope, but defines no kernel mechanism. No K17,
 code, tests, or experiments were added. K0–K16 remain rejected; Phases 1–2
 remain in progress, Phase 3 remains open, and Phases 4–6 remain incomplete.
 See `PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md` and P173.
+
+## Phase 1–3 follow-up — K17 RKHS projection transition — 2026-12-05
+
+Derived a causal RKHS rank-one projection update from bounded-state and
+order-sensitivity requirements, then compared it with primary sources. Its
+finite-feature recurrence is a generalized Householder update: DeltaProduct
+contains this one-factor transition, and SRM uses the same equation on a
+separate tracking vector. The exact RKHS expansion may require growing
+support. No distinct task capability, fixed-size exact realization, or
+kernel-specific learning rule was established. K17 is Rejected before
+implementation; no code, tests, or experiments were made. Added three
+targeted prior-art screens and P174–P175. K0–K17 remain rejected; Phase 3
+remains open, and Phases 4–6 remain incomplete. See
+`candidates/K17/DERIVATION.md`.

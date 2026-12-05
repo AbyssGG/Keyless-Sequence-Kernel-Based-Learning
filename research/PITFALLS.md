@@ -2992,3 +2992,44 @@ assumptions, and resource limits in any universality claim. Distinguish
 individual-sequence zero-one error from probabilistic log loss. Treat the
 superpredictor as theoretical prior art, not as a fixed-resource KSKBL
 baseline or implementation template.
+
+### P174: treating an RKHS lift of Householder recurrence as a new core
+
+**Trap.** Deriving (f_t=(I-\beta_tP_{x_t})f_{t-1}) from the RKHS
+projection axiom, then attributing standard contraction, reflection, or
+order-sensitivity properties to a new KSKBL mechanism.
+
+**Evidence.** For a finite feature map, the update is exactly
+(h_t=(I-\beta_tu_tu_t^\top)h_{t-1}), a generalized Householder transition.
+DeltaProduct includes the one-factor transition, and Streaming Recurrent
+Memory uses the same vector equation in a separate tracking channel. These
+are component/transition matches, not full-model equivalence. The exact
+infinite-RKHS form can require sequence-length support; finite explicit
+features remain in the known transition family. See the K17 derivation.
+
+**Control.** Derive the finite-feature transition, exact dual expansion,
+state cost, and readout before claiming a new operator. Distinguish a
+token-domain kernel from a history kernel. Do not claim novelty from a
+Hilbert-space lift, a changed contraction coefficient, or standard
+noncommutativity. Require a task-level distinction from generalized
+Householder RNNs, DeltaNet/DeltaProduct, SRM tracking, and recurrent-kernel
+methods.
+
+### P175: equating fixed active state with fixed total history memory
+
+**Trap.** Calling a recurrent model constant-memory because its active latent
+state is fixed-width while it retains raw history for later selective
+re-scanning.
+
+**Evidence.** Dynamic Compression in Recurrent Networks uses a fixed active
+state but retains the raw prefix so selected past tokens can be processed
+again after a later task identifies useful content. Total persistent history
+memory therefore grows with sequence length; the re-scan also adds recurrent
+computation. This is a compute–memory tradeoff, not fixed total history
+memory. See
+`DYNAMIC_COMPRESSION_PRIOR_ART_SCREEN.md`.
+
+**Control.** Report active state, raw input retention, replay indices,
+temporary buffers, and support dictionaries separately. Count them in total
+persistent-memory claims. Audit whether revisiting past positions crosses
+the project's token-addressed-history boundary.

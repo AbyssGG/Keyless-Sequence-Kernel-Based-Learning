@@ -3098,3 +3098,30 @@ within the expert class under the stated assumptions, but the master uses
 growing computation and is not a matched-resource comparator. The result limits unqualified
 universal-prediction claims; no K0–K16 mechanism is classified by it. See
 `PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md` and P173.
+
+## K17: RKHS projection transition — 2026-12-05
+
+K17 defines \(f_t=(I-\beta_tP_{x_t})f_{t-1}\), where \(P_{x_t}\) projects
+onto the normalized section of a token-domain positive-semidefinite kernel.
+Its norm bound follows from the standard projector spectrum, and overlapping
+non-collinear sections can produce noncommuting updates. Neither fact is a
+novel result here.
+
+For a finite feature map, the transition is exactly
+\(h_t=(I-\beta_tu_tu_t^\top)h_{t-1}\). This is the one-factor, zero-write
+transition contained in DeltaProduct and matches SRM's separate tracking-
+channel equation for matched feature and strength maps. These are restricted
+transition/component matches, not complete-model equivalences. An exact
+infinite-RKHS state can require growing section support; no fixed-size exact
+realization was shown. The induced sequence-state kernel is post hoc, and
+the candidate established no distinct task or learning rule.
+
+Dynamic Compression in Recurrent Networks is separate prior art for
+reprocessing selected raw history after a later task is known. It retains
+the raw prefix, so fixed active recurrent width does not mean fixed total
+history memory. None of these records proves global equivalence or
+originality. Decision: **K17 Rejected before implementation**. No code or
+tests were made. See `candidates/K17/DERIVATION.md`,
+`DELTAPRODUCT_PRIOR_ART_SCREEN.md`,
+`STREAMING_RECURRENT_MEMORY_PRIOR_ART_SCREEN.md`,
+`DYNAMIC_COMPRESSION_PRIOR_ART_SCREEN.md`, and P174–P175.

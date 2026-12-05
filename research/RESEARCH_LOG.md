@@ -3909,3 +3909,24 @@ constrain universality claims but do not establish equivalence or a
 resource-matched advantage for KSKBL. Added the prior-art screen and P173;
 no K17, code, test, or experiment was produced. See
 `PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md`.
+
+## Phase 1–3 candidate review — K17 RKHS projection transition — 2026-12-05
+
+Started from the question of an order-sensitive, norm-bounded state
+transition without token-addressed value storage. Derived the rank-one
+orthogonal projector onto the current token's normalized RKHS section,
+proved one-step contraction from its two eigenspaces, and wrote its
+reproducing-property form. The order effect follows from noncommuting
+projectors; these are standard geometric facts. Equation-level search found
+that the finite-feature update is a one-factor generalized Householder
+recurrence in DeltaProduct and matches SRM's separate tracking-channel
+update under matching maps. The explicit infinite-RKHS expansion may grow
+with sequence length. No distinct task, fixed-size exact state, or
+kernel-specific learning rule was found, so K17 was rejected before
+implementation. No code, tests, training, or experiments were made.
+
+Also screened Dynamic Compression in Recurrent Networks. Its active state is
+fixed-size but it retains and revisits raw history, so total historical
+memory grows. Added three source screens, the K17 derivation, cross-index
+updates, and pitfalls P174–P175. Phase 3 remains open; Phases 4–6 remain
+incomplete. No originality claim is made.

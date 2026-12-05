@@ -1551,3 +1551,16 @@ stationary-ergodic scope, and increasing expert set. No algorithm, proof,
 code, data, or experiment result was copied or reproduced. No KSKBL
 candidate or originality claim was generated. See
 PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md and P173.
+
+## K17 and adjacent sequence-model prior art — 2026-12-05
+
+AI assistance was used to inspect primary-source equations for DeltaProduct,
+Streaming Recurrent Memory, and Dynamic Compression in Recurrent Networks;
+to derive the finite-feature relation between an RKHS rank-one projector and
+a generalized Householder transition; and to record resource and Keyless
+distinctions. The result was checked against the cited equations and
+projector identities. No paper prose beyond titles, mathematical notation,
+and brief technical descriptions was copied. No source code, data, figures,
+or reported experiments were used. K17 was rejected; no originality
+certification or performance claim was made. See the K17 derivation and
+three prior-art screens.
