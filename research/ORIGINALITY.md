@@ -1296,3 +1296,16 @@ sequence operator, learning property, or resource-constrained guarantee was
 established. No implementation, tests, or experiments were made. Human
 review remains pending. See `candidates/K18/DERIVATION.md`,
 `NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`, and P183.
+
+## Finite-dimensional LTI lag-response direction — 2026-12-05
+
+Screened whether a fixed finite lag filter or exponential mode bank becomes
+a new KSKBL mechanism when expressed with an operative sequence-kernel
+feature map. The exact LTI state-space realization is governed by classical
+Hankel-rank and rational-transfer results; the finite-mode recurrence is
+established. A post-hoc Gram kernel does not alter the operator. This
+screening result is limited to linear time-invariant filters and does not
+classify nonlinear or input-dependent recurrences. No K19 was opened and no
+candidate disposition changed. This is not a global originality
+determination. Human review remains pending. See
+`RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md` and P184.

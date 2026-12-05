@@ -3194,3 +3194,26 @@ against RLS and kernel adaptive-filter literature. Reject a candidate if its
 only contribution is expressing an established estimator in sequence-kernel
 coordinates. See `candidates/K18/DERIVATION.md` and
 `NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`.
+
+### P184: relabeling a finite LTI lag bank as a new kernel mechanism
+
+**Trap.** Treating a fixed lag response, finite exponential mode bank, or
+linear recurrent filter as a new sequence algorithm after expressing its
+state as kernel features.
+
+**Evidence.** For a finite-dimensional LTI realization, its Markov-parameter
+Hankel matrix factors into observability and controllability matrices. Its
+rank is bounded by the state dimension; under standard realization
+assumptions, the minimal state dimension equals that rank and the transfer
+function is rational. These are classical realization results. A
+post-hoc state inner product adds a PSD interpretation, not a new operator.
+This statement is restricted to LTI filters and does not classify nonlinear
+or input-dependent recurrences.
+
+**Control.** Write the exact input-output transfer or impulse response,
+form its Hankel operator, and compare its minimal realization before naming
+the mechanism. Separate an operative kernel feature map from a post-hoc
+Gram kernel. Keep claims about nonlinear or input-dependent systems outside
+the LTI theorem unless separately proved. See
+`RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md`,
+`DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`, and P184.

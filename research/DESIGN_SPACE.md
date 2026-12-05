@@ -548,6 +548,19 @@ This is not complete-model equivalence to any one source. See
 `candidates/K18/DERIVATION.md`,
 `NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`, and P183.
 
+## Finite-dimensional LTI lag responses
+
+For a causal linear time-invariant filter, the Markov-parameter Hankel
+matrix factors through any state-space realization. Its rank therefore
+lower-bounds every exact state dimension, and classical minimal-realization
+theory attains this rank under its standard assumptions. A rational transfer
+function, finite exponential mode bank, and linear recurrent filter are
+different descriptions of the same LTI realization family. This rules out
+novelty based only on rewriting a finite lag response as a state recurrence
+or attaching a post-hoc state Gram kernel. It does not extend to nonlinear,
+input-dependent recurrence maps. No K19 was opened. See
+`RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md` and P184.
+
 ### Basis-transported kernel mean state
 
 K8 derived the coordinate update obtained by projecting the recursive

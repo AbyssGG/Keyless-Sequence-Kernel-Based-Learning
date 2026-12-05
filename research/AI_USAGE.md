@@ -1661,3 +1661,15 @@ not exhaustive; human review remains pending. No source code, data, figures,
 or reported experimental results were copied or reproduced. No tests or
 experiments were run. See `candidates/K18/DERIVATION.md`,
 `NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`, and P183.
+
+## Finite-dimensional LTI lag-filter screen — 2026-12-05
+
+AI assistance was used to independently derive the Hankel factorization
+for a finite-dimensional causal LTI realization and inspect primary-source
+material on minimal realization and recurrent kernel sequence models. The
+screen records the finite-dimensional LTI scope and does not extend the
+result to nonlinear or input-dependent recurrence. No K19 was opened. The
+standard realization theorem is attributed to the cited systems literature;
+it is not claimed as original. No code, data, figures, or experiment results
+were copied or reproduced; no tests or experiments were run. Human review
+remains pending. See `RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md` and P184.

@@ -1874,3 +1874,20 @@ possible KSKBL learner. They do show that forgetting, finite-budget online
 kernel filtering, compressed nonstationary RKHS learning, and recursive
 regularized RKHS fitting are occupied mechanism families. See
 `NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md` and P183.
+
+## Finite-dimensional LTI lag-filter realizations
+
+Ho and Kalman's 1966 Markov-parameter construction and De Schutter's
+realization survey establish the classical relation between finite-rank
+Hankel operators, rational transfer functions, and minimal state dimension
+for finite-dimensional linear time-invariant (LTI) systems. A fixed bank of
+exponential lag modes is a standard diagonal LTI realization. This constrains
+novelty claims based only on a finite lag bank, a linear recurrent filter, or
+a coordinate change. It does not classify nonlinear or input-dependent
+transitions.
+
+Liang et al. (NeurIPS 2019) derive recurrent kernel models and connect them
+to gated recurrent and n-gram neural operations. This is broader adjacent
+prior art for kernel-derived sequence architectures, not a claim of complete
+equivalence to KSKBL. See
+`RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md` and P184.

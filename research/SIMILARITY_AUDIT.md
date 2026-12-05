@@ -3190,3 +3190,30 @@ implementation because no distinct sequence operator, capability, or
 resource-constrained guarantee was established. No experiments or code were
 added. Human review remains pending. See `candidates/K18/DERIVATION.md`,
 `NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`, and P183.
+
+## Finite-dimensional LTI lag-response direction — 2026-12-05
+
+For the explicitly scoped causal LTI system
+\[
+s_{t+1}=As_t+Bu_t,\qquad y_t=Cs_t+Du_t,
+\]
+the Markov parameters are \(\Gamma_0=D\) and
+\(\Gamma_\ell=CA^{\ell-1}B\) for \(\ell\geq1\). Its strictly proper block
+Hankel matrix satisfies
+\[
+\mathcal{H}_{i,j}=\Gamma_{i+j+1}
+=(CA^i)(A^jB),
+\]
+so its rank is at most the state dimension. Classical minimal-realization
+theory identifies the minimal dimension with this Hankel rank under the
+standard finite-dimensional LTI assumptions, and the transfer function is
+rational. Finite exponential lag banks are a diagonal special case.
+
+These are established systems-theory results, not KSKBL theorems. A
+post-hoc state inner product is PSD but does not change the LTI input-output
+operator. Even when an explicit kernel feature map participates in
+computation, the fixed-coefficient linear filter must be compared with this
+realization family. This does not imply that nonlinear or input-dependent
+KSKBL mechanisms are equivalent to LTI systems. No K19 was opened, and no
+candidate, code, test, or experiment was added. See
+`RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md` and P184.

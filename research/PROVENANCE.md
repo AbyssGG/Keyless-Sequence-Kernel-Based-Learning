@@ -1953,3 +1953,33 @@ used. No candidate, implementation, or test was created. See
   produced; human review remains pending.
 - Scope: targeted literature review; cited experiments were not reproduced.
   No code, datasets, figures, or reported results were copied.
+
+## Research artifact provenance — finite-dimensional LTI lag-filter screen
+
+- Artifact: `RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md`, P184, and cross-
+  references in `PRIOR_ART.md`, `KERNEL_OPERATIONALITY_GATE.md`,
+  `DESIGN_SPACE.md`, `ORIGINALITY.md`, `SIMILARITY_AUDIT.md`,
+  `PHASE_STATUS.md`, `RESEARCH_LOG.md`, `AI_USAGE.md`, and `PITFALLS.md`.
+- Sources: Ho and Kalman, “Effective Construction of Linear State-Variable
+  Models from Input/Output Functions,” *Regelungstechnik* 14 (1966),
+  545–548; the NASA NTRS bibliographic record was inspected, but the full
+  original paper was not available through that record. De Schutter,
+  “Minimal State-Space Realization in Linear System Theory: An Overview,”
+  *Journal of Computational and Applied Mathematics* 121(1–2) (2000),
+  331–354, DOI <https://doi.org/10.1016/S0377-0427(00)00341-1>; the
+  author-hosted TU Delft report and journal metadata were checked. Liang
+  et al., “Kernel-Based Approaches for Sequence Modeling: Connections to
+  Neural Methods,” NeurIPS 2019; the official proceedings paper was
+  inspected.
+- Work performed: independently factored the Markov-parameter Hankel
+  matrix through observability and controllability operators; checked the
+  scope of the minimal-realization and rational-transfer claims against
+  the reviewed systems-theory source; compared this LTI subfamily with
+  existing KSKBL kernel and recurrent-kernel screens.
+- Result: finite-dimensional LTI lag filters and exponential mode banks
+  are established realization families. This is not a new theorem or a
+  candidate disposition. No K19 was opened, and no equivalence to nonlinear
+  or input-dependent KSKBL mechanisms is asserted.
+- Scope: targeted prior-art review. No code, tests, experiments, data,
+  figures, or historical results were copied or reproduced. Human review
+  remains pending.

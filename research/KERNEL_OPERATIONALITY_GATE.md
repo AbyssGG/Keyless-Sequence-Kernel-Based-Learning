@@ -126,6 +126,17 @@ semantics. These sources constrain novelty claims but do not establish that
 every bounded, keyless sequence-kernel learner is known. See
 `NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md` and P183.
 
+### Finite LTI lag-filter boundary
+
+A fixed finite-dimensional linear time-invariant lag response has a
+classical state-space realization characterized by its Markov-parameter
+Hankel rank; finite exponential mode banks are standard examples. A state
+Gram kernel does not change that operator. An operative sequence-kernel
+feature map can satisfy the kernel predicate while the resulting linear
+filter remains within the established realization family. This is scoped to
+LTI filters; nonlinear or input-dependent recurrences need separate
+analysis. See `RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md` and P184.
+
 ### OHSVGP classification boundary
 
 OHSVGP ([Chen et al., NeurIPS 2025](https://arxiv.org/html/2502.08736v4))

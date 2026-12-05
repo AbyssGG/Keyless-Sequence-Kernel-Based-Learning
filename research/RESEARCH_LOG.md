@@ -4148,3 +4148,21 @@ open, and Phases 4–6 remain incomplete. Added P183 and cross-indexed the
 derivation and source screen. Human originality review remains pending. See
 `candidates/K18/DERIVATION.md` and
 `NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`.
+
+## Phase 1–2 direction screen — finite-dimensional LTI lag filters — 2026-12-05
+
+Defined a bounded-state design question for fixed linear time-invariant lag
+responses and independently factored the Markov-parameter Hankel matrix
+through the observability and controllability operators. The rank bound
+follows directly; the equality of minimal state dimension with Hankel rank
+and the rational-transfer characterization are established realization
+theory. Checked the scope against Ho–Kalman metadata, De Schutter's
+systems-theory survey, and Liang et al.'s NeurIPS recurrent-kernel paper.
+
+This screens out opening a candidate whose only change is a kernel label,
+state Gram matrix, or coordinates for a fixed linear lag filter. It does
+not classify nonlinear or input-dependent recurrences. No K19 was opened;
+no candidate, code, tests, or experiments were added or run. Added P184 and
+a focused prior-art screen. K0–K18 remain rejected; Phase 1 remains targeted,
+Phase 3 remains open, and Phases 4–6 remain incomplete. Human review is
+pending. See `RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md`.
