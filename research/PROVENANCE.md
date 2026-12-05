@@ -1797,4 +1797,4 @@ used. No candidate, implementation, or test was created. See
   complete-model equivalence is not claimed.
 - Scope: targeted literature review only. No code, tests, experiments,
   source data, figures, or results were copied or reproduced. Human review
-  remains pending. First archival commit: to be filled after commit creation.
+  remains pending. First archival commit: `811d408ecb0230849aad826fe028c356b861dca9`.
