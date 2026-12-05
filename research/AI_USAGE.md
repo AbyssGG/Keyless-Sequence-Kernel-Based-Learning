@@ -999,8 +999,10 @@ Codex derived an elementary invariant-subspace obstruction for exact linear
 updates of unnormalized moments under repeated likelihood multiplication,
 then extended it to arbitrary deterministic update functions on normalized
 finite moment vectors using same-state probability perturbations. The proof,
-assumptions, connected-domain condition, and restricted-family limitations
-are recorded in `FINITE_FEATURE_BAYES_CLOSURE.md`. Web search
+infinite-image condition, and restricted-family limitations are recorded in
+`FINITE_FEATURE_BAYES_CLOSURE.md`. A subsequent proof audit removed
+connectedness as an unnecessary hypothesis: infinite image is the condition
+used for linear independence of the likelihood powers. Web search
 and primary-source inspection covered Hazewinkel, Marcus, and Sussmann
 (1983) and Brigo (arXiv:0901.1952); the former concerns a specific
 continuous-time cubic-sensor model and the latter constructs exact filters

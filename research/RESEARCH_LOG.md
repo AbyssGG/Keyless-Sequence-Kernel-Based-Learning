@@ -2911,10 +2911,20 @@ prior measures requires a finite-dimensional feature span invariant under
 multiplication by the likelihood. This holds for a linear update of
 unnormalized moments and, by differentiating posterior moments along
 same-state probability perturbations, for any deterministic update of
-normalized moments. On a compact connected domain, a nonconstant continuous
-likelihood has an interval as its image; its nonnegative integer powers are
-linearly independent. This excludes that feature-state class, not general
-nonlinear encoders. The K15 uniform-prior count control remains a scope check.
+normalized moments. On a compact metrizable domain, an infinite-image
+continuous likelihood has linearly independent nonnegative integer powers;
+connectedness is sufficient but unnecessary. This excludes that feature-state
+class, not general nonlinear encoders. The K15 uniform-prior count control
+remains a scope check.
+
+A line-by-line proof review found that connectedness was stronger than
+needed. On a compact metrizable domain, the exact condition used by the
+polynomial argument is that the continuous likelihood have infinite image;
+connectedness with a nonconstant likelihood is only a sufficient way to get
+that condition. A full-support probability exists on every nonempty compact
+metrizable space, so the normalized-moment proof has no additional existence
+assumption. This narrows the premise without changing the conclusion class or
+creating a novelty claim. No executable artifact was changed.
 
 The adversarial literature review included Sawitzki (1981), whose publisher
 abstract characterizes finite-dimensional discrete-time filter systems by

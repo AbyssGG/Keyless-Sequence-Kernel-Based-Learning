@@ -2350,14 +2350,14 @@ a finite arithmetic check, not a new statistical result.
 
 ## Finite-feature Bayesian likelihood closure constraint
 
-For all prior measures on a compact connected latent domain, an exact update
+For all prior measures on a compact metrizable latent domain, an exact update
 of a finite vector of linear expectations under repeated multiplication by a
-positive, continuous, nonconstant likelihood would require a finite-
+positive continuous likelihood with infinite image would require a finite-
 dimensional invariant subspace of the likelihood multiplication operator
 containing the constant function. This applies to a linear update of
 unnormalized moments and, by a separate fiber-perturbation argument, to any
 deterministic update of normalized moments. The powers \(1,L,L^2,\ldots\)
-are linearly independent because \(L(X)\) contains an interval. The proof
+are linearly independent because \(L(X)\) is infinite. The proof
 and all assumptions are recorded in
 `FINITE_FEATURE_BAYES_CLOSURE.md`.
 

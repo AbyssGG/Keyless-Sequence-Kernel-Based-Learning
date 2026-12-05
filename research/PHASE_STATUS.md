@@ -1104,13 +1104,15 @@ remain incomplete; human review remains pending.
 ## Phase 2 follow-up — finite-feature Bayesian closure, 2026-12-05
 
 Derived a scoped obstruction for exact updates of a finite vector of linear
-expectations over every prior on a compact connected latent domain under a
-positive, continuous, nonconstant likelihood. It covers linear updates of
-unnormalized moments and arbitrary deterministic updates of normalized
+expectations over every prior on a compact metrizable latent domain under a
+positive continuous likelihood with infinite image. It covers linear updates
+of unnormalized moments and arbitrary deterministic updates of normalized
 moments. In either case, exact closure would require a finite feature span
 invariant under likelihood multiplication, which is impossible because its
 powers are linearly independent. The argument is elementary and is not
-claimed as a new theorem. It does not cover general nonlinear state encoders,
+claimed as a new theorem. A proof audit replaced connectedness by the weaker
+infinite-image condition; connectedness with nonconstant likelihood is only a
+sufficient case. It does not cover general nonlinear state encoders,
 restricted reachable families, latent transitions, or approximation.
 Classical finite-dimensional filtering sources were screened adversarially.
 Sawitzki (1981) gives an earlier discrete-time exponential-family

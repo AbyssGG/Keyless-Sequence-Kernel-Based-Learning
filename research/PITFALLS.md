@@ -1793,9 +1793,11 @@ See `candidates/K15/DERIVATION.md`.
 closure for an unrestricted prior class as proof that no exact
 finite-dimensional Bayesian filter or sequence model can exist.
 
-**Evidence.** The likelihood-power argument requires a compact connected
-latent domain, a continuous nonconstant likelihood, all prior measures, and
-a finite linear test-function span containing the constant. For
+**Evidence.** The likelihood-power argument requires a nonempty compact
+metrizable latent domain, a continuous likelihood with infinite image, all
+prior measures, and a finite linear test-function span containing the
+constant. Connectedness and nonconstancy are sufficient for infinite image,
+but are not necessary. For
 unnormalized moments it excludes fixed linear updates; for normalized
 moments a separate proof excludes even arbitrary deterministic update
 functions on that same finite moment vector. Neither result covers a general

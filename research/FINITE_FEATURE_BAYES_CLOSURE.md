@@ -19,8 +19,8 @@ general learned sequence models.
 
 ## Problem and assumptions
 
-Let \(X\) be a compact connected topological space, and let
-\(L:X\to(0,\infty)\) be continuous and nonconstant. A fixed observation
+Let \(X\) be a nonempty compact metrizable space, and let
+\(L:X\to(0,\infty)\) be continuous with infinite image. A fixed observation
 multiplies an unnormalized prior measure \(q\) by \(L\), producing
 \[
   q'(dx)=L(x)q(dx).
@@ -34,9 +34,13 @@ unnormalized moment state
 \[
   m_i(q)=\int_X\phi_i(x)q(dx),\qquad i=1,\ldots,d.
 \]
-The prior class is all Borel probability measures on \(X\). A density-only
-version also follows when the allowed densities are rich enough to
-approximate point masses and the integrands are continuous.
+Write \(\mathcal{P}(X)\) for the Borel probability measures on \(X\). The
+prior class is \(\mathcal{P}(X)\). For the
+unnormalized proposition, it is enough that the allowed prior class be weakly
+dense in these measures, because all integrands in the identity are
+continuous. The normalized-moment proof below is stated for all Borel
+probability measures; a density-restricted version requires additional
+assumptions that preserve its full-support perturbations.
 
 ## Linear unnormalized moments
 
@@ -55,17 +59,18 @@ every finite-dimensional Bayesian filter.
 ## Normalized moments with arbitrary deterministic updates
 
 The same obstruction also rules out a nonlinear update function when the
-stored state remains a finite vector of normalized linear moments. Assume
-that \(X\) admits a full-support Borel probability measure, that
-\(V\subset C(X)\) is finite-dimensional with \(1\in V\), and that
-\(\dim V\geq2\). For a basis \(v_1=1,v_2,\ldots,v_d\), define
+stored state remains a finite vector of normalized linear moments. A
+full-support Borel probability measure exists on every nonempty compact
+metrizable space. Let \(V\subset C(X)\) be finite-dimensional with \(1\in V\)
+and \(\dim V\geq2\). For a basis \(v_1=1,v_2,\ldots,v_d\), define
 \[
   S_V(p)=\left(\int_X v_i(x)p(dx)\right)_{i=1}^d,
   \qquad
   \Psi_L(p)(dx)=\frac{L(x)p(dx)}{\int_X L\,dp}.
 \]
-There is no deterministic map \(F\), with no linearity or continuity
-assumption, such that
+There is no deterministic map
+\(F:\{S_V(p):p\in\mathcal{P}(X)\}\to\mathbb{R}^d\), with no linearity or
+continuity assumption, such that
 \[
   S_V(\Psi_L(p))=F(S_V(p))
   \quad\text{for every Borel probability measure }p.
@@ -105,10 +110,10 @@ measures
 differ. Applying the pointwise inclusion at both measures and subtracting
 shows that \(L\in V\). Applying it to each \(i\) then gives \(Lv_i\in V\),
 so \(M_LV\subseteq V\). Since \(1\in V\), all powers \(L^n\) would lie in
-\(V\). The image \(L(X)\) contains an interval, so a polynomial that
-vanishes on all of \(L(X)\) must be the zero polynomial. Thus these powers
-are linearly independent, contradicting finite-dimensionality of \(V\).
-This contradiction proves the claim.
+\(V\). If a finite linear combination of these powers vanished, a
+polynomial would vanish on the infinite set \(L(X)\). A nonzero polynomial
+has only finitely many roots, so the powers are linearly independent. This
+contradicts finite-dimensionality of \(V\).
 
 The argument does not differentiate \(F\). It uses only the fact that equal
 current moment states must produce equal next moment states. Thus an
@@ -132,18 +137,17 @@ Thus multiplication by \(L\), denoted \(M_Lf=Lf\), leaves \(V\)
 invariant. Since \(1\in V\), invariance implies \(L^n=M_L^n1\in V\) for
 every integer \(n\geq0\).
 
-The continuous image \(L(X)\) is connected. Because \(L\) is nonconstant,
-\(L(X)\) contains a nondegenerate interval. If finitely many powers were
-linearly dependent, a nonzero polynomial \(P\) would satisfy
-\(P(L(x))=0\) for every \(x\in X\). Then \(P\) would vanish on an interval,
-which forces \(P\) to be the zero polynomial. Therefore
-\(1,L,L^2,\ldots\) are linearly independent, contradicting finite
-dimensionality of \(V\). The contradiction proves the proposition.
+If finitely many powers were linearly dependent, a nonzero polynomial \(P\)
+would satisfy \(P(L(x))=0\) for every \(x\in X\). Then \(P\) would vanish
+on the infinite set \(L(X)\), which is impossible for a nonzero polynomial.
+Therefore \(1,L,L^2,\ldots\) are linearly independent, contradicting
+finite-dimensionality of \(V\). The contradiction proves the proposition.
 
 Equivalently, an exact linear moment update requires an invariant feature
-space for the likelihood multiplication operator. A nonconstant continuous
-likelihood on a connected domain has no such finite-dimensional invariant
-space containing the constant function.
+space for the likelihood multiplication operator. A continuous likelihood
+with infinite image has no such finite-dimensional invariant space containing
+the constant function. A nonconstant continuous likelihood on a connected
+domain is one sufficient case, but connectedness is not required.
 
 ## Scope limits and counterexamples to overgeneralization
 
@@ -156,9 +160,10 @@ space containing the constant function.
   statistics. K15's fixed uniform initial phase and zero-rotation control
   uses two symbol counts; those counters have growing bit width and are
   ordinary Bayesian statistics, not a kernel-learning mechanism.
-- On a finite latent domain, or when the likelihood has a finite image, the
-  powers of \(L\) can span a finite-dimensional space. The connected-domain
-  premise is essential.
+- When the likelihood has a finite image, the powers of \(L\) can span a
+  finite-dimensional space, so the polynomial-independence obstruction does
+  not apply. Connectedness is not required; infinite image is the operative
+  condition.
 - A model with latent transitions requires invariance under the composed
   prediction and observation operators. This note analyzes only repeated
   likelihood multiplication without a transition.
@@ -183,34 +188,35 @@ prediction, and filtering distributions must be of exponential class. The
 full texts were unavailable in this review, so no equation-level equivalence
 is claimed. Hazewinkel, Marcus, and Sussmann (1983) analyze nonexistence for
 a specific continuous-time cubic-sensor filtering problem using realization
-and Lie-algebra methods. Runggaldier and Spizzichino (2001) define a finite-
-dimensional filter through closure of a selected finite-parameter family of
+and Lie-algebra methods. That problem and proof are not the discrete
+static-likelihood propositions above. Runggaldier and Spizzichino (2001)
+define a finite-dimensional filter through closure of a selected family of
 filter densities under a dynamic Bayes update, then construct sufficient
 conditions for such families, including natural exponential-family cases.
-Their setup restricts the reachable distribution family and includes a
-latent transition; it does not state the all-priors finite-moment result
+Their general setup uses a latent transition and a selected reachable
+distribution family; the paper also identifies classical Bayesian inference
+as a special case. It does not state the all-priors finite-moment result
 proved here. The paper's text was inspected through a non-publisher mirror,
 with its record cross-checked against Project Euclid, JSTOR, and the authors'
 institutional catalog. This is closely related prior art, not evidence of
-equivalence or novelty.
-That problem and proof are not the discrete static-likelihood propositions
-above. Brigo (1997 manuscript; published in 2000) constructs exact
-finite-dimensional filters for selected nonlinear systems and prescribed
-exponential families. These sources establish close historical context and
-reinforce the need to state the model and reachable family. This note applies
-an elementary invariant-subspace and polynomial-independence argument to its
-explicitly stated setting; it makes no novelty claim and does not establish a
-distinction from general finite-dimensional-filter theory.
+equivalence or novelty. Brigo (1997 manuscript; published in 2000) constructs
+exact finite-dimensional filters for selected nonlinear systems and
+prescribed exponential families. These sources establish close historical
+context and reinforce the need to state the model and reachable family. This
+note applies an elementary invariant-subspace and polynomial-independence
+argument to its explicitly stated setting; it makes no novelty claim and
+does not establish a distinction from general finite-dimensional-filter
+theory.
 
 ## Research consequence
 
 Do not spend candidate iterations on a fixed-width vector of linear moments
-that claims exact Bayesian closure for all priors under a nonconstant
-continuous likelihood on a connected domain. The obstruction includes linear
-unnormalized updates and arbitrary deterministic updates of normalized
-moments. A future proposal must leave this representation class or change a
-premise explicitly, such as restricting the reachable family, allowing
-controlled approximation, or defining a different sequence-learning
+that claims exact Bayesian closure for all priors under a continuous
+likelihood with infinite image on a compact metrizable domain. The obstruction
+includes linear unnormalized updates and arbitrary deterministic updates of
+normalized moments. A future proposal must leave this representation class or
+change a premise explicitly, such as restricting the reachable family,
+allowing controlled approximation, or defining a different sequence-learning
 objective. Any such change needs its own task-level motivation, mathematical
 analysis, and prior-art review.
 

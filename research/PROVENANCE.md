@@ -1029,7 +1029,7 @@ claim.
 - Derivation: Started from the unnormalized Bayesian correction
   \(q\mapsto Lq\). Exact linear moment closure for all priors forces the
   feature span to be invariant under the multiplication operator. The
-  constant feature then forces every power of \(L\) into the span; connected
+  constant feature then forces every power of \(L\) into the span; infinite
   image and polynomial independence give the contradiction.
 - Sources: Hazewinkel, Marcus, and Sussmann (1983), author-hosted full text and
   institutional record; Brigo, arXiv:0901.1952, for selected exact
@@ -1062,3 +1062,8 @@ The abstract states an exponential-family characterization of finite-dimensional
 
 Reviewed Wolfgang J. Runggaldier and Fabio Spizzichino (2001), “Sufficient conditions for finite dimensionality of filters in discrete time: a Laplace transform-based approach,” *Bernoulli* 7(2), 211–221, DOI 10.2307/3318736. The Project Euclid article record and the University of Rome institutional catalog were checked; the full text used for equation-level reading was a non-publisher mirror.
 The paper defines a finite-dimensional filter by closure of a selected finite-parameter family of filter densities under the dynamic Bayes update, then gives sufficient constructions for selected models and exponential-family observations. This is direct background for restricted-family closure, but does not match the all-priors finite-moment quantifiers in `FINITE_FEATURE_BAYES_CLOSURE.md`. No code, data, tests, or experiments were added.
+
+
+### Proof-scope correction — infinite likelihood image
+
+A follow-up proof audit removed compact connectedness as a necessary hypothesis. For the normalized and unnormalized moment arguments on a nonempty compact metrizable domain, the polynomial-independence step needs only that the continuous positive likelihood have infinite image. Connectedness with a nonconstant likelihood is a sufficient, not necessary, condition. Compact metrizability also guarantees a full-support Borel probability for the normalized-moment perturbation proof. This correction narrows assumptions and does not claim a new theorem or algorithm. No code, tests, or experiments were added.

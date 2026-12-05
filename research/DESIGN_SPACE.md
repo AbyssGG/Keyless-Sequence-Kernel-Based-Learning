@@ -1027,13 +1027,15 @@ definition. See
 
 ## Finite-feature Bayesian likelihood closure
 
-For a compact connected latent domain, a continuous nonconstant likelihood
-has linearly independent powers. Therefore no finite-dimensional linear
+On a compact metrizable latent domain, a continuous likelihood with infinite
+image has linearly independent powers. Therefore no finite-dimensional linear
 space of continuous test functions containing the constant function is
 invariant under multiplication by that likelihood. An exact linear update
 of unnormalized moments for every prior would require precisely this
-invariance, so it cannot exist under those assumptions. The proof and its
-quantifiers are recorded in `FINITE_FEATURE_BAYES_CLOSURE.md`.
+invariance, so it cannot exist under those assumptions. Connectedness is
+unnecessary; it is one sufficient way for a nonconstant continuous
+likelihood to have infinite image. The proof and its quantifiers are recorded
+in `FINITE_FEATURE_BAYES_CLOSURE.md`.
 
 This is an elementary Phase 2 design constraint, not a candidate or a
 novelty claim. It does not rule out nonlinear normalized sufficient

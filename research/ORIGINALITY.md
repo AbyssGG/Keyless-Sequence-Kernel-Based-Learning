@@ -700,8 +700,8 @@ advantage is established. See `candidates/K15/DERIVATION.md`.
 
 The proof in `FINITE_FEATURE_BAYES_CLOSURE.md` is recorded as a Phase 2 design
 constraint only. It applies to exact linear updates of unnormalized moments
-for every prior under a fixed positive, continuous, nonconstant likelihood
-on a compact connected domain. It relies on multiplication-operator
+for every prior under a fixed positive continuous likelihood with infinite
+image on a compact metrizable domain. It relies on multiplication-operator
 invariance and linear independence of likelihood powers; these are standard
 mathematical arguments, and no theorem novelty is claimed. A second proof
 extends the obstruction to arbitrary deterministic updates of normalized
