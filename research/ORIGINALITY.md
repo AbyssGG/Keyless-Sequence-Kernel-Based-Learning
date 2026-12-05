@@ -70,10 +70,12 @@ rejection; they do not validate a new candidate.
 | K12: finite-group product state with kernel readout | Rejected | Pending | Marchetti et al. (ICML 2026) directly study finite-group cumulative products and construct a quadratic RNN whose decoded hidden outputs equal encoded prefix products (arXiv v2 Eqs. 19–21), plus a parallel tree construction. This is overlap in computed task/prefix map, not an assertion that the internal state parameterizations or arbitrary added kernel readouts are identical. The state kernel is a standard PSD pullback, and the product quotient loses histories that share a product. No distinct learning objective or capability was established. See candidates/K12/DERIVATION.md. |
 | K13: truncated path-signature state | Rejected | Pending | The finite-order tensor state, its chunk product, and its induced PSD kernel are standard truncated path-signature/signature-kernel constructions. K13 extends K3's order-two projection but does not change the core algebra. Király–Oberhauser (2019) and recurrent signature-feature learning (Tóth et al., 2025) are direct prior art. No distinct learner or task capability was established. See `candidates/K13/DERIVATION.md`. |
 
-RFSF-TRP is additional direct component prior art for fixed-width,
-randomly projected causal signature-kernel features. The audited recurrence
-is derived from its feature equation; it is not a complete-model equivalence
-to an autoregressive neural learner. This evidence further narrows future
+RFSF-DP and RFSF-TRP are additional direct component prior art for causal
+signature-kernel features with diagonal or tensor random projection. Both
+admit fixed-state recurrences for fixed truncation and feature dimensions;
+DP's state grows exponentially in truncation order, while TRP has fixed-width
+levels. These are feature-level findings, not complete-model equivalence to
+an autoregressive neural learner. This evidence further narrows future
 novelty claims and does not change K13's Rejected disposition. See
 RFSF_STREAMING_AUDIT.md.
 

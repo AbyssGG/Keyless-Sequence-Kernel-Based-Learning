@@ -1585,12 +1585,12 @@ pitfall P25.
 
 ### Random Fourier signature features — 2026-12-05
 
-Tóth, Oberhauser, and Szabó define Random Fourier Signature Features (RFSF)
-and a tensor-random-projection variant (RFSF-TRP). Equation 38 of the full
-arXiv v2 paper sums elementwise products of independently projected Fourier
-increments over strictly increasing time-index tuples. Partitioning those
-tuples according to whether they contain the newest increment gives the exact
-online recurrence
+Tóth, Oberhauser, and Szabó define Random Fourier Signature Features (RFSF),
+including diagonal projection (RFSF-DP) and tensor random projection
+(RFSF-TRP). Equation 38 of the full arXiv v2 paper sums elementwise products
+of independently projected Fourier increments over strictly increasing
+time-index tuples. Partitioning those tuples according to whether they
+contain the newest increment gives the exact online recurrence
 
 \[
 u_{m,t}=u_{m,t-1}+u_{m-1,t-1}\odot g_{m,t},
@@ -1604,11 +1604,11 @@ independent derivation from the paper's feature equation; it is not a claim
 that the paper presents the method as an autoregressive neural layer.
 
 The overlap is substantive at the feature and kernel component level:
-keyless ordered sequence features, random tensor projection, finite-dimensional
-causal state, and linear-in-length construction are already present. The
-paper's evaluated predictor is an SVM over fixed sequence features, so this
-audit does not assert complete-model equivalence to a learned autoregressive
-KSKBL architecture. The finite NumPy check in
+ordered sequence features without query-key lookup, random tensor projection,
+finite-dimensional causal state, and linear-in-length construction are
+already present. The paper's evaluated predictor is an SVM over fixed
+sequence features, so this audit does not assert complete-model equivalence
+to a learned autoregressive KSKBL architecture. The finite NumPy check in
 RFSF_STREAMING_AUDIT.md validates the derived identity for one seeded
 instance only; it does not reproduce the paper's theorem, experiments, or
 learning results.
@@ -1616,6 +1616,17 @@ learning results.
 No new candidate was admitted. Randomly projected signature features and
 their online recurrence are now explicit exclusions from future novelty
 claims unless a separate, falsifiable contribution is established. See P80.
+
+The paper's RFSF-DP branch (Definition 5 and Eq. 31) independently samples
+one two-dimensional Fourier feature per level and diagonal sample index, then
+uses ordered tensor products. Its dimension is
+\(r(2^{M+1}-1)\), with dataset feature cost
+\(O(N\ell r(Md+2^M))\). Partitioning its increasing-index tuples at the
+newest index gives a tensor recurrence with state \(O(r2^M+d)\), exponential
+in truncation order. The DP and TRP branches therefore occupy distinct
+state/compute tradeoffs within the same prior-art feature family. The DP
+identity and its diagnostic layout correction are recorded in
+RFSF_STREAMING_AUDIT.md and PITFALLS.md P81.
 
 ## State-space “kernel” terminology audit — 2026-12-05
 

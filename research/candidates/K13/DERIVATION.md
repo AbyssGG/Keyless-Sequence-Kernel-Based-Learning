@@ -201,7 +201,9 @@ or competitive latency.
    RFSF-TRP sequence feature admits a fixed-size online recurrence derived
    from their Eq. 38; see RFSF_STREAMING_AUDIT.md. Random projection of a
    signature feature state therefore does not by itself escape the prior-art
-   boundary. This is component overlap, not complete-model equivalence.
+   boundary. The same paper's RFSF-DP branch has a tensor recurrence with
+   state exponential in truncation order (Eq. 31). These are component
+   overlaps, not complete-model equivalence.
 5. K3 is the degree-two antisymmetric projection of ordered tensor/path
    signature features. K13 extends the truncation order but does not change
    the underlying algebraic state mechanism. It therefore cannot rehabilitate

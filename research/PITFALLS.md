@@ -53,6 +53,22 @@ prove global originality or guarantee that every future mistake is prevented.
 | P43 | Treating a difficulty created by a chosen representation, such as changing basis coordinates, as an unmet foundational research problem without evidence. | K8 identified coordinate inconsistency after changing an RKHS basis, but gave no task-level failure of existing methods; KAPS already describes online eigenspace and coefficient updates. | State a concrete capability gap and a falsifiable failure under a defined comparison budget. If only coordinate bookkeeping remains, use the standard transformation and do not promote it as a new sequence-learning problem. |
 | P44 | Applying a one-step error identity for an oracle-projected input state to a recursively compressed rollout. | In K8, the local discarded-residual formula assumes `z_t = U_t* mu_t`; after recursive compression, the actual coordinate error depends on accumulated ambient state error. | Define the recursive reconstruction error explicitly, derive its transition, and unroll the residual terms. Label oracle-reset comparisons separately from deployed rollout behavior. |
 
+### P82: skipping style checks after extending a research diagnostic
+
+**Trap.** Assuming a small mathematical diagnostic still follows project
+style after adding a second feature path or generic comparison helper.
+
+**Evidence.** Pylint caught an unused loop variable, excessive local-variable
+counts in duplicated prefix checks, and assigned lambdas in the RFSF
+diagnostic. The issues were fixed by removing the unused binding, sharing the
+prefix-comparison helper, and using named nested functions. No lint rules
+were disabled.
+
+**Control.** Run the configured formatter and linter on research diagnostics
+after structural edits, as for core code. Refactor shared validation logic
+when complexity grows; do not suppress style findings to preserve a quick
+prototype.
+
 ## Candidate review checklist
 
 Before promoting any candidate, record a response for every relevant item:
@@ -959,15 +975,16 @@ equations before recording the derivation as reviewed.
 features, their positive-semidefinite inner-product kernel, or a streaming
 update as a new core contribution.
 
-**Evidence.** Tóth, Oberhauser, and Szabó's RFSF-TRP construction (2025,
-arXiv:2311.12214v2, Eq. 38) uses independently lifted Fourier increments,
-tensor random projections, and a finite feature map with linear-in-sequence-
-length construction cost for fixed dimensions. Partitioning its increasing-
-index sums by the last selected increment yields an exact fixed-width causal
-recurrence. The independent NumPy identity check is recorded in
-RFSF_STREAMING_AUDIT.md. The paper evaluates an SVM over fixed sequence
-features; it is not established as complete-model equivalence to an
-autoregressive neural learner.
+**Evidence.** Tóth, Oberhauser, and Szabó's RFSF-DP and RFSF-TRP
+constructions (2025, arXiv:2311.12214v2, Eqs. 31 and 38) use independently
+lifted Fourier increments and finite sequence features. DP keeps tensor state
+whose dimension is exponential in truncation order; TRP projects each level
+to fixed width. Both have linear-in-sequence-length construction cost for
+fixed feature parameters and admit exact causal recurrences by partitioning
+increasing-index sums at the newest increment. The independent NumPy
+identities are recorded in RFSF_STREAMING_AUDIT.md. The paper evaluates an
+SVM over fixed sequence features; it is not established as complete-model
+equivalence to an autoregressive neural learner.
 
 **Control.** Search signature-kernel approximation and random-feature
 literature before proposing a sketch or recurrence. Compare feature equations,
@@ -975,3 +992,21 @@ state updates, and kernel properties. State whether the overlap is at the
 feature, kernel, or complete-model level. Do not use the difference in
 downstream learner alone to claim a distinct core; require a separately
 specified task-level capability and a falsifiable comparison.
+
+### P81: comparing feature vectors with inconsistent block order
+
+**Trap.** Treating a coordinate-order mismatch between explicit feature
+enumeration and a streaming recurrence as a mathematical failure, or allowing
+a Gram-only check to hide an unintended permutation.
+
+**Evidence.** The RFSF-DP diagnostic initially concatenated explicit features
+sample-major but recurrence features degree-major, unlike the paper's
+degree-major direct-sum definition. Coordinatewise comparison failed at the
+first prefix even though the two layouts differed only by a block
+permutation. Aligning the layouts gave a maximum recurrence difference of
+\(8.882\times10^{-16}\) over 8 prefixes.
+
+**Control.** Specify the direct-sum block order in the feature definition and
+use the same order in the explicit oracle and recurrence. Check coordinatewise
+identity as well as Gram properties; PSD or Gram equality alone can conceal a
+permutation that breaks the declared API layout.

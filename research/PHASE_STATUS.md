@@ -502,21 +502,27 @@ Phases 4–6 remain incomplete.
 ## Phase 1–2 follow-up — RFSF-TRP streaming recurrence audit, 2026-12-05
 
 Reviewed Tóth, Oberhauser, and Szabó's 2025 Random Fourier Signature Features
-paper using its full arXiv v2 HTML and publisher metadata. Equation 38 defines
-the RFSF-TRP feature as projected Fourier increments summed over increasing
-index tuples. An independent partition-by-last-index derivation gives an
-exact descending-degree online recurrence. For fixed truncation and
-projection width, it has fixed recurrent state and linear sequence-length
-work, while the projection contributes quadratic cost in its width. The
-induced realized feature kernel is positive semidefinite.
+paper using its full arXiv v2 HTML and publisher metadata. Equations 31 and 38
+define the RFSF-DP and RFSF-TRP features as lifted increments summed over
+increasing index tuples. Independent partition-by-last-index derivations give
+exact causal recurrences for both. DP has a tensor state exponential in
+truncation order; TRP projects levels to fixed width with quadratic
+per-token projection cost in that width. Both realized feature kernels are
+positive semidefinite and both feature-construction costs are linear in
+sequence length for fixed parameters.
 
-This is direct prior art for random-projected, keyless ordered sequence-kernel
+This is direct prior art for randomized, keyless ordered sequence-kernel
 features and their fixed-state causal evaluation. The paper's reported SVM
 learner is not a complete-model equivalent to a neural autoregressive
 architecture. An independently written NumPy diagnostic matched explicit
-enumeration on 8 prefixes with maximum absolute error 1.776e-15 and produced
-a minimum Gram eigenvalue of 0.6419 for one seeded instance. This does not
-verify concentration guarantees, learning quality, or performance.
+enumeration on 8 prefixes per variant. Maximum absolute errors were
+1.776e-15 (TRP) and 8.882e-16 (DP); minimum Gram eigenvalues were 0.6419 and
+0.09017. A first DP comparison exposed a sample-major versus degree-major
+coordinate ordering mismatch in the diagnostic, recorded as P81; after
+aligning the direct-sum layout, the identity held. Pyink then left the
+diagnostic unchanged, and Pylint rated it 10.00/10 after style issues were
+fixed and recorded as P82. These results do not verify concentration
+guarantees, learning quality, or performance.
 
 No candidate was opened or admitted; K0–K13 dispositions are unchanged.
 Updated the prior-art, similarity, design-space, and pitfall records and added

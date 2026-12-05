@@ -1841,6 +1841,32 @@ RFSF_STREAMING_AUDIT.md, its diagnostic script, and cross-references in the
 prior-art, similarity, design-space, phase, and pitfall records. No core code
 changed; the repository test suite was not run. Phases 4–6 remain incomplete.
 
+## 2026-12-05 — RFSF-DP recurrence and diagnostic layout follow-up
+
+Continued the primary-source review through Definition 5, Eq. 31, Theorem 6,
+Remark 7, and Algorithm 2. The RFSF-DP feature contains, for each of
+\(r\) diagonal samples, tensor levels of dimensions \(2^m\). Partitioning
+ordered increment tuples at the newest index yields the update
+\(v_{m,q,t}=v_{m,q,t-1}+v_{m-1,q,t-1}\otimes
+\delta\hat{\phi}_{m,q,t}\). Its state scales as
+\(O(r2^M+d)\), and its per-token work is \(O(r(Md+2^M))\), consistent with
+the paper's dataset cost. This gives fixed state only for fixed truncation;
+the state is exponential in \(M\). The result is another established feature
+construction, not a KSKBL candidate.
+
+Extended the independent NumPy diagnostic to enumerate RFSF-DP tensor sums
+and compare all prefix features with the derived recurrence. The first run
+failed because the explicit oracle concatenated sample-major blocks while
+the recurrence used the paper's degree-major direct-sum order. This was a
+layout mismatch, not a mathematical counterexample. After aligning layouts,
+the maximum absolute error was 8.882e-16 over 8 prefixes; the minimum Gram
+eigenvalue was 0.09017. Added P81 to preserve the failure and its control.
+These checks remain finite diagnostics, not theorem, learning, or performance
+evidence. Pyink initially requested formatting; Pylint found three style
+issues (an unused variable, excessive locals, and assigned lambdas). All were
+corrected without suppressions; the final checks were Pyink unchanged and
+Pylint 10.00/10. Added P82 to preserve this quality-control requirement.
+
 ## 2026-12-05 — K12 full-text equation-level review
 
 Continued the K12 prior-art audit after locating the authors' arXiv v2 full

@@ -726,13 +726,14 @@ benchmark or a measured end-to-end speed result.
 
 ## Randomly projected signature-kernel features
 
-RFSF-TRP already combines independent random Fourier lifts across ordered
-signature levels, tensor random projection, an explicit finite feature map,
-and a positive-semidefinite sequence kernel. Its feature equation admits an
-exact causal recurrence with fixed state for fixed truncation and projection
-width. Consequently, adding random projection to a signature state, deriving
-its online update, or claiming linear sequence-length feature construction
-does not define an unoccupied KSKBL mechanism.
+RFSF-DP and RFSF-TRP combine independent random Fourier lifts across ordered
+signature levels, finite feature maps, and positive-semidefinite sequence
+kernels. Both feature equations admit exact causal recurrences. RFSF-DP
+keeps tensor state with dimension exponential in truncation order; RFSF-TRP
+uses tensor random projection for fixed-width levels. Consequently, adding
+diagonal or tensor random projection to a signature state, deriving its
+online update, or claiming linear sequence-length feature construction does
+not define an unoccupied KSKBL mechanism.
 
 The reported RFSF learner is an SVM over fixed sequence features. This leaves
 the complete autoregressive learner question open, but that scope difference

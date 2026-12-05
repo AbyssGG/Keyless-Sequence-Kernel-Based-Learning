@@ -232,6 +232,31 @@ claim.
   pending. Phases 4–6 remain incomplete.
 - Git commit: 0643f1e (RFSF audit); this provenance update follows.
 
+## Research artifact provenance — RFSF-DP recurrence follow-up
+
+- Date: 2026-12-05.
+- Artifacts: updates to RFSF_STREAMING_AUDIT.md,
+  diagnostics/rfsf_trp_streaming_identity.py, PRIOR_ART.md,
+  SIMILARITY_AUDIT.md, DESIGN_SPACE.md, ORIGINALITY.md,
+  candidates/K13/DERIVATION.md, PHASE_STATUS.md, RESEARCH_LOG.md, and P80–P82
+  in PITFALLS.md.
+- Type: Further equation-level review of RFSF-DP and independent recurrence
+  derivation. No new candidate or originality claim was created.
+- Source: The same full arXiv v2 HTML, specifically Definition 5, Eq. 31,
+  Theorem 6, Remark 7, and Algorithm 2. The publisher full text remains
+  access-restricted.
+- Diagnostic: The explicit tensor sums and recurrence matched over 8
+  prefixes (maximum absolute error 8.882e-16); the realized Gram matrix
+  minimum eigenvalue was 0.09017. The initial comparison failed because the
+  two diagnostic feature vectors used different direct-sum block orderings;
+  the layout was corrected and the failure recorded as P81.
+- Repository tests: not run; no core implementation changed.
+- Style checks: Pyink check passed; Pylint rated the diagnostic 10.00/10 after
+  fixing findings without disabling rules.
+- Candidate disposition: K0–K13 unchanged; human originality review remains
+  pending. Phases 4–6 remain incomplete.
+- Git commit: pending.
+
 ## Research artifact provenance — KAPS-related eigenfunction-filter audit
 
 - Date: 2026-12-05.
