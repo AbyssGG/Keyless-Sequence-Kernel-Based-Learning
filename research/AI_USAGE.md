@@ -1052,3 +1052,14 @@ prior art. It did not establish a complete-model equivalence because no
 KSKBL candidate was specified. No candidate, source code, test, dataset, or
 experiment was generated. No originality certification is claimed. Details
 and direct links are in `MOMENT_FILTER_PRIOR_ART_SCREEN.md`.
+
+## 2026-12-05 — canonical recurrent realization screen
+
+AI-assisted research inspected the primary arXiv HTML for Grigoryeva and
+Ortega (2021), including the continuation-equivalence state construction,
+input-forgetting condition, canonical quotient theorems, and state-induced
+RKHS readout equations, then checked journal metadata on the publisher
+record. The result was recorded as prior art for minimal predictive states
+and pullback kernels, with no full-model equivalence or originality claim.
+No candidate, source code, test, dataset, or experiment was generated. See
+`CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.

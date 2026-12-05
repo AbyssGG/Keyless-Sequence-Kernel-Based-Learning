@@ -2420,3 +2420,18 @@ The exact all-priors closure limitation is scoped in
 restricted reachable families. No full-model equivalence is assessed because
 there is no complete candidate computation graph. See
 `MOMENT_FILTER_PRIOR_ART_SCREEN.md` for source and access details.
+
+## Canonical predictive quotient and state-induced kernel: 2026-12-05
+
+Grigoryeva and Ortega (2021) define continuation equivalence for causal,
+time-invariant filters with input forgetting. The quotient history classes
+form a canonical realization with append-induced dynamics; for an existing
+state-space model, canonicalization restricts to reachable states and
+quotients states indistinguishable by every future continuation. Their
+state-induced kernel `K(u, v) = <H^F(u), H^F(v)>` is positive semidefinite,
+and its RKHS readout is isometric to the reachable-state span. Thus minimal
+predictive states and a recurrent-state pullback kernel are established
+components. This is not full-model equivalence to any KSKBL candidate and does
+not establish finite state or bounded streaming cost. A generic pullback
+kernel/readout does not create a new state transition. See
+`CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.

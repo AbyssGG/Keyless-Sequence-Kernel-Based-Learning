@@ -434,3 +434,18 @@ The constant-only normalized state is a vacuous exception because it stores
 no prior information. These are scoped filtering constraints, not a sequence
 kernel, a learner, or an originality claim. See
 `research/FINITE_FEATURE_BAYES_CLOSURE.md`.
+
+## Canonical state and pullback-kernel boundary
+
+Canonical realization theory supplies a precise reference for causal state:
+histories are equivalent when every common finite continuation produces the
+same outputs. Under input forgetting, the quotient classes admit a canonical
+append transition and readout. For an already chosen recurrent state map, its
+state inner product also induces a positive-semidefinite kernel on histories;
+the resulting RKHS can reduce empirical-risk fitting of a linear readout to
+the span of reachable states. Neither fact alone gives a new learned
+kernel-based transition or guarantees a finite, cheap streaming realization.
+See `research/CANONICAL_RECURRENT_REALIZATION_SCREEN.md`. Any candidate based
+on predictive quotients, state-induced kernels, or implicit readout reduction
+must compare against this construction and account for the state dimension
+and training-sample support.

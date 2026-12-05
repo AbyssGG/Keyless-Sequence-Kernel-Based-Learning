@@ -1170,3 +1170,14 @@ distinct causal learner. `research/MOMENT_FILTER_PRIOR_ART_SCREEN.md` records
 the equations, sources, comparison limits, and full-text access constraints.
 No K16 was opened and no candidate status changed. Phases 2–3 remain open;
 Phases 4–6 remain incomplete.
+
+## Phase 1 follow-up — canonical recurrent realization, 2026-12-05
+
+Reviewed Grigoryeva and Ortega's canonical realization and RKHS readout
+construction. Under input forgetting, continuation-equivalent histories form
+a canonical causal state; a supplied state-space model can be reduced by
+reachable-state restriction and a Nerode quotient. The inner-product kernel
+of an existing state map is established prior art for readout estimation, not
+by itself a new causal transition. Canonical state dimension may be infinite,
+and the representer expansion depends on training examples. No candidate was
+opened; Phases 2–3 remain open and Phases 4–6 remain incomplete.

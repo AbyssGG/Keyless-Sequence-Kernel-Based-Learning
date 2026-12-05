@@ -740,3 +740,15 @@ future proposal must specify an operative kernel-dependent causal update and
 compare that update mathematically with the reviewed filters and existing
 kernel sequence models. Automated review is not human certification; human
 review remains pending. See `MOMENT_FILTER_PRIOR_ART_SCREEN.md`.
+
+## Canonical predictive-state and pullback-kernel screen: 2026-12-05
+
+Grigoryeva and Ortega (2021) provide direct prior art for continuation-based
+canonical states of input-forgetting causal filters, quotient reduction of
+reachable recurrent states, and positive-semidefinite kernels induced by a
+pre-existing recurrent state functional for empirical-risk readout fitting.
+This narrows any claim based on minimal predictive-state quotients or
+state-induced kernels. It does not establish equivalence to an unspecified
+KSKBL candidate, and the general canonical state need not be finite or cheap
+to compute. No candidate disposition changed; human review remains pending.
+See `CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.

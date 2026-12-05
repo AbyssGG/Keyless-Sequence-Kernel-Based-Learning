@@ -1086,3 +1086,23 @@ a whole. A future direction would need a kernel that changes the causal
 inference computation and a falsifiable capability beyond moment/PCE filters
 and the previously audited kernel filters. No candidate is registered from
 this screen.
+
+## Canonical predictive states and state-induced kernels
+
+Canonical realization theory identifies histories that every finite future
+continuation makes observationally indistinguishable. Under input forgetting,
+the equivalence classes form a canonical causal state, and appending an input
+induces a well-defined transition on those classes. For an existing recurrent
+state functional `H^F`, the pullback `K(u, v) = <H^F(u), H^F(v)>` is a
+positive-semidefinite history kernel whose RKHS is the reachable-state span;
+representer theory can kernelize fitting of a readout. These constructions
+are established prior art, not a new KSKBL mechanism. They also do not
+provide a bounded finite state in general: canonical realizations may be
+infinite dimensional, and the representer expansion depends on training
+histories. See `CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.
+
+A future candidate would need a learning or approximation result for a
+specified predictive quotient under an explicit state and compute budget,
+with a kernel that determines part of the causal update. Merely selecting a
+history-equivalence state or adding its pullback kernel to a recurrent model
+is insufficient.

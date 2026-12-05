@@ -1888,3 +1888,26 @@ changes the inference-time causal update, derive its state and resource
 semantics, and compare the full equations against moment filtering, PCE
 filtering, and related kernel filters before registering a candidate. Record
 full-text access limits. See `MOMENT_FILTER_PRIOR_ART_SCREEN.md`.
+
+### P124: treating canonicalization or a state pullback kernel as a new core
+
+**Trap.** Proposing the quotient of histories by future-output
+indistinguishability, or the pullback kernel of an existing recurrent state,
+as a new KSKBL mechanism without auditing canonical realization theory.
+
+**Evidence.** Grigoryeva and Ortega (2021) construct canonical causal states
+from continuation-equivalence classes under input forgetting, reduce existing
+systems by reachable-state restriction and indistinguishability quotients,
+and define `K(u, v) = <H^F(u), H^F(v)>` for a supplied state functional. The
+kernel's RKHS recovers the reachable-state span and supports representer-form
+readout estimation. The general quotient may be infinite dimensional; the
+readout expansion is indexed by training examples. No complete KSKBL model
+was compared, so this records mechanism-family overlap rather than full-model
+equivalence.
+
+**Control.** State the exact continuation equivalence, input-forgetting
+assumptions, quotient transition, readout, and dimension. Separate a
+state-induced readout kernel from a kernel that determines the inference-time
+causal update. Compare against canonicalization and report training-support
+storage and streaming cost before registering a candidate. See
+`CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.

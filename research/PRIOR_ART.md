@@ -1160,3 +1160,28 @@ the expansion coefficients. This is adjacent Bayesian spectral
 representation, not a causal sequence filter. Equation-level screen,
 limitations, and the resulting research constraint are in
 `MOMENT_FILTER_PRIOR_ART_SCREEN.md`.
+
+## Canonical recurrent realizations and state-induced history kernels
+
+Grigoryeva and Ortega, “Dimension reduction in recurrent networks by
+canonicalization,” *Journal of Geometric Mechanics* 13(4), 647–677 (2021),
+[DOI 10.3934/jgm.2021028](https://doi.org/10.3934/jgm.2021028), also
+available as [arXiv:2007.12141](https://arxiv.org/abs/2007.12141), define a
+canonical state for causal, time-invariant input/output filters with the
+input-forgetting property. Histories are Nerode-equivalent if all finite
+common continuations yield identical outputs; the canonical state is the
+equivalence class, with append-induced dynamics and a well-defined readout.
+For a supplied state-space realization, they reduce to reachable states and
+quotient states indistinguishable by any continuation. In the linear fading-
+memory case, the canonical linear realization may be infinite dimensional.
+
+Section 5 defines the positive-semidefinite pullback kernel
+`K(u, v) = <H^F(u), H^F(v)>_X` from a supplied recurrent state functional.
+Its RKHS is isometrically isomorphic to the span of reachable states, and
+the representer theorem reduces empirical-risk fitting of a linear readout
+to a span of training states/kernel sections. This is direct prior art for
+minimal predictive-state realization and state-induced history kernels. It
+does not by itself give a kernel-derived state transition, a finite bounded
+state, or a constant-cost streaming method. The equation-level comparison
+and access scope are recorded in
+`CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.

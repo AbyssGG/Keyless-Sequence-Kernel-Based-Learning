@@ -1087,3 +1087,15 @@ the publisher page was inaccessible, so full-text equation review is not
 claimed. The screen records component-level overlap only. No candidate,
 source code, data, tests, or experiments were created, and no third-party
 implementation was copied. See `MOMENT_FILTER_PRIOR_ART_SCREEN.md`.
+
+## 2026-12-05 — canonical recurrent realization screen
+
+Reviewed Grigoryeva and Ortega (2021), “Dimension reduction in recurrent
+networks by canonicalization,” using arXiv:2007.12141v2 HTML for the
+input-forgetting and continuation-equivalence definitions, canonicalization
+theorem statements, linear fading-memory realization, and state-induced RKHS
+readout equations. Journal metadata was checked against the publisher record
+for *Journal of Geometric Mechanics* 13(4), 647–677, DOI
+10.3934/jgm.2021028. The review was targeted, not an independent proof audit.
+No candidate, code, data, test, or experiment was created. See
+`CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.

@@ -3003,3 +3003,16 @@ restricted model family applies. No K16 was registered. Full-text access
 limits and the next-step admission criterion are recorded in
 `MOMENT_FILTER_PRIOR_ART_SCREEN.md`. No implementation or experiment was
 added; Phases 4–6 remain incomplete.
+
+### Canonical recurrent realization and pullback kernel — 2026-12-05
+
+A targeted primary-text review found established continuation-equivalence
+states for causal input-forgetting filters and reachable-state quotient
+reduction for supplied recurrent systems. The same paper constructs a
+positive-semidefinite history kernel from a pre-existing recurrent state map;
+its RKHS is the reachable-state span and the representer theorem supports
+readout fitting. This closes the generic “minimal predictive state plus
+state-induced kernel” avenue at the component level. It does not provide a
+finite state or cheap streaming guarantee in general and is not full-model
+equivalence to KSKBL. No candidate was opened. Full comparison and access
+scope are recorded in `CANONICAL_RECURRENT_REALIZATION_SCREEN.md`.
