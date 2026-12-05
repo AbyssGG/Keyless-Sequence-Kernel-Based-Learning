@@ -83,9 +83,12 @@ a prefix signature with a corresponding discretization bound.
   RKHS representation and derive generalization and stability results; they
   also discuss RKHS-norm regularization. The theorem does not replace the
   recurrent update with a bounded-memory, streaming kernel-state algorithm.
-  An implementation that computes a truncated signature or uses a recurrent
-  signature state must separately be compared with existing signature and
-  recurrent-signature methods.
+  If an implementation uses the signature feature read directly for
+  inference, that read passes the kernel-operationality test but remains
+  signature-kernel prior art. If the kernel appears only as a post-hoc
+  interpretation or training regularizer while inference runs the recurrent
+  equation, it does not make that inference implementation kernel-driven.
+  The KSKBL predicate depends on the implementation's exact computation graph.
 - **Keyless scope:** The RNN formulation has no separate token-indexed
   query-to-key retrieval step. That fact makes it relevant to KSKBL's
   operational Keyless constraint, but does not make ordinary recurrence plus
@@ -104,12 +107,14 @@ a prefix signature with a corresponding discretization bound.
 ## KSKBL research consequence
 
 The broad claim “a Keyless recurrent sequence predictor can be described as a
-kernel method” is established prior art. A candidate must identify an
-inference-time kernel operator or kernel-governed state law, define the
-sequence domain and positive-definiteness conditions, and show a testable
-property beyond the signature-RKHS representation, recurrent kernel machines,
-and the existing signature-feature screens. It must also state whether its
-kernel is computed operationally or only characterizes a function class.
+kernel method” is established prior art. Fermanian et al.'s feature-space
+prediction may itself count as a kernel read if implemented as stated. A
+candidate must identify an inference-time kernel operator or
+kernel-governed state law, define the sequence domain and positive-
+definiteness conditions, and show a testable property beyond the
+signature-RKHS representation, recurrent kernel machines, and the existing
+signature-feature screens. It must also state whether its kernel is computed
+operationally or only characterizes a function class.
 
 No KSKBL candidate was opened, no originality status changed, and no core
 code was added. K0–K16 remain rejected; Phase 1 is non-exhaustive, Phase 2 and

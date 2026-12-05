@@ -1658,3 +1658,14 @@ a complete KSKBL model. It must be considered alongside Tino's temporal
 feature-space analysis, recurrent kernel machines, and signature-kernel work.
 No KSKBL candidate or novelty conclusion follows. See
 `RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md` and the K13 records.
+
+## Kernel operability and induced-kernel boundary — 2026-12-05
+
+For any predictor `f` on sequence prefixes, `k_f(u, v) = f(u) f(v)` is a
+rank-at-most-one PSD kernel; any finite-dimensional recurrent state also
+induces an inner-product PSD kernel. These elementary constructions are
+mathematical tautologies, not operative kernel algorithms. The KSKBL gate now
+requires an explicitly defined sequence kernel or feature operator to enter
+the causal state update or inference-time read, with a PSD proof and a
+query-addressing audit. This is a project screening rule, not a new theorem
+or algorithm. See `KERNEL_OPERATIONALITY_GATE.md` and P160.

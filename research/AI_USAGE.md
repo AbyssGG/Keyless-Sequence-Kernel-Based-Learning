@@ -1402,3 +1402,13 @@ comparison. The PSD statement was checked directly from the feature-map
 identity. No code, data, or experiments were copied or reproduced. No KSKBL
 candidate or novelty conclusion was generated. See
 `RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md` and P159.
+
+## Kernel operationality gate — 2026-12-05
+
+AI assistance was used to formalize the rank-one PSD construction
+`k_f(u, v) = f(u) f(v)` and its implication for candidate screening. The
+argument was checked directly by expanding the finite Gram quadratic form.
+This is a standard feature-map fact, not an original theorem. The resulting
+gate was documented as a project constraint; no candidate, code, or
+originality conclusion was produced. See `KERNEL_OPERATIONALITY_GATE.md` and
+P160.

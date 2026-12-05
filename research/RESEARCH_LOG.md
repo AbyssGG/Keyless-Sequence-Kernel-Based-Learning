@@ -3630,3 +3630,20 @@ online kernel-state implementation or a complete KSKBL equivalent. Added
 `RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md` and P159; no candidate was opened and
 no originality status changed. The search remains non-exhaustive; Phases
 4–6 remain incomplete.
+
+## Phase 2 follow-up — kernel operationality boundary, 2026-12-05
+
+Derived a tautology check for the Kernel-Based part of KSKBL. For any scalar
+prefix predictor `f`, the feature map `u -> f(u)` induces the PSD kernel
+`k_f(u, v) = f(u) f(v)`; a vector output gives a rank-at-most-output-dimension
+kernel, and a finite recurrent state gives its own state-inner-product
+kernel. These constructions can be made after any predictor is already
+specified, so kernel existence is not a discriminating architecture
+property. This is a standard PSD identity, not a novel result. Added
+`KERNEL_OPERATIONALITY_GATE.md` and P160 as a focused extension to the
+existing `FOUNDATIONS.md` contract: candidates must define a non-circular
+kernel/feature operator, prove its domain-specific PSD property, show it
+enters the causal update or inference read before prediction, and inspect for
+implicit query-to-token retrieval. No candidate, implementation, or
+originality disposition changed. Phase 2/3 remain open and Phases 4–6 remain
+incomplete.

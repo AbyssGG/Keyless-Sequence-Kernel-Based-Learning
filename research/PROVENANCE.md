@@ -1521,3 +1521,20 @@ used. No candidate, implementation, or test was created. See
 - Scope: no source implementation, text, data, figures, or experiments were
   copied or reproduced. This is prior-art analysis, not a KSKBL candidate,
   equivalence finding, or originality conclusion.
+
+## Research artifact provenance — kernel-operationality gate
+
+- Artifacts: `research/KERNEL_OPERATIONALITY_GATE.md`, the focused extension
+  in `research/FOUNDATIONS.md`, P160, and updates to phase status, research
+  log, prior-art, originality, similarity, design space, pitfalls, AI-use,
+  and provenance records.
+- Sources: the PSD argument is derived directly from the feature-map
+  definition. Relevant sequence-kernel prior art is cross-referenced in
+  `RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md`,
+  `ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md`, and `PRIOR_ART.md`.
+- Work performed: proved the rank-one predictor-kernel and finite-state
+  feature-kernel identities, then specified how a candidate must show that a
+  non-circular kernel participates in inference.
+- Scope: this is a standard mathematical consequence and a project-specific
+  screening rule, not an original theorem, algorithm, or novelty result. No
+  implementation or experiment was added.

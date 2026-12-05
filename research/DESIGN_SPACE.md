@@ -1449,3 +1449,7 @@ Training-path prior art is screened in
 The generic interpretation of recurrent predictors as linear functionals in
 a signature RKHS is also established; it does not itself specify an online
 kernel-state computation. See `RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md`.
+More generally, any predictor can induce a PSD kernel after the fact, so a
+candidate must use an explicitly defined kernel in its causal update or
+inference read. The full admission gate and proof are in
+`KERNEL_OPERATIONALITY_GATE.md` and P160.

@@ -2681,3 +2681,23 @@ update, retention law, or inference read, or whether it only supplies an
 RKHS representation. Compare operative signature-state computations with
 signature kernels, recurrent kernel machines, and recurrent signature
 features. Do not infer algorithmic novelty from a post hoc kernel view.
+
+### P160: using a tautological PSD kernel to satisfy the Kernel-Based gate
+
+**Trap.** Defining \(k(u,v)=f(u)f(v)\) after a recurrent predictor \(f\) is
+already specified, then treating PSD as evidence that the predictor is a new
+kernel algorithm.
+
+**Evidence.** For any finite prefixes \(u_i\) and coefficients \(a_i\),
+\(\sum_{i,j}a_i a_j f(u_i)f(u_j)=(\sum_i a_i f(u_i))^2\ge0\). Thus every
+scalar predictor induces a rank-at-most-one PSD kernel. Every finite
+recurrent state also induces a PSD inner-product kernel. Neither fact implies
+that the model computes with that kernel. See
+`KERNEL_OPERATIONALITY_GATE.md`.
+
+**Control.** Follow the authoritative admission contract in `FOUNDATIONS.md`.
+Define a non-circular sequence kernel or feature operator as part of the
+candidate and show where it enters the causal update or inference-time read.
+Prove its kernel properties on the stated domain, test its effect on
+reachable states, and audit for hidden query-to-past-item retrieval. Treat
+this as an admission gate, not an originality result.

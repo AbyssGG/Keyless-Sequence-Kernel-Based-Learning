@@ -1,0 +1,109 @@
+# Kernel operationality gate
+
+## Purpose
+
+This note supplements the authoritative project definitions and admission
+contract in `FOUNDATIONS.md`. It derives an output-induced-kernel edge case
+and sets a focused admission test for the “Kernel-Based” predicate. It is a
+design constraint, not an algorithm candidate or an originality claim. It
+prevents a generic recurrent predictor from being called kernel-based solely
+because a positive-semidefinite (PSD) kernel can be constructed after the
+predictor has already been defined.
+
+## Representation-only kernels are vacuous
+
+Let \(\mathcal U=\bigcup_{n\ge 0}\mathcal X^n\) be a set of finite input
+prefixes. Let any deterministic recurrent model define a predictor
+\(f:\mathcal U\to\mathbb R\). Define
+
+\[
+k_f(u,v)=f(u)f(v),\qquad u,v\in\mathcal U.
+\]
+
+For any finite set of prefixes \(u_1,\ldots,u_m\) and coefficients
+\(a_1,\ldots,a_m\in\mathbb R\),
+
+\[
+\sum_{i,j=1}^{m}a_i a_j k_f(u_i,u_j)
+=\left(\sum_{i=1}^{m}a_i f(u_i)\right)^2\ge 0.
+\]
+
+Therefore \(k_f\) is a PSD kernel of rank at most one. For a vector-valued
+predictor \(F:\mathcal U\to\mathbb R^q\), the same argument gives the PSD
+kernel \(k_F(u,v)=F(u)^\top F(v)\), whose rank is at most \(q\). A recurrent
+state map \(s:\mathcal U\to\mathbb R^H\) likewise induces the PSD kernel
+\(k_s(u,v)=s(u)^\top s(v)\), whose rank is at most \(H\).
+
+This proves that the bare existence of a sequence kernel or a state-induced
+kernel does not distinguish a model from an arbitrary recurrent predictor.
+The construction is post hoc and may encode the already-computed output. It
+establishes PSD, not Mercer continuity, universality, an online kernel
+algorithm, or an efficient state update. Mercer continuity requires
+additional domain and regularity conditions.
+
+## Candidate admission requirements
+
+A KSKBL candidate must satisfy all of the following before it can pass the
+Kernel-Based gate:
+
+1. **Define the domain.** Specify whether the kernel acts on tokens, finite
+   prefixes, continuous paths, or another sequence space. State boundary,
+   length, and topology assumptions.
+2. **Define the kernel independently of the resulting prediction.** Give
+   \(k_\theta(u,v)\) or a feature map \(\phi_\theta(u)\) as part of the
+   model's mathematics. The kernel may be learned jointly, but it cannot be
+   introduced only as \(f_\theta(u)f_\theta(v)\) or another embedding of the
+   completed output.
+3. **Prove the required kernel property.** Establish symmetry and
+   positive-semidefiniteness on the stated domain, or describe the weaker
+   property accurately if it is not a PSD kernel. Do not use “Mercer kernel”
+   without its needed topological and regularity assumptions.
+4. **Show an operational dependency.** Include the kernel or its feature
+   operator explicitly in the causal state update or inference-time read.
+   Give a reachable-state example where changing that kernel component
+   changes the update or read while non-kernel parameters remain fixed. A
+   kernel used only to reinterpret the final state or regularize training
+   does not establish a kernel-driven inference mechanism.
+5. **Audit the computation graph for hidden addressing.** Inspect the full
+   equations and implementation, not parameter names. If the model computes
+   current-prefix-to-past-item scores and uses them to retrieve token-indexed
+   values, that is query-conditioned retrieval even when the score is called
+   a kernel and no matrix is named “Key.” Such a mechanism does not pass the
+   project's operational Keyless gate without a separately justified
+   definition.
+6. **Compare the operator, not the label.** Check exact equations, state
+   transformations, kernel feature maps, recurrence expansions, and
+   complexity against recurrent kernel machines, signature kernels and
+   recurrent signature features, kernel predictive-state methods, and other
+   screened prior art. A passing definition is not a novelty result.
+
+The operational dependency test supplements the corresponding requirement in
+`FOUNDATIONS.md`; it does not redefine Keyless or Kernel-Based. It is
+necessary, not sufficient: a kernel can genuinely affect inference and still
+reproduce an existing mechanism. A signature-feature read can satisfy the
+kernel dependency test when it is actually used for prediction, while still
+being established signature-kernel prior art. Any claimed non-equivalence
+must be scoped to the compared models and state transformations. Do not claim
+universal non-representability.
+
+## Relation to screened prior art
+
+Fermanian et al. represent recurrent outputs as signature-RKHS functionals
+under specific assumptions, with a discretization bound. Tino analyzes
+temporal kernels induced by recurrent state-space features. Recurrent kernel
+machines and recurrent signature-feature methods use kernels or kernel
+features in sequence computations. These works make a state-induced kernel,
+an RKHS interpretation, a recurrent update, or the word “Keyless” alone
+insufficient evidence of a new core mechanism. See
+`RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md`,
+`ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md`, and `PRIOR_ART.md`.
+
+## Research status
+
+The PSD constructions above are elementary feature-map consequences and are
+not claimed as original mathematics. They establish a project-specific
+screening rule, not a KSKBL algorithm. No candidate was opened, no originality
+status changed, and no core code was added. K0–K16 remain Rejected; K0 remains
+a diagnostic baseline only. Phases 2 and 3 remain open, and Phases 4–6 remain
+incomplete pending an independently derived candidate that passes the
+mathematical and prior-art gates.

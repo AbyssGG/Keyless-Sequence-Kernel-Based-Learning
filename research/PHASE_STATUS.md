@@ -1593,6 +1593,19 @@ does not supply an online fixed-size kernel state. No candidate, code, or
 originality disposition changed. See
 `RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md` and P159.
 
+## Phase 2 follow-up — kernel operationality boundary, 2026-12-05
+
+Proved the elementary but important degeneracy: every scalar prefix predictor
+induces a rank-at-most-one PSD kernel, and every finite-dimensional state
+induces an inner-product PSD kernel. This makes kernel existence alone
+non-discriminating. Added an output-kernel edge case and a focused audit note
+to the existing `FOUNDATIONS.md` admission contract, which requires an
+explicit PSD sequence kernel to enter the causal state update or inference
+read and checks for hidden query-to-past-item addressing. This is a project
+constraint, not a novel theorem or candidate. No originality status changed;
+K0–K16 remain Rejected, and Phases 4–6 remain incomplete. See
+`KERNEL_OPERATIONALITY_GATE.md` and P160.
+
 The full diagnostic suite was rerun on 2026-12-05 using
 `.venv\Scripts\python.exe -m pytest -q`: 68 passed in 1.55 seconds on
 Python 3.14.7, PyTorch 2.15.0+cpu, Windows 11, CPU execution (24 PyTorch CPU
@@ -1600,3 +1613,6 @@ threads; CUDA and XPU unavailable). The exact-integer polynomial diagnostic
 reported degrees 1, 2, 4, 8, 16, 32, 64, 128, and 256 for 0–8 updates, each
 with leading coefficient 1. These results validate existing regression and
 diagnostic code only; they do not validate or train an accepted KSKBL core.
+After the output-induced-kernel documentation update, the same suite was
+rerun on the same environment: 68 passed in 1.62 seconds. This was a
+documentation-only checkpoint; no core code changed.

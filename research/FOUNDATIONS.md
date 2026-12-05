@@ -130,6 +130,16 @@ evaluating this Gram function. Defining \(k_h\) afterward therefore does not
 by itself make an arbitrary recurrent model kernel-based or establish a
 distinct sequence-learning mechanism.
 
+The same degeneracy applies directly to an arbitrary predictor, even if no
+state representation is specified. For any scalar \(f:\mathcal{P}\to\mathbb{R}\),
+\(k_f(p,p')=f(p)f(p')\) is PSD because every finite Gram quadratic form is
+\((\sum_i c_i f(p_i))^2\geq 0\); its rank is at most one. A vector-valued
+predictor \(F:\mathcal{P}\to\mathbb{R}^q\) similarly induces
+\(k_F(p,p')=F(p)^\top F(p')\) of rank at most \(q\). These output-induced
+kernels encode the result of prediction and do not establish kernel-based
+computation. This is a standard feature-map identity, not a new theorem. See
+`KERNEL_OPERATIONALITY_GATE.md` for the focused admission test.
+
 For this project, a candidate must specify its sequence domain and kernel
 family, then derive how the kernel or its constrained feature map participates
 in at least one core operation: causal state formation or update, or

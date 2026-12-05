@@ -2918,3 +2918,14 @@ method” claim. It does not implement a fixed-size online kernel state, so no
 complete-model equivalence is asserted. A KSKBL candidate must distinguish
 an operative inference-time kernel from an induced feature-space
 interpretation. See `RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md`.
+
+## Post hoc induced-kernel boundary — 2026-12-05
+
+Any scalar sequence predictor induces the rank-at-most-one PSD kernel
+`k_f(u, v) = f(u) f(v)`, and any finite-dimensional recurrent state induces
+an inner-product PSD kernel. This is an algebraic consequence of feature-map
+definitions and does not establish kernel-based computation. No candidate
+was assessed by this observation. The admission rule now requires an
+explicit kernel dependency in the causal update or inference read and an
+audit of query-conditioned retrieval; see `KERNEL_OPERATIONALITY_GATE.md`
+and P160.

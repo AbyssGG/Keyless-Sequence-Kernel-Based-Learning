@@ -1088,3 +1088,14 @@ a new KSKBL contribution. It is not a bounded-memory kernel-state algorithm
 and is not a complete-model equivalent to a hypothetical KSKBL architecture.
 No candidate status changed; human review remains pending. See
 `RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md`.
+
+## Kernel-operationality admission constraint — 2026-12-05
+
+The post hoc kernel `k_f(u, v) = f(u) f(v)` is PSD for every scalar sequence
+predictor, and a recurrent state induces a PSD inner-product kernel. This
+standard feature-map fact makes kernel existence alone non-discriminating.
+The focused note clarifies the existing `FOUNDATIONS.md` requirement that a
+candidate's defined kernel enter its causal update or inference read before
+the output is computed. The criterion is necessary, not sufficient, for
+originality. No candidate status changed. See
+`KERNEL_OPERATIONALITY_GATE.md` and P160.
