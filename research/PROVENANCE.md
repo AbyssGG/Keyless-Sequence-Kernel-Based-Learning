@@ -783,7 +783,7 @@ claim.
 - Candidate disposition: K0–K13 remain rejected. No candidate was admitted.
   Phase 1 remains in progress, Phase 3 remains open, Phases 4–6 remain
   incomplete, and human review is pending.
-- Artifact commit: Pending.
+- Artifact commit: `0c2c8db`.
 
 - Supplemental source screened before this artifact commit: Sakamoto and
   Sato, “A Deep State-Space Model Compression Method using Upper Bound on
