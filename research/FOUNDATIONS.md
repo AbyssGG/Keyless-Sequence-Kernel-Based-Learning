@@ -337,3 +337,10 @@ results apply to linear realizations; they do not automatically cover
 nonlinear state encoders. A finite state's induced Gram kernel also does not
 turn this history realization into a kernel-learning mechanism. See
 `research/DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`.
+
+`research/KERNEL_FEATURE_CLOSURE_CONSTRAINT.md` gives a scoped exact-affine-
+closure criterion for finite-rank prefix feature kernels. The criterion is
+a Phase 2 design constraint, not a new algorithm or originality result. Its
+finite-alphabet realization is structurally within weighted-automaton linear
+representations, and its count-feature counterexample shows that closure
+alone does not retain order or guarantee predictive value.

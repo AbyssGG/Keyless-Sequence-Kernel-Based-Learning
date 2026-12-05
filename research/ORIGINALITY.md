@@ -603,3 +603,14 @@ subsequence sequence kernels. This is prior art for sequence-kernel
 evaluation, but the publisher abstracts alone do not establish a causal
 fixed-width learner or a formula-level PSD comparison. No KSKBL candidate was
 opened; see `WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md`.
+
+## Finite-rank prefix-feature closure constraint
+
+The exact affine-closure condition for finite-dimensional PSD prefix features
+is recorded in `KERNEL_FEATURE_CLOSURE_CONSTRAINT.md`. It is an elementary
+well-definedness criterion for linear append operators, not a KSKBL candidate
+or originality claim. On finite alphabets it gives a weighted-automaton
+linear representation; Sp2Learn and the existing K5 audit cover the adjacent
+Hankel/automata realization family. The count-feature counterexample also
+shows why exact closure does not establish order-sensitive task value. K0–K13
+remain rejected and human originality review remains pending.

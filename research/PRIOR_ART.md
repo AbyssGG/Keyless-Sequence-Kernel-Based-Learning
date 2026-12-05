@@ -781,3 +781,20 @@ claims were not independently checked. The abstracts do not establish a
 fixed-width causal next-observation learner or complete-model equivalence to
 KSKBL. See
 `WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md`.
+
+## Linear representations of finite-prefix features
+
+Arrivault et al.'s Sp2Learn paper describes weighted automata as linear
+representations and explains the Hankel-rank factorization used to construct
+transition operators. This is relevant to any finite-dimensional prefix
+feature map with exact affine append transitions: after adjoining a constant
+coordinate, those transitions are a linear representation over the finite
+alphabet. This is a mechanism-family overlap, not an exact equivalence to
+every PSD sequence kernel or kernel learner. The K5 record and
+`KERNEL_FEATURE_CLOSURE_CONSTRAINT.md` state the comparison boundary.
+
+Source: Denis Arrivault, Dominique Benielli, François Denis, and Rémi Eyraud,
+2017 (PMLR record; PDF copyright line states 2016), [Sp2Learn: A Toolbox
+for the Spectral Learning of Weighted Automata](https://proceedings.mlr.press/v57/arrivault16.html),
+PMLR 57, 105–119. The official publisher PDF was inspected for linear representations,
+Hankel rank, rank factorization, and transition construction.

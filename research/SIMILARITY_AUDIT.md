@@ -1976,3 +1976,16 @@ specify a fixed-width causal recurrence, next-observation objective, or
 streaming state interface. This is a scoped mechanism-family finding, not
 complete-model equivalence to KSKBL. No candidate was opened.
 See `WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md`.
+
+## Finite-rank prefix-feature closure
+
+The criterion in `KERNEL_FEATURE_CLOSURE_CONSTRAINT.md` characterizes when a
+finite-dimensional PSD prefix feature admits an exact affine append update.
+The lifted transitions are linear representations of strings and overlap
+structurally with weighted automata and Hankel realization. This does not
+show complete-model equivalence to the weighted-automata sequence-kernel
+papers or to any unspecified KSKBL learner. It is not a candidate and carries
+no originality status. A PSD feature kernel and closed recurrence still need
+an order-sensitive task argument, a learning objective, and comparison with
+recurrent kernel models. The count-feature example `k(p,q)=n(p)^T n(q)`
+collapses permutations and cannot distinguish `AB` from `BA` at readout.

@@ -904,3 +904,21 @@ positive-definiteness assumptions were not available for audit. Do not
 identify an automaton state with a KSKBL recurrent state without checking its
 dependence on input length and its exact update semantics. See
 `WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md`.
+
+## Finite-rank prefix-kernel closure
+
+For a finite feature map \(\phi(p)\) inducing a PSD kernel on prefixes, an
+exact affine append update exists if and only if every finite linear
+dependency among lifted features \((\phi(p),1)\) remains a dependency after
+appending each symbol. This follows by defining the append operator on the
+span of reachable lifted features; dependency preservation is exactly the
+condition that makes the operator well-defined. The full proof and scope are
+in `KERNEL_FEATURE_CLOSURE_CONSTRAINT.md`.
+
+This criterion is a linear-realization boundary, not a candidate. On a finite
+alphabet its lifted transitions are weighted-automaton linear
+representations, and a count-feature kernel satisfies the condition while
+collapsing `AB` and `BA`. Therefore finite rank, PSD, exact streaming closure,
+and Keyless operation do not by themselves imply order-sensitive prediction,
+task sufficiency, or a new kernel-learning mechanism. Do not extend the
+criterion to arbitrary infinite-rank kernels or nonlinear state encoders.

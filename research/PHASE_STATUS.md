@@ -776,3 +776,18 @@ a causal recurrent KSKBL learner. Added an access-limited source screen and
 P96. K0–K13 remain rejected; no candidate, implementation, test, or
 experiment was created. Phase 1 remains in progress, Phase 3 remains open,
 and Phases 4–8 remain incomplete or gated.
+
+## Phase 1–2 follow-up — finite-rank prefix-kernel closure, 2026-12-05
+
+Derived an exact criterion for affine append updates of finite-dimensional
+positive-definite prefix features: every linear dependency among lifted
+features must remain a dependency after each appended symbol. The proof is a
+well-definedness argument on the reachable span, not a new realization
+theorem. The criterion was compared with standard weighted-automaton linear
+representations and the existing K5/Hankel and DHO records. A rank-two count
+kernel provides a counterexample to the inference that exact closure implies
+order-sensitive prediction: it maps `AB` and `BA` to the same state. Added
+`KERNEL_FEATURE_CLOSURE_CONSTRAINT.md`, the PMLR source entry, and P97.
+No K14 was opened; K0–K13 remain rejected. No implementation, test, training
+run, or performance experiment was created. Phase 1–2 remain in progress,
+Phase 3 remains open, and Phases 4–6 remain incomplete.

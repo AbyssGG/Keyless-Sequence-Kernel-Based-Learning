@@ -707,3 +707,21 @@ any submission.
   experiment, or originality claim was created.
 - Primary sources: [2017 ACM proceedings](https://doi.org/10.1145/3055635.3056637)
   and [2021 journal article](https://doi.org/10.1016/j.knosys.2020.106654).
+
+### Phase 1–2: finite-rank prefix-kernel closure constraint, 2026-12-05
+
+- Derived and proved the affine append-closure criterion for a finite-rank
+  PSD prefix feature using dependency preservation in the lifted feature
+  span. This is a scoped elementary argument, not an originality claim.
+- Inspected the official Sp2Learn PMLR PDF for weighted automata as linear
+  representations and the Hankel-rank transition construction. Compared the
+  result against K5, DHO, and the access-limited weighted-automata
+  sequence-kernel screen.
+- Checked the limitation with the exact rank-two count feature: it is PSD and
+  append-updatable but identifies `AB` and `BA`, precluding different
+  state-only predictions at those histories.
+- Added the constraint note and documentation cross-references. No candidate,
+  code, test, experiment, or originality claim was created. Human review
+  remains pending; Phases 4–6 remain incomplete.
+- Primary source inspected: [Sp2Learn
+  (PMLR)](https://proceedings.mlr.press/v57/arrivault16.html).

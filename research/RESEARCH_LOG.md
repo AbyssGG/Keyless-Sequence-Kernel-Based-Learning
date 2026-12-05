@@ -2190,3 +2190,31 @@ design-space and white-paper notes, originality guidance, and P90. No
 candidate was opened; K0–K13 remain rejected. No code, tests, or experiments
 were added or run. Phase 1–2 remain in progress, Phase 3 remains open, and
 Phases 4–6 remain incomplete.
+
+## 2026-12-05 — finite-rank prefix-kernel closure constraint
+
+Started from a concrete Phase 2 question: when does a finite-dimensional PSD
+feature of a prefix admit an exact affine state update under symbol append?
+Lifted each feature with a constant coordinate and proved that the update is
+well-defined exactly when every finite linear dependency among reachable
+lifted features is preserved by appending each symbol. The proof is direct
+linear-map well-definedness on the reachable span; it is not presented as a
+new theorem.
+
+The adversarial check identifies the finite-alphabet realization with the
+weighted-automaton/linear-representation family and connects it to K5's
+Hankel-rank rejection. Sp2Learn's official PMLR PDF was inspected for its
+linear representation and Hankel transition construction. The condition
+does not imply order sensitivity: the PSD count kernel
+`k(p,q)=n(p)^T n(q)` has an exact two-dimensional additive update but
+collapses `AB` and `BA`, so a state-only readout cannot emit different
+required next symbols for them. The DHO comparison is recorded as a
+nullspace-invariance analogy, not equivalence.
+
+Added `KERNEL_FEATURE_CLOSURE_CONSTRAINT.md` and cross-references in the
+foundations, design space, prior-art, similarity, originality, phase, and
+pitfall records. No candidate was opened, no code or test was added, and no
+experiment was run. K0–K13 remain rejected; human review is pending. Phases
+1–2 remain in progress, Phase 3 remains open, and Phases 4–6 remain
+incomplete. Primary source: [Sp2Learn
+(PMLR)](https://proceedings.mlr.press/v57/arrivault16.html).

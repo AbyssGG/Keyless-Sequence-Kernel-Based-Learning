@@ -1312,3 +1312,23 @@ were not available in this review.
 semantics, readout, and learning objective separately. Do not infer
 constant-memory recurrence from an automaton representation. See
 `WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md`.
+
+### P97: treating finite-feature append closure as a new sequence learner
+
+**Trap.** Claiming originality or task sufficiency from a PSD finite-rank
+prefix feature that admits an exact affine update when a symbol is appended.
+
+**Evidence.** Dependency preservation among lifted features
+`(phi(prefix), 1)` is exactly the well-definedness condition for a linear
+append operator on their span. On a finite alphabet, the lifted transitions
+are a weighted-automaton linear representation, a standard realization
+family. A rank-two count feature is PSD and exactly append-updatable yet
+cannot distinguish `AB` from `BA`, so it cannot solve a task requiring
+different next symbols after those histories.
+
+**Control.** Use the criterion only as a scoped affine-closure test. State
+whether the kernel has finite rank, compare the transition realization with
+weighted automata and Hankel methods, and separately prove order sensitivity,
+task value, learning semantics, and a substantive distinction. Do not extend
+the criterion to arbitrary RKHS kernels or nonlinear state maps. See
+`KERNEL_FEATURE_CLOSURE_CONSTRAINT.md`.
