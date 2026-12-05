@@ -1,5 +1,31 @@
 # Research provenance
 
+## Research artifact provenance — rolling fingerprint sequence-kernel screen
+
+- Artifact: ROLLING_FINGERPRINT_SEQUENCE_KERNEL_SCREEN.md, P186, and
+  cross-references in PHASE_STATUS.md, PITFALLS.md, PRIOR_ART.md,
+  ORIGINALITY.md, SIMILARITY_AUDIT.md, DESIGN_SPACE.md, RESEARCH_LOG.md,
+  and AI_USAGE.md.
+- Sources: Karp and Rabin, “Efficient Randomized Pattern-Matching
+  Algorithms,” DOI <https://doi.org/10.1147/rd.312.0249>; Shi et al.,
+  “Hash Kernels,” AISTATS 2009,
+  <https://proceedings.mlr.press/v5/shi09a.html>; Király and Oberhauser,
+  “Kernels for Sequentially Ordered Data,”
+  <https://www.jmlr.org/papers/v20/16-314.html>; Wu et al., “Efficient
+  Global String Kernel with Random Features,” DOI
+  <https://doi.org/10.1145/3292500.3330923> and
+  <https://arxiv.org/abs/1911.11121>.
+- Work performed: derived the collision-kernel PSD argument, checked its
+  relationship to randomized polynomial string fingerprints, and compared
+  the construction with hash kernels, sequentialized kernels, and random
+  string features used for classification.
+- Result: rejected the direction before opening K19 because no distinct
+  learner or capability was specified. Component overlap is documented;
+  exact complete-model equivalence to one paper is not asserted. This is
+  not a global originality determination.
+- No code, data, figures, tests, experiments, or benchmark results were
+  copied or produced. Human review remains pending.
+
 ## Research artifact provenance — predictive-relevance problem screen
 
 - Artifacts: `PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md`, P176–P178, and

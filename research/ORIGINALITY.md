@@ -16,6 +16,21 @@ Distinct Candidate would mean only that the documented search found a
 substantive difference; it would not establish global novelty. The project
 owner must review a candidate before any publication or novelty claim.
 
+## P186 direction screen
+
+The collision-probability function built from randomized polynomial prefix
+fingerprints is PSD by a one-hot feature-map argument. That proof establishes
+kernel validity, not algorithmic originality. Polynomial fingerprints,
+hash-based kernel computation, general sequentialized kernels, and random
+string embeddings are documented prior art. The inspected sources do not
+prove that the exact combination is equivalent to a single complete model.
+The direction was nevertheless rejected before K19 registration because it
+specified no distinct learner, kernel-dependent capability, or
+resource-matched advantage. Classification: component overlap and likely
+mechanical combination; no global novelty claim. Human review remains
+pending. See ROLLING_FINGERPRINT_SEQUENCE_KERNEL_SCREEN.md and
+SIMILARITY_AUDIT.md.
+
 ## Iterative research loop
 
 Prior-art search, mathematical exploration, argument, and prototype work can

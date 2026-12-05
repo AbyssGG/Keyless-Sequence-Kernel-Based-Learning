@@ -6,6 +6,20 @@ This note records structural tests for rejecting superficial candidates before
 implementation. It does not propose a KSKBL algorithm or establish global
 novelty.
 
+## Polynomial fingerprints and collision kernels
+
+A finite-field Horner recurrence can maintain an order-sensitive
+fixed-width prefix fingerprint. Averaging the collision indicator over
+random seeds gives a PSD kernel through a one-hot feature map. Neither fact
+defines the learner: kernel prediction may require storing training
+fingerprints, while a one-hot bucket classifier introduces bucket
+parameters and indexed access. P186 rejects this direction before candidate
+registration because it specifies no distinct learning objective or
+capability. Future work must specify the learner, derive a
+kernel-dependent property, and account for all state, table, support-set,
+and per-token costs. See
+ROLLING_FINGERPRINT_SEQUENCE_KERNEL_SCREEN.md.
+
 ## Finite-state linear mechanisms
 
 Consider a linear time-invariant state update with input \(x_t\), state

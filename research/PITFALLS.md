@@ -1,5 +1,25 @@
 # Research pitfalls and recurrence controls
 
+## P186: treating a rolling fingerprint as a new sequence learner
+
+**Trap.** Treating an order-sensitive fixed-width polynomial hash and its
+collision probability as a new learner because the update is causal and the
+similarity is positive semidefinite (PSD).
+
+**Evidence.** The Horner recurrence is in the Karp–Rabin polynomial
+fingerprint family. The collision function is PSD by the elementary
+one-hot-feature argument. Hash Kernels (Shi et al., 2009), general
+sequentialized kernels (Király and Oberhauser, 2019), and random string
+features used with linear classifiers (Wu et al., 2019) occupy adjacent
+components. The targeted screen found no exact full-model equivalence to a
+single source, but no distinct learner or capability was specified.
+
+**Control.** Specify the learner and objective; show how the kernel affects
+an operative prediction or update; count support storage, bucket parameters,
+and query work; audit indexed reads against the no query-to-history
+retrieval rule. A PSD proof alone does not pass the KSKBL originality gate.
+See ROLLING_FINGERPRINT_SEQUENCE_KERNEL_SCREEN.md and P186.
+
 ## Purpose
 
 This file records specific reasoning errors and overlap traps found during

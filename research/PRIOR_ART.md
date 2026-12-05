@@ -1,5 +1,13 @@
 # Prior-art investigation
 
+## Polynomial fingerprints and hash-based sequence kernels
+
+Karp and Rabin, [“Efficient Randomized Pattern-Matching Algorithms”](https://doi.org/10.1147/rd.312.0249), *IBM Journal of Research and Development* 31(2), 249–260 (1987), use polynomial fingerprints for randomized string matching. The Horner prefix recurrence screened in P186 is in this established fingerprint family.
+
+Shi et al., [“Hash Kernels”](https://proceedings.mlr.press/v5/shi09a.html), AISTATS 2009, study hashing to compute kernels efficiently for data streams and sparse feature spaces, including string and graph applications. Király and Oberhauser, [“Kernels for Sequentially Ordered Data”](https://www.jmlr.org/papers/v20/16-314.html), JMLR 2019, give a general PSD-preserving sequentialization of domain kernels. Wu et al., [“Efficient Global String Kernel with Random Features: Beyond Counting Substructures”](https://doi.org/10.1145/3292500.3330923), KDD 2019, define PSD global string kernels with random string embeddings for linear classifiers.
+
+These works occupy important components and adjacent sequence-kernel learning families. The targeted P186 screen found no evidence of exact complete-model equivalence between one of them and the proposed polynomial collision kernel. It also found no distinct learner, update property, or resource-matched theorem that would support registering the combination as K19. This is not a global novelty determination. See ROLLING_FINGERPRINT_SEQUENCE_KERNEL_SCREEN.md and P186.
+
 ## Scope and method
 
 This investigation uses primary papers or publisher records for causal

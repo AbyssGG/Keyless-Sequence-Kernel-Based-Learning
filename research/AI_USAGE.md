@@ -1,5 +1,17 @@
 # AI use disclosure
 
+## Rolling fingerprint sequence-kernel screen — 2026-12-05
+
+AI assistance was used to derive the finite-field collision-kernel PSD proof,
+identify its polynomial-fingerprint and hash-kernel components, and conduct
+a targeted comparison with sequence-kernel and random-string-feature
+literature. The direction was rejected before K19 registration because no
+distinct learner or capability was established. No code, data, figure,
+test, experiment, or reported result was copied or reproduced. No code,
+tests, or experiments were run. The search is not exhaustive and this is not
+a global originality claim; human review remains pending. See
+ROLLING_FINGERPRINT_SEQUENCE_KERNEL_SCREEN.md and P186.
+
 ## Predictive-relevance problem screen — 2026-12-05
 
 AI assistance was used to inspect the official NIPS 1991 record and paper,

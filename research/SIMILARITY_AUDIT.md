@@ -1,5 +1,24 @@
 # Mathematical similarity audit
 
+## Rolling polynomial fingerprint and collision kernel — 2026-12-05
+
+For a finite alphabet encoded injectively by nonzero elements of a prime
+field, the recurrence \(h_{a,t}=a h_{a,t-1}+c(x_t)\pmod p\) evaluates a
+standard polynomial string fingerprint. The collision function
+\(K(u,v)=\mathbb{E}_a\mathbf{1}\{h_a(u)=h_a(v)\}\) is PSD: every fixed seed
+gives a one-hot feature map, and expectation preserves nonnegative
+quadratic forms. This establishes a sequence-domain kernel, but no learning
+rule follows from the proof.
+
+Polynomial fingerprints, Hash Kernels, PSD-preserving sequence-kernel
+construction, and random string features coupled to linear classification
+are established related work. The screened construction is not shown fully
+equivalent to any one cited model. It also has no distinct learner or
+capability result beyond these components, so the direction was rejected
+before K19 registration. This is a targeted component-overlap finding, not
+a global originality determination. See
+ROLLING_FINGERPRINT_SEQUENCE_KERNEL_SCREEN.md and P186.
+
 ## Predictive relevance versus event surprisal: direction screen — 2026-12-05
 
 For history \(h\), current event \(x\), and future suffix \(F\), the diagnostic \(r_\kappa(h,x)=\operatorname{MMD}_\kappa^2(\mathcal{L}(F\mid h,x),\mathcal{L}(F\mid h))\) distinguishes a change in future law from the one-step surprisal of \(x\). A rare event independent of \(F\) gives an immediate counterexample to identifying the two quantities. The diagnostic is not an online update rule: it requires future-law estimates and a chosen suffix kernel and horizon.

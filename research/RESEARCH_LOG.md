@@ -1,5 +1,29 @@
 # Research log
 
+## Phase 1–3 direction screen — rolling fingerprint sequence kernel — 2026-12-05
+
+Started from the resource question of whether a fixed-bit causal prefix
+summary can define a useful PSD similarity over ordered token histories.
+Derived the finite-field Horner fingerprint and proved the collision kernel
+PSD by representing each fixed-seed collision indicator as a one-hot inner
+product. For distinct fixed words over a finite alphabet encoded by nonzero
+field elements, collision is a root of a nonzero difference polynomial,
+giving the degree-over-field-size bound. This bound is not robust to
+seed-adaptive inputs and weakens for long words relative to the field size.
+
+Compared polynomial fingerprints with Karp–Rabin, hashed kernel computation
+with Shi et al.'s Hash Kernels, sequence-kernel construction with
+Király–Oberhauser, and random string features plus linear learning with
+Wu et al.'s RSE. The screen finds component overlap and an underspecified
+learning rule, but no evidence of exact complete-model equivalence to a
+single cited work. It rejects the direction before K19 registration because
+it contributes no distinct learner or capability theorem. Added P186 and
+cross-indexed the screen. No code, tests, experiments, or benchmarks were
+added or run. K0–K18 remain rejected; Phase 1 and Phase 3 remain open;
+Phases 4–6 remain incomplete. Human review is pending. See
+ROLLING_FINGERPRINT_SEQUENCE_KERNEL_SCREEN.md.
+
+
 ## 2026-12-04 — Phase 0 inspection and K0 audit
 
 ### Question
