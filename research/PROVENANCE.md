@@ -280,8 +280,8 @@ claim.
 - Candidate disposition: K0–K13 unchanged; no candidate was opened. Human
   originality review remains pending. Phases 4–6 remain incomplete.
 - Git commits: f447522 (initial predictive-state source review), 8921e42
-  (provenance for the initial review), and pending for the corrected induced-
-  kernel interpretation recorded in P84.
+  (provenance for the initial review), 7012fef (corrected induced-kernel
+  interpretation and P84), and this follow-up for the correction's hash.
 
 ## Research artifact provenance — KAPS-related eigenfunction-filter audit
 
