@@ -1791,3 +1791,17 @@ description length, or sample efficiency. No code, tests, or experiments
 were added or run. K0–K16 remain rejected; Phases 1–2 remain in progress,
 Phase 3 remains open, and Phases 4–6 remain incomplete. See
 `FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md` and P172.
+
+## Phase 1–2 follow-up — computable universal prediction boundary — 2026-12-05
+
+Inspected Leshem's arXiv v1 definitions and Theorem IV.3 for an uncovered
+universal-prediction boundary. The source proves a computable
+primitive-recursive-expert mixture with explicit sublinear regret under
+individual-sequence zero-one loss, but uses an increasing active expert set
+and supplies no fixed-state or bounded-compute guarantee. Its stationary-
+ergodic result is scoped to computable binary laws and Martin-Löf random
+realizations; no log-loss extension was derived. This constrains universal
+claims and candidate task scope, but defines no kernel mechanism. No K17,
+code, tests, or experiments were added. K0–K16 remain rejected; Phases 1–2
+remain in progress, Phase 3 remains open, and Phases 4–6 remain incomplete.
+See `PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md` and P173.

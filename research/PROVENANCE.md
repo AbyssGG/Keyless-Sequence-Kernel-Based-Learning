@@ -1745,3 +1745,24 @@ used. No candidate, implementation, or test was created. See
   sequences. No extension to log loss, stationary ergodic laws, exact-real
   neural states, or resource-matched compute was proved. Human originality
   review remains pending.
+
+## Research artifact provenance — primitive-recursive superpredictor screen
+
+- Artifacts: `PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md`, P173,
+  and cross-references in `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`,
+  `DESIGN_SPACE.md`, `PHASE_STATUS.md`, `ORIGINALITY.md`, `RESEARCH_LOG.md`,
+  and `AI_USAGE.md`.
+- Source: Amir Leshem, “Universal Individual-Sequence Prediction with a
+  Primitive-Recursive Superpredictor,” arXiv:2607.25712v1,
+  <https://arxiv.org/abs/2607.25712>.
+- Work performed: inspected the full arXiv v1 HTML for definitions, the
+  countable expert mixture, Theorem IV.3 and its regret bound, the
+  stationary-ergodic Bayes-error result, the finite-state separation, and
+  stated computational limits.
+- Result: recorded adjacent prior art that bounds universal-prediction
+  claims for fixed computable models. No KSKBL candidate, implementation,
+  test, or experiment was added.
+- Scope: the source uses individual binary sequences and conditional
+  zero-one loss. No log-loss theorem or resource-matched finite-state
+  baseline was derived. No proof, code, or experiment was independently
+  reproduced; human originality review remains pending.

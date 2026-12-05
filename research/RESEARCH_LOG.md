@@ -3894,3 +3894,18 @@ operation count, model description length, or sample efficiency. Rejected
 the problem formulation before candidate generation; no K17, algorithm,
 code, tests, or experiments were produced. See
 `FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md` and P172.
+
+## Phase 1 prior-art screen — primitive-recursive superpredictor — 2026-12-05
+
+External search followed the open constraint from the finite-state screen:
+universal claims need a computational predictor-class boundary. Inspected
+Leshem's full arXiv v1 HTML, including the expert/loss definitions,
+Theorem IV.3 and its fixed-expert regret bound, the computable stationary-
+ergodic Bayes result, and the finite-state separation. The work establishes
+a computable but non-primitive-recursive growing-expert master under
+individual-sequence conditional zero-one loss; it supplies neither a
+Mercer kernel nor a fixed-width recurrent update. Its theoretical results
+constrain universality claims but do not establish equivalence or a
+resource-matched advantage for KSKBL. Added the prior-art screen and P173;
+no K17, code, test, or experiment was produced. See
+`PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md`.

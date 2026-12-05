@@ -3086,3 +3086,15 @@ compute, model description, or sample budgets. Cifuentes et al. (2026) is
 adjacent prior art for finite-state prediction under 0–1 miss rate, not an
 equivalence to KSKBL log-loss learning. No candidate status changed. See
 `FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md` and P172.
+
+## Primitive-recursive superpredictor boundary
+
+Leshem's computable PR-superpredictor aggregates a countable class of
+primitive-recursive forecasters under individual-sequence zero-one loss.
+Its fixed-expert regret guarantee is a general universal-prediction result,
+not an operative sequence kernel or a KSKBL-equivalent update. A fixed
+finite-state, rational-output recurrent predictor over binary inputs falls
+within the expert class under the stated assumptions, but the master uses
+growing computation and is not a matched-resource comparator. The result limits unqualified
+universal-prediction claims; no K0–K16 mechanism is classified by it. See
+`PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md` and P173.

@@ -1571,3 +1571,17 @@ Exact-real states are excluded. Future work must define an additional
 resource budget and a restricted source family before a kernel-dependent
 advantage can be meaningfully tested. See
 `FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md` and P172.
+
+## Computability limits for universal sequence prediction
+
+Leshem's PR-superpredictor provides an asymptotic zero-one-loss comparator
+for every fixed primitive-recursive predictor on every individual binary
+sequence, with an explicit square-root regret term. In the paper's binary
+setting, a finite-state, deterministic-transition model with effectively
+represented forecasts is a finite-state predictor and hence lies in that
+expert class. This does not give a practical or resource-matched
+baseline: the master is computable but not primitive recursive and evaluates
+an increasing expert set. It does rule out broad claims of universal
+individual-sequence superiority for a fixed computable KSKBL model. A
+candidate must target a narrower source family, loss, and resource budget.
+See `PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md` and P173.

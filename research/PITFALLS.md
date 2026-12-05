@@ -2969,3 +2969,26 @@ FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md.
 budget before comparing predictors. Keep state-cardinality inclusion
 separate from compute-, description-length-, and sample-constrained claims.
 Do not open a candidate or claim kernel benefit from the inclusion result.
+
+### P173: claiming universal individual-sequence prediction
+
+**Trap.** Claiming that one computable KSKBL predictor is universally
+optimal over every computable predictor or every binary sequence, or
+transferring a zero-one prediction theorem to log loss.
+
+**Evidence.** Leshem (2026) proves that no computable probabilistic master
+competes on every individual sequence with all total computable deterministic
+predictors. The paper separately constructs a computable, non-primitive-
+recursive mixture that competes with every fixed primitive-recursive
+forecaster under cumulative conditional zero-one loss, and proves a
+finite-state separation. The master evaluates an increasing expert family
+and has no fixed-state or bounded-compute guarantee. Its stationary-ergodic
+result uses computable binary sources and Martin-Löf random realizations; it
+is not a log-loss result. See
+PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md.
+
+**Control.** State the source class, loss, computability and precision
+assumptions, and resource limits in any universality claim. Distinguish
+individual-sequence zero-one error from probabilistic log loss. Treat the
+superpredictor as theoretical prior art, not as a fixed-resource KSKBL
+baseline or implementation template.

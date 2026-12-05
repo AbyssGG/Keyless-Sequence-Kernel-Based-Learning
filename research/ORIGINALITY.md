@@ -1210,3 +1210,12 @@ The related Cifuentes et al. (2026) preprint is recorded only within its
 individual-sequence, binary 0–1 prediction-game scope. This screen opens no
 K17, changes no K0–K16 disposition, and makes no originality claim. Human
 review remains pending. See P172.
+
+## Computable universal prediction boundary — 2026-12-05
+
+Leshem's primitive-recursive superpredictor is adjacent theory for universal
+prediction, not a KSKBL algorithm or an equivalent kernel mechanism. The
+screen restricts its claims to individual-sequence zero-one loss and notes
+the master's unbounded resource profile. It rules out no task-specific
+kernel contribution and establishes no originality result. No K17 was
+opened; K0–K16 remain rejected; human review remains pending. See P173.

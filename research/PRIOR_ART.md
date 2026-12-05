@@ -1783,3 +1783,9 @@ an S-bit finite-state kernel subclass is contained in the unrestricted
 finite-state class. The cited prediction-game theorem uses binary 0–1
 miss-rate and individual sequences, and must not be relabeled as a
 stationary-source log-loss theorem.
+
+## Computable universal prediction beyond finite-state machines
+
+| Work | Contribution and mathematical mechanism | Relation to KSKBL design space | Classification and access |
+| --- | --- | --- | --- |
+| Amir Leshem, [“Universal Individual-Sequence Prediction with a Primitive-Recursive Superpredictor”](https://arxiv.org/abs/2607.25712), arXiv:2607.25712v1 (2026) | Under cumulative conditional expected zero-one loss on individual binary sequences, proves that no computable master competes with all total computable deterministic predictors. Constructs a computable mixture over rational primitive-recursive experts with an explicit (O(\sqrt{N})) regret term for every fixed expert. Derives Bayes-error optimality on Martin-Löf random realizations of computable stationary-ergodic binary sources and strict separation from finite-state prediction. | Adjacent theoretical prior art for predictor-class scope and universal prediction claims. The master is computable but not primitive recursive, has a growing active expert set, and has no fixed-state or bounded per-token compute guarantee. It uses zero-one loss, not log loss, and defines no Mercer kernel or KSKBL state update. | Full arXiv v1 HTML inspected for definitions, Theorem IV.3, the regret expression, stationary-ergodic result, finite-state separation, and computational limitations. No implementation, proof reproduction, or experiment was made. See PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md and P173. |

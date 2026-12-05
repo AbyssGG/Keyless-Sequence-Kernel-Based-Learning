@@ -1541,3 +1541,13 @@ repository's finite-state screens. The class-inclusion proposition in
 finite-state encoding; it is labeled elementary and non-original. No code,
 data, proofs, or reported results were copied or reproduced. No KSKBL
 candidate or originality claim was generated. See P172.
+
+## Primitive-recursive superpredictor screen — 2026-12-05
+
+AI assistance was used to locate and inspect the full arXiv v1 HTML for
+Leshem's universal individual-sequence prediction paper. The documented
+comparison covers its predictor class, zero-one loss, regret guarantee,
+stationary-ergodic scope, and increasing expert set. No algorithm, proof,
+code, data, or experiment result was copied or reproduced. No KSKBL
+candidate or originality claim was generated. See
+PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md and P173.
