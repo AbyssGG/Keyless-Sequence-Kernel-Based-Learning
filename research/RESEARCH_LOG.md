@@ -4110,3 +4110,19 @@ incomplete. No originality claim is made.
   `KERNEL_DICTIONARY_ADAPTATION_PRIOR_ART_SCREEN.md`.
 - Scope: equation-level prior-art screen. Historical results were not
   reproduced and no source code or figures were copied.
+
+## Phase 1 follow-up — Functional Wiener Filter prior art — 2026-12-05
+
+Inspected Colburn et al.'s 2026 primary arXiv v3 HTML derivation, including
+its feature-time PSD operator, MMSE pseudoinverse solution, finite-lag
+difference equation, error assumptions, and complexity table; checked the
+publisher metadata and DOI. The FWF is direct prior art for broad keyless
+finite-history nonlinear RKHS prediction. Its read is not query-addressed;
+for fixed lag sizes it retains a bounded raw tap window rather than a learned
+compressed recurrent state. Its operator domain is feature-time covariance,
+not one standalone Mercer function over arbitrary complete prefixes. No
+equation-level equivalence to K0–K17 is claimed. The 2023 FWF precursor was
+inspected only at arXiv abstract/metadata level. Added a focused screen,
+cross-index updates, and P182. No candidate, code, tests, or experiments were
+added or run. K0–K17 remain rejected; Phase 1 remains targeted and
+non-exhaustive, Phase 3 remains open, and Phases 4–6 remain incomplete.

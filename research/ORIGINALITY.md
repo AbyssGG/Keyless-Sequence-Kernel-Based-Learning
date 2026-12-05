@@ -1260,3 +1260,17 @@ complete-model equivalence to KSKBL. K8 and K17 remain rejected for their
 previously recorded reasons; this screen changes no candidate disposition
 and makes no originality claim. See
 `KERNEL_DICTIONARY_ADAPTATION_PRIOR_ART_SCREEN.md` and P181.
+
+## Functional Wiener Filter: 2026-12-05
+
+Colburn et al.'s FWF is direct prior art for causal finite-lag nonlinear
+kernel filtering. Under strict stationarity, its data-dependent PSD
+feature-time second-moment operator determines an MMSE readout by a
+pseudoinverse. The method avoids query-addressed retrieval and uses a bounded
+raw tap history for fixed window sizes. It does not define a compressed
+learned recurrent state or a single pairwise kernel over arbitrary complete
+prefixes. This substantially narrows the broad KSKBL positioning, but it
+does not establish full-model equivalence to K0–K17 or an unspecified neural
+KSKBL architecture. No candidate was opened and no originality disposition
+changed. K0–K17 remain rejected; human review remains pending. See
+`FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md` and P182.

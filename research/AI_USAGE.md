@@ -1635,3 +1635,15 @@ and brief technical descriptions was copied. No source code, data, figures,
 or reported experiments were used. K17 was rejected; no originality
 certification or performance claim was made. See the K17 derivation and
 three prior-art screens.
+
+## Functional Wiener Filter prior-art screen — 2026-12-05
+
+AI assistance was used to inspect Colburn et al.'s primary 2026 arXiv v3
+HTML derivation and the publisher record, and to compare the FWF's feature-
+time second-moment operator and finite-lag MMSE readout with the project's
+Keyless and Kernel-Based definitions. The 2023 predecessor was reviewed only
+through its primary arXiv abstract and metadata. The screen records direct
+prior art and scope boundaries; it does not claim equation-level equivalence
+to K0–K17 or global originality. No code, data, figures, or experiment
+results were copied or reproduced. No K18 candidate was opened. See
+`FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md` and P182.

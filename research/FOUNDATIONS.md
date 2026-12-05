@@ -539,6 +539,17 @@ not a distinct KSKBL contribution. A candidate must derive a different
 causal state update and show its mathematical and resource distinction.
 See STABLE_KERNEL_SEQUENCE_SCREEN.md.
 
+Colburn et al.'s Functional Wiener Filter is additional direct prior art for
+this broad category. It uses a data-dependent, positive-semidefinite
+second-moment operator over nonlinear feature-time coordinates to fit a
+causal finite-lag predictor by an MMSE projection. Its readout does not
+retrieve token contents through query-addressed keys. The source uses a
+bounded raw tap window for fixed embedding/window sizes, rather than a
+learned compressed recurrent state, and it does not define a single Mercer
+similarity over arbitrary complete prefixes. This is a formal boundary, not
+a basis for excluding it from broad keyless kernel-filtering prior art. See
+`FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md`.
+
 ## Recursive kernel evaluation is established prior art
 
 Wang (2026) derives a positive-definite temporal kernel with the paired-

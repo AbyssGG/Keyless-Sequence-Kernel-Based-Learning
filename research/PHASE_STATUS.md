@@ -15,12 +15,17 @@ history functionals. The paper lacks a scalar kernel over observed complete
 histories; this does not remove the broad overlap or establish equivalence
 to a neural KSKBL architecture. A separate source screen records 2015
 supervised adaptation of kernel dictionary centers as component prior art,
-without treating it as a recurrent sequence-state mechanism. No K18 was
-opened; K0–K17 remain rejected.
+without treating it as a recurrent sequence-state mechanism. K0–K17 remain
+rejected. A further screen records Colburn et al.'s
+Functional Wiener Filter as direct prior art for keyless finite-lag
+nonlinear RKHS sequence filtering and data-dependent feature-time covariance
+readout, while distinguishing its raw tap buffer from a compressed recurrent
+state. No equation-level equivalence to K0–K17 is asserted; no K18 was
+opened.
 Phase 1 remains in progress, Phase 3 remains open, and Phases 4–8 remain
 incomplete. See
 `PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md`, `FOUNDATIONS.md`,
-`KERNEL_OPERATIONALITY_GATE.md`, and P176–P181.
+`KERNEL_OPERATIONALITY_GATE.md`, and P176–P182.
 
 ## Summary
 

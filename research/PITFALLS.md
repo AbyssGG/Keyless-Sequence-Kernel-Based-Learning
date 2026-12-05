@@ -3147,3 +3147,27 @@ equations; account for support storage and query-to-support kernel work; and
 audit any sequence adaptation against the project's Keyless gate. See
 `KERNEL_DICTIONARY_ADAPTATION_PRIOR_ART_SCREEN.md` and
 `KAPS_TRANSFER_AUDIT.md`.
+
+### P182: excluding finite-lag kernel filters from sequence-kernel prior art
+
+**Trap.** Assuming that a kernel sequence method must be a Transformer-like
+attention layer, an online recurrent neural state, or a pairwise Mercer
+function over every complete prefix. That misses finite-lag nonlinear
+filters whose data-dependent RKHS operator directly determines causal
+predictions.
+
+**Evidence.** The Functional Wiener Filter builds a positive-semidefinite
+second-moment matrix over nonlinear lag-feature and time coordinates, then
+fits its minimum-mean-square-error readout by a pseudoinverse. It avoids
+query-addressed token retrieval. With fixed tap sizes it uses bounded raw
+history, but does not learn a compressed recurrent state. The method is
+strong prior art for the broad keyless kernel-filtering category, without
+being equation-level equivalent to K0–K17 or every possible KSKBL model.
+
+**Control.** Search non-neural adaptive filtering and finite-impulse-response
+methods. Record the kernel domain, finite-history representation, causal
+target alignment, stationarity assumptions, fitted coefficient rule, and
+raw-history/state costs. Do not treat the absence of complete-prefix kernel
+notation as a lack of sequence-level overlap, and do not infer complete-model
+equivalence from a shared broad category. See
+`FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md`.

@@ -3151,3 +3151,18 @@ coordinate transport or K17's RKHS projection transition. The full-model
 relation to an unspecified KSKBL learner is not established. The source's
 tracking and error claims were not reproduced. See
 `KERNEL_DICTIONARY_ADAPTATION_PRIOR_ART_SCREEN.md`, `PRIOR_ART.md`, and P181.
+
+## Functional Wiener Filter and finite-lag RKHS prediction
+
+Colburn et al.'s 2026 FWF defines a data-dependent PSD second-moment
+operator over finite lagged Gaussian-kernel features. Its stationary MMSE
+solution is \(w^*=U^\dagger\rho\), and its readout is a nonlinear finite-lag
+difference equation. This is direct prior art for the broad keyless,
+kernel-based finite-history filtering category: no query-to-token-address
+retrieval is used, and fixed tap sizes require only bounded raw input
+history. The method is not a learned compressed recurrent state; its kernel
+domain is feature-time covariance, not a single similarity over arbitrary
+complete prefixes. The earlier 2023 FWF preprint is included as lineage, but
+only its arXiv abstract was reviewed. No exact equivalence to K0–K17 was
+established, and this screen is not a global originality determination. See
+`FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md` and P182.

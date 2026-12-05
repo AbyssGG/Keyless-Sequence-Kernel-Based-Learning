@@ -97,6 +97,22 @@ universal non-representability.
 
 ## Relation to screened prior art
 
+### Functional Wiener Filter boundary
+
+Colburn et al.'s Functional Wiener Filter constructs a positive-semidefinite
+second-moment operator over nonlinear feature-time coordinates and uses its
+cross-moment projection to determine a finite-lag causal predictor. This is
+an operative kernel-based learning rule, and its read is not
+query-addressed retrieval of historical token contents. Its domain is a
+feature-time covariance over an explicit finite history, rather than one
+stand-alone Mercer function over arbitrary complete prefixes; its streaming
+history is a finite raw tap buffer, not a learned compressed state. This
+source occupies the broad keyless kernel-filtering direction without
+establishing equivalence to a particular KSKBL recurrent model. Candidates
+must compare the domain, feature lift, target alignment, stationarity
+assumptions, coefficient solution, state semantics, and resources. See
+`FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md`.
+
 ### OHSVGP classification boundary
 
 OHSVGP ([Chen et al., NeurIPS 2025](https://arxiv.org/html/2502.08736v4))

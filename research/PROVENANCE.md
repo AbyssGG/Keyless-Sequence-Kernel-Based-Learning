@@ -1898,3 +1898,27 @@ used. No candidate, implementation, or test was created. See
 - Scope: targeted literature review only. No code, tests, experiments,
   source data, figures, or results were copied or reproduced. Human review
   remains pending. First archival commit: `811d408ecb0230849aad826fe028c356b861dca9`.
+
+## Research artifact provenance — Functional Wiener Filter screen
+
+- Artifact: `FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md`, P182, and
+  cross-references in `FOUNDATIONS.md`, `KERNEL_OPERATIONALITY_GATE.md`,
+  `DESIGN_SPACE.md`, `PRIOR_ART.md`, `ORIGINALITY.md`,
+  `SIMILARITY_AUDIT.md`, `PHASE_STATUS.md`, `RESEARCH_LOG.md`,
+  `AI_USAGE.md`, and `PITFALLS.md`.
+- Sources: Colburn et al., “A Closed-Form Solution for Kernel Adaptive
+  Filtering,” *Signal Processing* 244 (2026), DOI
+  [10.1016/j.sigpro.2026.110543](https://doi.org/10.1016/j.sigpro.2026.110543),
+  and arXiv:2402.03497v3; Colburn et al., “The Functional Wiener Filter,”
+  arXiv:2301.00291.
+- Work performed: checked the 2026 full arXiv HTML equations, assumptions,
+  finite feature approximation, induced feature-time second-moment matrix,
+  pseudoinverse MMSE readout, finite-lag interpretation, and paper-reported
+  complexity. Checked the publisher-indexed article metadata. Reviewed only
+  the 2023 predecessor's primary arXiv abstract and metadata.
+- Result: FWF is direct prior art for broad keyless finite-history nonlinear
+  RKHS filtering, but no full-model equation equivalence to K0–K17 was
+  established. No K18 was opened and no candidate status changed.
+- Scope: targeted review; no code, data, figures, or results were copied or
+  reproduced. The paper's experiments were not reproduced, code was not
+  audited, and human review remains pending.

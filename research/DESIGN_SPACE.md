@@ -521,6 +521,20 @@ history-state transition, and it is not equation-level equivalent to K8's
 coordinate transport or K17's RKHS projection recurrence. See
 `KERNEL_DICTIONARY_ADAPTATION_PRIOR_ART_SCREEN.md` and P181.
 
+Colburn et al.'s Functional Wiener Filter occupies a closer sequence-level
+direction: under strict stationarity it forms a data-dependent positive-
+semidefinite second-moment operator over nonlinear lag features and solves a
+finite-history MMSE predictor by a pseudoinverse projection. The read is
+Keyless under the project's operational definition because it does not
+retrieve token contents by query-to-address comparison. For fixed tap sizes,
+it has bounded raw-history storage, but no learned compressed recurrence.
+This is not equation-level equivalence to K0–K17. It blocks broad novelty
+claims for finite-lag nonlinear RKHS filtering, feature-time covariance
+fitting, and the closed-form \(U^\dagger\rho\) solution. A future candidate
+must establish a materially different kernel domain, state transition, or
+learning objective with a falsifiable capability under matched assumptions.
+See `FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md` and P182.
+
 ### Basis-transported kernel mean state
 
 K8 derived the coordinate update obtained by projecting the recursive

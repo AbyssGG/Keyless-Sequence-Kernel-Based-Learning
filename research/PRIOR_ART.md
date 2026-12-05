@@ -1812,3 +1812,26 @@ Schmidhuber, [“Netzwerkarchitekturen, Zielfunktionen und Kettenregel”](https
 ## Recurrent compression by raw-history re-scanning
 
 Pari, Bahlous-Boldi, and Agrawal, [“Dynamic Compression in Recurrent Networks”](https://arxiv.org/abs/2608.17896), arXiv:2608.17896v1 (2026), retain the raw prefix and selectively process earlier tokens again after a later task reveals which information matters. The active recurrent state is fixed-width, but total persistent history memory grows with sequence length. This does not meet KSKBL's fixed total-history-memory objective and does not define a Mercer sequence kernel. See `DYNAMIC_COMPRESSION_PRIOR_ART_SCREEN.md`.
+
+## Data-dependent RKHS nonlinear sequence filtering
+
+Colburn, Sanchez Giraldo, Li, and Principe, [“A Closed-Form Solution for
+Kernel Adaptive Filtering”](https://doi.org/10.1016/j.sigpro.2026.110543),
+*Signal Processing* 244 (2026), article 110543, also available as
+[arXiv:2402.03497v3](https://arxiv.org/abs/2402.03497v3), define a
+Functional Wiener Filter. Under strict stationarity, a finite tap-delay
+embedding is mapped into explicit finite-dimensional Gaussian-kernel
+features. Their feature-time second-moment matrix \(U=\mathbb{E}[q_tq_t^\top]\)
+is positive semidefinite, and the minimum-mean-square-error predictor uses
+weights \(w^*=U^\dagger\rho\), where \(\rho=\mathbb{E}[Z_tq_t]\). The result
+is a nonlinear finite-lag difference equation whose feature-time covariance
+determines the readout. It does not use query-to-token-address retrieval;
+for fixed embedding and window sizes, it can retain a finite raw tap buffer.
+This is direct prior art for the broad keyless kernel sequence-filtering
+direction, but it is not a learned compressed recurrent state and it does
+not define a single Mercer similarity over arbitrary complete prefixes.
+No equation-level equivalence to K0–K17 is claimed. The earlier 2023 FWF
+preprint, [“The Functional Wiener Filter”](https://arxiv.org/abs/2301.00291),
+is recorded as lineage only; its abstract describes a correntropy-based
+lagged RKHS, but its equations were not audited in this pass. See
+`FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md` and P182.
