@@ -1115,8 +1115,10 @@ restricted reachable families, latent transitions, or approximation.
 Classical finite-dimensional filtering sources were screened adversarially.
 Sawitzki (1981) gives an earlier discrete-time exponential-family
 characterization; Ferrante and Runggaldier (1990) give related necessary
-conditions. Their publisher abstracts were reviewed, but both full texts
-were unavailable, so exact theorem overlap remains unresolved.
+conditions. Runggaldier and Spizzichino (2001) construct finite-dimensional
+filter-conjugate families under selected model assumptions. The first two
+full texts were unavailable; the 2001 text was inspected through a
+non-publisher mirror. Exact theorem overlap remains unresolved.
 No candidate or implementation was created. K0–K15 remain rejected; Phase 3
 is still open, Phases 4–6 remain incomplete, and human review remains
 pending. See `FINITE_FEATURE_BAYES_CLOSURE.md`, P120, and the source entries

@@ -2370,6 +2370,10 @@ Runggaldier (1990) give related necessary conditions; only the publisher
 abstract was available. Exact theorem equivalence for either source remains
 unresolved. Hazewinkel et al. (1983) analyze a specific
 stochastic model, while Brigo (1997/2000) gives selected exact
-finite-dimensional families. The K15 fixed-uniform-prior count predictor
+finite-dimensional families. Runggaldier and Spizzichino (2001) explicitly
+study closure of a selected finite-parameter filter family under dynamic
+Bayes updates and give sufficient constructions. Their restricted-family
+setting is relevant prior art, not an equation-level match to the all-priors
+finite-moment obstruction. The K15 fixed-uniform-prior count predictor
 remains a restricted-family exception to any broader reading. No K16 was
 opened and no candidate originality status changed.

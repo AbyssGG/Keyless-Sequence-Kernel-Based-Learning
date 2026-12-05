@@ -1070,6 +1070,18 @@ The article full text was unavailable. This is direct prior art for the
 general finite-dimensional filtering problem; the exact relation to the
 specific all-priors finite-moment propositions remains unresolved.
 
+Runggaldier and Spizzichino, “Sufficient conditions for finite dimensionality
+of filters in discrete time: a Laplace transform-based approach,”
+*Bernoulli* 7(2), 211–221 (2001), [DOI: 10.2307/3318736](https://doi.org/10.2307/3318736),
+define a finite-dimensional filter through a selected finite-parameter family
+closed under the dynamic Bayes update and construct sufficient conditions for
+such families. Their paper is closely related to exact restricted-family
+filtering, including exponential-family constructions. Its state-family
+restriction differs from the all-priors finite-moment quantifier here, so it
+is not marked equivalent. The Project Euclid record and author-affiliated
+catalog metadata were checked; the full text inspected for this screen was a
+non-publisher mirror.
+
 Hazewinkel, Marcus, and Sussmann, “Nonexistence of finite-dimensional filters
 for conditional statistics of the cubic sensor problem,” *Systems & Control
 Letters* 3(6), 331–340 (1983), [author-hosted paper](https://ir.cwi.nl/pub/10178/10178D.pdf),

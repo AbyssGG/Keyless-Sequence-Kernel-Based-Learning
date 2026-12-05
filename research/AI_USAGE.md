@@ -1009,8 +1009,11 @@ review covered Ferrante and Runggaldier (1990) and the earlier Sawitzki
 (1981). The Sawitzki abstract characterizes finite-dimensional discrete-time
 filter systems through exponential families under regularity conditions;
 the Ferrante abstract gives related necessary conditions. Both full texts
-were unavailable, so exact theorem overlap remains unresolved. These works
-were used to constrain scope, not as evidence that the derived proposition is
-novel or equivalent to their theorems. No code, data, tests, experiments, or
-third-party implementations were created or copied. Human review remains
-pending; no candidate was opened.
+were unavailable. The full text of Runggaldier and Spizzichino (2001), which
+constructs selected finite-dimensional filter-conjugate families, was
+inspected through a non-publisher mirror after its Project Euclid and
+institutional records were checked. Exact theorem overlap remains
+unresolved. These works were used to constrain scope, not as evidence that
+the derived proposition is novel or equivalent to their theorems. No code,
+data, tests, experiments, or third-party implementations were created or
+copied. Human review remains pending; no candidate was opened.

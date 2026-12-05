@@ -2920,10 +2920,12 @@ The adversarial literature review included Sawitzki (1981), whose publisher
 abstract characterizes finite-dimensional discrete-time filter systems by
 exponential families under regularity conditions; Ferrante and Runggaldier
 (1990), whose abstract gives related necessary conditions; Hazewinkel,
-Marcus, and Sussmann (1983); and Brigo's selected exact exponential-family
-filters. The Sawitzki and Ferrante full texts were unavailable, so exact
-theorem overlap is unresolved. These works establish close historical
-context, not equation-level identity with this scoped proposition. The
-argument is an elementary operator-invariance application, not a novelty
-claim. No candidate, source code, test, or experiment was added. Phases 4–6
-remain incomplete and human review remains pending.
+Marcus, and Sussmann (1983); Brigo's selected exact exponential-family
+filters; and Runggaldier and Spizzichino (2001), who construct filter-
+conjugate families under selected model assumptions. The Sawitzki and
+Ferrante full texts were unavailable; the 2001 article was inspected through
+a non-publisher mirror. These works establish close historical context, not
+equation-level identity with this scoped proposition. The argument is an
+elementary operator-invariance application, not a novelty claim. No
+candidate, source code, test, or experiment was added. Phases 4–6 remain
+incomplete and human review remains pending.

@@ -1057,3 +1057,8 @@ abstract was available, so equation-level overlap remains unresolved.
 
 Taylor & Francis publisher metadata and its indexed abstract were reviewed for Günther Sawitzki (1981), "Finite dimensional filter systems in discrete time," *Stochastics* 5(1–2), 107–114, DOI 10.1080/17442508108833176.
 The abstract states an exponential-family characterization of finite-dimensional filter systems under regularity conditions. The article full text was unavailable, so its exact relation to the finite-feature closure propositions remains unresolved. This is close prior-art context, not evidence of novelty or equation-level equivalence. No code, data, tests, or experiments were added.
+
+### Restricted-family finite-filter source check
+
+Reviewed Wolfgang J. Runggaldier and Fabio Spizzichino (2001), “Sufficient conditions for finite dimensionality of filters in discrete time: a Laplace transform-based approach,” *Bernoulli* 7(2), 211–221, DOI 10.2307/3318736. The Project Euclid article record and the University of Rome institutional catalog were checked; the full text used for equation-level reading was a non-publisher mirror.
+The paper defines a finite-dimensional filter by closure of a selected finite-parameter family of filter densities under the dynamic Bayes update, then gives sufficient constructions for selected models and exponential-family observations. This is direct background for restricted-family closure, but does not match the all-priors finite-moment quantifiers in `FINITE_FEATURE_BAYES_CLOSURE.md`. No code, data, tests, or experiments were added.

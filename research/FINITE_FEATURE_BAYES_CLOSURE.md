@@ -183,7 +183,16 @@ prediction, and filtering distributions must be of exponential class. The
 full texts were unavailable in this review, so no equation-level equivalence
 is claimed. Hazewinkel, Marcus, and Sussmann (1983) analyze nonexistence for
 a specific continuous-time cubic-sensor filtering problem using realization
-and Lie-algebra methods.
+and Lie-algebra methods. Runggaldier and Spizzichino (2001) define a finite-
+dimensional filter through closure of a selected finite-parameter family of
+filter densities under a dynamic Bayes update, then construct sufficient
+conditions for such families, including natural exponential-family cases.
+Their setup restricts the reachable distribution family and includes a
+latent transition; it does not state the all-priors finite-moment result
+proved here. The paper's text was inspected through a non-publisher mirror,
+with its record cross-checked against Project Euclid, JSTOR, and the authors'
+institutional catalog. This is closely related prior art, not evidence of
+equivalence or novelty.
 That problem and proof are not the discrete static-likelihood propositions
 above. Brigo (1997 manuscript; published in 2000) constructs exact
 finite-dimensional filters for selected nonlinear systems and prescribed
@@ -235,5 +244,12 @@ remain incomplete.
   unavailable. It is direct prior art for finite-dimensional discrete-time
   filtering and exponential-family characterizations. The precise relation
   to the scoped moment-update propositions remains unresolved.
+- Wolfgang J. Runggaldier and Fabio Spizzichino. 2001. [Sufficient conditions
+  for finite dimensionality of filters in discrete time: a Laplace
+  transform-based approach](https://doi.org/10.2307/3318736). *Bernoulli*
+  7(2), 211–221. The Project Euclid record and a non-publisher full-text
+  mirror were reviewed. The paper constructs finite-dimensional filter-
+  conjugate families under stated model assumptions; it is prior art for
+  restricted-family closure, not the all-priors finite-moment proposition.
 
 No code, dataset, external implementation, test, or experiment was produced.

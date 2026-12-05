@@ -708,9 +708,11 @@ extends the obstruction to arbitrary deterministic updates of normalized
 finite moment vectors, but not to general nonlinear state encoders. The
 finite-dimensional-filter literature is close prior-art context. Sawitzki
 (1981) gives an earlier discrete-time exponential-family characterization,
-and Ferrante and Runggaldier (1990) give related necessary conditions. Their
-full texts were unavailable here, so theorem-level equivalence remains
-unresolved. Neither proof covers nonlinear sufficient
+Ferrante and Runggaldier (1990) give related necessary conditions, and
+Runggaldier and Spizzichino (2001) construct selected finite-dimensional
+filter-conjugate families. The first two full texts were unavailable; the
+2001 text was inspected through a non-publisher mirror. Theorem-level
+equivalence remains unresolved. Neither proof covers nonlinear sufficient
 statistics on restricted reachable families, general latent transitions, or
 approximate filters. K0–K15 remain rejected and no new candidate was opened.
 The source scopes and limitations are recorded in `PRIOR_ART.md` and the

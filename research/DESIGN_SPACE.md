@@ -1045,6 +1045,7 @@ cover general nonlinear state encoders, latent transitions, approximate
 closure, or finite latent domains. The exact finite-dimensional filtering
 literature includes discrete-time exponential-family characterizations and
 exact filters for selected families; compare Sawitzki (1981), Ferrante and
-Runggaldier (1990), Hazewinkel et al. (1983), and Brigo (1997/2000) in the
-source list in the note. The Sawitzki and Ferrante full texts were
-unavailable, so equation-level overlap is unresolved.
+Runggaldier (1990), Runggaldier and Spizzichino (2001), Hazewinkel et al.
+(1983), and Brigo (1997/2000) in the source list in the note. The Sawitzki
+and Ferrante full texts were unavailable; the 2001 paper was inspected via a
+non-publisher mirror. Equation-level overlap remains unresolved.
