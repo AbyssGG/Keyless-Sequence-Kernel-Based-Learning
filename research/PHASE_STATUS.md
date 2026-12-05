@@ -3,7 +3,7 @@
 ## Summary
 
 The project has not completed Phase 6 for a KSKBL algorithm. The Phase 3
-originality gate remains open: K0–K14 have all been rejected as core
+originality gate remains open: K0–K15 have all been rejected as core
 candidates, and no human originality review has occurred. The later phases
 depend on admitting a candidate, so diagnostic code and tests do not count as
 completion of Phases 4–8.
@@ -13,10 +13,10 @@ completion of Phases 4–8.
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K14 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kVNN polynomial-kernel Volterra layers, EWS, Volterra signature, K-prop temporal-filter gradient propagation, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, Kernel Analog Forecasting and streaming KAF, SPARE recurrent-state compression, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, Kernel Occupation Readout, kernel dynamical models, kernel state-space models, discrete history operators, weighted shared-prefix tree kernels including the Solomonoff prefix kernel, and weighted-automata sequence kernels. The KAPS, multi-state recurrent kernel, FRACTAL, ICML 2026 group-composition, and weighted-automata full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
-| 2. Independent mathematical research | In progress | K0–K14 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. A new K14 resource check derives the standard lower bound H >= q^m - 1 for continuous exact encodings of every q-symbol horizon-m law; it is not a candidate. No candidate has survived. |
-| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K14 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
-| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11–K14 have no code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K15 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kVNN polynomial-kernel Volterra layers, EWS, Volterra signature, K-prop temporal-filter gradient propagation, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, Kernel Analog Forecasting and streaming KAF, SPARE recurrent-state compression, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, Kernel Occupation Readout, kernel dynamical models, kernel state-space models, discrete history operators, weighted shared-prefix tree kernels including the Solomonoff prefix kernel, weighted-automata sequence kernels, and finite-Fourier circular filtering. The KAPS, multi-state recurrent kernel, FRACTAL, ICML 2026 group-composition, and weighted-automata full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
+| 2. Independent mathematical research | In progress | K0–K15 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. K14 has a scoped continuous-encoding dimension bound. K15's finite Fourier moments are not closed for unrestricted priors. No candidate has survived. |
+| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K15 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
+| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11–K15 have no core code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
 | 5. Correctness verification | Not complete | The current 68-test suite exercises diagnostic mechanisms and prior-art regressions only. K8–K10 NumPy witnesses check limited mathematical identities; K11–K14 have no core implementation. No test suite validates an accepted PyTorch KSKBL core. |
 | 6. Learning verification | Not complete | The one-seed K0 lag-one probe is a rejected-candidate sanity check. No learning experiment has tested an accepted KSKBL mechanism. |
 
@@ -1052,3 +1052,35 @@ not define a kernel operator or an admitted candidate. The KRA dual-read
 derivation was also corrected to state Gaussian noise, independence,
 fixed-design, and initialization assumptions; see P117. No experiment or
 implementation was added, and the phase statuses above are unchanged.
+
+## Phase 2–3 follow-up — circular moments and exact copy baseline, 2026-12-05
+
+K15 derives a circular latent-phase prediction task and its exact Fourier
+moment update. A positive-definite phase kernel weights the moments, but
+its positive weights are invertible coordinate scalings and do not supply a
+load-bearing kernel transition. A pair of allowed priors shows that any
+finite moment truncation is not exactly closed under the stated observation
+update. Fourier circular filtering is established prior art. K15 is
+rejected before core implementation; no experiment or originality claim
+follows. See `candidates/K15/DERIVATION.md`.
+
+The isolated script `research/diagnostics/circular_moment_witness.py` used
+NumPy periodic quadrature to check the K15 counterexample for retained orders
+2–8, including the next-bit probability distinction at order 2. It reported
+a maximum absolute error of 1.24e-16. This verifies the finite numerical
+identity only; it does not establish reachable-history nonclosure for a
+single fixed initial law and does not test a KSKBL core. The full repository
+suite was rerun after the script refactor: 68 passed in 2.43 seconds. The
+separate copy witness checked 87,380 cases with maximum log-loss error
+4.44e-16. Phases 4–6 remain incomplete.
+
+The copy resource baseline now gives an exact average log-loss optimum for
+all integer state counts, with a modulo-state construction and a finite
+exhaustive diagnostic. It excludes the public clock and exact arithmetic
+workspace from the retained-state count. This is a standard information
+theory application, not an accepted kernel or neural algorithm. Phases 4–6
+remain incomplete; human review remains pending.
+
+The existing pytest suite was rerun on 2026-12-05 and reported 68 passed in
+4.96 seconds. It does not exercise K15, the standalone copy witness, or an
+accepted KSKBL core; it does not close Phase 5.

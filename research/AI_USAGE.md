@@ -955,3 +955,26 @@ changed or run; the repository status and Markdown diff formatting were
 checked. K0–K14 remain rejected, no K15 was opened, and human review remains
 pending. See `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md` and P115–P116 in
 `PITFALLS.md`.
+
+## 2026-12-05 — K15 and finite-bit copy follow-up
+
+Codex and parallel review agents derived and reviewed the K15 circular
+moment hypothesis. The review identified an invertible kernel-weight
+rescaling, an unrestricted-prior nonclosure witness, and prior circular
+Fourier filtering work. K15 was rejected before implementation. A separate
+review derived the arbitrary-state-count copy optimum and modulo-state
+construction, and Codex implemented and ran a small exact-arithmetic witness.
+These are task-specific information-theoretic checks, not evidence of a new
+kernel mechanism or a trained model. Source scope, commands, results and
+limitations are in the respective artifacts. Human review remains pending.
+
+## 2026-12-05 — K15 numerical counterexample verification
+
+Codex checked the K15 Fourier-moment derivation against a NumPy periodic-grid
+quadrature witness for retained orders 2–8 and added the script to the
+research diagnostics. The result is consistent with the analytic prior-class
+counterexample; it does not establish reachability from one fixed process or
+learning performance. The KIT institutional record and primary-paper link
+were checked for bibliographic scope. No third-party code, data, figures, or
+reported experiment was copied. The witness is AI-assisted and requires
+researcher review; the K15 originality disposition remains Rejected.

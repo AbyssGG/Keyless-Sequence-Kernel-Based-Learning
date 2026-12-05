@@ -86,6 +86,14 @@ fixed-feature kernel forecaster with finite streaming statistics; see
 
 ## Extended screening: recurrent kernels and adjacent models
 
+Pfaff, Kurz, and Hanebeck, [*Multimodal Circular Filtering Using Fourier
+Series*](https://publikationen.bibliothek.kit.edu/1000051023), Fusion 2015,
+711–718, use finite Fourier coefficients of the square-root density for
+recursive circular filtering. This is direct prior art for K15's circular
+Fourier-filter direction; it is not a claim that their square-root state is
+the same as K15's raw moment vector. The primary paper was inspected and
+its results were not reproduced. See `candidates/K15/DERIVATION.md`.
+
 These works do not all implement the K0 recurrence. They constrain broader
 claims about kernel-based sequence learning, recurrent memory, or parallel
 state updates.

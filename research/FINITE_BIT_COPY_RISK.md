@@ -48,9 +48,62 @@ each stored bit and probability one-half to every remaining bit. With the
 free clock, this uses at most \(2^b\) retained states and attains
 \(L=(d-b)\ln 2\). Thus the lower bound is tight for this uniform source and
 this protocol. If probability one is prohibited, this value is an infimum
-approached as the probabilities of the stored bits tend to one. No matching
-claim is made here for other values of \(M\), loss functions, or source
-families.
+approached as the probabilities of the stored bits tend to one. The following
+section gives the exact value for every integer \(M\). No claim is made for
+other loss functions or source families.
+
+### Exact value for arbitrary state counts
+
+Let \(N=2^d\), \(m=\min(M,N)\), and write \(N=am+r\) with integers
+\(a\geq1\) and \(0\leq r<m\). The exact optimum in this protocol is
+\[
+ L^*=\frac{(m-r)a\ln a+r(a+1)\ln(a+1)}{N}.
+\]
+For the lower bound, condition on the complete random tape \(R\). The
+encoder then partitions the \(N\) equally likely words into at most \(m\)
+nonempty classes of sizes \(n_j\). The conditional entropy equals
+\(N^{-1}\sum_j n_j\ln n_j\). Splitting a class cannot increase this sum;
+a minimum uses \(m\) classes. If two sizes differ by at least two, moving
+one element from the larger to the smaller decreases the sum, since
+\(x\ln x\) is convex. The minimizing sizes are \(a\) and \(a+1\), with
+\(r\) of the latter. This holds for each fixed tape, so randomization cannot
+improve the bound.
+
+The bound is attainable while retaining only \(m\) states. Interpret the
+word as an integer \(w\in\{0,\ldots,N-1\}\) in most-significant-bit-first
+order. During input, update \(z\leftarrow(2z+x)\bmod m\) from \(z=0\), so
+the final state is \(w\bmod m\). For \(\ell\) copy bits remaining, define
+\(c_\ell(z)=\#\{u:0\leq u<2^\ell,\ u\equiv z\pmod m\}\).
+For bit \(x\in\{0,1\}\), use
+\[
+ Q(x\mid z,\ell)=
+ \frac{c_{\ell-1}((z-x2^{\ell-1})\bmod m)}{c_\ell(z)},\qquad
+ z\leftarrow(z-x2^{\ell-1})\bmod m.
+\]
+The numerator counts suffixes with leading bit \(x\), so the two
+probabilities sum to one whenever \(c_\ell(z)>0\). Define outputs
+arbitrarily for unreachable zero-count states. Under teacher forcing the
+state update uses the observed bit, and the product of probabilities
+telescopes to \(1/c_d(w\bmod m)\). Residue classes have exactly the sizes
+above, achieving the entropy bound. If \(M>N\), use only \(m=N\) states.
+
+The state count excludes the public clock, read-only code, fixed task
+parameters and temporary arithmetic. Exact computation of counts involves
+integers up to \(2^d\); its bit precision and execution cost are not
+constant in \(d\). This is an elementary task-specific coding construction,
+not a kernel mechanism, an originality claim, or a hardware efficiency
+result.
+
+## Finite diagnostic
+
+Run `.venv\Scripts\python.exe research\diagnostics\finite_bit_copy_witness.py`
+on Windows from the repository root. On 2026-12-05, the script enumerated
+\(d=1,\ldots,8\), every \(1\leq m\leq2^d\), and every word: 87,380
+word/state-count cases. It checked exact rational normalization and the
+telescoping word probability, then compared mean log loss with the formula.
+The maximum floating-point discrepancy was \(4.44\times10^{-16}\). This is
+a finite arithmetic check, not a proof for arbitrary \(d\) or a KSKBL model
+or learning experiment.
 
 ## Interpretation and limits
 
@@ -85,4 +138,10 @@ abstract was reviewed, not all paper proofs. Han, Jiang, and Wu,
 COLT 2024, analyze statistical prediction risk via compression for HMM and
 renewal classes. Its training-sample and source assumptions differ from the
 fixed-word state budget above; the proceedings abstract was reviewed.
-These sources do not certify the novelty of this elementary bound.
+Bhatt, Nazer, Ordentlich, and Polyanskiy, [*Information-Distilling
+Quantizers*](https://doi.org/10.1109/TIT.2021.3059338), *IEEE Transactions
+on Information Theory* 67(4), 2472–2487 (2021), relate finite quantizers,
+conditional entropy, and log-loss optimal prediction. Their author manuscript
+Section V was inspected; the modulo streaming construction above is a
+task-specific application, not a claimed new general quantization theorem.
+These sources do not certify the novelty of this elementary result.

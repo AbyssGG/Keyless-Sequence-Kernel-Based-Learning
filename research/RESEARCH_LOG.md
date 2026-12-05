@@ -2816,3 +2816,58 @@ kernel dictionaries. The original KAARMA journal full text was not reviewed
 in this pass, so it is a mechanism-family warning, not an equation-level
 equivalence or a fixed-total-memory claim. The bibliographic record and
 access limitation are in `PRIOR_ART.md`.
+
+## 2026-12-05 — K15 circular-moment screen and general copy optimum
+
+Defined a hidden-phase, binary-observation prediction task and derived its
+Bayesian Fourier-moment transition. A finite positive-definite circular kernel
+weights those moments, but its positive weights can be removed by invertible
+coordinate scaling. For every retained order \(K\geq2\), two admissible
+priors agree on all retained moments and produce different \(K\)-th moments
+after the same observation. This counterexample uses arbitrary priors and
+does not establish reachability from a single fixed initial law.
+
+The primary Pfaff–Kurz–Hanebeck (2015) paper covers recursive circular
+Fourier filtering and square-root-density coefficients that preserve
+nonnegativity. Its full model is not claimed identical to K15. K15 supplies no
+load-bearing kernel operator, closed finite state, or comparison advantage
+and is rejected before core implementation. See `candidates/K15/DERIVATION.md`
+and P118. No K15 model code, learning test, training, or benchmark was
+produced; a standalone arithmetic witness is documented in the follow-up
+below.
+
+For the separate uniform-word copy protocol, a balanced-partition entropy
+argument gives the exact optimum for all integer state counts; a modulo-state
+encoder and conditional suffix-count decoder attain it. This is a scoped
+application of established finite quantization and log-loss theory, not a
+KSKBL algorithm or novelty claim. Its count arithmetic and clock are not
+included in persistent-state bits. The standalone diagnostic
+`research/diagnostics/finite_bit_copy_witness.py` enumerated 87,380 cases
+for word lengths 1–8; exact rational checks passed and maximum average
+log-loss discrepancy was 4.44e-16. Pyink check passed, Pylint scored 10/10,
+and Mypy found no issues. This finite diagnostic does not prove the general
+formula or verify a trained model. See `FINITE_BIT_COPY_RISK.md` for the
+derivation and access-scoped sources. Phases 4–6 remain incomplete; human
+review remains pending.
+
+The existing repository suite was also run with
+`.venv\Scripts\python.exe -m pytest -q`: 68 tests passed in 4.96 seconds.
+It exercises the existing diagnostic code and does not test K15 or an
+accepted KSKBL core. The standalone copy witness is not part of that suite.
+
+### K15 counterexample verification follow-up
+
+Added `research/diagnostics/circular_moment_witness.py`, an isolated NumPy
+periodic-quadrature check of the analytic K15 prior pair. Orders 2–8 have
+equal moments through the retained order before the observation and a
+post-update order-K difference of \(\varepsilon a\); at K=2 the next-bit
+probability difference is \(\varepsilon^2a/2\). The script reported a
+maximum absolute error of 1.24e-16. This checks the displayed counterexample,
+not reachability from one fixed initial distribution, finite-precision
+filter quality, or model learning. A refactored run of both standalone
+diagnostics produced the same copy result: 87,380 cases and maximum loss
+error 4.44e-16. Pyink left both scripts unchanged and Pylint scored both
+10.00/10, and Mypy reported no issues. The full suite reported 68 passed in
+2.43 seconds, but does not exercise either diagnostic or an accepted KSKBL
+core. K15 remains rejected;
+Phases 4–6 remain incomplete and human review remains pending.

@@ -2319,3 +2319,19 @@ mechanism. This is a prior-art classification, not complete-model
 equivalence to an unspecified KSKBL core. No code or source implementation
 was copied, and no reported result was reproduced. See
 `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+## K15 circular Fourier-filter screening: 2026-12-05
+
+K15's moments follow from rotating a circular posterior and multiplying it
+by a trigonometric likelihood. Pfaff, Kurz, and Hanebeck (Fusion 2015)
+already study finite Fourier representations in recursive circular filtering
+and use square-root-density coefficients to preserve positivity. Their
+representation is not equation-level identical to K15's moments. K15's
+positive kernel weights can be removed by an invertible change of coordinates,
+and a stated pair of priors proves finite-moment nonclosure for its chosen
+task. These findings support rejection as a KSKBL core without claiming that
+all circular filters are equivalent. See `candidates/K15/DERIVATION.md`.
+The standalone NumPy witness `research/diagnostics/circular_moment_witness.py`
+checks the retained-moment collision and update for orders 2–8; it is a
+numerical diagnostic of this counterexample, not an implementation of a
+filter or evidence of learning ability.

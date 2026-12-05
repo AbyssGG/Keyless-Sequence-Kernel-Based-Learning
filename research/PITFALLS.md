@@ -73,7 +73,7 @@ Before promoting any candidate, record a response for every relevant item:
   mechanisms; compare finite-state filters, recurrent kernel states, budgeted
   dictionaries, recursive high-order kernels, finite-rank limits, temporal
   reservoir kernels, and recurrent GP kernels.
-- [ ] P45–P117: inspect newer source-specific controls, including predictive
+- [ ] P45–P118: inspect newer source-specific controls, including predictive
   sufficiency, random-feature signatures, finite predictive-state witnesses,
   online kernel states, and experiment/provenance traps.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited
@@ -1746,3 +1746,23 @@ or the same dual expression for arbitrary incoming states.
 initialization and scope whenever using a probabilistic derivation to check a
 deterministic recurrence. Separate the core state from any convolution or
 other auxiliary state. See `KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+### P118: treating weighted Fourier moments as a new kernel filter
+
+**Trap.** Adding positive kernel weights to a truncated moment filter and
+claiming that the kernel changes the causal operator, or assuming finite
+moment truncation remains closed under Bayesian conditioning.
+
+**Evidence.** K15's positive weights are removable by invertible coordinate
+scaling. Its likelihood couples moment \(k\) to \(k\pm2\); two permitted
+priors with the same retained moments yield different updated moments.
+Fourier-based circular filtering with a positivity-preserving density
+representation has established prior art in Pfaff et al. (2015).
+
+**Control.** Compare state and update after undoing coordinate changes,
+construct explicit equal-state histories or priors, and distinguish a general
+prior-class counterexample from reachable states of one fixed process. The
+NumPy witness checks the displayed prior-class example but does not establish
+reachable-history nonclosure for one fixed initial law. See
+`candidates/K15/DERIVATION.md` and
+`research/diagnostics/circular_moment_witness.py`.

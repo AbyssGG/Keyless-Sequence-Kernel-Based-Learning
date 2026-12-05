@@ -42,6 +42,7 @@
 | K12: finite-group product state with kernel readout | 2026-12-05 | Explore a causal order-sensitive fixed state by composing finite-group elements, then define a PSD kernel over the terminal states. | Rejected before implementation: equation-level review of Marchetti et al. (ICML 2026) establishes direct overlap in cumulative-product task and decoded prefix computation, while not establishing identity of latent state parameterizations or arbitrary kernel readouts. The state kernel is a standard pullback, and the product quotient loses distinctions not invariant to that product. No task-level gap or separate learning rule was established. See candidates/K12/DERIVATION.md. | `d3b642c` (initial archive); `b95d067` (full-text equation audit). |
 | K13: truncated path-signature state | 2026-12-05 | Derive an order-sensitive finite tensor state from path increments and induce a sequence kernel from its feature map. | Rejected as a distinct core mechanism: it is a truncated path-signature feature state with standard chunk multiplication and inner-product kernel; direct signature-kernel and recurrent signature-feature prior art applies. See `candidates/K13/DERIVATION.md`. | `f03520c` (candidate disposition); `0643f1e`, `8351896`, `c83762c` (subsequent signature-prior-art screens). |
 | K14: predictive-law quotient kernel | 2026-12-05 | Preserve only distinctions between finite-alphabet histories that change the entire conditional future law; construct a positive-definite kernel over those laws. | Rejected before implementation: the base weighted shared-prefix kernel has exact component-level prior art in Hamzi and Hutter (2026, Eq. 16), up to the empty-prefix term and extension to infinite paths. Predictive-law state semantics and conditioning/shift evolution also overlap kernel causal states and HSE-PSRs. The embedding distance is standard MMD under that kernel, and the Gaussian is a standard radial transform. The exact feature is infinite; finite truncation is not recursively closed for unrestricted processes. A follow-up derives the standard lower bound H >= q^m - 1 for a continuous exact encoder of every q-symbol horizon-m law; it is a scoped design constraint, not a new theorem or candidate. See `candidates/K14/DERIVATION.md` and the provenance note below. | `8912f63` (K14 derivation and audit); `599513a` (MMD decomposition and prior-art extension). |
+| K15: circular predictive moments | 2026-12-05 | Track posterior information about a latent circular phase for causal next-symbol prediction, then test whether a finite positive kernel embedding yields a closed state update. | Rejected before implementation: the moment recurrence is circular Bayesian filtering, finite Fourier circular filters are established, positive kernel weights are removable coordinate scalings, and unrestricted finite moments are not closed. No learning experiment or core code was produced. See `candidates/K15/DERIVATION.md`; human review remains pending. | See Git history for initial record. |
 
 ## Human responsibility
 
@@ -833,6 +834,29 @@ claim.
 - Candidate dispositions: K0–K14 remain rejected; no K15 was opened. Phase 1
   remains in progress, Phase 3 remains open, Phases 4–6 remain incomplete,
   and human review remains pending.
+
+## Research artifact provenance — K15 and finite-bit diagnostic
+
+- Date: 2026-12-05. K15 is a phase-prediction screening hypothesis rejected
+  before implementation; its full derivation, counterexample, prior-art scope,
+  and human-review status are in `candidates/K15/DERIVATION.md`.
+- Sources: Pfaff, Kurz, and Hanebeck, Fusion 2015 primary paper; Bhatt,
+  Nazer, Ordentlich, and Polyanskiy, 2021 author manuscript, Section V.
+- The independent diagnostic `research/diagnostics/finite_bit_copy_witness.py`
+  checks the separate copy task, not K15 or an accepted core. The diagnostic
+  `research/diagnostics/circular_moment_witness.py` checks K15's stated
+  prior-class counterexample by periodic quadrature; it does not prove a
+  reachable-history collision for a fixed process. The scripts' commands and
+  finite results are in `FINITE_BIT_COPY_RISK.md`, `candidates/K15/DERIVATION.md`,
+  and `PHASE_STATUS.md`. No model was trained and no external code, data, or
+  experimental result was copied.
+- The suite `.venv\Scripts\python.exe -m pytest -q` reported 68 passed in
+  2.43 seconds. It does not exercise K15, either standalone witness, or an
+  accepted core. Both witness scripts were run separately; Pyink reported
+  both unchanged, Pylint rated both 10/10, and Mypy reported no issues.
+- K0–K15 are rejected as cores. Phase 3 remains open and Phases 4–6 remain
+  incomplete. See Git history for the archival commit; human review remains
+  pending.
 
 ## Research artifact provenance — KRA prior-art screen
 
