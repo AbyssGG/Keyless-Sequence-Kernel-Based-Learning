@@ -210,6 +210,13 @@ matrix is signed area.
 - Related commit: unavailable; Git metadata is absent.
 - Independent derivation: see candidates/K0/DERIVATION.md.
 
+Sutskever and Hinton's TKRNN is additional component-level prior art for
+exponential weighting of past inputs and hidden activities through recursive
+leaky traces. It is not complete-model equivalent to K0. Its “temporal
+kernel” is a causal weighting profile, not a Mercer kernel on histories; the
+two-argument causal lag function is asymmetric. See
+`TKRNN_PRIOR_ART_SCREEN.md`.
+
 ### Exact mathematical relation
 
 Let the hidden width be D, the input at step t be x_t, and the state be s_t.
@@ -278,9 +285,9 @@ does not make the DHO a kernel-learning method. See
 | Area | Finding |
 | --- | --- |
 | Formula and state update | Exact instance of diagonal first-order LTI state-space recurrence. |
-| Aggregation kernel | Exponential causal kernel, a standard impulse response of the same recurrence. |
+| Aggregation kernel | Exponential causal impulse response, not a symmetric Mercer kernel on sequence histories. |
 | Parameter organization | One learned decay per channel; a restrictive diagonal parameterization. |
-| Prior-art relation | Exact restricted case of a 2017 sequence-kernel-derived recurrent module; shared-decay case also fits the linear memory update in a 2019 recurrent kernel machine; its scalar case matches the order-one Meixner history update after invertible state scaling. It is a diagonal LTI recurrence and, after invertible per-channel scaling, simple exponential smoothing. |
+| Prior-art relation | Exact restricted case of a 2017 sequence-kernel-derived recurrent module; shared-decay case also fits a 2019 recurrent kernel machine; its scalar case matches the order-one Meixner update after invertible scaling. TKRNN adds component-level overlap in exponential leaky traces, not full-model equivalence. K0 is a diagonal LTI recurrence and rescales to simple exponential smoothing. |
 | Parallel training | Associative affine composition is available in principle; this is a standard scan of affine maps. The reference code is sequential. |
 | Recurrent inference | Fixed vector state; standard recurrent execution. |
 | Code | Written in this repository for the audit; no third-party source copied. |

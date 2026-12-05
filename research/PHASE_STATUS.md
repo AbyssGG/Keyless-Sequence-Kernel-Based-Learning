@@ -960,3 +960,17 @@ candidate, implementation, test, benchmark, or experiment was created. Phase
 and human review remains pending. Sources: [Projectron (ICML 2008)](https://doi.org/10.1145/1390156.1390247),
 [Projectron expanded JMLR version](https://jmlr.org/papers/v10/orabona09a.html),
 and [Ahpatron (AAAI 2024)](https://doi.org/10.1609/AAAI.V38I12.29284).
+
+## Phase 1 follow-up — TKRNN temporal-filter terminology, 2026-12-05
+
+Inspected Sutskever and Hinton's full TKRNN manuscript. Its all-past
+exponential hidden/input connections reduce to recursive leaky traces, so it
+is prior art for fixed-state exponential temporal aggregation. The causal lag
+weight is asymmetric as a two-time function and is not a Mercer kernel on
+histories. This is component-level recurrence overlap, not complete-model
+equivalence to K0 or a KSKBL core. The source-reported serial-recall result
+was not reproduced. Added a source screen and P107 and clarified the K0
+diagnostic's lag-response terminology. No candidate, implementation, test,
+benchmark, or experiment was created. Phase 1 remains in progress, Phase 3
+remains open, Phases 4–6 remain incomplete, and human review remains pending.
+Source: [Sutskever and Hinton (2010)](https://doi.org/10.1016/j.neunet.2009.10.009).

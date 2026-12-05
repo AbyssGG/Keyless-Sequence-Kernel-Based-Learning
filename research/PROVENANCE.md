@@ -833,3 +833,28 @@ claim.
 - Candidate dispositions: K0–K14 remain rejected; no K15 was opened. Phase 1
   remains in progress, Phase 3 remains open, Phases 4–6 remain incomplete,
   and human review remains pending.
+
+## Research artifact provenance — TKRNN temporal-filter screen
+
+- Date: 2026-12-05.
+- Artifacts: `research/TKRNN_PRIOR_ART_SCREEN.md`, P107, clarifications in
+  `research/candidates/K0/DERIVATION.md` and `SIMILARITY_AUDIT.md`, and
+  cross-references in the prior-art, design-space, README, phase-status,
+  research-log, AI-use, and temporal-filter screen records.
+- Type: AI-assisted primary-source equation audit and terminology boundary;
+  not a candidate or originality certification.
+- Source: Ilya Sutskever and Geoffrey Hinton, “Temporal-Kernel Recurrent
+  Neural Networks,” *Neural Networks* 23(2), 239–243 (2010), DOI
+  10.1016/j.neunet.2009.10.009. The full author-hosted manuscript was
+  inspected.
+- Mathematical scope: The paper's causal exponential lag profile reduces to
+  a fixed-width leaky-trace recurrence. Written as a two-time causal function,
+  the profile is asymmetric and is not itself a real Mercer kernel on
+  histories. This is component-level recurrence overlap, not complete-model
+  equivalence to K0 or an unspecified KSKBL learner.
+- New or copied code, datasets, figures, and reproduced experiments: none.
+- Repository tests: not run; no implementation changed. Markdown links and
+  repository diff formatting were checked.
+- Candidate dispositions: K0–K14 remain rejected; no K15 was opened. Phase 1
+  remains in progress, Phase 3 remains open, Phases 4–6 remain incomplete,
+  and human review remains pending.

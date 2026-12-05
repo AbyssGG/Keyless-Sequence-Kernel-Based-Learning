@@ -1021,3 +1021,17 @@ so it would not satisfy KSKBL's operational Keyless criterion. This is
 adjacent mechanism-level prior art, not complete-model equivalence to an
 unspecified KSKBL learner. See `BOUNDED_MEMORY_ONLINE_KERNEL_SCREEN.md` and
 P106 in `PITFALLS.md`.
+
+### Temporal-kernel recurrent neural networks
+
+Sutskever and Hinton, “Temporal-Kernel Recurrent Neural Networks,” *Neural
+Networks* 23(2), 239–243 (2010), DOI
+[10.1016/j.neunet.2009.10.009](https://doi.org/10.1016/j.neunet.2009.10.009),
+define a recurrent network with all-past connections weighted by learned
+exponential lag profiles. The authors rewrite these sums as fixed-width
+leaky-integrator recurrences. This is direct prior art for exponential
+temporal aggregation and fixed recurrent state. The causal weighting profile
+is not symmetric as a function of two time points and is not, by itself, a
+Mercer kernel on histories. This is component-level overlap, not complete-
+model equivalence to K0 or an unspecified KSKBL learner. See
+`TKRNN_PRIOR_ART_SCREEN.md` and P107 in `PITFALLS.md`.

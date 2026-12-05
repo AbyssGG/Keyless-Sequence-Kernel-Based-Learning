@@ -72,3 +72,8 @@ asymmetry check is a direct falsification of the naive claim that its causal
 impulse response is itself a standard RKHS kernel. It does not establish that
 K-prop has no relation to every possible kernel construction. No KSKBL
 candidate or originality claim follows from this screen.
+
+For a recurrent network that uses exponential temporal weights but does not
+define a Mercer kernel, see `TKRNN_PRIOR_ART_SCREEN.md`. The term “kernel” in
+both papers refers to a temporal weighting or filter object; KSKBL must
+separately define any positive-definite kernel used by its sequence operator.

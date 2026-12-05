@@ -866,3 +866,16 @@ instead of defining a recurrent keyless state update. No candidate, code,
 test, benchmark, training run, or experiment was created. Reported results
 were not reproduced. Human review remains pending. See
 `BOUNDED_MEMORY_ONLINE_KERNEL_SCREEN.md` and P106 in `PITFALLS.md`.
+
+### Phase 1: TKRNN temporal-filter screen, 2026-12-05
+
+Codex inspected the full Sutskever–Hinton TKRNN manuscript and derived the
+recursive leaky-trace form of its exponential all-past weighting. The review
+distinguishes this causal temporal filter from a Mercer kernel: its
+two-time causal lag function is asymmetric. The source establishes relevant
+fixed-state temporal-filter prior art, not complete-model equivalence to a
+KSKBL candidate. Codex drafted the screen and cross-references and clarified
+K0's lag-response terminology. No candidate, code, test, benchmark, or
+experiment was created. The reported serial-recall result was not reproduced.
+Human review remains pending. See `TKRNN_PRIOR_ART_SCREEN.md` and P107 in
+`PITFALLS.md`.

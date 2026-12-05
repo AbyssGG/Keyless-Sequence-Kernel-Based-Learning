@@ -53,7 +53,7 @@ rejection; they do not validate a new candidate.
 
 | Candidate | Status | Human review | Decision |
 | --- | --- | --- | --- |
-| K0: constant-decay accumulation | Rejected | Pending | Exact restricted case of a 2017 sequence-kernel-derived recurrent module with a learned decay vector; also a diagonal LTI recurrence and a rescaled simple exponential smoother. Retain only as a diagnostic baseline. |
+| K0: constant-decay accumulation | Rejected | Pending | Exact restricted case of a 2017 sequence-kernel-derived recurrent module with a learned decay vector; also a diagonal LTI recurrence and a rescaled simple exponential smoother. TKRNN provides additional component-level prior art for exponential leaky traces, but is not full-model equivalent and does not define a Mercer sequence kernel. Retain only as a diagnostic baseline; see `TKRNN_PRIOR_ART_SCREEN.md`. |
 | K1-A: finite-horizon characteristic-kernel future embedding | Rejected | Pending | Its state is an exact restricted HSE-PSR representation specialization under singleton action, matching finite test horizon/kernel, and population operators; this is not full-algorithm equivalence. The marginal finite-horizon embedding is not recursively closed in general. Retain as a documented hypothesis and counterexample. |
 | K1-B: bounded-information predictive compression | Rejected | Pending | The derived objective is predictive rate-distortion / past-future information bottleneck; recursive predictive bottleneck methods also exist. No distinct update rule or theorem was derived. |
 | K1-C: all-horizon predictive-equivalence quotient | Rejected | Pending | This is the established PSR/causal-state notion of exact predictive sufficiency, not a new learned computation rule. |

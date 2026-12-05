@@ -2519,3 +2519,36 @@ Primary sources: [Projectron (ICML 2008)](https://doi.org/10.1145/1390156.139024
 [Ahpatron (AAAI 2024)](https://doi.org/10.1609/AAAI.V38I12.29284). The papers'
 reported evaluations were not reproduced. The search was targeted, not
 exhaustive.
+
+## 2026-12-05 — TKRNN exponential temporal-filter screen
+
+### Research question
+
+Does the Temporal-Kernel Recurrent Neural Network already define the kind of
+positive-definite sequence kernel required by KSKBL, and what recurrence
+overlap does it establish?
+
+### Equation audit
+
+Inspected Sutskever and Hinton's full author-hosted manuscript. Its hidden and
+input histories use lag weights \(\lambda^{k-1}\), with traces that obey
+\(r_t=y_{t-1}+\lambda r_{t-1}\). This is a fixed-width recurrent realization
+of exponential temporal connections. If the causal weighting profile is
+written as \(K(t,s)=\mathbf{1}\{t>s\}\lambda^{t-s-1}\), then it is asymmetric;
+therefore it is not itself a real Mercer kernel on time points. The paper
+uses “kernel” for its temporal weighting profile and does not define a
+positive-definite similarity on complete histories.
+
+### Decision and record
+
+TKRNN is recorded as component-level prior art for fixed-state exponential
+temporal aggregation, not as complete-model equivalence to K0 or as a
+Mercer-kernel sequence learner. K0's lag-response wording and similarity
+record were clarified. Added `TKRNN_PRIOR_ART_SCREEN.md`, P107, and indexes in
+the prior-art, design-space, phase, and provenance records. No candidate was
+opened. K0–K14 remain rejected; no new algorithm or implementation was
+created. The reported TKRNN experiment was not reproduced. Phase 1 remains in
+progress, Phase 3 remains open, Phases 4–6 remain incomplete, and human review
+remains pending.
+
+Source: [Sutskever and Hinton, “Temporal-Kernel Recurrent Neural Networks”](https://doi.org/10.1016/j.neunet.2009.10.009).

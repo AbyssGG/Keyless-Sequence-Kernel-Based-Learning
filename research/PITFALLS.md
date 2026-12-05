@@ -1521,3 +1521,22 @@ read or write operator without retrieving token-addressed or support-indexed
 past contents. Compare against Projectron and Ahpatron when discussing
 memory-bounded online kernel learning. See
 `BOUNDED_MEMORY_ONLINE_KERNEL_SCREEN.md`.
+
+### P107: treating a temporal weighting profile as a Mercer kernel
+
+**Trap.** Using the word “kernel” for an exponential lag weight as evidence
+that a method already defines, or that a new candidate has defined, a
+positive-definite kernel on sequence histories.
+
+**Evidence.** Sutskever and Hinton's TKRNN uses exponential weights on all
+past inputs and hidden activities and computes them with recursive leaky
+traces. Its causal lag function is asymmetric when written as
+\(K(t,s)=\mathbf{1}\{t>s\}\lambda^{t-s-1}\), so it is not itself a real
+Mercer kernel. The TKRNN is prior art for the recurrent temporal filter and
+fixed-state mechanism, while its “kernel” terminology refers to that filter.
+
+**Control.** State the kernel's domain and prove symmetry and positive
+semidefiniteness separately from any causal impulse response. Record TKRNN as
+prior art for exponential temporal aggregation without equating it to a
+Mercer sequence-kernel learner. See `TKRNN_PRIOR_ART_SCREEN.md` and
+`TEMPORAL_FILTER_KERNEL_SCREEN.md`.

@@ -846,6 +846,13 @@ through temporal filters, not a kernel-based causal sequence-state operator.
 Keep impulse responses and RKHS kernels distinct in any candidate definition.
 See `TEMPORAL_FILTER_KERNEL_SCREEN.md`.
 
+Sutskever and Hinton's TKRNN is also prior art for learned exponential
+weights over all past inputs and hidden activities, implemented by recursive
+leaky traces. Its “temporal kernel” is a causal weighting profile, not a
+Mercer kernel on sequence histories. This is recurrence-level component
+overlap, not full-model equivalence to K0 or a KSKBL core. See
+`TKRNN_PRIOR_ART_SCREEN.md` and P107 in `PITFALLS.md`.
+
 ### Learned-center polynomial Volterra atoms
 
 kVNN uses the homogeneous polynomial kernel `K_r(x, x') = (x^T x')^r` and

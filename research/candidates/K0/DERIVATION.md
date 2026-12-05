@@ -37,7 +37,7 @@ For each t = 1, ..., N:
     y_t = s_t
 
 Here ⊙ is element-wise multiplication. Because the input is added directly,
-the update requires H = D. The kernel for a zero initial state is
+the update requires H = D. The causal lag response for a zero initial state is
 
     y_t = Σ_(j=1)^t diag(λ)^(t-j) x_j.
 
@@ -48,6 +48,15 @@ A = diag(λ), B = I, C = I, and D = 0 in
     y_t = C s_t + D x_t
 
 recovers K0 exactly. This equivalence is the reason for rejection.
+
+Here “lag response” means the causal impulse-response coefficients, not a
+Mercer kernel on pairs of sequence histories. The asymmetric causal function
+\(K(t,s)=\mathbf{1}\{t>s\}\lambda^{t-s-1}\) is not symmetric and therefore
+is not a real positive-definite kernel. Sutskever and Hinton's TKRNN also
+uses exponential temporal weights and recursively computed leaky traces;
+this is component-level prior art for temporal filtering, not complete-model
+equivalence to K0 or a Mercer sequence kernel. See
+`../../TKRNN_PRIOR_ART_SCREEN.md`.
 
 ### Direct sequence-kernel neural-network precedent
 
@@ -82,7 +91,7 @@ Proposition 5.6) gives \(p_{t+1}=\sigma p_t+(1-\sigma)u_{t+1}\). With
 \(s_{t+1}=\sigma s_t+u_{t+1}\). This is another restricted state-update
 overlap up to an invertible output scaling; it is not complete-model
 equivalence and does not change K0's rejected disposition. See
-`../DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`.
+`../../DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`.
 
 ## Causality and boundaries
 

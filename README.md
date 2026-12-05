@@ -152,3 +152,9 @@ projection rules do not define a recurrent keyless sequence state; replacing
 examples with prefixes would still retrieve from stored histories. See
 `research/BOUNDED_MEMORY_ONLINE_KERNEL_SCREEN.md` and P106 in
 `research/PITFALLS.md`.
+
+Sutskever and Hinton's TKRNN (2010) is prior art for exponential temporal
+weights over past inputs and hidden activities with fixed recurrent leaky
+traces. Its temporal weighting profile is not a Mercer sequence kernel. See
+`research/TKRNN_PRIOR_ART_SCREEN.md` and P107 in
+`research/PITFALLS.md`.
