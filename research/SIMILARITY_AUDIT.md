@@ -809,16 +809,19 @@ the mode recurrence itself as an independent K9 contribution.
 
 | Dimension | Finding for K9 |
 | --- | --- |
-| State/update | Standard diagonal linear state-space mode bank; one mode is K0. FRAC occupies the finite exponential fractional-memory component. |
+| State/update | Standard diagonal linear state-space mode bank; one mode is K0. FRAC and VORT use finite exponential modes for fractional/power-law memory. A fixed VORT bank has the same mode recurrence under matched rates and writes; this is a component intersection. |
 | Kernel | Positive definite because it is an explicit feature inner product; the argument is standard and supplies no new kernel construction. |
 | Learning | A next-step loss is specified, but no distinct estimator, objective property, or capability is established. |
-| Approximation | After aligning K9's zero-based lag `w_l = (1 + l)^(-alpha)` with one-based forecast coefficients `a_j = w_(j - 1) = j^(-alpha)`, Song (2026, arXiv:2610.08816v2, Theorem 1) supplies a two-sided root-exponential excess forecast-risk rate and `r = Theta(log^2(1 / tau))` for finite-context `r`-state linear filters in its stable regular-spectrum stationary setting (`alpha > 1`). The result is not a uniform coefficient-error bound or a K9 token-learning guarantee. K9 did not select or verify a finite bank for a specified horizon. |
+| Approximation | VORT also uses positive exponential modes for GL power-law weights, but its finite-lag target differs from K9's and its displayed SOE theorem has equation-level issues (see `VORT_PRIOR_ART_AUDIT.md`). After aligning K9's zero-based lag `w_l = (1 + l)^(-alpha)` with one-based forecast coefficients `a_j = w_(j - 1) = j^(-alpha)`, Song (2026, arXiv:2610.08816v2, Theorem 1) supplies a two-sided root-exponential excess forecast-risk rate and `r = Theta(log^2(1 / tau))` for finite-context `r`-state linear filters in its stable regular-spectrum stationary setting (`alpha > 1`). This is not a uniform coefficient-error bound or a K9 token-learning guarantee. K9 did not select or verify a finite bank for a specified horizon. |
 | Parallelism | Affine mode updates compose associatively; scan and chunk composition are covered by existing recurrent/PSM methods. |
 | Resource claim | The recurrence has O(BNMDL) interaction work and O(BMDL) recurrent state values per step. No profiling or resource-matched comparison was run. |
 
 **Decision: Rejected before core implementation.** The rejection concerns
 the proposed mechanism's lack of a distinct contribution, not equivalence
-between the complete K9 sketch and the full FRAC, FRACTAL, or PSM methods.
+between the complete K9 sketch and the full FRAC, FRACTAL, VORT, or PSM
+methods. VORT's full retrieval uses query-key projections and is not Keyless.
+Its displayed SOE theorem is not relied upon because equation-level
+inconsistencies are recorded in `VORT_PRIOR_ART_AUDIT.md`.
 No PyTorch core, test, benchmark, or learning experiment was made. Full
 derivation and limitations are in research/candidates/K9/DERIVATION.md. The relevant
 prior-art records and access limits are in PRIOR_ART.md; P48–P50 record the

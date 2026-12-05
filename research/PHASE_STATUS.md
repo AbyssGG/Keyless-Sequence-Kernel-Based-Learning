@@ -28,6 +28,13 @@ fixed-block log-loss excess to a TV predictive-law packing threshold for K2.
 This is a mathematical constraint only; it does not change K2's rejected
 status or open a KSKBL candidate.
 
+A further Phase 1 screen reviewed VORT's official arXiv v1 equations. Its
+positive exponential mode recurrence is additional component prior art for
+K9, while its query-key retrieval is not Keyless. The displayed Laplace
+representation, SOE lower-tail estimate, and transformed quadrature weights
+have scoped equation inconsistencies; the paper's approximation guarantee
+is not used as verified evidence. See `VORT_PRIOR_ART_AUDIT.md` and P151.
+
 ## Phase status
 
 | Phase | Status | Evidence and remaining condition |
@@ -1456,3 +1463,18 @@ K9's learned kernel or token cross-entropy objective, and the theorem and
 experiments were not independently reproduced. K9 remains rejected before
 core implementation; no code, test, or experiment was added. See
 `candidates/K9/DERIVATION.md`, `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, and P150.
+
+## Phase 1 follow-up — VORT mode-bank prior art and equation audit, 2026-12-05
+
+Inspected the official arXiv v1 full text for Mlaiki's VORT. Its fixed-order
+Grünwald–Letnikov SOE modes use the same one-step exponential recurrence as a
+K9 mode when decay and write coefficients are matched. The GL lag coefficients
+are not identical to K9's shifted algebraic weights, and VORT's full retrieval
+uses query-key projections, so the finding is component overlap rather than
+full-model equivalence or a Keyless candidate. Independently checked the
+displayed beta/Laplace identity, lower-tail truncation estimate, log-change
+quadrature coefficient, and Proposition 4.2 normalization. Each has a scoped
+inconsistency as printed; no theorem or experiment result was reproduced.
+Updated K9's prior-art records and added P151. No candidate, code,
+test, or experiment was added. K9 remains rejected; Phases 4–6 remain
+incomplete. See `VORT_PRIOR_ART_AUDIT.md`.

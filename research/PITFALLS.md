@@ -2466,3 +2466,29 @@ class, and exponent range. Separate an existence or minimax theorem for a
 target family from an implemented bank, a learned model, and a new research
 contribution. Inspect the primary source and state what was not reproduced.
 See `candidates/K9/DERIVATION.md`, `PRIOR_ART.md`, and `SIMILARITY_AUDIT.md`.
+
+### P151: accepting an exponential-sum theorem without checking its integral
+
+**Trap.** Treating a stated SOE approximation theorem as a validated
+guarantee without checking the exact target indexing, change-of-variable
+Jacobian, truncation quantifiers, and coefficient normalization. The presence
+of a plausible asymptotic mode bank does not repair a false finite-horizon
+error claim.
+
+**Evidence.** In Mlaiki's VORT v1 (arXiv:2605.08966v1), the displayed GL
+Laplace density includes an extra `exp(-lambda)`, so its integral represents
+`w_(j + 1)` rather than the defined `w_j`. For the paper's stated
+`lambda_min = epsilon / (2 T)`, `alpha = 1/2`, `T = 2`, and
+`epsilon = 0.01`, a direct lower bound on the omitted `j = 0` mass is
+approximately `0.0317`, larger than both `epsilon / 4 = 0.0025` and
+`epsilon = 0.01`. After the log substitution, transformed Gauss–Legendre
+weights also require a Jacobian factor `xi_s`; the printed coefficient does
+not show it. Proposition 4.2 defines a weighted sum `R` and later multiplies
+it by `C_f^2`, although the weights are already included in `R`.
+
+**Control.** Re-derive the integral from the exact coefficient sequence,
+track index origins and Jacobians through every substitution, and test
+endpoint cases such as lag zero before accepting a uniform error claim.
+Separate a mechanism's prior-art status from the validity of a particular
+paper's proof. Record any issue as version-scoped and avoid claiming that a
+corrected theorem is impossible. See `VORT_PRIOR_ART_AUDIT.md`.

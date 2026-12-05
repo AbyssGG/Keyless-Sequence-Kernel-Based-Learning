@@ -3440,3 +3440,26 @@ code, test, or new candidate was added. K9 remains rejected before core
 implementation; Phases 4–6 remain incomplete. See
 `candidates/K9/DERIVATION.md`, `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, and
 `PITFALLS.md`.
+
+## Phase 1 follow-up — VORT fractional mode-bank screen, 2026-12-05
+
+Inspected Nabil Mlaiki's official arXiv v1 full text for *VORT: Adaptive
+Power-Law Memory for NLP Transformers* (arXiv:2605.08966v1). Its positive
+SOE mode recurrence is component prior art for K9 when a fixed bank's decay
+and write coefficients are matched. VORT's GL weights differ from K9's
+shifted algebraic weights at finite lags; only their tail exponent can match
+under `beta = 1 - alpha`. Its full mechanism uses query-key associative
+retrieval and does not satisfy KSKBL's Keyless criterion. No complete-model
+equivalence is claimed.
+
+An independent equation check found that the displayed Laplace density
+integrates to `w_(j + 1)` rather than the defined `w_j`; the stated
+`lambda_min = epsilon / (2 T)` lower-tail bound fails at
+`alpha = 1/2`, `T = 2`, and `epsilon = 0.01`; the log-change quadrature
+coefficient appears to omit its Jacobian; and Proposition 4.2's definition
+of `R` conflicts with its later `C_f^2 R` factor. These findings are scoped
+to the inspected v1 text and do not rule out a corrected SOE theorem. The
+paper's proofs and experiments were not reproduced. Recorded the audit in
+`VORT_PRIOR_ART_AUDIT.md`, added P151, and updated K9's prior-art records. No
+candidate, code, test, or experiment was added. K9 remains rejected; Phases
+4–6 remain incomplete.

@@ -557,9 +557,13 @@ positive finite mixture of exponential modes and a positive-definite kernel
 over recurrent prefix features. The Laplace integral supplies a standard
 derivation of the response mixture; the finite-mode state is a diagonal
 linear system. FRAC directly uses finite exponential modes to approximate
-fractional long-memory dynamics; RetNet uses fixed decay factors across
-retention heads for multiple time scales; and recurrent-state kernels supply
-the feature-inner-product construction.
+fractional long-memory dynamics. VORT also uses positive exponential modes
+to approximate Grünwald–Letnikov power-law weights, with token routing among
+fixed-order banks and query-key retrieval. RetNet uses fixed decay factors
+across retention heads for multiple time scales; recurrent-state kernels
+supply the feature-inner-product construction. VORT's mode recurrence is
+component prior art, while its keyed retrieval is outside KSKBL's Keyless
+criterion and its complete architecture is not equivalent to K9.
 
 Song (2026, arXiv:2610.08816v2, Theorem 1) also proves a matching
 state-count/forecast-risk exponent for stable regular-spectrum stationary
@@ -570,8 +574,12 @@ do not transfer to arbitrary sequences, K9's learned feature map, or its
 cross-entropy objective. It supplies prior approximation theory, not a new
 K9 result. K9 still has no instantiated quadrature bank, horizon-specific
 error validation, or distinct kernel-learning capability and remains
-rejected before core implementation. An isolated numeric witness checks one
-conditional state-coordinate identity and finite Gram positivity only.
+rejected before core implementation. VORT's displayed SOE theorem is not
+used as a validated approximation guarantee because its v1 equations contain
+an index discrepancy, a counterexample to the stated lower-tail truncation
+bound, and a missing Jacobian factor as printed; see
+`VORT_PRIOR_ART_AUDIT.md`. An isolated numeric witness checks one conditional
+state-coordinate identity and finite Gram positivity only.
 See research/candidates/K9/DERIVATION.md,
 PRIOR_ART.md, SIMILARITY_AUDIT.md, and P48–P50 in PITFALLS.md.
 

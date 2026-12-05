@@ -112,6 +112,29 @@ K9's additional standard feature-inner-product kernel.
 
 Li et al., *FRACTAL: State Space Model with Fractional Recurrent Architecture for Computational Temporal Analysis of Long Sequences* (ICML 2026), also develop a fractional measure for recurrent state-space memory. The reviewed PMLR record establishes the direction and its claimed operator family, but the full method equations were not inspected here; no equation-level equivalence is claimed.
 
+### Variable-order fractional retention
+
+Mlaiki's VORT (arXiv:2605.08966v1, 2026) approximates
+Grünwald–Letnikov power-law weights by positive exponential modes and updates
+each fixed-order mode with a one-step recurrence. With one fixed bank and
+matched decay and write coefficients, this state-update component intersects
+K9's mode recurrence. The target weights differ: VORT uses
+`Gamma(j + alpha) / (Gamma(alpha) Gamma(j + 1))`, whose tail is
+`j^(alpha - 1) / Gamma(alpha)`; K9 uses `(1 + j)^(-beta)`. Setting
+`beta = 1 - alpha` matches the asymptotic exponent after a scale adjustment,
+not the finite-lag sequence. VORT's full mechanism also routes tokens among
+fractional-order banks and performs query-key associative retrieval, so it is
+not equivalent to K9 and its retrieval does not meet KSKBL's Keyless
+criterion.
+
+The VORT paper's reported SOE approximation theorem is not treated as a
+validated bound here. Its displayed Laplace density shifts the GL coefficients
+by one lag; the proposed lower-tail cutoff fails a stated uniform bound for
+`alpha = 1/2`, `T = 2`, and `epsilon = 0.01`; and the log-change quadrature
+coefficient appears to omit a Jacobian. The equation checks are recorded in
+`research/VORT_PRIOR_ART_AUDIT.md` and P151. They do not imply that corrected
+SOE approximation is impossible.
+
 ### Sharp forecast-risk approximation for algebraic mode banks
 
 Song (2026, arXiv:2610.08816v2, revised 2026-11-25) proves matching
@@ -204,6 +227,7 @@ a uniform approximation bound nor tests learning, performance, or originality.
 - Lee et al. (2026), [How Linear Attention Remembers](https://arxiv.org/html/2609.33093), arXiv:2609.33093v1. Full official HTML inspected for the analytical state decomposition and causal read/write study.
 - Tino (2020), [Dynamical Systems as Temporal Feature Spaces](https://jmlr.org/papers/v21/19-589.html), JMLR 21(44). Official full text inspected for recurrent state-induced sequence kernels.
 - Al-Shedivat et al. (2017), [Learning Scalable Deep Kernels with Recurrent Structure](https://jmlr.org/papers/v18/16-498.html), JMLR 18(82). Official full text inspected for learned recurrent embeddings in kernel methods.
+- Nabil Mlaiki (2026), [VORT: Adaptive Power-Law Memory for NLP Transformers](https://arxiv.org/abs/2605.08966v1), arXiv:2605.08966v1. Official arXiv v1 HTML inspected for the GL weight, SOE bank recurrence, routing, retrieval, and displayed theorem equations. The SOE truncation and coefficient equations have scoped inconsistencies documented in `research/VORT_PRIOR_ART_AUDIT.md`; results and experiments were not reproduced.
 - Yuheng Song (2026), [The Cost of Long Memory: State, Context, and Stability Complexity in Sequence Models](https://arxiv.org/abs/2610.08816v2), arXiv:2610.08816v2, revised 2026-11-25. Official v2 HTML inspected for Theorem 1, the finite-context linear-state class, and Appendix B.9. The target comparison here uses Theorem 1 after aligning K9's zero-based lag index with the one-based forecast index. Proofs, constants, and reported experiments were not independently reproduced.
 
 Searches were targeted at the identified mechanism and do not establish

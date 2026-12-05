@@ -1295,3 +1295,15 @@ feature map and token cross-entropy objective. I did not reproduce the proof,
 constants, code, data, or reported experiments. No candidate was admitted and
 no KSKBL originality certification was produced. See
 `candidates/K9/DERIVATION.md`, `PRIOR_ART.md`, and P150.
+
+## VORT prior-art and equation audit — 2026-12-05
+
+AI-assisted browsing inspected Nabil Mlaiki's official arXiv v1 abstract and
+full HTML. I compared its Grünwald–Letnikov exponential-mode recurrence and
+keyed retrieval with K9, then independently checked the beta/Laplace
+identity, SOE truncation inequality, log-change quadrature factor, and a
+normalization in Proposition 4.2. I recorded the mismatches as version-
+scoped source issues and did not rely on the paper's stated approximation
+guarantee or reported experiments. No code, data, or experiments were used
+or reproduced. No KSKBL candidate was opened. See
+`VORT_PRIOR_ART_AUDIT.md` and P151.
