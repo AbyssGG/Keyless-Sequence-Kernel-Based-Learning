@@ -149,6 +149,20 @@ with infinite image has no such finite-dimensional invariant space containing
 the constant function. A nonconstant continuous likelihood on a connected
 domain is one sufficient case, but connectedness is not required.
 
+### Exact finite-image control
+
+The infinite-image condition is substantive. Suppose instead that the
+continuous likelihood has the finite image
+\(L(X)=\{\ell_1,\ldots,\ell_m\}\), with distinct \(\ell_r>0\). The sets
+\(E_r=L^{-1}(\{\ell_r\})\) are clopen, so their indicator functions are
+continuous. The finite moment state \(s_r=p(E_r)\) updates exactly as
+\[
+  s'_r=\frac{\ell_r s_r}{\sum_{u=1}^m\ell_u s_u},
+  \qquad r=1,\ldots,m.
+\]
+This is an exact \(m\)-coordinate normalized Bayesian update for every
+prior. It is a scope control, not a KSKBL mechanism or a learning result.
+
 ## Scope limits and counterexamples to overgeneralization
 
 - The normalized-moment result permits an arbitrary deterministic update
@@ -160,10 +174,9 @@ domain is one sufficient case, but connectedness is not required.
   statistics. K15's fixed uniform initial phase and zero-rotation control
   uses two symbol counts; those counters have growing bit width and are
   ordinary Bayesian statistics, not a kernel-learning mechanism.
-- When the likelihood has a finite image, the powers of \(L\) can span a
-  finite-dimensional space, so the polynomial-independence obstruction does
-  not apply. Connectedness is not required; infinite image is the operative
-  condition.
+- When the likelihood has a finite image, the exact partition-mass update
+  above applies. Connectedness is not required; infinite image is the
+  operative condition for the obstruction.
 - A model with latent transitions requires invariance under the composed
   prediction and observation operators. This note analyzes only repeated
   likelihood multiplication without a transition.

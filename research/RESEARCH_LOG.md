@@ -2926,6 +2926,12 @@ metrizable space, so the normalized-moment proof has no additional existence
 assumption. This narrows the premise without changing the conclusion class or
 creating a novelty claim. No executable artifact was changed.
 
+Added a finite-image boundary control. If a continuous likelihood takes only
+\(m\) positive values, its clopen level sets yield an exact \(m\)-coordinate
+normalized Bayes update on partition masses. This confirms why the theorem
+requires infinite image; the control is elementary Bayesian bookkeeping, not
+a KSKBL candidate or learning mechanism.
+
 The adversarial literature review included Sawitzki (1981), whose publisher
 abstract characterizes finite-dimensional discrete-time filter systems by
 exponential families under regularity conditions; Ferrante and Runggaldier

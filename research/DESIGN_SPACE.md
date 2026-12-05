@@ -1037,6 +1037,12 @@ unnecessary; it is one sufficient way for a nonconstant continuous
 likelihood to have infinite image. The proof and its quantifiers are recorded
 in `FINITE_FEATURE_BAYES_CLOSURE.md`.
 
+The finite-image boundary has an exact control: partition the latent domain
+into likelihood level sets and store their prior masses. Bayes' rule updates
+each mass by multiplication with its likelihood value and one normalization.
+This is a mathematical scope example, not a kernel learner or KSKBL
+candidate.
+
 This is an elementary Phase 2 design constraint, not a candidate or a
 novelty claim. It does not rule out nonlinear normalized sufficient
 statistics on a restricted reachable family, as the K15 uniform-prior

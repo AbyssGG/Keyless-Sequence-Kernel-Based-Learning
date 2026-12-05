@@ -998,20 +998,23 @@ implementation was used.
 Codex derived an elementary invariant-subspace obstruction for exact linear
 updates of unnormalized moments under repeated likelihood multiplication,
 then extended it to arbitrary deterministic update functions on normalized
-finite moment vectors using same-state probability perturbations. The proof,
-infinite-image condition, and restricted-family limitations are recorded in
-`FINITE_FEATURE_BAYES_CLOSURE.md`. A subsequent proof audit removed
-connectedness as an unnecessary hypothesis: infinite image is the condition
-used for linear independence of the likelihood powers. Web search
-and primary-source inspection covered Hazewinkel, Marcus, and Sussmann
-(1983) and Brigo (arXiv:0901.1952); the former concerns a specific
-continuous-time cubic-sensor model and the latter constructs exact filters
-for selected model and exponential-family assumptions. Publisher-record
-review covered Ferrante and Runggaldier (1990) and the earlier Sawitzki
-(1981). The Sawitzki abstract characterizes finite-dimensional discrete-time
-filter systems through exponential families under regularity conditions;
-the Ferrante abstract gives related necessary conditions. Both full texts
-were unavailable. The full text of Runggaldier and Spizzichino (2001), which
+finite moment vectors using same-state probability perturbations. A later
+proof audit removed connectedness as an unnecessary hypothesis: infinite
+image is the condition used for linear independence of the likelihood
+powers. A finite-image calculation gives an exact partition-mass boundary
+control. The assumptions and limitations are recorded in
+`FINITE_FEATURE_BAYES_CLOSURE.md`; no candidate or executable implementation
+was created.
+
+Primary-source inspection covered Hazewinkel, Marcus, and Sussmann (1983)
+and Brigo (arXiv:0901.1952); the former concerns a specific continuous-time
+cubic-sensor model and the latter constructs exact filters for selected
+model and exponential-family assumptions. Publisher-record review covered
+Ferrante and Runggaldier (1990) and the earlier Sawitzki (1981). The Sawitzki
+abstract characterizes finite-dimensional discrete-time filter systems
+through exponential families under regularity conditions; the Ferrante
+abstract gives related necessary conditions. Both full texts were
+unavailable. The full text of Runggaldier and Spizzichino (2001), which
 constructs selected finite-dimensional filter-conjugate families, was
 inspected through a non-publisher mirror after its Project Euclid and
 institutional records were checked. Exact theorem overlap remains

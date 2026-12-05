@@ -1114,6 +1114,8 @@ claimed as a new theorem. A proof audit replaced connectedness by the weaker
 infinite-image condition; connectedness with nonconstant likelihood is only a
 sufficient case. It does not cover general nonlinear state encoders,
 restricted reachable families, latent transitions, or approximation.
+The finite-image case is an exact partition-mass update control, not a KSKBL
+candidate.
 Classical finite-dimensional filtering sources were screened adversarially.
 Sawitzki (1981) gives an earlier discrete-time exponential-family
 characterization; Ferrante and Runggaldier (1990) give related necessary

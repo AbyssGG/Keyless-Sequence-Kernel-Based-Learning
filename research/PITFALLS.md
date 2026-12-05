@@ -1797,7 +1797,9 @@ finite-dimensional Bayesian filter or sequence model can exist.
 metrizable latent domain, a continuous likelihood with infinite image, all
 prior measures, and a finite linear test-function span containing the
 constant. Connectedness and nonconstancy are sufficient for infinite image,
-but are not necessary. For
+but are not necessary. A finite-image likelihood has an exact partition-mass
+update, so it is a genuine boundary case rather than a counterexample to the
+stated infinite-image result. For
 unnormalized moments it excludes fixed linear updates; for normalized
 moments a separate proof excludes even arbitrary deterministic update
 functions on that same finite moment vector. Neither result covers a general

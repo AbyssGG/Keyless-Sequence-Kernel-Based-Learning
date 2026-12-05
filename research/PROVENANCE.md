@@ -1067,3 +1067,7 @@ The paper defines a finite-dimensional filter by closure of a selected finite-pa
 ### Proof-scope correction — infinite likelihood image
 
 A follow-up proof audit removed compact connectedness as a necessary hypothesis. For the normalized and unnormalized moment arguments on a nonempty compact metrizable domain, the polynomial-independence step needs only that the continuous positive likelihood have infinite image. Connectedness with a nonconstant likelihood is a sufficient, not necessary, condition. Compact metrizability also guarantees a full-support Borel probability for the normalized-moment perturbation proof. This correction narrows assumptions and does not claim a new theorem or algorithm. No code, tests, or experiments were added.
+
+### Finite-image Bayesian boundary control
+
+For a continuous likelihood with finite positive image values ℓ₁,…,ℓₘ, the preimages of the values form clopen level sets Eᵣ. The normalized prior masses p(Eᵣ) update exactly to ℓᵣ p(Eᵣ) / Σᵤ ℓᵤ p(Eᵤ). This is an elementary finite-state control clarifying why the preceding no-closure result assumes an infinite likelihood image. It is not a candidate, learning mechanism, or novelty claim. No code, tests, or experiments were added.

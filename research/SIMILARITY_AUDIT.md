@@ -2361,6 +2361,10 @@ are linearly independent because \(L(X)\) is infinite. The proof
 and all assumptions are recorded in
 `FINITE_FEATURE_BAYES_CLOSURE.md`.
 
+For finite-image likelihoods, the level-set masses form an exact finite
+normalized state. This is the boundary control for the infinite-image
+obstruction, not a KSKBL candidate.
+
 This is a scoped elementary obstruction, not an original algorithm or a
 global finite-filter impossibility result. Sawitzki (1981) gives an earlier
 finite-dimensional discrete-time filtering characterization in terms of

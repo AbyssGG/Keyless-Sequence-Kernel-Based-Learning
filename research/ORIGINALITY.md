@@ -703,7 +703,8 @@ constraint only. It applies to exact linear updates of unnormalized moments
 for every prior under a fixed positive continuous likelihood with infinite
 image on a compact metrizable domain. It relies on multiplication-operator
 invariance and linear independence of likelihood powers; these are standard
-mathematical arguments, and no theorem novelty is claimed. A second proof
+mathematical arguments, and no theorem novelty is claimed. A finite-image
+likelihood admits an exact partition-mass boundary update. A second proof
 extends the obstruction to arbitrary deterministic updates of normalized
 finite moment vectors, but not to general nonlinear state encoders. The
 finite-dimensional-filter literature is close prior-art context. Sawitzki
