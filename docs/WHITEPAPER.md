@@ -135,6 +135,13 @@ operators need direct mathematical comparison before any novelty claim.
 [Gwak et al., 2026](https://openreview.net/pdf?id=sUzfGWAzOy),
 [Omer et al., 2026](https://arxiv.org/abs/2610.09092))
 
+In its temporal online setting, OHSVGP also meets the project's broad
+operational Keyless, Sequence, Kernel-Based, and Learning predicates by
+equation-level inference. It is direct prior art for that broad category,
+although its model is an online variational Gaussian process rather than
+the target deterministic neural architecture. This model-class distinction
+does not erase the shared recurrent kernel-functional mechanism.
+
 The term keyless also has direct prior art. Keyless Attention replaces the key
 projection with a learned value-space routing map but retains query-conditioned
 pairwise softmax attention. Interdomain Attention combines kernel query/key

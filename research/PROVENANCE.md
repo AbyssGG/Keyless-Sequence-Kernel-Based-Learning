@@ -837,7 +837,7 @@ claim.
 ## Research artifact provenance — HiPPO Functional Memory screen
 
 - Date: 2026-12-05.
-- Artifact: `research/HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`, P108,
+- Artifact: `research/HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`, P108–P111,
   and cross-references in the prior-art, similarity-audit, design-space,
   phase-status, originality, AI-use, research-log, and whitepaper records.
 - Type: AI-assisted primary-source mechanism and equation audit; not a
@@ -847,11 +847,27 @@ claim.
   arXiv:2611.28465. The official arXiv HTML was inspected for the
   kernel-smoothed HiPPO-Legendre feature maps, regularized Gram solve,
   coordinate read, finite-rank RKHS interpretation, and query-key encoder.
-- Mathematical scope: Component-level prior art for kernelized fixed-rank
-  function-space history memory. The complete encoder uses query-key
-  self-attention; no exact append recurrence for changing
-  support-normalized coordinates was found in the inspected method. The
-  latter is a scoped observation, not an impossibility theorem.
+- Related primary source: Wenlong Chen et al., “Recurrent Memory for Online
+  Interdomain Gaussian Processes,” NeurIPS 2025. The official arXiv full text
+  was inspected for the HiPPO-induced cross-covariance ODE, discrete
+  recurrence, inducing-covariance evolution, and RFF approximation. The
+  printed cross-covariance equation's row/column convention is ambiguous;
+  the audit records a dimensionally consistent column-vector reading.
+- Mathematical scope: HiPPO Functional Memory is direct prior art for a
+  kernel-dependent, coordinate-readable functional-history operator that
+  is Keyless in isolation; its complete encoder also uses query-key
+  self-attention. OHSVGP provides related recurrent kernel-functional
+  updates and, in its time-series setting, meets the broad operational
+  Keyless, Sequence, Kernel-Based, and Learning criteria by equation-level
+  inference. Its GP model class differs from the target neural architecture,
+  but this does not erase broad category overlap. The source reports its
+  direct covariance ODE as empirically less stable than RFF; this was not
+  reproduced. The cross-covariance equation's row/column notation is
+  ambiguous, and the audit records a dimensionally consistent column
+  interpretation. No exact append recurrence for HiPPO-FM's changing
+  support-normalized coordinates was
+  found in its inspected method. This is a scoped observation, not an
+  impossibility theorem.
 - New or copied code, data, figures, or reproduced experiments: none.
 - Repository tests: not run; no algorithm implementation changed. Markdown
   links and repository diff formatting were checked.

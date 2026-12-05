@@ -1565,3 +1565,67 @@ construction and is not automatically a novelty contribution. Removing the
 published operator's attention block does not make that operator original.
 See
 `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
+
+### P109: claiming recursive kernelized HiPPO projections as a new mechanism
+
+**Trap.** Treating recurrent updates for polynomial history projections,
+kernel cross-covariances, or their Gram geometry as unoccupied because a
+particular finite-rank functional-memory layer is specified in batch form.
+
+**Evidence.** OHSVGP (Chen et al., NeurIPS 2025) treats time-varying HiPPO
+projections as interdomain GP inducing variables. It derives an ODE and
+discrete recurrence for kernel cross-covariances, plus a matrix evolution
+for inducing covariance. Its practical covariance update uses recurrent
+random Fourier features. The source reports empirical instability in a
+vanilla direct covariance ODE implementation, explicitly finding it less
+stable than the RFF approach; the authors attribute this to the Lyapunov
+operator and resulting stiffness. This source-reported finding was not
+reproduced in this repository.
+The source's cross-covariance equation also uses indexed-row notation with
+left matrix multiplication, which is dimensionally ambiguous under the
+standard row-vector convention.
+
+**Control.** Compare the basis evolution, kernel domain, cross-covariance
+and Gram updates, state semantics, probabilistic objective, and numerical
+conditions. Distinguish a GP inducing-variable posterior from deterministic
+neural values and a token-prediction loss. Do not claim novelty from a
+generic online version of HiPPO kernel functionals. See
+`HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
+
+### P110: copying a recurrence without checking tensor orientation
+
+**Trap.** Transcribing an equation into project notes or code without
+checking whether the stated row or column shape agrees with the matrix
+multiplications.
+
+**Evidence.** OHSVGP's Eq. 4 and its discretization index the cross-covariance
+as row \([K_{fu}]_{n,:}\), while displaying left multiplication by the
+HiPPO matrix and an additive HiPPO input vector. Under conventional
+dimensions, this is naturally read as evolution of the transposed
+cross-covariance column. The source's notation is ambiguous unless its
+vector orientation is specified.
+
+**Control.** Write every state shape before implementing a recurrence. For
+this comparison, define \(q_n=([K_{fu}]_{n,:})^\top\in\mathbb R^M\) and
+state the column-vector evolution explicitly. Preserve the source formula
+and the project's interpretation as separate records; do not silently
+repair or propagate an ambiguous equation. See
+`HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
+
+### P111: dismissing broad prior art because it uses a different model class
+
+**Trap.** Treating an online probabilistic Gaussian process as irrelevant to
+keyless sequence-kernel learning solely because KSKBL targets a neural
+architecture.
+
+**Evidence.** OHSVGP's time-series setting uses causal HiPPO-induced kernel
+statistics, online variational learning, and does not retrieve token-indexed
+historical contents through query-address matching. Under the repository's
+operational tests, it occupies the broad keyless sequence-kernel-learning
+category even though it is not the target deterministic neural architecture.
+
+**Control.** Separate broad category overlap from complete-model equivalence
+and from the project's neural model-class objective. A model-class
+distinction can limit scope, but it does not erase shared core computation
+or justify a broad first-of-category claim. See the equation-level OHSVGP
+classification in `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.

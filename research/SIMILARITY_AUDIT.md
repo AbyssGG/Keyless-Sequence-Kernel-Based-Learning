@@ -2205,6 +2205,33 @@ geometry. This makes the component a close
 mechanism-level precedent even though the full encoder and the operator's
 offline support formulation differ from a KSKBL causal append learner.
 
+OHSVGP (Chen et al., NeurIPS 2025) supplies adjacent equation-level prior
+art for streaming this family of kernelized projections. Define
+\(q_n^{(t)}=([K_{fu}^{(t)}]_{n,:})^\top\); in dimensionally consistent
+column-vector notation, the cross-covariance evolves as
+\[
+\frac{d}{dt}q_n^{(t)}=A(t)q_n^{(t)}+B(t)k(x_n,t).
+\]
+The paper prints the cross-covariance equation and its discretization with
+an indexed row and left multiplication, which is ambiguous under standard
+row-vector dimensions; this audit states the dimensionally consistent
+column-vector interpretation. The paper also derives a Lyapunov-form
+evolution for inducing covariance \(K_{uu}^{(t)}\), with recurrent RFF
+integrals in its practical route. Appendix B.2.2 reports the direct
+covariance ODE as empirically less stable than RFF and attributes this to
+the Lyapunov operator's eigenvalue sums and resulting stiffness; these
+results were not reproduced here.
+
+Although OHSVGP does not use the term “Keyless,” its temporal online setting
+meets the repository's broad operational Keyless, Sequence,
+Kernel-Based, and Learning predicates by equation-level inference: no
+token-indexed query retrieval, time-ordered HiPPO updates, kernel-dependent
+GP state and prediction, and variational posterior learning. This does not
+make it a deterministic neural architecture or establish complete-model
+equivalence to an unspecified KSKBL model. It does occupy the broad
+keyless sequence-kernel-learning category, so a neural model-class
+distinction alone cannot support a broad first-of-category claim.
+
 There is a streaming complication in the published parameterization:
 \(a_P(t)=(t-t_{\min})/s_P\) depends on the observed support. When a new
 observation changes \(s_P\), previous coordinates and their kernel-smoothed

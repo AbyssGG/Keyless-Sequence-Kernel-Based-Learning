@@ -76,6 +76,15 @@ and recurrent Gaussian-process kernels are prior-art examples. Candidates
 must specify whether the kernel acts on histories, recurrent states, or
 training examples, and account for estimator storage and computation.
 
+Online interdomain Gaussian processes based on HiPPO are another relevant
+family. OHSVGP treats time-varying polynomial projections as inducing
+variables, updates their kernel statistics recurrently, and performs online
+variational learning. In its time-series setting, this satisfies the
+project's broad operational Keyless, Sequence, Kernel-Based, and Learning
+predicates by equation-level inference, although it is a probabilistic GP
+rather than the target neural architecture. See the detailed prior-art
+classification in `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
+
 Automata-based string sequence kernels are also established. Bellaouar et al.
 report representing subsequence features with weighted automata and
 evaluating pairwise string kernels through automata intersections. Their

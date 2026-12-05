@@ -1002,7 +1002,14 @@ coordinate-based function reads. This constrains proposals based on
 kernelized finite-rank history functions. The full encoder applies
 query-key self-attention before compression, and the reported support-based
 normalization is not accompanied by an exact append-state recurrence.
+OHSVGP (Chen et al., NeurIPS 2025) already derives recurrent HiPPO
+interdomain kernel cross-covariance and inducing-covariance updates, with
+RFF-based covariance evolution in its practical method. Its online
+time-series setting also meets the broad operational Keyless, Sequence,
+Kernel-Based, and Learning criteria by equation-level inference; a neural
+model-class difference does not erase that category overlap.
 Neither detail establishes an originality gap: a future mechanism still
 needs its own task, kernel domain, causal update, learning objective, and
-equation-level comparison. See
+equation-level comparison, including OHSVGP's exact equations and
+variational posterior update. See
 `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.

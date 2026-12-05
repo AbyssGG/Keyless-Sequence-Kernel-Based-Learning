@@ -649,3 +649,14 @@ recurrence under its support-dependent time normalization. No K15 was
 opened; this is not a complete-model equivalence result or an originality
 gap. See
 `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
+
+OHSVGP (Chen et al., NeurIPS 2025) already supplies a recurrent HiPPO
+interdomain GP construction: it evolves kernel cross-covariances and
+inducing covariance online. In its time-series setting, the source equations
+meet the project's broad operational Keyless, Sequence, Kernel-Based, and
+Learning predicates by equation-level inference. It is direct prior art for
+the broad category, not a complete-equivalence result for an unspecified
+neural KSKBL architecture. The difference in model class and objective
+limits the scope of equivalence but does not erase mechanism overlap. No
+KSKBL candidate is admitted from this comparison; see the equation-level
+audit and P109–P111.

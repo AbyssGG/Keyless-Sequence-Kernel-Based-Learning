@@ -129,6 +129,76 @@ with respect to that support. The limitation identified here is the lack of
 an exact incremental recurrence for the published state construction, not
 the absence of any causal use.
 
+## Recurrent kernel projections in OHSVGP
+
+The lack of an append recurrence in HiPPO Functional Memory does not leave
+recurrent kernelized HiPPO projections unoccupied. Chen et al.'s Online
+HiPPO Sparse Variational Gaussian Process (OHSVGP; NeurIPS 2025) treats
+time-varying HiPPO projections as interdomain inducing variables:
+
+\[
+u_m^{(t)}=\int f(x)\phi_m^{(t)}(x)\,dx.
+\]
+
+For an observation input \(x_n\), define the column vector
+\(q_n^{(t)}=([K_{fu}^{(t)}]_{n,:})^\top\in\mathbb R^M\). Its entries are
+
+\[
+[q_n^{(t)}]_m=[K_{fu}^{(t)}]_{n,m}
+=\int k(x_n,x)\phi_m^{(t)}(x)\,dx.
+\]
+
+The paper states that this prior cross-covariance evolves by the HiPPO
+operator. In dimensionally consistent column-vector notation, the evolution
+is
+
+\[
+\frac{d}{dt}q_n^{(t)}
+=A(t)q_n^{(t)}+B(t)k(x_n,t).
+\]
+
+The paper prints Eq. 4 with \([K_{fu}^{(t)}]_{n,:}\) and left matrix
+multiplication. Its discretization in Eq. 5 uses the same convention. Since
+the paper calls this an \(M\)-entry row, the notation is dimensionally
+ambiguous under standard row-vector conventions; this screen records the
+column-vector interpretation rather than silently reproducing the
+ambiguity.
+
+Discretizing this ODE yields an online recurrence. The inducing covariance
+\(K_{uu}^{(t)}\) has a separate matrix evolution. The paper gives its
+direct ODE and a random-Fourier-feature (RFF) approximation that evolves
+the feature integrals recurrently. In Appendix B.2.2, the authors report
+that the direct covariance ODE is empirically less stable than the RFF
+approach. They attribute this to the Lyapunov operator
+\(X\mapsto A(t)X+XA(t)^\top\), whose eigenvalues are sums
+\(\lambda_i+\lambda_j\), compared with the single-vector operator used in
+the RFF route; they describe the direct system as stiff and poorly
+conditioned. These are source-reported results, not independently
+reproduced here.
+
+This is equation-level prior art for updating HiPPO-induced kernel
+cross-covariances and covariance geometry as the history interval evolves.
+It prevents treating “make kernel-smoothed polynomial history features
+recurrent” or “recursively update the kernel Gram geometry” as sufficient
+novelty claims. OHSVGP is an online probabilistic GP method: its state
+contains inducing-variable posterior and covariance quantities. HiPPO-FM
+instead writes deterministic neural values into a finite functional state
+and applies a neural task loss. These are different model classes and
+objectives. The OHSVGP paper is not terminology-labeled as Keyless, but an
+equation-level application of the repository's operational criteria
+indicates that its online time-series model meets the broad Keyless,
+Sequence, Kernel-Based, and Learning predicates: it does not address stored
+token contents by token-indexed query matching; its HiPPO projections and
+online updates are time ordered; the GP kernel matrices determine the
+inducing state and prediction; and the data update a variational posterior.
+This inference applies to the online temporal setting, not to every
+continual-learning task where the paper may impose a pseudo-order. OHSVGP is
+therefore direct prior art for the broad keyless sequence-kernel-learning
+category. Its distinction as a probabilistic GP rather than the project's
+target neural architecture narrows the model-class claim but does not erase
+that broad mechanism overlap. The reviewed equations still do not establish
+complete-model equivalence to an unspecified KSKBL neural learner.
+
 ## Functional approximation bound
 
 The paper also separates function-space coverage error from learned-memory
@@ -184,11 +254,15 @@ choice, but is not the recurrence specified in the paper.
 - **Strong component overlap:** kernel-smoothed basis features, a Gram
   correction, fixed-rank history storage, and coordinate-dependent RKHS
   reads are established in this source, with related HiPPO-induced kernel
-  memory in Online HiPPO Sparse Variational Gaussian Processes.
+  memory in Online HiPPO Sparse Variational Gaussian Processes. In its
+  temporal online setting, OHSVGP also occupies the broad keyless sequence-
+  kernel-learning category under this repository's operational tests.
 - **No exact streaming recurrence:** the method computes functionals over
   a supplied support and uses support-dependent coordinate normalization.
   It can be applied causally to a permitted history, but no token-by-token
-  append recurrence is established by the inspected method.
+  append recurrence is established by the inspected method. OHSVGP supplies
+  related recurrent kernel-functional updates, so this omission alone is not
+  a novelty gap.
 - **No candidate opened:** there is no K15 formula or implementation to
   compare. Missing streaming or causal-learning details in prior work do not
   by themselves establish a research gap or originality.
@@ -197,9 +271,12 @@ choice, but is not the recurrence specified in the paper.
 kernel-dependent functional-memory operator and as a design constraint. It
 eliminates the operator itself, or a version obtained only by removing its
 pre-write attention, as a sufficient originality claim. It does not reject
-or admit an unspecified KSKBL learner. No code, test,
-benchmark, training run, or experiment was created. Human review remains
-pending; the search is targeted rather than exhaustive.
+or admit an unspecified KSKBL learner. OHSVGP additionally occupies the
+broad keyless sequence-kernel-learning category in its temporal online
+setting, without establishing complete-model equivalence to a neural
+KSKBL architecture. No code, test, benchmark, training run, or experiment
+was created. Human review remains pending; the search is targeted rather
+than exhaustive.
 
 ## Related primary sources
 
@@ -207,6 +284,7 @@ pending; the search is targeted rather than exhaustive.
   Official arXiv HTML inspected.
 - Chen et al. (2025), [Recurrent Memory for Online Interdomain Gaussian
   Processes](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c402501846f9fe03e2cac015b3f0e6b-Abstract-Conference.html).
+  See also the [official arXiv full text](https://arxiv.org/abs/2502.08736).
   The project already records this HiPPO-induced interdomain GP mechanism.
 - Gu et al. (2020), [HiPPO: Recurrent Memory with Optimal Polynomial
   Projections](https://arxiv.org/abs/2008.07669).

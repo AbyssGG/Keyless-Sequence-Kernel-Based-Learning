@@ -890,3 +890,14 @@ algebraically for its effect on prior feature coordinates. This was a
 targeted prior-art screen, not a complete literature review, novelty
 certification, implementation, or reproduced experiment. No code, data,
 figures, or source text were copied. Human review remains pending.
+
+The follow-up equation audit inspected Chen et al.'s OHSVGP equations for
+HiPPO-induced interdomain cross-covariance and inducing-covariance
+evolution. It identified an ambiguous row/column convention in the printed
+cross-covariance equation and records a dimensionally consistent
+column-vector interpretation rather than copying it unexamined. An
+equation-level application of the repository criteria classifies OHSVGP's
+time-series setting as broad keyless sequence-kernel-learning prior art,
+while preserving the distinction between its probabilistic GP model and
+the target neural architecture. Source-reported stability findings were
+not reproduced and are not treated as KSKBL evidence.

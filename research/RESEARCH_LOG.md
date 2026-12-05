@@ -2589,6 +2589,41 @@ inspected method does not specify an exact append recurrence for that case.
 This is a conditional algebraic observation, not a no-go theorem: another
 coordinate system or state representation could change the result.
 
+### OHSVGP recurrence comparison
+
+The initial inference that this paper lacks an append recurrence must be
+scoped to HiPPO-FM itself. Chen et al.'s OHSVGP (NeurIPS 2025) already
+interprets time-varying HiPPO projections as GP inducing variables. Let
+\(q_n^{(t)}=([K_{fu}^{(t)}]_{n,:})^\top\) be the column of cross-covariances
+for observation \(x_n\). In dimensionally consistent column-vector
+notation, its evolution is
+\[
+\frac{d}{dt}q_n^{(t)}=A(t)q_n^{(t)}+B(t)k(x_n,t).
+\]
+The article prints the indexed row \([K_{fu}]_{n,:}\) with left
+multiplication in both Eq. 4 and Eq. 5, so its row/column convention is
+ambiguous under standard matrix dimensions. This record uses the
+dimensionally consistent column-vector interpretation and does not silently
+copy the ambiguity.
+After discretization this updates interdomain cross-covariances online.
+OHSVGP also derives a matrix ODE for \(K_{uu}^{(t)}\), and a practical
+random-Fourier-feature route that updates kernel integrals recurrently. The
+authors report the direct covariance ODE as empirically less stable than the
+RFF method. They attribute this to a Lyapunov operator with eigenvalues
+\(\lambda_i+\lambda_j\), which yields a stiff and poorly conditioned ODE.
+Their finding was not reproduced in this repository.
+
+This is direct prior art for recurrent kernel-functional projection. By
+equation-level inference, OHSVGP's temporal online setting also meets the
+repository's broad operational Keyless, Sequence, Kernel-Based, and Learning
+predicates. It does not use the term “Keyless,” and its model is a
+probabilistic GP rather than the target neural architecture. That model-class
+distinction is real but does not erase broad mechanism overlap or support a
+first-of-category claim. Generic recurrence of the polynomial kernel
+geometry is already occupied; any future candidate needs a specific
+operator difference and task-level reason beyond transferring HiPPO updates
+into another model class.
+
 ### Decision and record
 
 No candidate was opened because this screen identifies occupied
@@ -2596,10 +2631,14 @@ kernelized-function-memory components but no unmet task-specific learning
 problem or independent causal update. Added
 `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`, P108, and cross-references to
 the prior-art, similarity-audit, design-space, phase-status, originality,
-AI-use, provenance, and whitepaper records. K0–K14 remain rejected; Phase 3
+AI-use, provenance, and whitepaper records. The equation audit also added
+P109–P111 for recurrent-kernel overlap, tensor-orientation checks, and
+model-class dismissal. K0–K14 remain rejected; Phase 3
 remains open and Phases 4–6 remain incomplete. No code, test, benchmark,
 training run, or experiment was created. The paper's reported results were
 not reproduced. Human review remains pending; the search is targeted, not
 exhaustive.
 
-Primary source: [Guo and Feng, HiPPO Functional Memory](https://arxiv.org/abs/2611.28465).
+Primary sources: [Guo and Feng, HiPPO Functional Memory](https://arxiv.org/abs/2611.28465);
+[Chen et al., OHSVGP arXiv full text](https://arxiv.org/abs/2502.08736) and
+[NeurIPS 2025 proceedings record](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c402501846f9fe03e2cac015b3f0e6b1-Abstract-Conference.html).

@@ -985,7 +985,15 @@ does not retrieve by token address and is a close kernel-dependent Keyless
 operator; the full encoder also uses query-key self-attention. The method
 operates on a supplied support and its normalized coordinates depend on that
 support; no exact append recurrence for changing coordinates was found in
-the inspected paper. This is not an impossibility result or a candidate
-admission. No K15, code, test, or experiment was created. Phase 1 remains in
-progress, Phase 3 remains open, and Phases 4–6 remain incomplete. Human
-review remains pending.
+the inspected paper. OHSVGP already derives recurrent HiPPO interdomain
+kernel cross-covariance and covariance updates. In its time-series setting,
+equation-level review indicates that it meets the broad operational
+Keyless, Sequence, Kernel-Based, and Learning predicates; its GP model class
+does not erase this category overlap. The source's cross-covariance
+equation has a row/column notation ambiguity, recorded separately from the
+dimensionally consistent interpretation. Its reported numerical-stability
+finding was not reproduced. This prevents treating generic recurrence as an
+open novelty gap, but does not establish complete-model equivalence to a
+neural KSKBL architecture. No K15, code, test, or experiment was created.
+Phase 1 remains in progress, Phase 3 remains open, and Phases 4–6 remain
+incomplete. Human review remains pending.
