@@ -332,3 +332,26 @@ claim.
   incomplete and Phases 7–8 remain not started.
 - Git commit: 1415d50 (initial source and audit record); this provenance
   follow-up records its hash.
+
+## Research artifact provenance — memory-bounded kernel selection screen
+
+- Date: 2026-12-05.
+- Artifacts: `ONLINE_KERNEL_SELECTION_MEMORY_SCREEN.md`, updates to
+  `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `DESIGN_SPACE.md`, `ORIGINALITY.md`,
+  `PITFALLS.md`, `PHASE_STATUS.md`, `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Type: AI-assisted primary-source review of adjacent online kernel-learning
+  work and a scoped comparison to the KSKBL causal-state requirements. No
+  candidate or originality claim was created.
+- Sources: Jun-Fan Li and Shi-Zhong Liao, “Learnability in Online Kernel
+  Selection with Memory Constraint via Data-dependent Regret Analysis,”
+  *Journal of Computer Science and Technology* 40 (2025), 73–84, DOI
+  10.1007/s11390-024-2896-z; arXiv:2407.00916. The arXiv full text was
+  inspected for the setup, algorithms, main theorem statements, and
+  experimental methodology. Code and reported experiments were not
+  reproduced.
+- New/copied code, data, figures, and reproduced results: none.
+- Repository tests: not run; no implementation changed.
+- Candidate disposition: K0–K13 unchanged; no candidate was opened. Human
+  originality review remains pending. Phase 1 remains in progress; Phase 3
+  remains open and Phases 4–6 remain incomplete.
+- Git commit: pending initial record commit; a follow-up will record its hash.

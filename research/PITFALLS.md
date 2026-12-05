@@ -133,6 +133,25 @@ causal prefix, whether the output is unconditional generation or conditional
 next-step prediction, and what state is retained between observed tokens.
 Do not infer streaming from linear complexity in sequence length.
 
+### P86: conflating a bounded kernel support buffer with a recurrent state
+
+**Trap.** Treating memory-bounded online kernel selection as a new keyless
+sequence-kernel state update, or treating its buffer budget as a byte-level
+bound on sequence inference.
+
+**Evidence.** Li and Liao (2025) represent each RKHS expert as a finite
+expansion over buffered supervised examples. Their algorithm uses optimistic
+mirror descent, expert aggregation, adaptive sampling, and buffer removal;
+the regret results concern this online supervised setting. A sequence
+context substitution would compare a current history against stored support
+histories, and its storage and retrieval semantics need a separate audit.
+
+**Control.** Separate training-example support memory from active-sequence
+state, specify exactly what each support example retains, and count kernel
+evaluation and storage in bytes for the target context length. Do not transfer
+the paper's regret bounds to sequence-state learning without proving the
+required reduction and preserving its loss, adversary, and budget assumptions.
+
 ## Candidate review checklist
 
 Before promoting any candidate, record a response for every relevant item:
@@ -153,7 +172,7 @@ Before promoting any candidate, record a response for every relevant item:
   mechanisms; compare finite-state filters, recurrent kernel states, budgeted
   dictionaries, recursive high-order kernels, finite-rank limits, temporal
   reservoir kernels, and recurrent GP kernels.
-- [ ] P45–P85: inspect newer source-specific controls, including predictive
+- [ ] P45–P86: inspect newer source-specific controls, including predictive
   sufficiency, random-feature signatures, finite predictive-state witnesses,
   online kernel states, and experiment/provenance traps.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited

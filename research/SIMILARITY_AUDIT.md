@@ -1787,3 +1787,29 @@ inspected, but code and reported experiments were not reproduced. See
 **Source:** Kim, Beier, Bevanda, Kim, and Hong, “Sequence Modeling with
 Spectral Mean Flows,” NeurIPS 38 (2025),
 https://doi.org/10.52202/085713-4422.
+
+## Memory-bounded online kernel selection — 2026-12-05
+
+Li and Liao (2025) study a supervised stream \((x_t,y_t)\) and a finite
+family of RKHSs induced by positive-semidefinite kernels. Their online kernel
+selection procedure keeps one optimistic-mirror-descent predictor per
+kernel, combines expert predictions, and controls stored training examples
+with adaptive sampling and buffer removal. The paper gives data-dependent
+regret bounds for hinge and smooth losses, including a logarithmic buffer
+regime under the smooth-loss theorem's assumptions when comparator loss is
+sublinear.
+
+This is direct prior art for memory-bounded online kernel selection, not a
+causal sequence-state algorithm. Its buffer contains supervised examples
+used in kernel expansions; its memory-budget unit is abstract and does not
+measure recurrent-state bytes or sequence activations. Substituting a history
+kernel \(\kappa(H_i,H_t)\) yields support-vector retrieval over stored
+histories, a standard kernel-prediction construction rather than a new
+KSKBL update. Whether a particular support representation meets the
+project-specific Keyless rule depends on what history data it stores and how
+the read is performed. Reuse of its buffer and expert framework is not
+available as an originality claim. No KSKBL candidate or equivalence claim
+was created. See `ONLINE_KERNEL_SELECTION_MEMORY_SCREEN.md` and P86.
+
+**Source:** Li and Liao, *Journal of Computer Science and Technology* 40
+(2025), 73–84, https://doi.org/10.1007/s11390-024-2896-z; arXiv:2407.00916.

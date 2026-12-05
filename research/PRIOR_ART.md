@@ -599,3 +599,21 @@ establish an exhaustive search for every kernelized predictive-distortion
 variant, nor did it identify a distinct KSKBL inference operator. The result
 is therefore a rejected *direction as currently specified*, not a proof that
 no future mechanism in this area can contribute. See pitfall P74.
+
+## Memory-bounded online kernel selection
+
+Jun-Fan Li and Shi-Zhong Liao, “Learnability in Online Kernel Selection with
+Memory Constraint via Data-dependent Regret Analysis,” *Journal of Computer
+Science and Technology* 40 (2025), 73–84,
+[DOI 10.1007/s11390-024-2896-z](https://doi.org/10.1007/s11390-024-2896-z),
+[arXiv:2407.00916](https://arxiv.org/abs/2407.00916). Their online method
+selects among positive-semidefinite kernel hypothesis spaces, represents
+predictors as expansions over buffered supervised examples, and combines
+kernel experts with an optimistic mirror-descent and expert-advice framework.
+Adaptive sampling and buffer removal support data-dependent regret bounds for
+hinge and smooth losses. A logarithmic buffer budget for a low-loss comparator
+depends on the smooth-loss theorem's stated assumptions. This is direct prior
+art for memory-bounded online kernel selection, not a causal sequence-state
+operator. The abstract memory quanta do not give byte-level or recurrent-state
+costs. See `ONLINE_KERNEL_SELECTION_MEMORY_SCREEN.md`; source code and
+reported results were not reproduced.

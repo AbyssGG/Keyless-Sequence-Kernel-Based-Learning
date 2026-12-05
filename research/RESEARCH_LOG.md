@@ -1968,3 +1968,27 @@ reproduced. Added
 originality, design-space, and pitfall records, and P85. No code changed; no
 tests or experiments were run. Phase 1–2 remain in progress, Phase 3 remains
 open, Phases 4–6 remain incomplete, and Phases 7–8 remain not started.
+
+## 2026-12-05 — memory-bounded online kernel selection screen
+
+Inspected Li and Liao's full arXiv paper *Learnability in Online Kernel
+Selection with Memory Constraint via Data-dependent Regret Analysis*,
+including its supervised online setup, optimistic-mirror-descent experts,
+adaptive sampling, buffer removal, main regret theorem statements, and
+experimental methodology. Each expert is an RKHS predictor expanded over
+buffered labeled examples. The paper proves data-dependent regret bounds for
+hinge and smooth losses; its logarithmic buffer result for a low-loss
+comparator depends on the smooth-loss assumptions. The budget is an abstract
+memory-quanta-to-buffer-size relation, not a byte or sequence-state bound.
+
+This is direct prior art for memory-bounded online kernel selection, but it
+does not define a kernel on causal prefixes or an inference-time recurrent
+state update. Replacing examples with history windows produces standard
+support-vector retrieval over histories; whether such support storage meets
+the project's Keyless criterion depends on the exact retained data and read
+rule. Reusing the published buffer or expert algorithm would not be an
+original KSKBL core. Added `ONLINE_KERNEL_SELECTION_MEMORY_SCREEN.md`, prior-
+art and similarity entries, design-space constraints, P86, and cross-links.
+No candidate or implementation was added; tests, benchmark reproduction, and
+training experiments were not run. Phase 1 remains in progress, Phase 3
+remains open, and Phases 4–6 remain incomplete.

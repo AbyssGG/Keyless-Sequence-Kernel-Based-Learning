@@ -535,3 +535,11 @@ Its sequence-level vector field does not define a causal prefix state or
 next-observation update, so this is not complete-model equivalence to an
 unspecified KSKBL candidate. Do not claim novelty from those global sequence
 components. See SPECTRAL_MEAN_FLOW_SCREEN.md.
+
+Li and Liao (JCST 2025) provide direct prior art for memory-bounded online
+kernel selection with data-dependent regret, using stored supervised-example
+buffers and expert aggregation. This is not a causal sequence-state
+equivalence, but adopting its buffer or selection framework is not a KSKBL
+originality claim. A sequence-context adaptation would require a separate
+Keyless and storage audit. No candidate was opened. See
+`ONLINE_KERNEL_SELECTION_MEMORY_SCREEN.md`.

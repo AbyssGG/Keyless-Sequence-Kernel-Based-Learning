@@ -570,3 +570,19 @@ any submission.
   pending.
 - Primary sources: [NeurIPS proceedings paper](https://proceedings.neurips.cc/paper_files/paper/2025/file/c03b51b0d53f9d664572ddd37a876610-Paper-Conference.pdf)
   and [arXiv v1](https://arxiv.org/html/2510.15366).
+
+### Phase 1: memory-bounded online kernel selection screen, 2026-12-05
+
+- Used AI assistance to inspect Li and Liao's full arXiv text for the online
+  kernel-selection setup, supervised-example buffer representation, adaptive
+  sampling and removal framework, main regret theorem statements, and
+  experimental methodology.
+- Classified it as direct prior art for memory-bounded online kernel
+  selection, not a recurrent sequence-state mechanism. Checked the distinction
+  between abstract memory quanta and actual bytes or recurrent state, and
+  between support-example retrieval and a learned prefix update.
+- No candidate, code, tests, benchmark reproduction, or training experiment
+  was created. Reported results were not reproduced; human review remains
+  pending.
+- Primary sources: [arXiv:2407.00916](https://arxiv.org/abs/2407.00916)
+  and [the journal DOI](https://doi.org/10.1007/s11390-024-2896-z).

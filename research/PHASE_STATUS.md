@@ -627,3 +627,16 @@ found during document inspection. Updated prior-art, similarity, K8,
 originality, design-space, log, and provenance records. No candidate or code
 was added; tests and experiments were not run. Phase 3 remains open;
 Phases 4–6 remain incomplete.
+
+## Phase 1 follow-up — memory-bounded online kernel selection, 2026-12-05
+
+Reviewed Li and Liao's full arXiv text for the supervised online kernel-
+selection setup, example buffers, adaptive sampling/removal, and main
+data-dependent regret theorem statements. This is direct prior art for
+budgeted kernel learning over stored examples, but not a causal sequence-state
+update. Its abstract memory budget does not establish byte or recurrent-state
+costs. Added `ONLINE_KERNEL_SELECTION_MEMORY_SCREEN.md`, prior-art and
+similarity entries, a design-space constraint, and P86. No KSKBL candidate
+was opened; K0–K13 dispositions are unchanged. No code, tests, or experiments
+were added or run. Phase 1 remains in progress, Phase 3 remains open, and
+Phases 4–6 remain incomplete.

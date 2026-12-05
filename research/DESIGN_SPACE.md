@@ -785,3 +785,15 @@ architecture, but they occupy the generic semantics and objective. A new
 direction must identify a process family and budget where a distinct
 sequence-kernel update gives a falsifiable capability beyond those methods.
 See `PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md`.
+
+## Kernel learning with bounded support buffers
+
+Li and Liao's memory-constrained online kernel selection retains selected
+supervised examples, represents each expert as an RKHS expansion over its
+buffer, and combines experts online. Its abstract budget regulates support
+examples; it does not directly bound a causal state tensor or bytes. A
+sequence-context adaptation would read a kernel over stored histories and
+must account for support storage and query cost. It is established online
+kernel learning, not a new recurrent sequence-kernel update. Do not claim
+novelty from its buffer, expert aggregation, or adaptive sampling. See
+`ONLINE_KERNEL_SELECTION_MEMORY_SCREEN.md`.
