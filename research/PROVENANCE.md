@@ -43,6 +43,30 @@
 | K13: truncated path-signature state | 2026-12-05 | Derive an order-sensitive finite tensor state from path increments and induce a sequence kernel from its feature map. | Rejected as a distinct core mechanism: it is a truncated path-signature feature state with standard chunk multiplication and inner-product kernel; direct signature-kernel and recurrent signature-feature prior art applies. See `candidates/K13/DERIVATION.md`. | `f03520c` (candidate disposition); `0643f1e`, `8351896`, `c83762c` (subsequent signature-prior-art screens). |
 | K14: predictive-law quotient kernel | 2026-12-05 | Preserve only distinctions between finite-alphabet histories that change the entire conditional future law; construct a positive-definite kernel over those laws. | Rejected before implementation: the base weighted shared-prefix kernel has exact component-level prior art in Hamzi and Hutter (2026, Eq. 16), up to the empty-prefix term and extension to infinite paths. Predictive-law state semantics and conditioning/shift evolution also overlap kernel causal states and HSE-PSRs. The embedding distance is standard MMD under that kernel, and the Gaussian is a standard radial transform. The exact feature is infinite; finite truncation is not recursively closed for unrestricted processes. A follow-up derives the standard lower bound H >= q^m - 1 for a continuous exact encoder of every q-symbol horizon-m law; it is a scoped design constraint, not a new theorem or candidate. See `candidates/K14/DERIVATION.md` and the provenance note below. | `8912f63` (K14 derivation and audit); `599513a` (MMD decomposition and prior-art extension). |
 | K15: circular predictive moments | 2026-12-05 | Track posterior information about a latent circular phase for causal next-symbol prediction, then test whether a finite positive kernel embedding yields a closed state update. | Rejected before implementation: the moment recurrence is circular Bayesian filtering, finite Fourier circular filters are established, positive kernel weights are removable coordinate scalings, and unrestricted finite moments are not closed. A restricted uniform-prior count filter is an exact Bayesian control with growing bit width, not a kernel mechanism. No learning experiment or core code was produced. See `candidates/K15/DERIVATION.md`; human review remains pending. | `72d9ce91df537078589fb61fb5f504cd01bb81b4` (candidate and initial diagnostics); `9cf1659fd5a2bd492d9bff79838a0822b8f72429` (conjugacy proof and restricted-process control). |
+| K16: kernel-smoothed renewal-age hazard | 2026-12-05 | Predict the next event of an intermittent binary sequence from its elapsed time since the previous event, with an age-domain Mercer kernel. | Rejected before implementation: renewal age and discrete hazard are standard; kernel-smoothed renewal hazard and kernel-weighted risk-set estimation are prior art. The kernel is operative in prediction readout, but no new estimator or transition was found. Direct support storage and work scale with distinct training ages; no task-level novelty was established. See `candidates/K16/DERIVATION.md`. | Current research record; no implementation commit. |
+
+## K16 candidate provenance
+
+- Candidate: `research/candidates/K16/DERIVATION.md`.
+- Date: 2026-12-05. Starting problem: next-event prediction in a binary
+  discrete renewal process using elapsed time and an age-domain Mercer
+  kernel.
+- Independent work: derived the discrete renewal hazard, scalar age update,
+  Bernoulli likelihood factorization, and a kernel-weighted empirical hazard
+  estimator from the task definition. This derivation established no new
+  mathematical result.
+- Prior art: Türkmen et al. (2021), Gámiz and Lindqvist (2016), and Chen
+  (2024), as cited in the candidate record. The first and third full texts
+  were inspected; the second was accessible only as an abstract and
+  bibliographic record.
+- Disposition: rejected before implementation due to standard renewal-state
+  and kernel-hazard estimator overlap. The kernel is operative in the
+  prediction readout, but no distinct update or estimator was established;
+  support storage grows with the number of distinct ages. Added and ran
+  `research/diagnostics/renewal_hazard_identity.py`, a standard-library
+  arithmetic witness; it is not model code or a learning experiment. No
+  third-party code/data or reported experiments were used or reproduced.
+  Human review remains pending; no originality certification was made.
 
 ## Human responsibility
 
@@ -1377,7 +1401,8 @@ used. No candidate, implementation, or test was created. See
 
 ## Research artifact provenance — FRACTAL prior-art and equation audit
 
-- Artifact: `research/FRACTAL_PRIOR_ART_AUDIT.md`, P152, and cross-references
+- Artifacts: `research/FRACTAL_PRIOR_ART_AUDIT.md`,
+  `research/diagnostics/verify_fractal_v1_equations.py`, P152, and cross-references
   in the K9 derivation, design-space, prior-art, originality, similarity,
   phase-status, research-log, and AI-use records.
 - Source: Li, Lin, Yang, and Li, arXiv:2605.08833v1, submitted 2026-05-09;
@@ -1391,7 +1416,12 @@ used. No candidate, implementation, or test was created. See
   divergence in the stated Galerkin integral and documented the operator
   mismatch, degree-preservation proof gap, and inconsistent ZOH input
   coefficient sign between the main text and Appendix H Eq. (59).
+- Diagnostic: the new standard-library script evaluates the exact truncated
+  singular integral at three cutoffs and compares the main-text scalar ZOH
+  coefficient with direct integration. The executed values are recorded in
+  the audit; it does not test the authors' implementation.
 - Scope: findings apply to the inspected arXiv v1 equations. The intended
-  regularized operator, proofs, code, data, figures, and reported experiments
-  were not reproduced or used. No KSKBL candidate was opened or admitted, and
-  no originality certification was made.
+  regularized operator, proofs, authors' code, data, figures, and reported
+  experiments were not reproduced or used. No third-party code was copied.
+  No KSKBL candidate was opened or admitted, and no originality certification
+  was made.

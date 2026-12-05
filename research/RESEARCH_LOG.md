@@ -3493,4 +3493,35 @@ novelty claim. Added `FRACTAL_PRIOR_ART_AUDIT.md` and P152, corrected the K9
 source-access record, and updated the related design-space, originality,
 similarity, prior-art, phase, and provenance entries. No candidate, code,
 test, or experiment was added. K9 remains rejected; Phase 3 is open and
-Phases 4–6 remain incomplete. No reported result was reproduced.
+Phases 4–6 remain incomplete. No reported result was reproduced. Added and
+ran the isolated standard-library diagnostic
+`research/diagnostics/verify_fractal_v1_equations.py`. At alpha = 0.5, its
+closed-form cutoff values rise from 17.2716 at epsilon = 1e-2 to 1997.1726
+at epsilon = 1e-6. For A = 1, Delta = 0.1, B = 1, the direct ZOH integral is
+0.09516258 while the main-text expression is -0.09516258. This corroborates
+the arithmetic only; it does not test the authors' implementation or
+reproduce the paper's reported results.
+
+## Phase 1–3 follow-up — K16 renewal-age kernel hazard, 2026-12-05
+
+Started from next-event prediction for an intermittent binary sequence under
+an explicit iid-interarrival renewal assumption. Derived the discrete
+hazard, scalar age transition, and Bernoulli likelihood factorization; then
+screened a Mercer-kernel weighted conditional event-rate estimator against
+Türkmen et al.'s discrete renewal and self-modulating renewal framework,
+Gámiz and Lindqvist's kernel-smoothed trend-renewal estimation, and Chen's
+kernel-weighted survival-hazard estimator. The exact age-feature
+specialization is not asserted to appear verbatim in any source, but its
+defining state and estimator components are established. The kernel is
+operative in the hazard readout, but it yields no distinct estimator or age
+transition; the task is limited to renewal events, and direct support reads
+grow with the number of distinct ages. K16 is rejected before
+implementation. Added and ran the standard-library diagnostic
+`research/diagnostics/renewal_hazard_identity.py`; it verified interval
+probabilities against the hazard product to maximum absolute error
+5.551115123125783e-17 and matched the age trace for intervals (2, 4, 1).
+This checks only the displayed arithmetic, not a learned model. Added
+`candidates/K16/DERIVATION.md`, updated the prior-art and audit records, and
+added P153. No model implementation, test suite, data, or learning experiment
+was made. Phase 3 remains open, K0–K16 are rejected, and Phases 4–6 remain
+incomplete. Literature review is non-exhaustive; human review is pending.

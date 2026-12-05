@@ -1569,3 +1569,23 @@ result applies on an unbounded state/input domain under its nonzero-block
 condition; it does not imply divergence on every bounded trajectory.
 Reported experiments were not reproduced. See
 `TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md` and P148.
+
+## Renewal-age hazard estimation and survival kernels
+
+Ali Caner Türkmen, Tim Januschowski, Yuyang Wang, and Ali Taylan Cemgil,
+[“Forecasting intermittent and sparse time series: A unified probabilistic
+framework via deep renewal processes”](https://doi.org/10.1371/journal.pone.0259764),
+*PLOS ONE* 16(11), e0259764 (2021), define discrete-time renewal processes,
+the hazard \(\Pr(Q=k\mid Q\ge k)\), and self-modulating renewal models; their
+neural variants use recurrent networks to modulate conditional interarrival
+distributions. María Luz Gámiz and Bo Henry Lindqvist,
+[“Nonparametric estimation in trend-renewal processes”](https://doi.org/10.1016/j.ress.2015.08.015),
+*Reliability Engineering & System Safety* 145, 38–46 (2016), develop
+kernel-smoothed nonparametric estimation involving the renewal hazard.
+George H. Chen, [“Survival Kernets: Scalable and Interpretable Deep Kernel
+Survival Analysis with an Accuracy Guarantee”](https://jmlr.org/papers/v25/22-0667.html),
+*JMLR* 25(40):1–78 (2024), Eq. (2.2), estimates a discretized hazard using a
+kernel-weighted event count over a kernel-weighted at-risk count. These are
+direct prior-art constraints on a renewal-age kernel hazard. The comparison
+is at the state/hazard or estimator-component level; no full-model
+equivalence is asserted. See `candidates/K16/DERIVATION.md`.

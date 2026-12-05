@@ -1398,3 +1398,17 @@ prediction on structured sources or establish a general lower bound on
 sequence-learning quality. The kernel choice cannot increase the state
 entropy available for this task. See
 `LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md` and P149.
+
+## Renewal-age hazard is an occupied baseline direction
+
+For binary renewal sequences, age since the last event is a standard
+sufficient descriptor and the next-event probability is the discrete
+interarrival hazard. Kernel smoothing over that scalar age is an ordinary
+conditional-hazard estimator; related prior art includes nonparametric
+trend-renewal hazard estimation and survival kernets' kernel-weighted
+risk-set estimator. The kernel is operative in the prediction readout, so
+this model should not be dismissed as merely a post-hoc state kernel. Its
+readout and renewal-state assumptions are nevertheless occupied by prior
+work, and its direct support storage grows with the number of distinct ages.
+A KSKBL proposal must identify a separate task-level gap. See
+`candidates/K16/DERIVATION.md`.

@@ -212,7 +212,21 @@ This audit does not establish which expression the implementation used.
 
 No FRACTAL code, data, figures, weights, or experiments were copied or used.
 The paper's reported Long Range Arena results, numerical matrix tables,
-training claims, and proofs were not reproduced. The endpoint divergence and
-equation mismatch above follow directly from the displayed v1 definitions;
-this audit is not a full independent reconstruction of the intended
-regularized fractional HiPPO operator. Human source review remains required.
+training claims, and proofs were not reproduced. The isolated diagnostic
+`research/diagnostics/verify_fractal_v1_equations.py` uses only the Python
+standard library and evaluates the exact truncated integral for \(n=k=0\),
+\(\alpha=0.5\). Running
+
+```shell
+.venv\Scripts\python.exe research\diagnostics\verify_fractal_v1_equations.py
+```
+
+reported values 17.2715728753, 197.1815728753, and 1997.1725728753 for
+cutoffs \(10^{-2}\), \(10^{-4}\), and \(10^{-6}\), respectively. The same
+run reported the direct-integral ZOH coefficient 0.0951625820 and the
+main-text coefficient -0.0951625820 for \(A=1\), \(\Delta=0.1\), and
+\(B=1\). This finite-cutoff witness corroborates the analytic divergence and
+sign difference; it is not a substitute for the derivation, a quadrature
+test, or evidence about the authors' implementation. This audit is not a full
+independent reconstruction of the intended regularized fractional HiPPO
+operator. Human source review remains required.

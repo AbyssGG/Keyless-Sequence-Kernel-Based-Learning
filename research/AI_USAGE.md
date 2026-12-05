@@ -1318,6 +1318,28 @@ and applied the repository's Keyless and Kernel-Based criteria. I
 independently checked the operator definitions, endpoint integrability,
 degree-preservation argument, and zero-order-hold coefficient sign in the
 displayed v1 derivation.
-These issues are source-version scoped; no result was reproduced and no
-candidate, code, tests, data, or experiments were created. No originality
-certification was made. See `FRACTAL_PRIOR_ART_AUDIT.md` and P152.
+I wrote and ran `research/diagnostics/verify_fractal_v1_equations.py`, an
+isolated standard-library diagnostic of the truncated integral and scalar ZOH
+sign. It does not reproduce the paper's experiments or inspect its
+implementation. These issues are source-version scoped; no KSKBL candidate,
+core implementation, tests, data, or reported experiments were created or
+reproduced. No originality certification was made. See
+`FRACTAL_PRIOR_ART_AUDIT.md` and P152.
+
+## K16 renewal-age kernel-hazard screen — 2026-12-05
+
+AI-assisted web research inspected the full text of Türkmen et al.'s PLOS ONE
+paper and Chen's JMLR paper, plus the publisher abstract and metadata for
+Gámiz and Lindqvist. I derived the renewal-age hazard and its Bernoulli
+likelihood from the stated iid-interarrival assumption, then compared the
+age-kernel estimator with published kernel hazard and risk-set estimation.
+The candidate was rejected before implementation because the renewal state,
+hazard likelihood, and kernel hazard readout are established components. The
+kernel is operative in prediction but does not yield a distinct estimator or
+update. I added and ran
+`research/diagnostics/renewal_hazard_identity.py`, a standard-library check of
+the likelihood factorization and age reset. Its maximum absolute arithmetic
+error was 5.55e-17 for the finite example; this is not a model or learning
+result. No KSKBL core implementation, test suite, data, or training
+experiment was created. No originality certification was made. See
+`candidates/K16/DERIVATION.md` and P153.

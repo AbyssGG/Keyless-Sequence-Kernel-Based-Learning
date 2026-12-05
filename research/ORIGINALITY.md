@@ -71,6 +71,7 @@ rejection; they do not validate a new candidate.
 | K13: truncated path-signature state | Rejected | Pending | The finite-order tensor state, its chunk product, and its induced PSD kernel are standard truncated path-signature/signature-kernel constructions. K13 extends K3's order-two projection but does not change the core algebra. Király–Oberhauser (2019) and recurrent signature-feature learning (Tóth et al., 2025) are direct prior art. No distinct learner or task capability was established. See `candidates/K13/DERIVATION.md`. |
 | K14: predictive-law quotient kernel | Rejected | Pending | The direct-sum cylinder embedding is a valid characteristic feature map for future laws on a finite alphabet, and the Gaussian transform is PSD by Schoenberg's theorem. Its state semantics and conditioning/shift update substantially overlap RKHS kernel causal states and HSE-PSRs; the radial transform adds no distinct update or learning rule. Exact universal continuous encoding of all horizon-m laws needs at least q^m - 1 real coordinates, by a standard invariance-of-domain argument; this is a design constraint, not a new theorem. The exact all-horizon feature is infinite, and finite-horizon truncation is not recursively closed for unrestricted processes (parity witness). No task-level capability was established. See `candidates/K14/DERIVATION.md` and `KERNEL_CAUSAL_STATE_SCREEN.md`. |
 | K15: circular predictive moments | Rejected | Pending | The update is Bayesian circular filtering in Fourier coordinates, with established finite-Fourier circular-filtering prior art. Positive kernel weights are invertible moment-coordinate scalings, and unrestricted finite moments are not closed under the update. A fixed uniform prior also admits an ordinary count sufficient statistic with growing bit width; it supplies no kernel-learning rule. No task-level kernel advantage was established. No core implementation was made. See `candidates/K15/DERIVATION.md`. |
+| K16: kernel-smoothed renewal-age hazard | Rejected | Pending | The renewal age and discrete hazard are standard; the next-event likelihood is the ordinary discrete hazard likelihood. The proposed age-kernel estimator is a kernel-weighted conditional event rate, within established kernel hazard estimation and kernel-weighted risk-set methods. The kernel is operative in the prediction readout for this task; the deterministic age transition is not itself kernel-dependent. This is estimator-level/component overlap, not equivalence of complete architectures. Direct support evaluation grows with the number of distinct training ages. No core implementation or experiment was made. See `candidates/K16/DERIVATION.md`. |
 
 K14's base future-path kernel also has an exact formula-level predecessor:
 Hamzi and Hutter's 2026 Solomonoff prefix-tree kernel sums the same shared
@@ -1014,3 +1015,17 @@ is standard information theory and supplies no KSKBL mechanism or originality
 claim. No candidate was opened or admitted. The source's experiments and
 architecture taxonomy were not reproduced; human review remains pending. See
 `LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md` and P149.
+
+## K16 review — kernel-smoothed renewal-age hazard
+
+K16 is rejected before implementation. The derivation is standard discrete
+renewal survival analysis: an elapsed-age state determines the next-event
+hazard under iid interarrival times. The proposed age-kernel estimate is a
+kernel-weighted conditional event rate, overlapping published kernel
+renewal-hazard estimation and the kernel-weighted risk-set hazard estimator
+in Chen (2024), Eq. (2.2). The kernel is operative in the prediction
+readout, but this is estimator-level/component overlap, not equivalence of
+complete architectures or a distinct causal transition. Direct support-based
+prediction grows with the number of distinct ages. Human review remains
+pending. No originality certification or global novelty conclusion is made.
+See `candidates/K16/DERIVATION.md`.

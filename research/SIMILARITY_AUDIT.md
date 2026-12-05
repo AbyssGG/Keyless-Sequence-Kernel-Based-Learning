@@ -2795,3 +2795,41 @@ they do not disprove every possible regularized fractional projection or
 reduce the work's prior-art relevance. No equations were copied into code and
 no result was reproduced. See `FRACTAL_PRIOR_ART_AUDIT.md`, K9's audit, and
 P152. No candidate status changed.
+
+## K16 kernel-smoothed renewal-age hazard — 2026-12-05
+
+K16 starts from a restricted binary renewal-process task. For an
+interarrival \(Q\in\{1,2,\ldots\}\), its next-event probability at age
+\(a\) is the discrete hazard
+\(h(a+1)=\Pr(Q=a+1\mid Q\ge a+1)\), with scalar update
+\(a_{t+1}=(1-z_t)(a_t+1)\). These definitions are standard renewal-process
+quantities. Under the stated iid-interarrival assumption, the sequence
+Bernoulli negative log likelihood is the usual discrete hazard likelihood.
+
+The proposed age-smoothing estimate
+\[
+ \widehat h(a+1)=\frac{\sum_i K(a,a_i)z_i}{\sum_i K(a,a_i)}
+\]
+is a kernel-weighted empirical conditional event rate. Gámiz and Lindqvist
+already use kernel smoothing in nonparametric trend-renewal estimation;
+Chen's JMLR 2024 Eq. (2.2) gives the kernel-weighted event-risk ratio for a
+discretized survival hazard. The age-feature estimator is in that established
+estimator family. This is component/estimator overlap, not a claim that the
+full models are equivalent or that the exact age-domain specialization is
+printed verbatim in either paper.
+
+The Mercer kernel acts in the hazard prediction readout, so this restricted
+model does satisfy the project's operative-kernel predicate; it should not
+be rejected solely because its scalar age transition is deterministic. It
+also does not retrieve token-addressed history: its support records are
+training-derived age examples, though retaining them adds deployed model
+storage and per-step work. The sequence class remains binary renewal data,
+and the kernel-hazard estimator has direct prior art. No distinct KSKBL
+contribution was established. Decision: **Rejected** as a novel core before
+implementation. The primary texts for Türkmen et al. and Chen were
+inspected; the Gámiz–Lindqvist publisher record was available as an abstract
+and bibliographic page only. No third-party code, data, or reported
+experiments were copied or reproduced. A separate standard-library
+diagnostic checks the hazard likelihood identity and age reset; it does not
+implement or train a model. See `candidates/K16/DERIVATION.md` and
+`research/diagnostics/renewal_hazard_identity.py`.

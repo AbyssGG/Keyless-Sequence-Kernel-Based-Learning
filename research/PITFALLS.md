@@ -2516,7 +2516,12 @@ text discretization paragraph prints \(\bar B=A^{-1}(e^{-\Delta A}-I)B\).
 Direct integration of the stated ODE gives \(A^{-1}(I-e^{-\Delta A})B\).
 Appendix H Eq. (59) uses the latter sign, so the two source sections disagree.
 The implementation was not inspected, and no claim is made about which form
-was used in reported experiments.
+was used in reported experiments. The standard-library diagnostic
+`research/diagnostics/verify_fractal_v1_equations.py` evaluates the exact
+truncated n = k = 0 singular term; for alpha = 0.5 it grows from 17.27 at
+cutoff 1e-2 to 1997.17 at cutoff 1e-6. It also gives opposite-sign ZOH
+coefficients for the main-text and integrated forms. This confirms the
+finite-cutoff arithmetic, not the authors' intended regularization or code.
 
 **Control.** Derive the weak formulation including moving-boundary terms
 before forming matrix entries. For every basis pair, check endpoint
@@ -2527,3 +2532,24 @@ and implementation. Do not infer coefficient signs from pointwise positivity
 or degree structure from a rational operator. Keep prior-art relevance
 separate from a source's proof validity. See
 `FRACTAL_PRIOR_ART_AUDIT.md`.
+
+### P153: treating a kernel-smoothed renewal hazard as a new sequence core
+
+**Trap.** A scalar elapsed-time state and Mercer kernel can make a simple
+event predictor look like a new Keyless Sequence Kernel mechanism.
+
+**Evidence.** For a binary renewal process, the elapsed age and conditional
+interarrival hazard are standard; the Bernoulli next-event likelihood
+factorizes into the ordinary renewal-duration likelihood. Kernel-smoothed
+renewal hazard estimation and kernel-weighted event/at-risk hazard estimators
+are prior art. The kernel is operative in the prediction readout, but it does
+not create a distinct age transition or estimator. A direct kernel predictor
+also stores and scans training supports.
+
+**Control.** Identify the process class and derive its minimal sufficient
+state before adding a kernel. Compare the resulting objective and estimator
+to kernel survival and renewal estimation. Distinguish a kernel used in a
+prediction readout from a post-hoc state kernel, then check whether that
+readout is itself new. Count model support storage as well as recurrent-state
+size, and count age-counter bits if maximum gaps are unbounded. See
+`candidates/K16/DERIVATION.md`.
