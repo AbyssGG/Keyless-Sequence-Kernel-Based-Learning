@@ -1,5 +1,16 @@
 # AI use disclosure
 
+## Online RKHS prefix-learning boundary — 2026-12-05
+
+AI assistance was used to derive the standard RKHS online gradient update
+for causal prefix examples and inspect the official NIPS 2001 and NeurIPS
+2006 papers plus the 2014 journal paper on budgeted kernel learning. The
+analysis refines the existing P106 bounded-support screen; it does not open
+a KSKBL candidate or claim complete-model equivalence. No code, data,
+figures, tests, or experiments were copied or produced, and no tests or
+experiments were run. Human review remains pending. See
+ONLINE_RKHS_PREFIX_LEARNING_BOUNDARY.md and P187.
+
 ## Rolling fingerprint sequence-kernel screen — 2026-12-05
 
 AI assistance was used to derive the finite-field collision-kernel PSD proof,

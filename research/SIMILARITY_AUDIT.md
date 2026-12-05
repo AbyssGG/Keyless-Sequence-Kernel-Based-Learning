@@ -1,5 +1,30 @@
 # Mathematical similarity audit
 
+## Online RKHS gradient descent over causal prefixes — 2026-12-05
+
+For a PSD sequence kernel \(K\), applying regularized online gradient descent
+to examples \((u_t,y_t)\), where \(u_t=(x_1,\ldots,x_t)\), gives
+\[
+f_{t+1}=(1-\eta_t\lambda)f_t
+-\eta_t\ell'_2(y_t,f_t(u_t))K(u_t,\cdot).
+\]
+By induction, \(f_t\) is a sum of kernel sections centered at prior examples
+\(u_i\). This is the standard representer update with a sequence-domain
+input. Its support read and storage are separate from any recurrent
+history-state operator.
+
+Kivinen et al. (NIPS 2001) bound geometric truncation error under their
+assumptions; Cheng et al. (NeurIPS 2006) derive implicit RKHS updates and
+SILK; He and Kwok (2014) analyze randomized budgets. These sources occupy
+generic online kernel optimization and support management. A finite explicit
+feature representation gives standard online linear gradient descent.
+Neither the generic optimizer nor the choice of prefix domain establishes a
+distinct KSKBL sequence mechanism. Support examples are not automatically
+token-indexed values, so Keyless classification depends on the actual
+representation and read. This P187 analysis refines P106 and does not assert
+complete-model equivalence or global novelty. See
+ONLINE_RKHS_PREFIX_LEARNING_BOUNDARY.md.
+
 ## Rolling polynomial fingerprint and collision kernel — 2026-12-05
 
 For a finite alphabet encoded injectively by nonzero elements of a prime

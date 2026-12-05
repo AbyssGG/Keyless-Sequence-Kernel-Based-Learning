@@ -1,5 +1,28 @@
 # Research pitfalls and recurrence controls
 
+## P187: mistaking online RKHS optimization for a sequence operator
+
+**Trap.** Replacing each online example with the current causal prefix and
+calling the resulting generic kernel-gradient learner a new recurrent
+sequence mechanism.
+
+**Evidence.** For a sequence kernel \(K\) and online loss \(\ell_t\), RKHS
+gradient descent gives
+\(f_{t+1}=(1-\eta_t\lambda)f_t-\eta_t\ell'_tK(u_t,\cdot)\). Its exact
+representer expansion grows over observed examples. Kivinen, Smola, and
+Williamson (2001) bound truncation error under stated assumptions; Cheng et
+al. (2006) give an implicit update and bounded-memory SILK; He and Kwok
+(2014) study support-budget policies. In an explicit finite feature map,
+the update is ordinary online linear optimization. This refines P106's
+bounded-support screen and does not assert full-model equivalence to KSKBL.
+
+**Control.** Separate the history feature/state operator from the optimizer.
+Count both states and all support storage. Audit support-example reads
+against token-indexed history retrieval, and compare the feature map with
+recurrent kernel and sequence-kernel prior art. Do not register the generic
+reduction alone as a candidate. See
+ONLINE_RKHS_PREFIX_LEARNING_BOUNDARY.md, P106, and P187.
+
 ## P186: treating a rolling fingerprint as a new sequence learner
 
 **Trap.** Treating an order-sensitive fixed-width polynomial hash and its

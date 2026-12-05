@@ -1,5 +1,21 @@
 # Research log
 
+## Phase 1–3 follow-up — online RKHS learning over causal prefixes — 2026-12-05
+
+Revisited the existing bounded-support kernel-classifier boundary P106 at
+the equation level. For a PSD kernel over complete prefixes \(u_t\), derived
+the standard regularized RKHS gradient update and its growing representer
+expansion. Compared truncation and sparse bounded-memory updates against
+Kivinen et al. (NIPS 2001), Cheng et al. (NeurIPS 2006), and He–Kwok
+(2014). An explicit finite-dimensional feature map yields ordinary online
+linear optimization. The generic learner does not itself define a distinct
+causal state operator. A support set's Keyless status depends on what it
+stores and reads, so no blanket classification is made. Added P187 as a
+refinement of P106, not a new KSKBL candidate. No code, tests, experiments,
+or benchmarks were added or run. K0–K18 remain rejected; Phase 1 and Phase 3
+remain open; Phases 4–6 remain incomplete. Human review is pending. See
+ONLINE_RKHS_PREFIX_LEARNING_BOUNDARY.md.
+
 ## Phase 1–3 direction screen — rolling fingerprint sequence kernel — 2026-12-05
 
 Started from the resource question of whether a fixed-bit causal prefix

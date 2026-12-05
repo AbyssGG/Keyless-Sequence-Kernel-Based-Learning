@@ -31,6 +31,18 @@ mechanical combination; no global novelty claim. Human review remains
 pending. See ROLLING_FINGERPRINT_SEQUENCE_KERNEL_SCREEN.md and
 SIMILARITY_AUDIT.md.
 
+## P187 follow-up to the bounded-support boundary
+
+Applying a standard online RKHS update to examples \(u_t=H_t\) gives a
+sequence-domain kernel predictor, but the representer expansion and optimizer
+are generic online learning. Truncation and support budgeting have prior art;
+an explicit finite feature map yields standard online linear optimization.
+The cited sources are not shown equivalent to a complete KSKBL model, and a
+support set must be audited separately under the operational Keyless rule.
+The generic reduction was not registered as K19. This refines P106; it is
+not a global originality determination. Human review remains pending. See
+ONLINE_RKHS_PREFIX_LEARNING_BOUNDARY.md and SIMILARITY_AUDIT.md.
+
 ## Iterative research loop
 
 Prior-art search, mathematical exploration, argument, and prototype work can

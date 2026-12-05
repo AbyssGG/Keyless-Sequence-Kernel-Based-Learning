@@ -6,6 +6,17 @@ This note records structural tests for rejecting superficial candidates before
 implementation. It does not propose a KSKBL algorithm or establish global
 novelty.
 
+## Online optimization over sequence-kernel features
+
+Applying RKHS stochastic gradient descent to complete causal prefixes is a
+generic online learner over sequence examples. Its representer form grows a
+support expansion; truncation and budget control are established approaches.
+An explicit finite feature map gives ordinary online linear optimization.
+The online optimizer does not supply a new causal state operator. Audit
+support-example storage separately from token-indexed history retrieval, and
+count the prefix feature state together with learner parameters. See
+ONLINE_RKHS_PREFIX_LEARNING_BOUNDARY.md and P187.
+
 ## Polynomial fingerprints and collision kernels
 
 A finite-field Horner recurrence can maintain an order-sensitive

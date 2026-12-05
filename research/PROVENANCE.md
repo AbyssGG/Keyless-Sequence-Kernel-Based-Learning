@@ -1,5 +1,25 @@
 # Research provenance
 
+## Research artifact provenance — online RKHS prefix-learning boundary
+
+- Artifact: ONLINE_RKHS_PREFIX_LEARNING_BOUNDARY.md, P187, and cross-
+  references in PHASE_STATUS.md, PITFALLS.md, PRIOR_ART.md, ORIGINALITY.md,
+  SIMILARITY_AUDIT.md, DESIGN_SPACE.md, RESEARCH_LOG.md, and AI_USAGE.md.
+- Sources: Kivinen, Smola, and Williamson, “Online Learning with Kernels,”
+  NIPS 2001; Cheng et al., “Implicit Online Learning with Kernels,”
+  NeurIPS 2006; He and Kwok, “Simple Randomized Algorithms for Online
+  Learning with Kernels,” *Neural Networks* 60 (2014), DOI
+  <https://doi.org/10.1016/j.neunet.2014.07.006>.
+- Work performed: derived the prefix-example representer update, tracked
+  the resulting support expansion, and distinguished RKHS truncation,
+  bounded support management, and explicit finite-feature primal updates.
+- Result: P187 refines P106. It identifies generic online optimization as
+  insufficient by itself to define a new causal sequence operator. No
+  complete-model equivalence to KSKBL is asserted; support-set Keyless
+  status remains representation-dependent.
+- No code, data, figures, tests, experiments, or benchmark results were
+  copied or produced. Human review remains pending.
+
 ## Research artifact provenance — rolling fingerprint sequence-kernel screen
 
 - Artifact: ROLLING_FINGERPRINT_SEQUENCE_KERNEL_SCREEN.md, P186, and

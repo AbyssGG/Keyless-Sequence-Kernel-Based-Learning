@@ -1,5 +1,11 @@
 # Prior-art investigation
 
+## Online RKHS learning over prefix examples
+
+Kivinen, Smola, and Williamson, [“Online Learning with Kernels”](https://papers.nips.cc/paper_files/paper/2001/file/bd5af7cd922fd2603be4ee3dc43b0b77-Paper.pdf), NIPS 2001, derive online RKHS updates for classification, regression, and novelty detection. Their representer expansion can grow with the number of examples; under bounded loss-gradient and kernel-section assumptions, their truncation proposition bounds the tail error geometrically.
+
+Cheng et al., [“Implicit Online Learning with Kernels”](https://proceedings.neurips.cc/paper_files/paper/2006/file/a92c274b8be496fb05d95033552eeddd-Paper.pdf), NeurIPS 2006, derive implicit RKHS updates and a sparse bounded-memory variant (SILK) that truncates observations with insignificant weights. He and Kwok, [“Simple Randomized Algorithms for Online Learning with Kernels”](https://doi.org/10.1016/j.neunet.2014.07.006), *Neural Networks* 60 (2014), 17–24, analyze randomized support-budget policies. These are direct prior art for online RKHS optimization and bounded support management, but they do not define a recurrent sequence-prefix state operator. See ONLINE_RKHS_PREFIX_LEARNING_BOUNDARY.md and P187; see also the bounded-classifier screen P106.
+
 ## Polynomial fingerprints and hash-based sequence kernels
 
 Karp and Rabin, [“Efficient Randomized Pattern-Matching Algorithms”](https://doi.org/10.1147/rd.312.0249), *IBM Journal of Research and Development* 31(2), 249–260 (1987), use polynomial fingerprints for randomized string matching. The Horner prefix recurrence screened in P186 is in this established fingerprint family.
