@@ -129,6 +129,46 @@ partition-counting step. They do not numerically optimize decoder
 distributions, establish the analytic TV minimax bound, verify the general
 triangle-inequality proposition, or test a sequence-learning model.
 
+## Corollary under worst-case block log loss
+
+Fix a finite block alphabet, update count, and prediction horizon. Let
+`q_z^(m)` be the distribution decoded from state `z`. Suppose every history
+has expected block log-loss excess at most epsilon nats relative to its own
+conditional law:
+
+    sup_h [E_(Y ~ P_h^(m))[-log q_(e(h))^(m)(Y)] - H(P_h^(m))] <= epsilon.
+
+For finite distributions, each bracket is exactly
+`D_KL(P_h^(m) || q_(e(h))^(m))`; it is infinite if the decoder assigns zero
+probability to an outcome with positive conditional probability. If two
+histories share a state, they share the same decoded distribution `q`. Pinsker's
+inequality and the triangle inequality therefore give
+
+    TV(P_h^(m), P_h'^(m))
+      <= TV(P_h^(m), q) + TV(q, P_h'^(m))
+      <= sqrt(epsilon / 2) + sqrt(epsilon / 2)
+      = sqrt(2 epsilon).
+
+Consequently, a family of histories whose predictive laws are pairwise more
+than `sqrt(2 epsilon)` apart in total variation must map to distinct states.
+If `N_pack(r; P_m)` is the supremum size of a finite subset of realized
+predictive laws with pairwise TV distance greater than `r`, then
+
+    M >= N_pack(sqrt(2 epsilon); P_m),
+    b >= log2 N_pack(sqrt(2 epsilon); P_m)
+
+for a fixed `b`-bit state representation. If excess loss is measured in bits,
+replace `epsilon` in the threshold by `epsilon * ln(2)`. The result uses the
+standard Pinsker inequality (Duchi, *Introductory Lectures on Stochastic
+Optimization*, Appendix A.3, Proposition A.3.2) and the same packing argument
+as the preceding proposition. It is not a new theorem or algorithm.
+
+The guarantee is per history and for one fixed finite block horizon. An
+average over histories does not imply this pairwise bound without additional
+assumptions. The corollary does not establish recursive update closure,
+autoregressive-generation error, a finite-precision state bound beyond the
+explicit fixed bit encoding, or a useful constant for a particular source.
+
 ## Causal update implications and limits
 
 Assume the history encoder is recursively implemented by a deterministic

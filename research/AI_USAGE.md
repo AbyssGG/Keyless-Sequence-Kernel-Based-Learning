@@ -1144,3 +1144,15 @@ equivalence to a KSKBL neural layer. No third-party code, data, or figures
 were used; the source experiments were not reproduced. No candidate,
 implementation, test, or originality certification was produced. See
 `KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.
+
+## K2 finite-block log-loss corollary — 2026-12-05
+
+AI-assisted research located and checked John C. Duchi's author-hosted
+*Introductory Lectures on Stochastic Optimization*, Appendix A.3,
+Proposition A.3.2, for the Pinsker inequality and its constant under the
+repository's TV convention. The KL/log-loss identity and triangle-inequality
+packing corollary were derived for the explicitly stated finite-block,
+per-history setting. No third-party code, data, or figures were used. No
+candidate, implementation, test, experiment, or originality certification
+was produced. The result is recorded as a standard implication and does not
+change K2's rejected status.

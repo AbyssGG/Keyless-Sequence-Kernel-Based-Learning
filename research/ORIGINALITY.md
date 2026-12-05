@@ -861,3 +861,13 @@ kernelized transition or online kernel dictionary as its own novelty. No new
 candidate was opened, no originality certification is made, and human review
 remains required. See
 `KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.
+
+### K2 log-loss corollary: 2026-12-05
+
+Added a fixed-horizon, finite-alphabet corollary converting a per-history
+worst-case log-loss excess bound to a predictive-law packing bound using
+Pinsker's inequality. This is a direct combination of the KL identity for
+log-loss excess, Pinsker, and the existing triangle-inequality packing proof.
+It is not a new theorem, algorithm, or originality contribution. The K2
+rejection remains unchanged; average-history risk and recursive generation
+are outside the corollary. See `candidates/K2/RESOURCE_BOUND.md` and P139.

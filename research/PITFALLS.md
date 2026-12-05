@@ -2206,3 +2206,22 @@ token-indexed history, and prove any claimed uniform memory bound rather
 than inferring one from sparsification. State a concrete task or property
 beyond kernelized transition regression. See
 `KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.
+
+### P139: applying a worst-case TV packing bound directly to log loss
+
+**Trap.** Treating a log-loss guarantee as a total-variation guarantee without
+converting units, identifying the shared decoder law, or distinguishing a
+worst-case guarantee over histories from an average over histories.
+
+**Evidence.** For a finite fixed-horizon block law `P` and decoder law `Q`,
+expected log-loss excess over the entropy baseline is `D_KL(P || Q)`. Pinsker's
+inequality gives `TV(P, Q) <= sqrt(D_KL(P || Q) / 2)`. When two histories share
+one decoder state and each has excess at most epsilon nats, the triangle
+inequality yields pairwise TV distance at most `sqrt(2 epsilon)`. This does
+not apply to a history-averaged loss without further assumptions and does not
+cover recursive generation.
+
+**Control.** State the finite-block alphabet, logarithm base, per-history or
+average risk, and shared decoder. Apply Pinsker before using a packing bound;
+state that the result is a standard corollary, not a new algorithm or
+novelty claim. See `candidates/K2/RESOURCE_BOUND.md`.

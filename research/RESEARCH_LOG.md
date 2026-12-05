@@ -3183,3 +3183,21 @@ implementation, test, benchmark, or experiment was added; reported results
 were not reproduced. Phase 1 remains non-exhaustive, Phase 3 remains open,
 and Phases 4–6 remain incomplete. See
 `KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.
+
+## Phase 2 — K2 worst-case log-loss conversion, 2026-12-05
+
+For a finite fixed-horizon block law, derived the identity between expected
+log-loss excess over the entropy baseline and KL divergence. If two histories
+share one decoder state and each has excess at most epsilon nats, Pinsker's
+inequality bounds each law's TV distance to the shared decoder by
+`sqrt(epsilon / 2)`; the triangle inequality bounds their mutual distance by
+`sqrt(2 epsilon)`. A packing above that radius therefore requires distinct
+states and gives the corresponding finite-bit lower bound. This is a direct
+standard-inequality corollary, not a new theorem or algorithm. It assumes a
+per-history worst-case guarantee, a shared decoder, a finite block alphabet,
+and a fixed horizon; it does not imply average-risk or recursive-generation
+bounds. Updated K2's resource note, the prior-art record, originality and
+similarity audits, provenance, Phase 2 status, and P139. No candidate, core
+code, test, benchmark, or experiment was added. K2 remains rejected, Phase 3
+remains open, and Phases 4–6 remain incomplete. See
+`candidates/K2/RESOURCE_BOUND.md`.

@@ -2564,3 +2564,13 @@ current state against those centers. No KSKBL candidate was compared at the
 full-model level; this record therefore does not assign an equivalence class
 to a nonexistent candidate. See
 `KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.
+
+## K2 log-loss conversion check: 2026-12-05
+
+The finite-block log-loss corollary in `candidates/K2/RESOURCE_BOUND.md`
+uses the identity between excess log loss and KL divergence, Pinsker's
+inequality, and the already-screened metric packing argument. These are
+standard mathematical components; their combination does not create a new
+sequence mechanism or novelty claim. The threshold assumes a per-history
+worst-case excess in nats and a shared decoder for histories in the same
+state. Average-risk and autoregressive-generation claims remain unsupported.
