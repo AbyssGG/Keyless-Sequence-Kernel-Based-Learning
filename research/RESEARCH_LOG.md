@@ -3154,3 +3154,14 @@ learner. Publisher access to the full text was restricted, and the article's
 experiments were not reproduced. No numbered candidate was opened, and no
 code or tests were added. Phase 3 remains open; Phases 4–6 remain gated. See
 KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.
+
+## Prefix-scan terminology audit — 2026-12-05
+
+Re-opened Yau et al.'s primary ICLR 2026 full text at Definition 2.1. Their
+term “state kernel” denotes the state-transition map from the prior state and
+current token; it is not a symmetric positive-definite function with a
+Mercer Gram condition. Confirmed that the paper's PSM abstraction does not
+require an RKHS kernel, consistent with the KSKBL scope boundary. Added this
+terminology distinction to the PSM screen, prior-art register, design space,
+and P137. No candidate, code, test, experiment, or originality claim was
+added. See `PREFIX_SCAN_SCREEN.md`.

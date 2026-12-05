@@ -1121,3 +1121,13 @@ distinguish recursive interpolation kernels from temporal sequence
 recurrences. No candidate, code, test, dataset, experiment, or originality
 certification was produced. See
 `KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+## 2026-12-05 — prefix-scan terminology audit
+
+AI-assisted web research re-opened Yau et al.'s primary ICLR 2026 paper at
+Definition 2.1 and cross-checked the official ICLR proceedings record. It
+confirmed that “state kernel” names the transition map `U: M × A → M`, not a
+positive-definite kernel. The terminology boundary was added to the PSM
+screen, prior-art table, design space, and P137. No candidate, code, test,
+experiment, or originality certification was produced. See
+`PREFIX_SCAN_SCREEN.md`.

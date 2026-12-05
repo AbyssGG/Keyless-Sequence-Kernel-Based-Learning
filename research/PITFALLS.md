@@ -2166,3 +2166,23 @@ or readout.
 computation graphs. State its domain, positive-definiteness conditions,
 retained memory, and inference-time role separately from any kernel used only
 to estimate parameters. See KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.
+
+### P137: treating a “state kernel” as a Mercer kernel
+
+**Trap.** Counting a sequence model as Kernel-Based because a paper calls its
+state transition a “kernel,” without checking whether that object is a
+positive-definite function on pairs of inputs, histories, or states.
+
+**Evidence.** Yau et al. (ICLR 2026, Definition 2.1) define a *state kernel*
+as a map `U: M × A → M` with an identity element. It updates a state from
+the previous state and current token. The definition does not impose
+symmetry or positive semidefiniteness on finite Gram matrices. The paper's
+PSM aggregation operator is also a state-composition function, not a Mercer
+kernel merely by its name.
+
+**Control.** Ask whether the proposed kernel is a symmetric pairwise
+function and verify its finite-Gram positive semidefiniteness, or give its
+actual non-Mercer mathematical role. Then show how that kernel participates
+in the inference-time sequence operator or learning rule. Preserve the
+paper's own “state kernel” terminology when describing its contribution;
+do not conflate it with RKHS kernel methods. See `PREFIX_SCAN_SCREEN.md`.

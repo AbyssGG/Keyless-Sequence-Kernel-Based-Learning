@@ -1284,3 +1284,13 @@ kernel-assisted LPV identification, but does not establish equivalence to a
 KSKBL kernel that materially participates in inference. No candidate or code
 was added. Phase 3 remains open and Phases 4–6 remain incomplete. See
 KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.
+
+## Phase 1 follow-up — prefix-scan terminology, 2026-12-05
+
+Re-read Yau et al.'s primary ICLR 2026 full text at Definition 2.1. Their
+term “state kernel” names the state-transition map, not a positive-definite
+Mercer kernel. Recorded the distinction in the prior-art table, design
+space, PSM screen, and P137. This refines terminology and screening scope;
+it does not create a KSKBL candidate or show that PSMs supply the required
+sequence kernel. No code or tests were added. Phase 3 remains open and
+Phases 4–6 remain incomplete. See `PREFIX_SCAN_SCREEN.md`.

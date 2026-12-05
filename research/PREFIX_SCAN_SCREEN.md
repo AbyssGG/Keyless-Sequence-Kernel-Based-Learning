@@ -50,6 +50,22 @@ aggregation work online, and states logarithmic inference memory, with chunk
 and module costs detailed separately. Let `R` denote the number of encoded
 chunks in a stream.
 
+### “State kernel” is not a positive-definite kernel
+
+Yau et al. use the term *state kernel* in Definition 2.1 for the transition
+map `U: M × A → M`, together with an identity state. In this usage,
+“kernel” means the state-update operation. The definition does not specify
+a symmetric function on pairs of histories or states, nor does it impose
+positive semidefiniteness on finite Gram matrices. Their `Agg_θ` is likewise
+a binary state-composition map, not a Mercer kernel by virtue of its name.
+
+This is terminology from the paper's model formalism, not evidence that a
+PSM is Kernel-Based under the KSKBL definition in `FOUNDATIONS.md`. A PSM
+can be causal, keyless, and scan-compatible while still having no
+positive-definite kernel in its core computation. A KSKBL candidate must
+define and verify its own kernel and show where it changes inference or
+learning. See P137 in `PITFALLS.md`.
+
 ### Operation-count audit of emitted prefixes
 
 Algorithm 2 also reconstructs the emitted prefix `p` by folding all occupied
@@ -193,9 +209,11 @@ Phases 4–6 remain incomplete.
   Scannable Models](https://proceedings.iclr.cc/paper_files/paper/2026/hash/4fef2f009c960581664363987fbe34d5-Abstract-Conference.html).
   The official ICLR proceedings record and [full paper
   PDF](https://proceedings.iclr.cc/paper_files/paper/2026/file/4fef2f009c960581664363987fbe34d5-Paper-Conference.pdf)
-  were inspected for the PSM definition, associative affine scan,
+  were inspected for the PSM definition, including Definition 2.1's use of
+  “state kernel” to mean a transition map, the associative affine scan,
   non-associative tree semantics, binary-counter inference, theorem, and
-  stated complexities.
+  stated complexities. This screen distinguishes that term from a
+  positive-definite/Mercer kernel.
 
 The paper experiments were not reproduced. This is a targeted mechanism
 screen, not a complete literature or patent search. Human review remains

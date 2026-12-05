@@ -90,7 +90,11 @@ non-associative aggregator, the fixed tree defines the model semantics and
 can differ from the left-to-right RKM recurrence; online inference uses a
 logarithmic stack of chunk summaries. Therefore, scanability alone is not an
 RKM distinction, and the PSM framework does not by itself supply a kernel or
-the project's Keyless guarantee. See `PREFIX_SCAN_SCREEN.md`.
+the project's Keyless guarantee. In the PSM paper, “state kernel” denotes
+the state-transition map `U: M × A → M`, not a symmetric positive-definite
+function. The terminology must not be counted as Mercer-kernel prior art or
+as proof that a PSM is Kernel-Based under KSKBL's definition. See
+`PREFIX_SCAN_SCREEN.md` and P137 in `PITFALLS.md`.
 
 The full RKM formulation is also direct prior art under the project's
 operational Keyless criterion: it recursively carries a finite memory state
