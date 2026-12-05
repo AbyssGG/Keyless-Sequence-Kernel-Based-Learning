@@ -640,3 +640,31 @@ similarity entries, a design-space constraint, and P86. No KSKBL candidate
 was opened; K0–K13 dispositions are unchanged. No code, tests, or experiments
 were added or run. Phase 1 remains in progress, Phase 3 remains open, and
 Phases 4–6 remain incomplete.
+
+## Phase 1–2 follow-up — selective SSM rough-path theory, 2026-12-05
+
+Inspected the NeurIPS 2024 Linear CDE framework, Theorems 4.1–4.3,
+Corollary 4.4, Proposition 4.5, signature expansion, and experiment setup.
+The source establishes gated-path signature interactions, target-wise random
+reservoir approximation with a linear readout, a narrower diagonal closure,
+and recovery by chaining under its stated compact path/gate assumptions.
+Independently derived the finite-rank PSD kernel induced by the fixed CDE
+state feature, while distinguishing this interpretation from the paper's
+stated algorithm. This is strong mechanism-family prior art for keyless causal
+sequence features and rules out generic CDE/signature/reservoir claims; it is
+not full-model equivalence to a KSKBL candidate. Added
+`SELECTIVE_SSM_ROUGH_PATH_SCREEN.md`, prior-art/similarity/design-space
+cross-references, and P87. No candidate was opened; K0–K13 are unchanged. No
+code, tests, or experiments were added or run. Phase 1–2 remain in progress,
+Phase 3 remains open, and Phases 4–6 remain incomplete.
+
+## Phase 2 follow-up — induced-kernel scope boundary, 2026-12-05
+
+Formalized the finite-state Gram identity: any prefix-to-state map induces a
+finite-rank PSD kernel, regardless of whether its recurrence uses kernel
+operations. This prevents the post-hoc kernelization of an arbitrary RNN from
+passing the KSKBL kernel-core gate by itself. Added the project-specific
+derivation in `FOUNDATIONS.md` and P88. This is a definition and audit
+constraint, not an algorithm or originality result. K0–K13 remain rejected;
+no candidate or code was added, and tests and experiments were not run. Phase
+3 remains open; Phases 4–6 remain incomplete.

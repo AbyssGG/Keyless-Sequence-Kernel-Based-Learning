@@ -53,105 +53,6 @@ prove global originality or guarantee that every future mistake is prevented.
 | P43 | Treating a difficulty created by a chosen representation, such as changing basis coordinates, as an unmet foundational research problem without evidence. | K8 identified coordinate inconsistency after changing an RKHS basis, but gave no task-level failure of existing methods; KAPS already describes online eigenspace and coefficient updates. | State a concrete capability gap and a falsifiable failure under a defined comparison budget. If only coordinate bookkeeping remains, use the standard transformation and do not promote it as a new sequence-learning problem. |
 | P44 | Applying a one-step error identity for an oracle-projected input state to a recursively compressed rollout. | In K8, the local discarded-residual formula assumes `z_t = U_t* mu_t`; after recursive compression, the actual coordinate error depends on accumulated ambient state error. | Define the recursive reconstruction error explicitly, derive its transition, and unroll the residual terms. Label oracle-reset comparisons separately from deployed rollout behavior. |
 
-### P82: skipping style checks after extending a research diagnostic
-
-**Trap.** Assuming a small mathematical diagnostic still follows project
-style after adding a second feature path or generic comparison helper.
-
-**Evidence.** Pylint caught an unused loop variable, excessive local-variable
-counts in duplicated prefix checks, and assigned lambdas in the RFSF
-diagnostic. The issues were fixed by removing the unused binding, sharing the
-prefix-comparison helper, and using named nested functions. No lint rules
-were disabled.
-
-**Control.** Run the configured formatter and linter on research diagnostics
-after structural edits, as for core code. Refactor shared validation logic
-when complexity grows; do not suppress style findings to preserve a quick
-prototype.
-
-### P83: treating random Fourier witnesses as explicit kernel evaluation
-
-**Trap.** Reporting the predictive-state estimator as if it evaluates a
-Mercer kernel during its recurrent inference update merely because it uses
-random Fourier features.
-
-**Evidence.** Wieck-Sosa and Shalizi (2026, arXiv:2609.38524v4) use at least
-\(2p+1\) random Fourier test functions to identify a predictive-state space
-with intrinsic Hausdorff dimension \(p\) under stated geometric and analytic
-assumptions. They explicitly distinguish these witness functions from the
-usual use of random features to approximate a kernel. Their estimator uses
-an RNN to predict the conditional witness expectations and an MDN for the
-observation law; it does not evaluate the induced kernel at each recurrent
-step. The \(2p+1\) witness-count result applies Amir et al.'s 2023 general
-finite-witness theorem, so do not attribute that mathematical tool solely
-to the sequence-model paper.
-
-**Control.** State whether random features serve as kernel approximations,
-state-identification probes, or model inputs. Separately derive any induced
-positive-definite kernel and distinguish its mathematical interpretation
-from explicit kernel evaluation in the implemented update.
-
-### P84: overlooking an induced kernel and conjugate state closure
-
-**Trap.** Dismissing a witness-feature predictor as having no kernel structure
-because its authors do not present it as a kernel approximation, or missing
-the exact state transition implied by an injective predictive embedding.
-
-**Evidence.** For a finite feature map \(\varphi\),
-\(k_\varphi(u,v)=\langle\varphi(u),\varphi(v)\rangle\) is positive
-definite. The conditional mean \(Z(h)=\mathbb{E}[\varphi(U)\mid h]\)
-induces the positive-definite history kernel
-\(K(h,h')=\langle Z(h),Z(h')\rangle\). If \(\Phi:s\mapsto Z\) is
-injective and \(s' = \tau(s,x)\), then
-\(\widetilde{\tau}(z,x)=\Phi(\tau(\Phi^{-1}(z),x))\) is a well-defined
-transition on the embedded image. In the cited estimator, this is an
-algebraic consequence, not an implemented kernel update; the finite-rank
-kernel is not generally characteristic outside the assumed state family.
-
-**Control.** Audit both the source's stated algorithm and any equivalent
-feature-map/kernel interpretation. Mark derived consequences as independent
-inferences, scope injectivity to its assumptions, and distinguish an abstract
-conjugate transition from a computable algorithm.
-
-### P85: treating a global sequence-kernel generator as a causal state model
-
-**Trap.** Equating linear-time sequence-level kernel generation or a
-tensor-network contraction with a causal, fixed-state next-token operator.
-
-**Evidence.** Spectral Mean Flows embeds the joint law of a fixed-length
-sequence in a tensor-product RKHS and applies an MMD vector field to all
-sequence coordinates. Its flow time is distinct from sequence position.
-The HMM spectral tensor-network factorization makes the global embedding
-tractable, but does not provide an observation-conditioned prefix update or
-a fixed-size recurrent history state. The modeled joint law may imply
-conditional distributions by disintegration under suitable assumptions; this
-does not establish an online fixed-size state implementation or show that
-such an implementation is impossible.
-
-**Control.** Specify whether the kernel acts on a complete sequence or a
-causal prefix, whether the output is unconditional generation or conditional
-next-step prediction, and what state is retained between observed tokens.
-Do not infer streaming from linear complexity in sequence length.
-
-### P86: conflating a bounded kernel support buffer with a recurrent state
-
-**Trap.** Treating memory-bounded online kernel selection as a new keyless
-sequence-kernel state update, or treating its buffer budget as a byte-level
-bound on sequence inference.
-
-**Evidence.** Li and Liao (2025) represent each RKHS expert as a finite
-expansion over buffered supervised examples. Their algorithm uses optimistic
-mirror descent, expert aggregation, adaptive sampling, and buffer removal;
-the regret results concern this online supervised setting. A sequence
-context substitution would compare a current history against stored support
-histories, and its storage and retrieval semantics need a separate audit.
-
-**Control.** Separate training-example support memory from active-sequence
-state, specify exactly what each support example retains, and count kernel
-evaluation and storage in bytes for the target context length. Do not transfer
-the paper's regret bounds to sequence-state learning without proving the
-required reduction and preserving its loss, adversary, and budget assumptions.
-
 ## Candidate review checklist
 
 Before promoting any candidate, record a response for every relevant item:
@@ -172,7 +73,7 @@ Before promoting any candidate, record a response for every relevant item:
   mechanisms; compare finite-state filters, recurrent kernel states, budgeted
   dictionaries, recursive high-order kernels, finite-rank limits, temporal
   reservoir kernels, and recurrent GP kernels.
-- [ ] P45–P86: inspect newer source-specific controls, including predictive
+- [ ] P45–P88: inspect newer source-specific controls, including predictive
   sufficiency, random-feature signatures, finite predictive-state witnesses,
   online kernel states, and experiment/provenance traps.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited
@@ -1096,3 +997,146 @@ permutation. Aligning the layouts gave a maximum recurrence difference of
 use the same order in the explicit oracle and recurrence. Check coordinatewise
 identity as well as Gram properties; PSD or Gram equality alone can conceal a
 permutation that breaks the declared API layout.
+
+### P82: skipping style checks after extending a research diagnostic
+
+**Trap.** Assuming a small mathematical diagnostic still follows project
+style after adding a second feature path or generic comparison helper.
+
+**Evidence.** Pylint caught an unused loop variable, excessive local-variable
+counts in duplicated prefix checks, and assigned lambdas in the RFSF
+diagnostic. The issues were fixed by removing the unused binding, sharing the
+prefix-comparison helper, and using named nested functions. No lint rules
+were disabled.
+
+**Control.** Run the configured formatter and linter on research diagnostics
+after structural edits, as for core code. Refactor shared validation logic
+when complexity grows; do not suppress style findings to preserve a quick
+prototype.
+
+### P83: treating random Fourier witnesses as explicit kernel evaluation
+
+**Trap.** Reporting the predictive-state estimator as if it evaluates a
+Mercer kernel during its recurrent inference update merely because it uses
+random Fourier features.
+
+**Evidence.** Wieck-Sosa and Shalizi (2026, arXiv:2609.38524v4) use at least
+\(2p+1\) random Fourier test functions to identify a predictive-state space
+with intrinsic Hausdorff dimension \(p\) under stated geometric and analytic
+assumptions. They explicitly distinguish these witness functions from the
+usual use of random features to approximate a kernel. Their estimator uses
+an RNN to predict the conditional witness expectations and an MDN for the
+observation law; it does not evaluate the induced kernel at each recurrent
+step. The \(2p+1\) witness-count result applies Amir et al.'s 2023 general
+finite-witness theorem, so do not attribute that mathematical tool solely
+to the sequence-model paper.
+
+**Control.** State whether random features serve as kernel approximations,
+state-identification probes, or model inputs. Separately derive any induced
+positive-definite kernel and distinguish its mathematical interpretation
+from explicit kernel evaluation in the implemented update.
+
+### P84: overlooking an induced kernel and conjugate state closure
+
+**Trap.** Dismissing a witness-feature predictor as having no kernel structure
+because its authors do not present it as a kernel approximation, or missing
+the exact state transition implied by an injective predictive embedding.
+
+**Evidence.** For a finite feature map \(\varphi\),
+\(k_\varphi(u,v)=\langle\varphi(u),\varphi(v)\rangle\) is positive
+definite. The conditional mean \(Z(h)=\mathbb{E}[\varphi(U)\mid h]\)
+induces the positive-definite history kernel
+\(K(h,h')=\langle Z(h),Z(h')\rangle\). If \(\Phi:s\mapsto Z\) is
+injective and \(s' = \tau(s,x)\), then
+\(\widetilde{\tau}(z,x)=\Phi(\tau(\Phi^{-1}(z),x))\) is a well-defined
+transition on the embedded image. In the cited estimator, this is an
+algebraic consequence, not an implemented kernel update; the finite-rank
+kernel is not generally characteristic outside the assumed state family.
+
+**Control.** Audit both the source's stated algorithm and any equivalent
+feature-map/kernel interpretation. Mark derived consequences as independent
+inferences, scope injectivity to its assumptions, and distinguish an abstract
+conjugate transition from a computable algorithm.
+
+### P85: treating a global sequence-kernel generator as a causal state model
+
+**Trap.** Equating linear-time sequence-level kernel generation or a
+tensor-network contraction with a causal, fixed-state next-token operator.
+
+**Evidence.** Spectral Mean Flows embeds the joint law of a fixed-length
+sequence in a tensor-product RKHS and applies an MMD vector field to all
+sequence coordinates. Its flow time is distinct from sequence position.
+The HMM spectral tensor-network factorization makes the global embedding
+tractable, but does not provide an observation-conditioned prefix update or
+a fixed-size recurrent history state. The modeled joint law may imply
+conditional distributions by disintegration under suitable assumptions; this
+does not establish an online fixed-size state implementation or show that
+such an implementation is impossible.
+
+**Control.** Specify whether the kernel acts on a complete sequence or a
+causal prefix, whether the output is unconditional generation or conditional
+next-step prediction, and what state is retained between observed tokens.
+Do not infer streaming from linear complexity in sequence length.
+
+### P86: conflating a bounded kernel support buffer with a recurrent state
+
+**Trap.** Treating memory-bounded online kernel selection as a new keyless
+sequence-kernel state update, or treating its buffer budget as a byte-level
+bound on sequence inference.
+
+**Evidence.** Li and Liao (2025) represent each RKHS expert as a finite
+expansion over buffered supervised examples. Their algorithm uses optimistic
+mirror descent, expert aggregation, adaptive sampling, and buffer removal;
+the regret results concern this online supervised setting. A sequence
+context substitution would compare a current history against stored support
+histories, and its storage and retrieval semantics need a separate audit.
+
+**Control.** Separate training-example support memory from active-sequence
+state, specify exactly what each support example retains, and count kernel
+evaluation and storage in bytes for the target context length. Do not transfer
+the paper's regret bounds to sequence-state learning without proving the
+required reduction and preserving its loss, adversary, and budget assumptions.
+
+### P87: treating a state-induced CDE kernel as a new sequence mechanism
+
+**Trap.** Calling a keyless recurrent feature map a new KSKBL kernel merely
+because its state inner product is positive definite, or treating the
+signature expansion of a selective state-space model as an unoccupied
+higher-order sequence interaction.
+
+**Evidence.** Cirone et al. (NeurIPS 2024) represent input-controlled linear
+recurrences as Linear CDEs, derive their gated-path signature expansion, and
+prove target-wise random-reservoir approximation results with a trainable
+linear readout. For any fixed state feature \(Z_t^X\), its inner product
+induces a finite-rank PSD kernel on path-time inputs. Dense and diagonal CDE
+closures and chained diagonal recovery are also characterized under stated
+compactness and gate assumptions.
+
+**Control.** Distinguish the paper's stated CDE/reservoir algorithm from the
+induced-kernel interpretation. Check the compact path domain, gate channels,
+hidden-width limit, and target-wise probability quantifiers before quoting
+its expressivity theorem. Compare the exact update and signature terms with
+RKM, signature-kernel, and recurrent-reservoir prior art; a PSD pullback alone
+does not establish a distinct kernel-learning mechanism.
+
+### P88: mistaking a state-induced Gram matrix for a kernel computation
+
+**Trap.** For an arbitrary recurrent state map \(h(p)\), define
+\(k(p,p')=\langle h(p),h(p')\rangle\), observe that its Gram matrix is
+positive semidefinite, and infer that the recurrence is therefore a
+kernel-based sequence mechanism.
+
+**Evidence.** For any finite set of prefixes, the Gram matrix factors as
+\(K=\Phi^\top\Phi\), so \(c^\top Kc=\|\Phi c\|_2^2\geq0\) and its rank is
+at most the state dimension. This identity applies to every finite-state
+feature map and adds no kernel computation to the recurrence. It is a valid
+kernel interpretation, but it is not evidence that the kernel drives the
+state update, readout, or learning rule. The Linear CDE screen gives a
+relevant sequence-model example.
+
+**Control.** Specify the sequence kernel and its domain before presenting a
+state Gram as the core mechanism. Derive at least one operative state update
+or prediction readout from that kernel or from a constrained feature map
+defined as part of the model, and specify a consistent learning rule. Label
+post-hoc state inner products as induced kernels and do not use them alone to
+satisfy the project's kernel-core gate.

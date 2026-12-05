@@ -68,6 +68,41 @@ and recurrent Gaussian-process kernels are prior-art examples. Candidates
 must specify whether the kernel acts on histories, recurrent states, or
 training examples, and account for estimator storage and computation.
 
+### A state-induced kernel does not establish a kernel mechanism
+
+Let \(\mathcal{P}\) be the set of finite sequence prefixes and let
+\(h:\mathcal{P}\to\mathbb{R}^H\) be any map, including the hidden-state map
+of an arbitrary causal recurrent network. Define
+\[
+k_h(p,p')=\langle h(p),h(p')\rangle_2.
+\]
+For any finite prefixes \(p_1,\ldots,p_m\), form the feature matrix
+\(\Phi=[h(p_1)\;\cdots\;h(p_m)]\). Its Gram matrix is
+\(K=\Phi^\top\Phi\), so for every \(c\in\mathbb{R}^m\),
+\[
+c^\top Kc=\|\Phi c\|_2^2\geq 0,
+\qquad \operatorname{rank}(K)\leq H.
+\]
+This proves that every finite-state feature map induces a finite-rank PSD
+kernel. It does not prove that the underlying recurrence computes a kernel
+operation: a state update and an ordinary parametric readout can run without
+evaluating this Gram function. Defining \(k_h\) afterward therefore does not
+by itself make an arbitrary recurrent model kernel-based or establish a
+distinct sequence-learning mechanism.
+
+For this project, a candidate must specify its sequence domain and kernel
+family, then derive how the kernel or its constrained feature map participates
+in at least one core operation: causal state formation or update, or
+prediction readout. It must also specify a learning rule consistent with that
+kernel representation. The derivation must make the kernel an operative part
+of the proposed computation rather than a post-hoc Gram interpretation. This
+is a project-specific scope rule; it does not claim that kernel methods
+require explicit pairwise evaluations in every implementation. The induced
+CDE-state kernel in
+`SELECTIVE_SSM_ROUGH_PATH_SCREEN.md` is a concrete example of why the
+distinction matters. This proposition is an audit lemma, not a new KSKBL
+contribution.
+
 Recurrent signature-feature Gaussian processes are another established
 sequence-kernel family. Tóth et al. (AISTATS 2025) define recurrent,
 data-driven exponential forgetting over random Fourier signature features

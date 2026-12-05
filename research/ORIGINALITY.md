@@ -543,3 +543,13 @@ equivalence, but adopting its buffer or selection framework is not a KSKBL
 originality claim. A sequence-context adaptation would require a separate
 Keyless and storage audit. No candidate was opened. See
 `ONLINE_KERNEL_SELECTION_MEMORY_SCREEN.md`.
+
+Cirone et al. (NeurIPS 2024) provide strong component prior art for causal
+input-controlled linear state updates, signature-mediated interactions over
+gated paths, and random recurrent features trained with a linear readout.
+For fixed state parameters, the state feature induces a finite-rank PSD kernel;
+this feature-map interpretation is a standard pullback, not a new kernel
+operator. The paper's dense/diagonal expressivity results apply only under
+their stated path-domain and gate assumptions. No complete-model equivalence
+to a KSKBL candidate is asserted; no candidate was opened. See
+`SELECTIVE_SSM_ROUGH_PATH_SCREEN.md`.

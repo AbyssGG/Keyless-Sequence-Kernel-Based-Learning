@@ -1813,3 +1813,31 @@ was created. See `ONLINE_KERNEL_SELECTION_MEMORY_SCREEN.md` and P86.
 
 **Source:** Li and Liao, *Journal of Computer Science and Technology* 40
 (2025), 73–84, https://doi.org/10.1007/s11390-024-2896-z; arXiv:2407.00916.
+
+## Selective SSMs, Linear CDEs, and rough-path features — 2026-12-05
+
+Cirone et al. (NeurIPS 2024) cast a family of input-controlled linear
+recurrences as Linear CDEs driven by gated transforms \(\omega^X\) and
+\(\xi^X\). Their state solution expands as a linear combination of ordered
+signature terms of the gated path and integrated signature terms. Theorem
+4.2 gives target-wise random-matrix approximation by a trainable linear
+readout, under Theorem 4.1's compact-domain and gate assumptions; Theorem 4.3
+characterizes a narrower diagonal closure, and Proposition 4.5 recovers the
+specified target class by chaining diagonal CDEs.
+
+For fixed parameters \(\theta\), the explicit state feature
+\(\varphi_\theta(X,t)=Z_t^X\) induces the PSD kernel
+\(K_\theta((X,t),(X',t'))=\langle Z_t^X,Z_{t'}^{X'}\rangle\), by the
+finite-feature Gram-norm identity. This kernel interpretation is an
+independent inference; the paper presents Linear CDEs, selective SSMs,
+reservoirs, and rough-path expressivity rather than a new explicit kernel
+evaluation algorithm. Under KSKBL's current feature-map gate, this directly
+occupies the broad category of keyless causal recurrent features with a
+kernel-equivalent linear readout. It does not establish complete-model
+equivalence to an unspecified KSKBL design. Novelty cannot rest on the
+generic CDE recurrence, gated signature interactions, random fixed reservoir
+features, or their feature-kernel pullback. See
+`SELECTIVE_SSM_ROUGH_PATH_SCREEN.md`; results were not reproduced.
+
+**Source:** NeurIPS 37 (2024),
+https://doi.org/10.52202/079017-4041; official proceedings full text.

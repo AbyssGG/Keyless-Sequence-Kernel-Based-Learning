@@ -797,3 +797,17 @@ must account for support storage and query cost. It is established online
 kernel learning, not a new recurrent sequence-kernel update. Do not claim
 novelty from its buffer, expert aggregation, or adaptive sampling. See
 `ONLINE_KERNEL_SELECTION_MEMORY_SCREEN.md`.
+
+## Gated CDE features and signature-mediated interactions
+
+Cirone et al. (NeurIPS 2024) show that input-controlled linear recurrences can
+be expressed as Linear CDEs and expanded into ordered signature terms of
+gated input paths. Dense transitions have a broader target class than
+diagonal transitions in the stated theorem; chaining diagonal systems can
+recover the target class with sufficient depth and width. Their random
+reservoir states with linear readout are direct prior art for a causal,
+fixed-state path feature map. The state induces a finite-rank PSD kernel by
+the feature inner product, but this is not a new kernel-update algorithm.
+Do not claim novelty from gated signature interactions, dense/diagonal CDE
+state choices, random reservoir features, or the induced feature kernel
+alone. See `SELECTIVE_SSM_ROUGH_PATH_SCREEN.md`.

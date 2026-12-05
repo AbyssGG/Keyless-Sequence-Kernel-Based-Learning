@@ -1992,3 +1992,42 @@ art and similarity entries, design-space constraints, P86, and cross-links.
 No candidate or implementation was added; tests, benchmark reproduction, and
 training experiments were not run. Phase 1 remains in progress, Phase 3
 remains open, and Phases 4–6 remain incomplete.
+
+## 2026-12-05 — selective SSM rough-path theory screen
+
+Inspected the official NeurIPS 2024 paper's Linear CDE formulation, Theorems
+4.1–4.3, Corollary 4.4, Proposition 4.5, signature expansion, and empirical
+setup. It represents input-controlled linear recurrences as CDEs driven by
+gated path transforms and expands their states into ordered signature terms.
+Under the stated compact path and gate assumptions, dense CDEs approximate the
+specified functional class; diagonal CDEs have a narrower closure, with
+chaining restoring the target class at sufficient depth and width. Theorem
+4.2 gives a target-wise random-matrix approximation result for a trainable
+linear readout, not a finite-width universal guarantee.
+
+For fixed parameters, independently derived the PSD kernel
+\(K_\theta((X,t),(X',t'))=\langle Z_t^X,Z_{t'}^{X'}\rangle\) induced by the
+finite CDE state feature. This is a standard feature-map consequence and is
+not the paper's stated new kernel construction. It is direct component prior
+art for keyless causal path features, gated higher-order interactions, and
+random-reservoir readouts, without complete-model equivalence to any KSKBL
+candidate. Added `SELECTIVE_SSM_ROUGH_PATH_SCREEN.md`, prior-art,
+similarity and design-space entries, P87, and cross-references. No candidate,
+code, test, or experiment was added or run; reported results were not
+reproduced. Phase 1–2 remain in progress, Phase 3 remains open, and Phases
+4–6 remain incomplete.
+
+## 2026-12-05 — induced-kernel vacuity boundary
+
+Derived the standard Gram-factorization lemma for an arbitrary map from
+causal prefixes to a finite-dimensional state: every such map induces a PSD
+kernel of rank at most the state dimension. This elementary identity is not
+a KSKBL contribution. It shows that post-hoc positive definiteness alone
+cannot establish that a recurrence computes a kernel mechanism. Added a
+project-specific scope rule to `FOUNDATIONS.md`, P88 to `PITFALLS.md`, and a
+clarification to the selective-SSM screen. The rule requires candidates to
+specify a sequence kernel and derive an operative kernel-dependent update,
+readout, or learning rule; it does not require pairwise kernel evaluation in
+every valid implementation. No candidate was opened; K0–K13 are unchanged.
+No code, tests, or experiments were added or run. Phase 1–2 remain in
+progress, Phase 3 remains open, and Phases 4–6 remain incomplete.

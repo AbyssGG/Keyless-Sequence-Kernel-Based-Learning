@@ -356,3 +356,30 @@ claim.
   remains open and Phases 4–6 remain incomplete.
 - Git commit: 8fc4786 (initial source and audit record); this provenance
   follow-up records its hash.
+
+## Research artifact provenance — selective SSM rough-path screen
+
+- Date: 2026-12-05.
+- Artifacts: SELECTIVE_SSM_ROUGH_PATH_SCREEN.md and updates to
+  FOUNDATIONS.md, PRIOR_ART.md, SIMILARITY_AUDIT.md, DESIGN_SPACE.md,
+  ORIGINALITY.md, PITFALLS.md, PHASE_STATUS.md, RESEARCH_LOG.md, and
+  AI_USAGE.md.
+- Type: AI-assisted review of a primary-source theory paper, a scoped
+  mathematical derivation of the state-feature Gram kernel, and documentation.
+  No KSKBL candidate or originality claim was created.
+- Source: Nicola Muca Cirone, Antonio Orvieto, Benjamin Walker, Cristopher
+  Salvi, and Terry Lyons, “Theoretical Foundations of Deep Selective
+  State-Space Models,” NeurIPS 37 (2024), DOI 10.52202/079017-4041. The
+  official proceedings paper was inspected for the CDE formulation,
+  approximation theorems, signature expansion, and experiment setup. Code,
+  data, figures, and reported results were not copied or reproduced.
+- Mathematical scope: For any fixed finite-dimensional prefix map, the Gram
+  identity proves positive semidefiniteness and rank at most the state
+  dimension. The resulting scope criterion distinguishes this post-hoc
+  interpretation from an operative kernel-derived algorithm; it does not
+  prove characteristicness, full-model equivalence, or novelty.
+- Repository tests: not run; no implementation changed.
+- Candidate disposition: K0–K13 unchanged; no candidate was opened. Human
+  originality review remains pending. Phase 1–2 remain in progress; Phase 3
+  remains open and Phases 4–6 remain incomplete.
+- Git commit: pending.

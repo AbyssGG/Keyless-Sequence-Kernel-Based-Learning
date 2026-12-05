@@ -586,3 +586,22 @@ any submission.
   pending.
 - Primary sources: [arXiv:2407.00916](https://arxiv.org/abs/2407.00916)
   and [the journal DOI](https://doi.org/10.1007/s11390-024-2896-z).
+
+### Phase 1–2: selective SSM rough-path screen, 2026-12-05
+
+- Used AI assistance to inspect the official NeurIPS 2024 full paper's Linear
+  CDE equations, Theorems 4.1–4.3, Corollary 4.4, Proposition 4.5, signature
+  expansion, and experiment setup.
+- Independently checked the finite-rank PSD identity for the kernel induced by
+  a fixed CDE state feature. This is a standard feature-map derivation, not a
+  claim that the source proposes a new sequence kernel.
+- Derived the general Gram-factorization consequence for any finite-state
+  prefix map and documented a project-specific gate against treating a
+  post-hoc state kernel as an operative kernel computation.
+- Classified the paper as strong component-level prior art for gated,
+  keyless causal path features and fixed-state linear readouts. No complete
+  model equivalence or KSKBL originality result was asserted.
+- No candidate, code, tests, experiment, or reproduced paper result was
+  created. Human review remains pending.
+- Primary sources: [official NeurIPS proceedings paper](https://proceedings.neurips.cc/paper_files/paper/2024/file/e6231c5f46598cfd09ff1970524e0436-Paper-Conference.pdf)
+  and [proceedings record](https://proceedings.neurips.cc/paper_files/paper/2024/hash/e6231c5f46598cfd09ff1970524e0436-Abstract-Conference.html).

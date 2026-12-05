@@ -617,3 +617,21 @@ art for memory-bounded online kernel selection, not a causal sequence-state
 operator. The abstract memory quanta do not give byte-level or recurrent-state
 costs. See `ONLINE_KERNEL_SELECTION_MEMORY_SCREEN.md`; source code and
 reported results were not reproduced.
+
+## Rough-path theory of selective state-space models
+
+Nicola Muca Cirone, Antonio Orvieto, Benjamin Walker, Cristopher Salvi, and
+Terry Lyons, “Theoretical Foundations of Deep Selective State-Space Models,”
+NeurIPS 37 (2024),
+[DOI 10.52202/079017-4041](https://doi.org/10.52202/079017-4041). The paper
+represents input-controlled linear recurrences as Linear CDEs, derives their
+signature expansion, characterizes dense and diagonal function classes, and
+proves target-wise random-reservoir approximation results with a trained
+linear readout. A fixed CDE state feature map induces a finite-rank PSD kernel
+on path-time pairs; this is an independent feature-map interpretation, not
+the paper's stated construction of a new kernel. This is strong component
+prior art for keyless causal path features, rough-path interactions, and
+kernel/readout interpretations of recurrent reservoirs. It is not complete-
+model equivalence to an unspecified KSKBL architecture. Relevant main
+sections and theorem statements were inspected; results and code were not
+reproduced. See `SELECTIVE_SSM_ROUGH_PATH_SCREEN.md`.
