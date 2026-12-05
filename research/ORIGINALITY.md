@@ -597,3 +597,9 @@ finite-state realization of linear history analyses and minimum linear
 state augmentation. Their result is not a Mercer-kernel learning algorithm.
 The Meixner order-one recurrence is a rescaled K0 smoother. No candidate was
 opened; see `DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`.
+
+Bellaouar et al. (2021) report a weighted-automaton framework for
+subsequence sequence kernels. This is prior art for sequence-kernel
+evaluation, but the publisher abstract alone does not establish a causal
+fixed-width learner or a formula-level PSD comparison. No KSKBL candidate was
+opened; see `WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md`.

@@ -463,6 +463,35 @@ claim.
 - Git commit: c83762c (initial source screens and audit updates); this
   follow-up records the artifact commit.
 
+## Research artifact provenance — weighted-automata sequence-kernel screen
+
+- Date: 2026-12-05.
+- Artifacts: `research/WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md`, updates
+  to `research/PRIOR_ART.md`, `research/FOUNDATIONS.md`,
+  `research/DESIGN_SPACE.md`, `research/PITFALLS.md`,
+  `research/ORIGINALITY.md`, `research/PHASE_STATUS.md`,
+  `research/RESEARCH_LOG.md`, `research/AI_USAGE.md`,
+  `research/SIMILARITY_AUDIT.md`, and `docs/WHITEPAPER.md`.
+- Type: AI-assisted discovery and scope-limited publisher-abstract review.
+  No KSKBL candidate, implementation, test, experiment, or paper result was
+  created or reproduced.
+- Source: Slimane Bellaouar, Hadda Cherroun, Attia Nehar, and Djelloul Ziadi,
+  “Weighted automata sequence kernel: Unification and generalization,”
+  *Knowledge-Based Systems* 212 (2021), article 106654, DOI
+  `10.1016/j.knosys.2020.106654`. The publisher record and abstract were
+  inspected; the full text was not available. PSD assumptions, full
+  equations, state growth, and complexity were not independently checked.
+- Mathematical scope: prior art for a reported weighted-automaton
+  representation of subsequence features and pairwise string-kernel
+  evaluation through automata intersections. The publisher abstract does
+  not establish an online fixed-width causal predictor or complete-model
+  equivalence to KSKBL.
+- Repository tests: not run; no implementation changed.
+- Candidate disposition: K0–K13 unchanged; no K14 was opened. Human review
+  remains pending. Phase 1 remains in progress; Phase 3 remains open;
+  Phases 4–8 remain incomplete or gated.
+- Git commit: to be recorded in the following provenance update.
+
 ## Research artifact provenance — discrete history operator screen
 
 - Date: 2026-12-05.

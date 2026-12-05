@@ -168,6 +168,13 @@ KSKBL learner. Its order-one update is a rescaled exponential smoother; its
 coordinate condition number increases with state order. See
 research/DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md.
 
+Automata-based string sequence kernels are also established. Bellaouar et
+al. report subsequence features represented with weighted automata and
+pairwise string-kernel evaluation through automata intersections. The
+publisher abstract does not establish a fixed-width causal prediction state,
+and the full equations were unavailable for this review. See
+research/WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md.
+
 ## K0 mathematical diagnostic
 
 Let B be batch size, N sequence length, D input and output width, H state
@@ -363,6 +370,9 @@ claim of originality or performance advantage.
   Classification of Auto-Regressive Visual Processes](https://doi.org/10.1109/CVPR.2005.279).
 - Bin Zhou, Rong Gao, and Zhao-Yan Li. 2026. [Discrete History Operators:
   Exact State-Space Realization for Sequence Memory](https://arxiv.org/abs/2611.07396).
+- Slimane Bellaouar, Hadda Cherroun, Attia Nehar, and Djelloul Ziadi. 2021.
+  [Weighted automata sequence kernel: Unification and
+  generalization](https://doi.org/10.1016/j.knosys.2020.106654).
 - Albert Gu, Karan Goel, and Christopher Ré. 2021. [Efficiently Modeling Long
   Sequences with Structured State Spaces](https://arxiv.org/abs/2111.00396).
 - Ankit Gupta, Harsh Mehta, and Jonathan Berant. 2022. [Simplifying and

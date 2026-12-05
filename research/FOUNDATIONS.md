@@ -76,6 +76,13 @@ and recurrent Gaussian-process kernels are prior-art examples. Candidates
 must specify whether the kernel acts on histories, recurrent states, or
 training examples, and account for estimator storage and computation.
 
+Automata-based string sequence kernels are also established. Bellaouar et al.
+report representing subsequence features with weighted automata and
+evaluating pairwise string kernels through automata intersections. Their
+publisher abstract does not establish a causal fixed-width learner or expose
+the assumptions needed to verify positive definiteness in this review; see
+`WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md`.
+
 ### A state-induced kernel does not establish a kernel mechanism
 
 Let \(\mathcal{P}\) be the set of finite sequence prefixes and let

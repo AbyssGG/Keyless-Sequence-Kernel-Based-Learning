@@ -760,3 +760,20 @@ formed afterward from any finite state is only a generic feature kernel.
 See `DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md` for the exact scope,
 independent closure argument, and KSKBL admission boundary. No K14 was
 opened.
+
+## Weighted-automata sequence kernels
+
+Slimane Bellaouar, Hadda Cherroun, Attia Nehar, and Djelloul Ziadi,
+“Weighted automata sequence kernel: Unification and generalization,”
+*Knowledge-Based Systems* 212 (2021), article 106654,
+[DOI: 10.1016/j.knosys.2020.106654](https://doi.org/10.1016/j.knosys.2020.106654).
+The publisher abstract reports a formal-power-series/weighted-automaton
+representation of subsequence features and computes string-pair kernel
+values from intersection automata; it also reports relations to common
+sequence kernels and a sequence-multiset extension. This is direct prior art
+for automata-based sequence-kernel evaluation. The complete article was not
+available in this review, so its PSD assumptions, equations, and complexity
+claims were not independently checked. The abstract does not establish a
+fixed-width causal next-observation learner or complete-model equivalence to
+KSKBL. See
+`WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md`.

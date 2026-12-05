@@ -1960,3 +1960,16 @@ observation equations is exactly the same model subfamily under matching
 assumptions, but the published human-interaction system as a whole is not
 equivalent to an unspecified KSKBL learner. No new candidate was opened.
 See `KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md`.
+
+## Weighted-automata sequence-kernel screen — 2026-12-05
+
+Bellaouar et al. (2021) report representing string subsequence features with
+weighted automata and computing pairwise sequence-kernel values through an
+intersection automaton. This is prior art for automata-based sequence-kernel
+evaluation. Only the publisher record and abstract were available, so the
+kernel's precise positive-definiteness conditions, feature weights, state
+growth, and complexity could not be checked equation by equation. The
+abstract does not specify a fixed-width causal recurrence, next-observation
+objective, or streaming state interface. This is a scoped mechanism-family
+finding, not complete-model equivalence to KSKBL. No candidate was opened.
+See `WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md`.

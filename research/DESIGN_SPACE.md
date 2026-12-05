@@ -892,3 +892,15 @@ or sequence-learning objective, so it does not by itself meet KSKBL's
 Kernel-Based gate. Its scalar Meixner case intersects K0 up to invertible
 scaling; the larger state has a conditioning cost that must be considered.
 See `DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md`.
+
+## Automata-based sequence-kernel computation
+
+Bellaouar et al. (2021) report a weighted-automaton framework for
+subsequence features and pairwise string-kernel evaluation through
+intersection automata. This is prior art for automata-based sequence-kernel
+computation, but the publisher abstract does not specify a bounded causal
+state update or a next-observation learning objective. Full equations and
+positive-definiteness assumptions were not available for audit. Do not
+identify an automaton state with a KSKBL recurrent state without checking its
+dependence on input length and its exact update semantics. See
+`WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md`.

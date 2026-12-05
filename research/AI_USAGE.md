@@ -692,3 +692,16 @@ any submission.
   algebraic identity; no KSKBL learning experiment or performance claim was
   made. Human review remains pending.
 - Primary source: [arXiv:2611.07396](https://arxiv.org/abs/2611.07396).
+
+### Phase 1: weighted-automata sequence-kernel screen, 2026-12-05
+
+- Used web search to identify a relevant sequence-kernel paper and inspected
+  its official publisher record and abstract.
+- Recorded only claims visible in the abstract: subsequence features
+  represented with weighted automata, pairwise kernel evaluation through
+  automata intersection, and a reported sequence-multiset extension.
+- The complete paper was unavailable. I did not infer positive-definiteness
+  assumptions, streaming state bounds, or exact complexity from the abstract.
+- Added an access-limited prior-art screen and P96. No candidate, code, test,
+  experiment, or originality claim was created.
+- Primary source: [publisher DOI record](https://doi.org/10.1016/j.knosys.2020.106654).

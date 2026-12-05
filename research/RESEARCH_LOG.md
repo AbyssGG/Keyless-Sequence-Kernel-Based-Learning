@@ -2084,6 +2084,20 @@ candidate was opened; K0–K13 remain rejected. No code, tests, or experiments
 were added or run. Phase 1–2 remain in progress, Phase 3 remains open, and
 Phases 4–6 remain incomplete.
 
+## 2026-12-05 — weighted-automata sequence-kernel screen
+
+Searched for established sequence-kernel mechanisms that could be mistaken
+for a keyless causal kernel learner. The publisher record for Bellaouar,
+Cherroun, Nehar, and Ziadi's 2021 paper reports weighted automata for
+subsequence features and pairwise kernel evaluation via intersection
+automata. Only the publisher abstract was accessible. Its exact PSD
+assumptions, online state semantics, and memory growth therefore remain
+unverified. This is direct prior art for automata-based sequence-kernel
+evaluation, not evidence of equivalence to a fixed-state next-observation
+learner. Added `WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md` and P96. No
+KSKBL candidate or implementation was created; no tests or experiments were
+run. K0–K13 remain rejected and Phases 4–8 remain gated.
+
 ## 2026-12-05 — exact discrete history realization screen
 
 Read the full primary arXiv text of Zhou, Gao, and Li, “Discrete History
