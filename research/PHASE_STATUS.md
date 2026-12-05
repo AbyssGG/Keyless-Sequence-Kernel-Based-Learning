@@ -7,10 +7,12 @@ Habilitation chapter additionally records surprise-weighted RAAM history
 updates. Conditional-kernel discrepancies are also established. This
 materially narrows the direction;
 the exact RKHS/MMD diagnostic is not claimed to be equivalent to their full
-system, but no distinct KSKBL mechanism has been established. No K18 was
-opened; K0–K17 remain rejected. Phase 1 remains in progress, Phase 3 remains
-open, and Phases 4–8 remain incomplete. See
-`PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md` and P176.
+system, but no distinct KSKBL mechanism has been established. A definition
+audit now requires a sequence-level kernel or feature-map lift; a token
+kernel alone does not pass the KSKBL core gate. No K18 was opened; K0–K17
+remain rejected. Phase 1 remains in progress, Phase 3 remains open, and
+Phases 4–8 remain incomplete. See
+`PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md`, `FOUNDATIONS.md`, and P176–P179.
 
 ## Summary
 

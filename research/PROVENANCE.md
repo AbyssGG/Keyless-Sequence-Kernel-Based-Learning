@@ -36,6 +36,27 @@
   copied or reproduced. Historical experiment results were not independently
   reproduced. Human review remains pending.
 
+## Research artifact provenance — sequence-kernel admission clarification
+
+- Artifacts: `FOUNDATIONS.md`, `KERNEL_OPERATIONALITY_GATE.md`, P179,
+  `PHASE_STATUS.md`, `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Sources: the repository's `AGENTS.md` definition requirements and the
+  existing KSKBL mathematical definitions and candidate-admission contract.
+  No new external source was used in this clarification.
+- Work performed: reviewed the Keyless, Sequence, Kernel-Based, Learning,
+  and core-operator predicates against the supplemental kernel operationality
+  checklist. Identified that naming tokens as an allowed kernel domain could
+  be read as allowing a token kernel alone to satisfy the sequence-kernel
+  requirement. Clarified that a token kernel may be a component only when the
+  candidate specifies a positive-definite sequence-level lift or causal
+  history feature map and shows that the lift materially affects inference.
+  Preserved the full-function ban on query-addressed retrieval of historical
+  token values.
+- Result: no algorithm, candidate, or originality assessment changed. The
+  updated gate is a project-specific definition and audit constraint, not a
+  mathematical novelty claim. K0–K17 remain rejected; no core code or tests
+  were added.
+
 ## Repository provenance
 
 - Project: Keyless Sequence Kernel-Based Learning (KSKBL).

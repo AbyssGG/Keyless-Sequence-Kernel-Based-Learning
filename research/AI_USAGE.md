@@ -24,6 +24,22 @@ originality claim was generated. The direction remains a problem/prior-art
 screen only. See
 `PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md` and P176–P178.
 
+## Core-definition gate audit — 2026-12-05
+
+AI assistance was used to cross-check `FOUNDATIONS.md`,
+`KERNEL_OPERATIONALITY_GATE.md`, the whitepaper, and screened candidate
+records against the requirement that the core be a Keyless sequence-kernel
+mechanism. The audit found an ambiguity in the supplemental gate, which
+listed a token kernel as an allowed domain without requiring a sequence-level
+lift. The gate now distinguishes a token kernel component from a
+positive-definite kernel on ordered prefixes or an explicit causal history
+representation. It also requires the lifted kernel or feature operator to
+change the causal computation and preserves the no-token-address-retrieval
+test. This is a definition clarification, not a candidate, algorithm, or
+originality claim. No external literature, code, tests, or experiments were
+added or used in this audit. See `FOUNDATIONS.md`,
+`KERNEL_OPERATIONALITY_GATE.md`, and P179.
+
 ## Session record
 
 On 2026-12-04, an AI coding assistant (Codex) supported this Phase 0 session.

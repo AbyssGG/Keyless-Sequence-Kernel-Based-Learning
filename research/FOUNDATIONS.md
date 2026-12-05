@@ -45,6 +45,30 @@ called a kernel does not meet this condition. If a proposed function is not
 positive definite, its actual role must be named without claiming an RKHS
 kernel.
 
+### Sequence-kernel scope
+
+For this project, a sequence kernel must be defined on ordered prefixes or
+on an explicit causal history representation. A base token kernel
+\(k_X(x,x')\) is a permissible mathematical component, but it is not by
+itself a sequence kernel. A candidate that uses a token kernel must specify
+and justify its sequence-level lift, for example a feature map
+\(\Psi:\mathcal{X}^*\to\mathcal{H}\) with
+\(K(u,v)=\langle\Psi(u),\Psi(v)\rangle_{\mathcal{H}}\), and show how the
+lift's kernel or feature operator participates in causal state formation,
+state update, or prediction readout. The lift may be evaluated implicitly
+with a bounded recursive feature state; the candidate must still establish
+positive definiteness on the sequence domain and order behavior relevant to
+its task.
+
+An arbitrary recurrent hidden state always induces a post-hoc Gram kernel,
+as shown below, so writing \(K(u,v)=\langle s(u),s(v)\rangle\) after
+defining a non-kernel recurrence does not satisfy this requirement. A
+kernel-attention computation may define sequence similarities, but it fails
+the project-specific Keyless condition when those similarities retrieve
+token-indexed historical values by query-address. These are admission rules,
+not novelty claims; recurrent sequence kernels and kernelized state
+estimators are established prior art.
+
 Do not confuse a causal input-output coefficient array with a
 positive-definite kernel. For example, an SSM paper may call the lower-
 triangular impulse-response coefficients \(M_{t,s}\) an “SSM kernel.” This

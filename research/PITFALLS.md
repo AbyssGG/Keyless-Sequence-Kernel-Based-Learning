@@ -3091,3 +3091,20 @@ independent replication was obtained for this screen.
 reported setup and limits, and label them as unverified unless the original
 data or a faithful replication is available. Never transfer a baseline's
 result to KSKBL.
+
+### P179: treating a token kernel as a sequence kernel
+
+**Trap.** Naming a positive-definite kernel over individual tokens as the
+KSKBL sequence kernel without defining how it lifts to ordered prefixes or a
+causal history representation. Token similarity, a post-hoc Gram matrix of
+ordinary recurrent states, and an operative sequence kernel are different
+objects. Even a valid lifted sequence kernel does not pass the project gate
+if it is used to retrieve token-indexed past values by query-address.
+
+**Control.** Define the ordered sequence domain and a positive-definite
+sequence-level kernel or feature map. If a token kernel is a component,
+derive the lift and verify its PSD and order behavior. Show that the lifted
+kernel materially changes causal state formation, update, or readout, then
+audit the complete computation graph for token-addressed retrieval. Compare
+the resulting mechanism with recurrent sequence-kernel prior art before
+making any novelty claim.

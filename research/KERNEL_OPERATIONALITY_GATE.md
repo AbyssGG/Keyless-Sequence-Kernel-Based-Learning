@@ -46,9 +46,11 @@ additional domain and regularity conditions.
 A KSKBL candidate must satisfy all of the following before it can pass the
 Kernel-Based gate:
 
-1. **Define the domain.** Specify whether the kernel acts on tokens, finite
-   prefixes, continuous paths, or another sequence space. State boundary,
-   length, and topology assumptions.
+1. **Define a sequence-level domain and lift.** Specify the ordered-prefix
+   domain or explicit causal history representation, with boundary, length,
+   and topology assumptions. A token kernel may be a building block, but it
+   is not a sequence kernel by itself. If used, give the sequence-level
+   positive-definite kernel or feature-map lift and its order semantics.
 2. **Define the kernel independently of the resulting prediction.** Give
    \(k_\theta(u,v)\) or a feature map \(\phi_\theta(u)\) as part of the
    model's mathematics. The kernel may be learned jointly, but it cannot be
@@ -58,12 +60,13 @@ Kernel-Based gate:
    positive-semidefiniteness on the stated domain, or describe the weaker
    property accurately if it is not a PSD kernel. Do not use “Mercer kernel”
    without its needed topological and regularity assumptions.
-4. **Show an operational dependency.** Include the kernel or its feature
-   operator explicitly in the causal state update or inference-time read.
-   Give a reachable-state example where changing that kernel component
-   changes the update or read while non-kernel parameters remain fixed. A
-   kernel used only to reinterpret the final state or regularize training
-   does not establish a kernel-driven inference mechanism.
+4. **Show an operational dependency.** Include the sequence kernel or its
+   induced feature operator explicitly in the causal state update or
+   inference-time read. Give a reachable-state example where changing that
+   sequence-kernel component changes the update or read while non-kernel
+   parameters remain fixed. A token kernel with no sequence-level lift, or a
+   kernel used only to reinterpret the final state or regularize training,
+   does not establish a kernel-driven sequence mechanism.
 5. **Audit the computation graph for hidden addressing.** Inspect the full
    equations and implementation, not parameter names. If the model computes
    current-prefix-to-past-item scores and uses them to retrieve token-indexed

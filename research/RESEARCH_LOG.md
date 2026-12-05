@@ -4019,3 +4019,34 @@ Phases 4–6 remain incomplete. No originality claim is made.
   <https://home.cs.colorado.edu/~mozer/Research/Selected%20Publications/reprints/SchmidhuberMozerPrelinger1993.pdf>.
 - Scope: primary-source inspection and consistency audit. No source code,
   data, figures, or historical result was copied or independently reproduced.
+
+## Phase 1 definition audit — sequence-kernel admission boundary — 2026-12-05
+
+Cross-checked the project's `Keyless`, `Sequence`, `Kernel-Based`,
+`Learning`, and core-operator definitions against the supplemental kernel
+operationality gate. The existing rules already reject key-projection
+deletion as a sufficient contribution: they prohibit token-addressed reads
+of historical values, require a kernel to alter inference-time computation,
+and require a learning objective. The supplemental gate's first item,
+however, listed token kernels as a possible domain without explicitly
+requiring a sequence-level construction.
+
+Clarified the contract. A KSKBL candidate must specify a positive-definite
+kernel over ordered prefixes or an explicit causal history representation.
+A token kernel can be a component, but the candidate must derive its
+sequence-level lift or history feature map, prove the required PSD/order
+properties, and show that the lifted kernel materially affects causal state
+formation, update, or readout. An arbitrary recurrent state's post-hoc Gram
+kernel remains insufficient. Query-addressed retrieval of token-indexed
+history still fails the project-specific Keyless test, even if its similarity
+is a valid kernel.
+
+This narrows the admission wording; it does not create a candidate or prove
+novelty. The definitions and gate now agree on sequence-level scope. K0–K17
+remain rejected, no K18 was opened, and no code, tests, or experiments were
+added or run. Phase 1 and Phase 3 remain open; Phases 4–6 remain incomplete.
+
+- Artifacts: `FOUNDATIONS.md`, `KERNEL_OPERATIONALITY_GATE.md`, P179,
+  `PHASE_STATUS.md`, `PROVENANCE.md`, and `AI_USAGE.md`.
+- Scope: internal consistency review against the supplied repository
+  requirements; no external literature or implementation was used.
