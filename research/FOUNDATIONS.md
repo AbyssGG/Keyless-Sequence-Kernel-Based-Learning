@@ -420,3 +420,17 @@ RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md.
 A finite-horizon upper bound on the output difference between a pretrained deep SSM and its reduced model is a model-reduction guarantee under stated assumptions. It is not, by itself, a positive-definite similarity between histories, a kernel-based learning objective, or a minimax statistical prediction guarantee. Sakamoto and Sato's bound is scoped to stable LQO cascades with residual connections and LayerNorm; its proof was not fully audited here. See `RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md`.
 
 The finite-time H2 norm used to compare a stable state-space system with a reduced model measures input/output approximation error. It does not define a positive-definite similarity on token histories. Sakamoto and Sato's 2025 DDSSM compression paper is direct SSM model-reduction prior art, not kernel-based sequence learning.
+
+### Observation-likelihood closure is not a KSKBL mechanism
+
+For a finite observation alphabet with continuous positive likelihoods
+`L_y`, exact updates of nontrivial finite normalized linear-moment states
+for every prior require a common invariant feature space under every
+multiplication operator `M_{L_y}`. An infinite-image likelihood rules out
+such a finite space. If the joint likelihood-profile map has finite image,
+its profile-cell indicators form the minimal common invariant space; the
+normalized cell masses preserve only targets that are constant on each cell.
+The constant-only normalized state is a vacuous exception because it stores
+no prior information. These are scoped filtering constraints, not a sequence
+kernel, a learner, or an originality claim. See
+`research/FINITE_FEATURE_BAYES_CLOSURE.md`.

@@ -1031,3 +1031,11 @@ adjacent IID sufficient-statistic theory, not as equivalent to the
 all-priors finite-moment closure constraint. The OCR access limitation is
 disclosed in `PRIOR_ART.md` and `PROVENANCE.md`. No candidate, source code,
 test, experiment, or originality certification was generated.
+
+AI-assisted mathematical analysis extended the finite-feature Bayesian
+closure constraint to a finite observation-likelihood family. The derivation
+uses the existing invariant-subspace proof, finite-set polynomial
+interpolation, and an explicit constant-only-state exception. It was recorded
+as an elementary corollary with close finite-filter prior art, not as a new
+theorem or algorithm. No code, test, experiment, or third-party
+implementation was generated or used.

@@ -1143,3 +1143,17 @@ The publisher PDF is scanned; theorem scope was checked in an OCR-indexed
 reproduction and bibliographic metadata against the publisher. This improves
 the scoped prior-art record but does not resolve the wider literature search
 or admit a candidate. Phases 4–6 remain incomplete.
+
+## Phase 2 follow-up — finite observation-likelihood family, 2026-12-05
+
+Extended the fixed-likelihood multiplication-invariance constraint to a
+finite alphabet of observations. For exact normalized moment updates over
+all priors, every observation likelihood must leave the feature space
+invariant, except for the vacuous constant-only state. An infinite-image
+likelihood makes this impossible in finite dimension. If the joint likelihood
+profile has finite image, profile-cell masses provide a minimal exact state
+for the observation-likelihood quotient, but do not recover arbitrary latent
+targets. This is an elementary corollary, not a new filtering result or a
+KSKBL candidate. The related finite-dimensional-filter literature remains
+close prior art. No code or experiment was added; Phases 4–6 remain
+incomplete.

@@ -1057,3 +1057,13 @@ Runggaldier (1990), Runggaldier and Spizzichino (2001), Hazewinkel et al.
 (1983), and Brigo (1997/2000) in the source list in the note. The Sawitzki
 and Ferrante full texts were unavailable; the 2001 paper was inspected via a
 non-publisher mirror. Equation-level overlap remains unresolved.
+
+For a finite observation alphabet, the same multiplication-operator
+argument applies to every observation likelihood. An infinite-image
+likelihood prevents exact closure of any nontrivial finite normalized
+linear-moment state over all priors. If the joint likelihood profile has
+finite image, the profile-cell masses update exactly and span the smallest
+common invariant feature space; they preserve only targets constant on each
+cell. This is a design constraint for static-latent Bayesian filtering, not
+a sequence-learning candidate. See
+`FINITE_FEATURE_BAYES_CLOSURE.md`.

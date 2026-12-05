@@ -2967,3 +2967,21 @@ while an arbitrary prior's moments update by `m_j_next = m_(j+1) / m_1` and
 are not a fixed finite closed vector. A conjugate Beta restriction changes
 the prior family and does not change the all-priors quantifier. This example
 is a scope check, not a candidate or novelty claim.
+
+### Finite observation-likelihood family closure — 2026-12-05
+
+Extended the static-latent moment-closure analysis from one likelihood to a
+finite observation alphabet. For each observation, exact normalized updates
+of a nontrivial finite linear-moment state over all priors require invariance
+under that likelihood's multiplication operator. If any likelihood has
+infinite image, its powers rule out finite-dimensional closure. If the joint
+likelihood-profile image is finite, polynomial interpolation shows that the
+smallest common invariant function space is spanned by profile-cell
+indicators; its normalized masses update by the corresponding likelihood
+values. These masses preserve only targets constant on each cell. The
+constant-only normalized state is vacuously closed and uninformative, so it
+is explicitly excluded from the obstruction. This is a direct elementary
+corollary of the existing proof, not a new theorem claim or KSKBL candidate.
+Ferrante and Runggaldier (1990) remain close prior art; only the publisher
+abstract was available for equation-level comparison. No code, tests, or
+experiments were added.

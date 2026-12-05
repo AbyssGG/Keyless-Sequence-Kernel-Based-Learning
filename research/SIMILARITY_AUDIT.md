@@ -2393,3 +2393,14 @@ differ, so this source is related theory rather than a matching theorem.
 The full-text theorem scope was obtained from an OCR-indexed reproduction
 because the publisher PDF is scanned; bibliographic fields were checked on
 the publisher page. See `PRIOR_ART.md` for the source-access detail.
+
+The fixed-likelihood moment obstruction also extends observation by
+observation to a finite likelihood family: every likelihood must preserve
+the same feature space. This is an elementary consequence of the existing
+invariance proof, with the constant-only normalized state excluded as
+uninformative. For a finite joint likelihood-profile image, profile-cell
+masses give an exact quotient update, not a full posterior or arbitrary
+latent readout. Ferrante and Runggaldier (1990) are close prior art for
+finite-dimensional discrete-time filters; the publisher abstract covers
+finite state, observation, and filter dimensions, but the full equations
+were unavailable for equation-level comparison. No K16 was opened.

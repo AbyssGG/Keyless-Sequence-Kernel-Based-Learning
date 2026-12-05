@@ -1846,3 +1846,23 @@ regularity assumptions, and quantifiers before marking two finite-state
 results equivalent. Record OCR access limitations and avoid treating either
 adjacency or difference as a novelty proof. See `PRIOR_ART.md` and
 `FINITE_FEATURE_BAYES_CLOSURE.md`.
+
+### P122: treating degenerate or quotient states as full filters
+
+**Trap.** Applying the normalized-moment obstruction to the constant-only
+state, or treating finite likelihood-profile masses as a representation of
+the full latent posterior.
+
+**Evidence.** The state `span{1}` always updates to itself and stores no
+prior information. For a finite observation alphabet with finitely many
+joint likelihood profiles, profile-cell masses update exactly, but they
+recover an expected latent target only when that target is constant within
+each cell. The multi-likelihood result in
+`FINITE_FEATURE_BAYES_CLOSURE.md` therefore excludes the trivial state and
+states precisely which quotient statistics are retained.
+
+**Control.** Separate exact state-update closure from predictive sufficiency
+for a stated target. Exclude vacuous constant states from informativeness
+claims, and verify that every requested readout is constant on likelihood
+profile cells before using profile masses. The result is a scoped corollary
+and is not an algorithm or novelty claim.
