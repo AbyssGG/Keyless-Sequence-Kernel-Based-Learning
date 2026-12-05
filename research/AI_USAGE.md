@@ -1004,11 +1004,13 @@ are recorded in `FINITE_FEATURE_BAYES_CLOSURE.md`. Web search
 and primary-source inspection covered Hazewinkel, Marcus, and Sussmann
 (1983) and Brigo (arXiv:0901.1952); the former concerns a specific
 continuous-time cubic-sensor model and the latter constructs exact filters
-for selected model and exponential-family assumptions. A further publisher-
-record review included Ferrante and Runggaldier (1990), whose abstract states
-general necessary conditions for discrete-time finite-dimensional filters;
-the full text was unavailable, so exact theorem overlap remains unresolved.
-These works were used to constrain scope, not as evidence that the derived
-proposition is novel or equivalent to their theorems. No code, data, tests,
-experiments, or third-party implementations were created or copied. Human
-review remains pending; no candidate was opened.
+for selected model and exponential-family assumptions. Publisher-record
+review covered Ferrante and Runggaldier (1990) and the earlier Sawitzki
+(1981). The Sawitzki abstract characterizes finite-dimensional discrete-time
+filter systems through exponential families under regularity conditions;
+the Ferrante abstract gives related necessary conditions. Both full texts
+were unavailable, so exact theorem overlap remains unresolved. These works
+were used to constrain scope, not as evidence that the derived proposition is
+novel or equivalent to their theorems. No code, data, tests, experiments, or
+third-party implementations were created or copied. Human review remains
+pending; no candidate was opened.

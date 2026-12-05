@@ -1043,6 +1043,8 @@ normalized-moment proof also rules out any deterministic update function
 whose state is still a finite vector of linear expectations. It does not
 cover general nonlinear state encoders, latent transitions, approximate
 closure, or finite latent domains. The exact finite-dimensional filtering
-literature includes general necessary-condition results and exact filters
-for selected families; compare Ferrante and Runggaldier (1990), Hazewinkel
-et al. (1983), and Brigo (1997/2000) in the source list in the new note.
+literature includes discrete-time exponential-family characterizations and
+exact filters for selected families; compare Sawitzki (1981), Ferrante and
+Runggaldier (1990), Hazewinkel et al. (1983), and Brigo (1997/2000) in the
+source list in the note. The Sawitzki and Ferrante full texts were
+unavailable, so equation-level overlap is unresolved.

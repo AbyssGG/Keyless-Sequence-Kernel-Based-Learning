@@ -1051,3 +1051,9 @@ This remains a scoped elementary argument, not a novelty claim. Ferrante and
 Runggaldier (1990) was added as close prior art for general necessary
 conditions on discrete-time finite-dimensional filters; only the publisher
 abstract was available, so equation-level overlap remains unresolved.
+
+
+### Additional finite-filter prior-art check
+
+Taylor & Francis publisher metadata and its indexed abstract were reviewed for Günther Sawitzki (1981), "Finite dimensional filter systems in discrete time," *Stochastics* 5(1–2), 107–114, DOI 10.1080/17442508108833176.
+The abstract states an exponential-family characterization of finite-dimensional filter systems under regularity conditions. The article full text was unavailable, so its exact relation to the finite-feature closure propositions remains unresolved. This is close prior-art context, not evidence of novelty or equation-level equivalence. No code, data, tests, or experiments were added.

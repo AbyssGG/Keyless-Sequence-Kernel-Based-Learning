@@ -1059,6 +1059,17 @@ of exponential class. The publisher record and abstract were reviewed; the
 full paper was unavailable, so this audit does not claim equation-level
 equivalence to the likelihood-moment obstruction.
 
+Sawitzki, “Finite dimensional filter systems in discrete time,”
+*Stochastics* 5(1–2), 107–114 (1981), [DOI:
+10.1080/17442508108833176](https://doi.org/10.1080/17442508108833176), is an
+earlier and particularly close result. The publisher's indexed abstract says
+that, under regularity conditions, a finite-dimensional filter system exists
+if and only if the conditional distributions involved form exponential
+families, and that its filter equation follows from those representations.
+The article full text was unavailable. This is direct prior art for the
+general finite-dimensional filtering problem; the exact relation to the
+specific all-priors finite-moment propositions remains unresolved.
+
 Hazewinkel, Marcus, and Sussmann, “Nonexistence of finite-dimensional filters
 for conditional statistics of the cubic sensor problem,” *Systems & Control
 Letters* 3(6), 331–340 (1983), [author-hosted paper](https://ir.cwi.nl/pub/10178/10178D.pdf),

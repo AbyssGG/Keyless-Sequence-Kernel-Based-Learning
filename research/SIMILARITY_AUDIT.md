@@ -2362,10 +2362,13 @@ and all assumptions are recorded in
 `FINITE_FEATURE_BAYES_CLOSURE.md`.
 
 This is a scoped elementary obstruction, not an original algorithm or a
-global finite-filter impossibility result. Ferrante and Runggaldier (1990)
-give general necessary conditions for discrete-time finite-dimensional
-filters, but only the publisher abstract was available; exact theorem
-equivalence remains unresolved. Hazewinkel et al. (1983) analyze a specific
+global finite-filter impossibility result. Sawitzki (1981) gives an earlier
+finite-dimensional discrete-time filtering characterization in terms of
+exponential families under regularity conditions; its publisher abstract
+was reviewed, but the article full text was unavailable. Ferrante and
+Runggaldier (1990) give related necessary conditions; only the publisher
+abstract was available. Exact theorem equivalence for either source remains
+unresolved. Hazewinkel et al. (1983) analyze a specific
 stochastic model, while Brigo (1997/2000) gives selected exact
 finite-dimensional families. The K15 fixed-uniform-prior count predictor
 remains a restricted-family exception to any broader reading. No K16 was

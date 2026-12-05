@@ -1801,11 +1801,15 @@ moments a separate proof excludes even arbitrary deterministic update
 functions on that same finite moment vector. Neither result covers a general
 nonlinear state encoder or restricted reachable families. K15's fixed
 uniform-prior process has an exact count statistic, and classical filtering
-literature includes selected exact finite-dimensional families.
+literature includes an early discrete-time exponential-family
+characterization (Sawitzki, 1981) and selected exact finite-dimensional
+families. The Sawitzki article full text was unavailable, so do not infer
+equation-level equivalence from its abstract.
 
 **Control.** List the state map, prior class, update class, normalization,
 likelihood, latent transition, and reachable family before stating a closure
 result. Prove an impossibility only for those quantifiers; distinguish a
 standard operator-invariance argument from a new theorem or algorithm. Check
-finite-dimensional-filter prior art and disclose access limits. See
+finite-dimensional-filter prior art, including Sawitzki (1981) and Ferrante
+and Runggaldier (1990), and disclose access limits. See
 `FINITE_FEATURE_BAYES_CLOSURE.md` and `candidates/K15/DERIVATION.md`.

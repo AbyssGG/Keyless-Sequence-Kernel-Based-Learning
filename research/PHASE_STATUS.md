@@ -1112,9 +1112,11 @@ invariant under likelihood multiplication, which is impossible because its
 powers are linearly independent. The argument is elementary and is not
 claimed as a new theorem. It does not cover general nonlinear state encoders,
 restricted reachable families, latent transitions, or approximation.
-Classical finite-dimensional filtering sources were screened adversarially;
-the 1990 necessary-condition paper's full text was unavailable, so exact
-theorem overlap remains unresolved.
+Classical finite-dimensional filtering sources were screened adversarially.
+Sawitzki (1981) gives an earlier discrete-time exponential-family
+characterization; Ferrante and Runggaldier (1990) give related necessary
+conditions. Their publisher abstracts were reviewed, but both full texts
+were unavailable, so exact theorem overlap remains unresolved.
 No candidate or implementation was created. K0–K15 remain rejected; Phase 3
 is still open, Phases 4–6 remain incomplete, and human review remains
 pending. See `FINITE_FEATURE_BAYES_CLOSURE.md`, P120, and the source entries

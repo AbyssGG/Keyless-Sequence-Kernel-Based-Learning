@@ -172,13 +172,18 @@ space containing the constant function.
 ## Prior-art relation
 
 Finite-dimensional recursive filtering is an established subject.
-Ferrante and Runggaldier (1990) give necessary conditions for finite-
-dimensional filters in discrete time; the publisher abstract states that,
-under regularity assumptions, the observation, prediction, and filtering
-distributions must be of exponential class. The full text was unavailable in
-this review, so no equation-level equivalence is claimed. Hazewinkel, Marcus,
-and Sussmann (1983) analyze nonexistence for a specific continuous-time
-cubic-sensor filtering problem using realization and Lie-algebra methods.
+Sawitzki (1981) is an earlier and especially close result: the publisher
+abstract states that, under regularity conditions, a finite-dimensional
+filter system exists for a partially observable process if and only if the
+conditional distributions involved form exponential families, and that the
+filter equation follows from those representations. Ferrante and Runggaldier
+(1990) give related necessary conditions for finite-dimensional filters in
+discrete time; their publisher abstract states that the observation,
+prediction, and filtering distributions must be of exponential class. The
+full texts were unavailable in this review, so no equation-level equivalence
+is claimed. Hazewinkel, Marcus, and Sussmann (1983) analyze nonexistence for
+a specific continuous-time cubic-sensor filtering problem using realization
+and Lie-algebra methods.
 That problem and proof are not the discrete static-likelihood propositions
 above. Brigo (1997 manuscript; published in 2000) constructs exact
 finite-dimensional filters for selected nonlinear systems and prescribed
@@ -224,5 +229,11 @@ remain incomplete.
   were inspected; full text was not available. It is direct prior art for
   general necessary conditions on finite-dimensional discrete-time filters,
   but its exact relation to the two scoped propositions remains unresolved.
+- Günther Sawitzki. 1981. [Finite dimensional filter systems in discrete
+  time](https://doi.org/10.1080/17442508108833176). *Stochastics* 5(1–2),
+  107–114. The publisher's indexed abstract was reviewed; the full text was
+  unavailable. It is direct prior art for finite-dimensional discrete-time
+  filtering and exponential-family characterizations. The precise relation
+  to the scoped moment-update propositions remains unresolved.
 
 No code, dataset, external implementation, test, or experiment was produced.

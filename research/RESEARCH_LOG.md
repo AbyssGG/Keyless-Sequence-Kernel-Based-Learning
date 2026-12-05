@@ -2916,12 +2916,14 @@ likelihood has an interval as its image; its nonnegative integer powers are
 linearly independent. This excludes that feature-state class, not general
 nonlinear encoders. The K15 uniform-prior count control remains a scope check.
 
-The adversarial literature review included Ferrante and Runggaldier (1990),
-whose publisher abstract gives necessary conditions for discrete-time
-finite-dimensional filters, as well as Hazewinkel, Marcus, and Sussmann
-(1983) and Brigo's selected exact exponential-family filters. The 1990 full
-text was unavailable, so exact theorem overlap is unresolved. These works
-establish historical context, not equation-level identity with this scoped
-proposition. The argument is an elementary operator-invariance application,
-not a novelty claim. No candidate, source code, test, or experiment was
-added. Phases 4–6 remain incomplete and human review remains pending.
+The adversarial literature review included Sawitzki (1981), whose publisher
+abstract characterizes finite-dimensional discrete-time filter systems by
+exponential families under regularity conditions; Ferrante and Runggaldier
+(1990), whose abstract gives related necessary conditions; Hazewinkel,
+Marcus, and Sussmann (1983); and Brigo's selected exact exponential-family
+filters. The Sawitzki and Ferrante full texts were unavailable, so exact
+theorem overlap is unresolved. These works establish close historical
+context, not equation-level identity with this scoped proposition. The
+argument is an elementary operator-invariance application, not a novelty
+claim. No candidate, source code, test, or experiment was added. Phases 4–6
+remain incomplete and human review remains pending.
