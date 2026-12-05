@@ -1472,3 +1472,18 @@ corrupted placeholder extraction. The excerpts were not treated as verified
 equations or proofs. No code, data, or experiments were copied or reproduced;
 no candidate or originality conclusion was generated. See
 WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md and P167.
+
+## KAPS journal indexed-method access follow-up — 2026-12-05
+
+AI assistance was used to inspect the official publisher's indexed PDF
+preview for Li and Príncipe's KAPS journal paper. The preview provided
+method-level prose about iSPEED rank-one Gram-eigensystem updates, filter
+coefficient transfer across basis changes, siSPEED dictionary novelty
+selection, an exact update option, and finite-data LMS well-posedness. The
+PDF itself was inaccessible; no equations or proofs were treated as
+verified. The source was compared with the previously inspected 2025 arXiv
+full text, without assuming the journal version is equation-identical. No
+code, data, experiments, or candidate mechanism were copied or reproduced.
+The ICML 2026 finite-group composition full-text access description was
+corrected in PHASE_STATUS.md. See PRIOR_ART.md, SIMILARITY_AUDIT.md, and
+KAPS_TRANSFER_AUDIT.md.

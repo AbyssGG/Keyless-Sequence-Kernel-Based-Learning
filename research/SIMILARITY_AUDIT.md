@@ -3006,3 +3006,15 @@ corrupted text extraction. These excerpts do not support an equation-level
 equivalence claim. The existing family-level prior-art classification
 remains; no complete KSKBL model equivalence is asserted. See
 WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md and P167.
+
+### KAPS 2026 publisher-indexed PDF excerpt update — 2026-12-05
+
+A recheck of the official publisher's indexed PDF record exposes method
+prose about iSPEED rank-one Gram-eigensystem updates, filter-coefficient
+transfer across changing bases, siSPEED novelty-based dictionary control,
+an exact eigensystem update option, and a finite-data LMS well-posedness
+result. The PDF itself could not be opened. These excerpts do not verify the
+journal article's equations or proof and do not establish that its update
+matches the 2025 arXiv version. The prior-art boundary remains at the
+mechanism level for the 2026 article; equation-level analysis and the
+coefficient-transfer counterexample apply only to the 2025 arXiv paper.

@@ -3771,3 +3771,25 @@ audit to WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md and recorded P167.
 No K17 was opened, no implementation or experiment was added, and no
 candidate disposition changed. Phase 1 remains in progress; Phase 3 remains
 open; Phases 4–6 remain incomplete.
+
+### 2026-12-05 — KAPS journal indexed-method access follow-up
+
+Rechecked Li and Príncipe's 2026 Signal Processing KAPS article. The
+official publisher search record exposes a PDF-indexed method preview beyond
+the abstract: iSPEED is described as a rank-one Gram-eigensystem update with
+filter-coefficient transfer across changing bases; siSPEED uses a novelty
+criterion to limit the dictionary; the journal text also describes an exact
+eigensystem update and an LMS well-posedness result for finite data without
+an added solution-norm penalty. The PDF could not be opened in the available
+reader. I therefore did not treat these excerpts as verified equations or
+proofs, and did not infer that the final journal article uses exactly the
+2025 arXiv equations. The 2025 arXiv full text remains the equation-level
+source for the eigenmap and the coefficient-transfer counterexample.
+
+Updated PRIOR_ART.md, SIMILARITY_AUDIT.md, and PHASE_STATUS.md with this
+access distinction. Corrected the Phase 1 summary: the ICML 2026 finite-group
+composition article was inspected in the official proceedings and the
+authors' arXiv v2 full text; it should not be described as an access-limited
+source. No candidate, code, test, training run, benchmark, or experiment was
+added. K0–K16 remain rejected; Phase 1 remains in progress, Phase 3 remains
+open, and Phases 4–6 remain incomplete.
