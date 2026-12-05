@@ -658,7 +658,7 @@ cross-references, and P87. No candidate was opened; K0–K13 are unchanged. No
 code, tests, or experiments were added or run. Phase 1–2 remain in progress,
 Phase 3 remains open, and Phases 4–6 remain incomplete.
 
-## Phase 2 follow-up — induced-kernel scope boundary, 2026-12-05
+## Phase 2 follow-up — finite-state feature-kernel scope, 2026-12-05
 
 Formalized the finite-state Gram identity: any prefix-to-state map induces a
 finite-rank PSD kernel, regardless of whether its recurrence uses kernel

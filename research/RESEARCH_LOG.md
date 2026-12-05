@@ -2017,7 +2017,7 @@ code, test, or experiment was added or run; reported results were not
 reproduced. Phase 1–2 remain in progress, Phase 3 remains open, and Phases
 4–6 remain incomplete.
 
-## 2026-12-05 — induced-kernel vacuity boundary
+## 2026-12-05 — finite-state feature-kernel boundary
 
 Derived the standard Gram-factorization lemma for an arbitrary map from
 causal prefixes to a finite-dimensional state: every such map induces a PSD

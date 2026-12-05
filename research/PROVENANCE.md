@@ -382,4 +382,5 @@ claim.
 - Candidate disposition: K0–K13 unchanged; no candidate was opened. Human
   originality review remains pending. Phase 1–2 remain in progress; Phase 3
   remains open and Phases 4–6 remain incomplete.
-- Git commit: pending.
+- Git commit: 38425fb (initial source and audit record); this provenance
+  follow-up records its hash.
