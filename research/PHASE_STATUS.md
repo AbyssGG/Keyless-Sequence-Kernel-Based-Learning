@@ -974,3 +974,17 @@ diagnostic's lag-response terminology. No candidate, implementation, test,
 benchmark, or experiment was created. Phase 1 remains in progress, Phase 3
 remains open, Phases 4–6 remain incomplete, and human review remains pending.
 Source: [Sutskever and Hinton (2010)](https://doi.org/10.1016/j.neunet.2009.10.009).
+
+## Phase 1 follow-up — HiPPO Functional Memory, 2026-12-05
+
+Inspected Guo and Feng's arXiv:2611.28465 equations for kernel-smoothed
+HiPPO-Legendre features, Gram-corrected fixed-rank memory, and coordinate
+reads. This is strong component-level prior art for kernelized finite-rank
+function-space history storage. The full encoder uses query-key
+self-attention, so it is not a complete Keyless KSKBL model. The method
+operates on a supplied support and its normalized coordinates depend on that
+support; no exact append recurrence for changing coordinates was found in
+the inspected paper. This is not an impossibility result or a candidate
+admission. No K15, code, test, or experiment was created. Phase 1 remains in
+progress, Phase 3 remains open, and Phases 4–6 remain incomplete. Human
+review remains pending.

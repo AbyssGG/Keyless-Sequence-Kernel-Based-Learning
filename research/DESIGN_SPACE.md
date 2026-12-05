@@ -993,3 +993,16 @@ RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md.
 Sakamoto and Sato's finite-horizon bound is a relevant constraint on claims about layerwise state-order allocation in stable LQO cascades with residual and LayerNorm blocks. It does not establish minimax sequence-prediction error, a Mercer kernel, or a general learner guarantee. The theorem proof remains incompletely audited in this project. See `RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md`.
 
 Finite-time H2 model-order reduction for deep diagonal SSM blocks is also prior art (Sakamoto and Sato, 2025). A proposed kernel mechanism must state how its history kernel and learning rule differ from per-block H2 reduction and from layer-coupled output-error allocation. See `RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md`.
+
+### Kernelized function-space memory
+
+HiPPO Functional Memory (Guo and Feng, arXiv:2611.28465, 2026) combines
+kernel-smoothed Legendre coordinates, a Gram-corrected fixed-rank write, and
+coordinate-based function reads. This constrains proposals based on
+kernelized finite-rank history functions. The full encoder applies
+query-key self-attention before compression, and the reported support-based
+normalization is not accompanied by an exact append-state recurrence.
+Neither detail establishes an originality gap: a future mechanism still
+needs its own task, kernel domain, causal update, learning objective, and
+equation-level comparison. See
+`HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.

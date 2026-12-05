@@ -1540,3 +1540,25 @@ semidefiniteness separately from any causal impulse response. Record TKRNN as
 prior art for exponential temporal aggregation without equating it to a
 Mercer sequence-kernel learner. See `TKRNN_PRIOR_ART_SCREEN.md` and
 `TEMPORAL_FILTER_KERNEL_SCREEN.md`.
+
+### P108: treating fixed-rank kernelized function memory as an unoccupied core
+
+**Trap.** Claiming novelty from projecting a history into a finite function
+space, smoothing its basis with a positive-semidefinite kernel, or reading
+the resulting coefficients through a Gram-corrected map.
+
+**Evidence.** HiPPO Functional Memory (Guo and Feng, arXiv:2611.28465,
+2026) combines kernel-smoothed HiPPO-Legendre features, a regularized Gram
+solve, fixed-rank retained coefficients, and coordinate reads. Its complete
+encoder also applies query-key self-attention before the write. The
+functional-memory component is strong prior art; the full model is not
+equivalent to a Keyless KSKBL core. The paper does not specify an exact
+token-by-token recurrence for its support-dependent coordinate
+normalization.
+
+**Control.** Compare the actual kernel domain, feature and Gram equations,
+history-state semantics, coordinate normalization, and read operator.
+Distinguish an encode-then-query functional memory from a causal append-state
+learner. Do not infer a new sequence kernel from the generic inner product
+between finite states. See
+`HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.

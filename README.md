@@ -158,3 +158,11 @@ weights over past inputs and hidden activities with fixed recurrent leaky
 traces. Its temporal weighting profile is not a Mercer sequence kernel. See
 `research/TKRNN_PRIOR_ART_SCREEN.md` and P107 in
 `research/PITFALLS.md`.
+
+Guo and Feng's HiPPO Functional Memory (2026) is prior art for
+kernel-smoothed, fixed-rank function-space history memory and coordinate
+reads. Its complete encoder uses query-key self-attention, and its paper
+does not specify an exact append recurrence under support-dependent time
+normalization. See
+`research/HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md` and P108 in
+`research/PITFALLS.md`.

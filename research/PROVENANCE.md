@@ -834,6 +834,31 @@ claim.
   remains in progress, Phase 3 remains open, Phases 4–6 remain incomplete,
   and human review remains pending.
 
+## Research artifact provenance — HiPPO Functional Memory screen
+
+- Date: 2026-12-05.
+- Artifact: `research/HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`, P108,
+  and cross-references in the prior-art, similarity-audit, design-space,
+  phase-status, originality, AI-use, research-log, and whitepaper records.
+- Type: AI-assisted primary-source mechanism and equation audit; not a
+  candidate, implementation, or originality certification.
+- Source: Zhaodong Guo and Haoyun Feng, “HiPPO Functional Memory:
+  Coordinate-Queryable Attention for Irregular Time Series,”
+  arXiv:2611.28465. The official arXiv HTML was inspected for the
+  kernel-smoothed HiPPO-Legendre feature maps, regularized Gram solve,
+  coordinate read, finite-rank RKHS interpretation, and query-key encoder.
+- Mathematical scope: Component-level prior art for kernelized fixed-rank
+  function-space history memory. The complete encoder uses query-key
+  self-attention; no exact append recurrence for changing
+  support-normalized coordinates was found in the inspected method. The
+  latter is a scoped observation, not an impossibility theorem.
+- New or copied code, data, figures, or reproduced experiments: none.
+- Repository tests: not run; no algorithm implementation changed. Markdown
+  links and repository diff formatting were checked.
+- Candidate dispositions: K0–K14 remain rejected; no K15 was opened. Phase
+  1 remains in progress, Phase 3 remains open, Phases 4–6 remain incomplete,
+  and human review remains pending.
+
 ## Research artifact provenance — TKRNN temporal-filter screen
 
 - Date: 2026-12-05.

@@ -2552,3 +2552,54 @@ progress, Phase 3 remains open, Phases 4–6 remain incomplete, and human review
 remains pending.
 
 Source: [Sutskever and Hinton, “Temporal-Kernel Recurrent Neural Networks”](https://doi.org/10.1016/j.neunet.2009.10.009).
+
+## 2026-12-05 — HiPPO Functional Memory screen
+
+### Research question
+
+Does kernel-smoothed finite-rank history projection into a function space
+already provide a distinct, keyless causal sequence-kernel mechanism?
+
+### Primary-source inspection
+
+Inspected Guo and Feng's official arXiv HTML for HiPPO Functional Memory
+(arXiv:2611.28465, submitted 2026-11-21). Its shifted-Legendre coordinates
+are smoothed by a positive-semidefinite kernel. Values on an observed
+support are contracted with those features, transformed through a
+regularized feature Gram solve, and read at requested time coordinates.
+The authors identify the Gram matrix with \(\mathsf H^\ast\mathsf H\) and
+place reads in an at-most-\(M\)-dimensional RKHS subspace. They relate this
+write/read construction to interdomain sparse Gaussian processes and
+HiPPO projections. Their pointwise bound separates finite-subspace coverage
+error from learned-memory mismatch under an RKHS norm assumption; it is not
+a next-token risk or streaming guarantee.
+
+The complete encoder applies masked query-key self-attention before the
+functional write. The FM component itself uses time coordinates for writing
+and reading rather than retrieving an individual past token by content
+address. This is component-level prior art for kernelized finite-rank
+functional memory, while the complete encoder does not meet the project's
+Keyless condition.
+
+The coordinate normalization uses the observed support minimum and range.
+Appending a point that changes the range changes the normalized coordinates
+of existing observations, so the published feature contraction is not
+updated exactly by merely adding the newest feature contribution. The
+inspected method does not specify an exact append recurrence for that case.
+This is a conditional algebraic observation, not a no-go theorem: another
+coordinate system or state representation could change the result.
+
+### Decision and record
+
+No candidate was opened because this screen identifies occupied
+kernelized-function-memory components but no unmet task-specific learning
+problem or independent causal update. Added
+`HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`, P108, and cross-references to
+the prior-art, similarity-audit, design-space, phase-status, originality,
+AI-use, provenance, and whitepaper records. K0–K14 remain rejected; Phase 3
+remains open and Phases 4–6 remain incomplete. No code, test, benchmark,
+training run, or experiment was created. The paper's reported results were
+not reproduced. Human review remains pending; the search is targeted, not
+exhaustive.
+
+Primary source: [Guo and Feng, HiPPO Functional Memory](https://arxiv.org/abs/2611.28465).

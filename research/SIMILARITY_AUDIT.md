@@ -2158,3 +2158,39 @@ approximation theorem, or measurable task advantage was established.
 or experiment was added. Human review remains pending. See
 `candidates/K14/DERIVATION.md`, `KERNEL_CAUSAL_STATE_SCREEN.md`, and P105 in
 `PITFALLS.md`.
+
+## HiPPO Functional Memory: kernelized coordinate-readable history state
+
+Guo and Feng (2026) define kernel-smoothed shifted-Legendre features over
+time coordinates, write projected values into \(M\)-dimensional
+coefficients, apply a regularized feature Gram solve, and read the resulting
+function at requested coordinates. The source identifies the Gram matrix as
+\(\mathsf H^\ast\mathsf H\succeq0\), so its finite-rank geometry has a
+specific RKHS interpretation. A state inner product would also induce a
+positive-semidefinite kernel on encoded histories by the standard feature-map
+argument; that observation is generic and is not a KSKBL contribution.
+
+The source's pointwise theorem bounds read error by a sum of (1) a
+kernel-subspace coverage term and (2) the learned-memory coefficient error
+amplified by the regularized read norm. Its assumptions concern a target
+function in the specified RKHS and do not establish next-token risk or a
+streaming guarantee. The theorem and its scope are transcribed in
+research/HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md.
+
+The complete encoder first performs masked query-key self-attention. The
+functional-memory component uses time-coordinate features rather than
+content-addressed retrieval of individual past tokens, but its complete
+encoder therefore does not meet KSKBL's operational Keyless criterion.
+This is component-level prior art for kernelized finite-rank functional
+memory, not equation-level equivalence to an unspecified causal KSKBL
+learner.
+
+There is a streaming complication in the published parameterization:
+\(a_P(t)=(t-t_{\min})/s_P\) depends on the observed support. When a new
+observation changes \(s_P\), previous coordinates and their kernel-smoothed
+features change, so a simple additive feature update is not exact. The paper
+specifies an encode-then-query operator over a supplied support and does not
+give an append recurrence for this normalization. This is not a general
+impossibility result; other coordinate systems or state representations may
+avoid the complication. See
+`HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.

@@ -149,6 +149,15 @@ here. ([Gao and Xu, 2026](https://arxiv.org/abs/2606.21848),
 [Zhang and Cai, 2022](https://aclanthology.org/2022.emnlp-main.24/),
 [Ben Khaled and Monticolo, 2026](https://doi.org/10.1038/s41598-025-32639-x))
 
+HiPPO Functional Memory (2026 preprint) adds adjacent prior art for
+kernel-smoothed Legendre functionals, a Gram-corrected finite-rank history
+representation, and coordinate-based RKHS reads. Its complete encoder still
+uses query-key self-attention before the functional write. The published
+operator processes a supplied observation support; the inspected equations
+do not give an exact append recurrence for its support-dependent
+normalization. This is component overlap, not complete-model equivalence to
+KSKBL. ([Guo and Feng, 2026](https://arxiv.org/abs/2611.28465))
+
 Memory-weighted path signatures are an especially close boundary for the
 intended KSKBL core. The exponentially weighted signature (EWS) defines a
 learnable causal tensor feature with a matrix generator, causal clock,
@@ -474,6 +483,9 @@ claim of originality or performance advantage.
 - Naoki Kiyohara, Harrison Bo Hua Zhu, Riccardo El Hassanin, Zhuo Sun, Wenlong
   Chen, Samir Bhatt, and Yingzhen Li. 2026. [Interdomain Attention: Beyond
   Token-Level Key-Value Memory](https://arxiv.org/abs/2605.24330).
+- Zhaodong Guo and Haoyun Feng. 2026. [HiPPO Functional Memory:
+  Coordinate-Queryable Attention for Irregular Time
+  Series](https://arxiv.org/abs/2611.28465).
 - Yizhe Zhang and Deng Cai. 2022. [Linearizing Transformer with Key-Value
   Memory](https://aclanthology.org/2022.emnlp-main.24/).
 - Karim Ben Khaled and Davy Monticolo. 2025/2026. [Contextual Priority

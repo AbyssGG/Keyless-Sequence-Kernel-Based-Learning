@@ -879,3 +879,14 @@ K0's lag-response terminology. No candidate, code, test, benchmark, or
 experiment was created. The reported serial-recall result was not reproduced.
 Human review remains pending. See `TKRNN_PRIOR_ART_SCREEN.md` and P107 in
 `PITFALLS.md`.
+
+## 2026-12-05 research disclosure — HiPPO Functional Memory
+
+Codex inspected the official arXiv HTML for Guo and Feng's
+arXiv:2611.28465, summarized the feature, Gram, write, and coordinate-read
+equations, and compared the full encoder with the repository's operational
+Keyless definition. The support-dependent normalization was checked
+algebraically for its effect on prior feature coordinates. This was a
+targeted prior-art screen, not a complete literature review, novelty
+certification, implementation, or reproduced experiment. No code, data,
+figures, or source text were copied. Human review remains pending.
