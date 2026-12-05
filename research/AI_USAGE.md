@@ -852,3 +852,17 @@ approximation. Human review remains pending. Sources: [KEM preprint](https://arx
 [Hamzi and Hutter (2026)](https://www.mdpi.com/1099-4300/28/9/1005),
 [Gretton et al. (2012)](https://jmlr.org/papers/v13/gretton12a.html), and
 [Schoenberg (1938)](https://doi.org/10.1090/S0002-9947-1938-1501980-0).
+
+### Phase 1: bounded-memory online kernel classifier screen, 2026-12-05
+
+Codex inspected the Projectron/Projectron++ ICML paper and the official AAAI
+2024 Ahpatron paper, compared their support-function updates and memory
+policies, and drafted the source screen and cross-references. The review
+classifies these methods as adjacent prior art for bounded-memory kernel
+hypothesis learning. It does not claim complete-model equivalence to a KSKBL
+sequence learner. The key distinction recorded is that replacing supervised
+examples with token prefixes retains support-history similarity retrieval
+instead of defining a recurrent keyless state update. No candidate, code,
+test, benchmark, training run, or experiment was created. Reported results
+were not reproduced. Human review remains pending. See
+`BOUNDED_MEMORY_ONLINE_KERNEL_SCREEN.md` and P106 in `PITFALLS.md`.

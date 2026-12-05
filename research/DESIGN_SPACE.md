@@ -798,6 +798,18 @@ kernel learning, not a new recurrent sequence-kernel update. Do not claim
 novelty from its buffer, expert aggregation, or adaptive sampling. See
 `ONLINE_KERNEL_SELECTION_MEMORY_SCREEN.md`.
 
+### Bounded online kernel classifiers are not fixed recurrent states
+
+Projectron and Ahpatron provide prior art for online kernel hypotheses with
+bounded support representations. Their memory budgets compress the learned
+RKHS function over supervised examples. If examples are replaced with causal
+prefixes, the predictor still compares the current prefix with stored support
+prefixes. This is support retrieval, not a keyless recurrent sequence-state
+update. The support count also does not bound the byte cost of a growing
+prefix. Do not use these methods as a KSKBL design template or claim novelty
+from their projection-based budget policy. See
+`BOUNDED_MEMORY_ONLINE_KERNEL_SCREEN.md` and P106 in `PITFALLS.md`.
+
 ## Gated CDE features and signature-mediated interactions
 
 Cirone et al. (NeurIPS 2024) show that input-controlled linear recurrences can

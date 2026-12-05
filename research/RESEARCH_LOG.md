@@ -2478,3 +2478,44 @@ the base kernel formula itself and the predictive-law state/update family are
 already occupied. K14 remains rejected before implementation. No code, test,
 benchmark, or experiment was added or run. The targeted search is not a
 global novelty search, and human review remains pending.
+
+## 2026-12-05 — bounded-memory online kernel classifier screen
+
+### Research question
+
+Does bounded-memory online kernel learning already provide the same core
+mechanism as a KSKBL fixed-size, keyless state over causal sequence prefixes?
+
+### Source-level comparison
+
+Inspected Orabona, Keshet, and Caputo's Projectron paper and the official
+AAAI 2024 Ahpatron paper. Projectron uses a kernel-expansion classifier over
+support examples and projects a new RKHS section onto the current support
+span when the residual is below a threshold. Ahpatron maintains a fixed
+example budget, removes half of the supports, and projects the removed
+classifier contribution onto retained supports. Both papers analyze online
+classification mistakes under their stated assumptions.
+
+These mechanisms compress the classifier hypothesis, not a hidden causal
+sequence state. Mapping examples to complete prefixes makes the prediction a
+kernel comparison against stored support histories and leaves the support
+set as history-indexed retrieval. Mapping examples to fixed windows changes
+the input representation but still does not define recurrent state
+formation. The papers therefore establish adjacent prior art for bounded
+online kernel hypothesis learning, not complete-model equivalence to KSKBL.
+
+### Decision and record
+
+No K15 was opened: this screen did not identify an unmet sequence-prediction
+problem or a candidate learning rule. Added
+`BOUNDED_MEMORY_ONLINE_KERNEL_SCREEN.md`, added P106, and updated prior-art,
+design-space, phase, and provenance indexes. K0–K14 remain rejected as core
+mechanisms; no candidate was admitted. No code, test, benchmark, training run,
+or experiment was produced. Phase 1 remains in progress, Phase 3 remains
+open, and Phases 4–6 remain incomplete. Human review remains pending.
+
+Primary sources: [Projectron (ICML 2008)](https://doi.org/10.1145/1390156.1390247),
+[expanded JMLR 2009 paper](https://jmlr.org/papers/v10/orabona09a.html), and
+[Ahpatron (AAAI 2024)](https://doi.org/10.1609/AAAI.V38I12.29284). The papers'
+reported evaluations were not reproduced. The search was targeted, not
+exhaustive.

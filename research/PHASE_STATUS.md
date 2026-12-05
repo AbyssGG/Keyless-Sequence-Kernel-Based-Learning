@@ -944,3 +944,19 @@ and HSE-PSR update overlap, the candidate remains rejected. No code, test, or
 experiment was added or run. Phase 1 remains in progress; Phase 3 remains
 open; Phases 4–6 remain incomplete; human review remains pending. Source:
 [publisher article](https://www.mdpi.com/1099-4300/28/9/1005).
+
+## Phase 1 follow-up — bounded-memory online kernel classifiers, 2026-12-05
+
+Inspected the Projectron/Projectron++ primary paper and the AAAI 2024
+Ahpatron paper. They establish prior art for bounded-support RKHS hypothesis
+learning, projection of new or removed support sections, and online mistake
+bounds. Their stored state represents a classifier function over supervised
+examples. Substituting token prefixes for those examples leaves kernel
+retrieval against stored histories, so it does not produce KSKBL's required
+keyless recurrent state. This is adjacent prior art, not complete-model
+equivalence to a KSKBL sequence learner. Added a source screen and P106; no
+candidate, implementation, test, benchmark, or experiment was created. Phase
+1 remains in progress, Phase 3 remains open, Phases 4–6 remain incomplete,
+and human review remains pending. Sources: [Projectron (ICML 2008)](https://doi.org/10.1145/1390156.1390247),
+[Projectron expanded JMLR version](https://jmlr.org/papers/v10/orabona09a.html),
+and [Ahpatron (AAAI 2024)](https://doi.org/10.1609/AAAI.V38I12.29284).

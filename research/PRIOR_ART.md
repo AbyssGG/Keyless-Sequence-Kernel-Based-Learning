@@ -1000,3 +1000,24 @@ mean embeddings and give its kernel-expectation expansion. K14's
 kernel. The outer Gaussian is then a standard Hilbert-space radial kernel.
 This is a decomposition into established components, not a new discrepancy
 or learning rule.
+
+### Bounded-memory online kernel classifiers
+
+Orabona, Keshet, and Caputo's Projectron and Projectron++ maintain an online
+RKHS classifier by projecting new kernel sections onto a support span and
+adding sections when the approximation error exceeds a threshold. See the
+[ICML 2008 paper](https://doi.org/10.1145/1390156.1390247) and the expanded
+[JMLR 2009 treatment](https://jmlr.org/papers/v10/orabona09a.html).
+Liao et al.'s Ahpatron uses an example budget, removes half of the support
+examples, and projects their classifier contribution onto the remaining
+span; it gives mistake bounds for its stated online classification setting.
+See the [AAAI 2024 paper](https://doi.org/10.1609/AAAI.V38I12.29284).
+
+These are prior art for bounded-memory kernel hypothesis learning and
+support-function compression. They do not define a kernel-induced recurrent
+state over causal token prefixes. Replacing each supervised example with a
+prefix would retain similarity retrieval against stored support histories,
+so it would not satisfy KSKBL's operational Keyless criterion. This is
+adjacent mechanism-level prior art, not complete-model equivalence to an
+unspecified KSKBL learner. See `BOUNDED_MEMORY_ONLINE_KERNEL_SCREEN.md` and
+P106 in `PITFALLS.md`.

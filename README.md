@@ -145,3 +145,10 @@ docs/WHITEPAPER.md.
 
 Sakamoto and Sato (arXiv:2510.14542v3) derive a finite-horizon layer-weighted output-error bound to guide model-order reduction in a specified deep-SSM class. This is relevant to compression and layer allocation, not a minimax prediction-risk result or a sequence kernel. The proof was not fully audited and reported results were not reproduced. See `research/RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md` and `research/PITFALLS.md` (P104).
 The related Sakamoto and Sato (2025) IEEE Control Systems Letters paper applies finite-time H2 reduction to deep diagonal SSM blocks. It narrows neural SSM compression claims while remaining distinct from the later full-stack output-error bound. Neither contribution defines the KSKBL sequence kernel.
+
+Projectron (ICML 2008) and Ahpatron (AAAI 2024) are adjacent prior art for
+bounded-memory online kernel hypotheses. Their support-example budgets and
+projection rules do not define a recurrent keyless sequence state; replacing
+examples with prefixes would still retrieve from stored histories. See
+`research/BOUNDED_MEMORY_ONLINE_KERNEL_SCREEN.md` and P106 in
+`research/PITFALLS.md`.

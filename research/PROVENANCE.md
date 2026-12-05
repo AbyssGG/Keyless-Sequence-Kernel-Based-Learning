@@ -807,3 +807,29 @@ claim.
   The conference source and arXiv:2510.14542 have closely matching titles and
   abstract-level contributions. Exact equation-level version equivalence was
   not established in this review.
+
+## Research artifact provenance — bounded-memory online kernel classifiers
+
+- Date: 2026-12-05.
+- Artifact: `research/BOUNDED_MEMORY_ONLINE_KERNEL_SCREEN.md`, P106, and
+  cross-references in prior-art, design-space, phase-status, research-log,
+  README, and AI-use records.
+- Type: AI-assisted primary-source review and scoped mechanism comparison;
+  not a candidate or originality certification.
+- Sources: Orabona, Keshet, and Caputo, “The Projectron: a Bounded
+  Kernel-Based Perceptron,” ICML 2008, DOI 10.1145/1390156.1390247, and
+  “Bounded Kernel-Based Online Learning,” JMLR 10 (2009); Liao et al.,
+  “Ahpatron: A New Budgeted Online Kernel Learning Machine with Tighter
+  Mistake Bound,” AAAI 2024, DOI 10.1609/AAAI.V38I12.29284. The full primary
+  papers were inspected.
+- Mathematical scope: These methods bound support representations of online
+  RKHS classifier hypotheses. Substituting sequence prefixes for examples
+  retains similarity retrieval against stored support histories and does
+  not define a fixed-size keyless recurrent sequence state. This is adjacent
+  prior art, not full-model equivalence to an unspecified KSKBL learner.
+- New or copied code, datasets, figures, and reproduced experiments: none.
+- Repository tests: not run; no implementation changed. Markdown references
+  and repository diff formatting were checked.
+- Candidate dispositions: K0–K14 remain rejected; no K15 was opened. Phase 1
+  remains in progress, Phase 3 remains open, Phases 4–6 remain incomplete,
+  and human review remains pending.

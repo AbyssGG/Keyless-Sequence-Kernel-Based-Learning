@@ -1497,3 +1497,27 @@ the process class, memory and precision budget, and prove a closure or error
 guarantee. Do not treat a PSD wrapper or a finite tensor shape as evidence of
 a novel learner. See `candidates/K14/DERIVATION.md` and
 `KERNEL_CAUSAL_STATE_SCREEN.md`.
+
+### P106: treating a bounded support set as a recurrent sequence state
+
+**Trap.** Substituting sequence prefixes for examples in a budgeted online
+kernel classifier, then describing its support set as a fixed-size,
+keyless recurrent memory.
+
+**Evidence.** Projectron updates a kernel-expansion hypothesis by projecting
+new RKHS sections onto the span of retained support examples. Ahpatron uses a
+budgeted example set and projects removed-example contributions onto the
+remaining support span. Their state is the online classifier function, and
+predictions evaluate the current instance against stored support examples.
+Replacing the instance with a causal prefix leaves a support-history retrieval
+operator; it does not make that operator a recurrent state update. A support
+count is also not a byte budget when each support item can contain a growing
+history.
+
+**Control.** Audit what is stored and what each prediction compares. Separate
+support-vector compression from causal prefix-state compression. Require a
+kernel on an explicit sequence domain that materially changes the recurrent
+read or write operator without retrieving token-addressed or support-indexed
+past contents. Compare against Projectron and Ahpatron when discussing
+memory-bounded online kernel learning. See
+`BOUNDED_MEMORY_ONLINE_KERNEL_SCREEN.md`.
