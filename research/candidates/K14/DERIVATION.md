@@ -120,6 +120,86 @@ For alphabet size \(|\mathcal{A}|=q\), storing all cylinder probabilities throug
 \]
 coordinates when \(q>1\). The full feature has countably infinitely many coordinates. Computing \(K_\gamma(h,h')\) exactly requires the full future-law feature or a representation proven equivalent to it. No such bounded PyTorch state, closed finite update, numerical scheme, or task-specific learning advantage was derived. A scalar or fixed tensor count with precision growing unboundedly would not satisfy the project's physical memory objective.
 
+### Exact finite-horizon state-dimension lower bound
+
+The cylinder-coordinate count above is not a minimal-dimension claim. A sharper
+static bound follows for an encoder that must represent every length-\(m\)
+future law over an alphabet of size \(q\geq 2\). Let \(K=q^m\) and identify
+these laws with the probability simplex
+\[
+  \Delta_{K-1}=\{p\in\mathbb{R}^{K}:p_i\geq 0,\;\sum_i p_i=1\}.
+\]
+Suppose a state encoder \(E:\Delta_{K-1}\to\mathbb{R}^{H}\) is continuous
+and injective. Injectivity is necessary if the state must recover the exact
+law, or if a state-induced kernel is characteristic on all laws in this
+simplex. Then
+\[
+  H\geq K-1=q^m-1.
+\]
+
+To prove this, restrict \(E\) to the relative interior of the simplex and
+use its first \(K-1\) probabilities as coordinates. The domain becomes the
+open set
+\[
+  V=\{x\in\mathbb{R}^{K-1}:x_i>0,\;\sum_i x_i<1\}.
+\]
+If \(H<K-1\), compose \(E|_V\) with the coordinate inclusion
+\(\mathbb{R}^{H}\hookrightarrow\mathbb{R}^{K-1}\). This is a continuous
+injection from an open subset of \(\mathbb{R}^{K-1}\) into
+\(\mathbb{R}^{K-1}\). Invariance of domain requires its image to be open,
+but the image lies in a proper linear subspace with empty interior, a
+contradiction.
+
+This bound concerns a universal exact representation of all horizon-\(m\)
+laws, not the predictive laws reachable in one restricted process family. It
+does not prove a lower bound for approximate prediction, establish recursive
+closure, or account for bits per scalar. Since \(q^m-1\) grows without bound,
+no fixed-dimensional continuous encoder can exactly represent every finite
+horizon law for all \(m\). The finite truncation remains non-closed under
+conditioning, as shown by the parity witness above.
+
+For a fixed horizon, K14's direct-sum feature stores
+\(\sum_{n=1}^{m}q^n\) raw coordinates. Its shorter-prefix blocks are
+marginals of the length-\(m\) law, so they are linearly dependent on its last
+block; the induced finite-horizon feature has affine dimension \(q^m-1\).
+The lower bound therefore sharpens the resource statement without making
+K14's coordinate list dimension-minimal. This is a standard application of
+invariance of domain, not a new theorem or KSKBL contribution. It is also
+methodologically close to the general continuous-state dimension argument
+recorded in `../../FIXED_STATE_CHARACTERISTICNESS.md` and Alvarez (2026,
+Lemma 11); no originality claim follows.
+
+### Uniform error of the finite cylinder-kernel truncation
+
+For each horizon \(n\), let \(p_P^{(n)}\in\Delta_{q^n-1}\) be the
+length-\(n\) prefix law under a future-path distribution \(P\). Define
+\(\mu_m(P)=\bigoplus_{n=1}^{m}2^{-n/2}p_P^{(n)}\), and let
+\(d^2(P,Q)=\|\mu(P)-\mu(Q)\|^2\) and
+\(d_m^2(P,Q)=\|\mu_m(P)-\mu_m(Q)\|^2\). Because the direct-sum levels are
+orthogonal,
+\[
+  0\leq d^2(P,Q)-d_m^2(P,Q)
+  =\sum_{n>m}2^{-n}\|p_P^{(n)}-p_Q^{(n)}\|_2^2
+  \leq 2\sum_{n>m}2^{-n}=2^{1-m}.
+\]
+The inequality uses \(\|a\|_2^2\leq1\) for every probability vector and
+nonnegativity of its inner product with another probability vector. For
+\(K_\gamma(P,Q)=e^{-\gamma d^2(P,Q)}\) and its truncation
+\(K_{\gamma,m}(P,Q)=e^{-\gamma d_m^2(P,Q)}\), monotonicity and the derivative
+bound \(|(e^{-\gamma x})'|\leq\gamma\) for \(x\geq0\) give
+\[
+  0\leq K_{\gamma,m}(P,Q)-K_\gamma(P,Q)
+  \leq \gamma 2^{1-m}.
+\]
+This is a uniform scalar-kernel approximation bound. At fixed \(q\), taking
+\(m\) logarithmic in \(\gamma/\varepsilon\) suffices for kernel error at
+most \(\varepsilon\), while K14's raw feature array has
+\(\sum_{n=1}^{m}q^n\) coordinates, exponential in \(m\). The bound concerns
+only pairwise kernel values. It does not bound next-token risk, estimation
+error, or recursive-update error; the parity counterexample still rules out
+exact closure of the truncated state for unrestricted processes. This
+elementary tail estimate is not a new kernel or learning contribution.
+
 The candidate fails both the originality gate and the fixed-memory implementation gate. No core implementation or experiment is warranted.
 
 ## 8. Final decision and lessons
@@ -129,6 +209,14 @@ The candidate fails both the originality gate and the fixed-memory implementatio
 **New constraint:** Replacing “preserve history identity” with “preserve predictive equivalence” avoids an unnecessarily strong requirement, but it does not supply a new algorithm. Any future finite-state version must state the process family, maximum or effective prediction horizon, update closure, precision/memory budget, and a proved approximation or sufficiency guarantee. It must distinguish its update and learning objective from kernel causal states, HSE-PSRs, and finite-feature predictive-state filters.
 
 ## Sources
+
+The finite-horizon dimension bound uses Brouwer's invariance-of-domain
+theorem. The original journal scan and bibliographic caveat are recorded in
+`../../FIXED_STATE_CHARACTERISTICNESS.md`. Its closest reviewed modern
+dimension argument is Robert Jenkinson Alvarez, “Prediction Is Not a
+Sufficient Memory State,” arXiv:2610.13881v1 (2026), Lemma 11 and Appendix
+A.1, [primary full text](https://arxiv.org/html/2610.13881). This relation is
+methodological prior art, not a claim that the process models are equivalent.
 
 - I. J. Schoenberg, “Metric Spaces and Positive Definite Functions,” *Transactions of the American Mathematical Society* 44(3), 522–536 (1938), DOI [10.1090/S0002-9947-1938-1501980-0](https://doi.org/10.1090/S0002-9947-1938-1501980-0).
 - Boumediene Hamzi and Marcus Hutter, “Category-Native Solomonoff Approximation: From Algorithmic Geometry to Kernels, Operators, and Induction,” *Entropy* 28(9), 1005 (2026), [DOI: 10.3390/e28091005](https://doi.org/10.3390/e28091005). Equation 16 gives the shared-prefix indicator feature kernel with \(2^{-|u|}\) weights. Only this component is used in the comparison; the paper's broader framework is not claimed equivalent to K14.

@@ -2681,3 +2681,48 @@ exhaustive.
 Primary sources: [Guo and Feng, HiPPO Functional Memory](https://arxiv.org/abs/2611.28465);
 [Chen et al., OHSVGP arXiv full text](https://arxiv.org/abs/2502.08736) and
 [NeurIPS 2025 proceedings record](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c402501846f9fe03e2cac015b3f0e6b1-Abstract-Conference.html).
+
+## 2026-12-05 — K14 finite-horizon state-dimension audit
+
+Revisited K14's finite-horizon storage claim to distinguish a raw feature
+array size from the minimum dimension of a universal exact representation.
+For an alphabet with q symbols and horizon m, all possible length-m future
+laws form \(\Delta_{q^m-1}\). If an encoder into \(\mathbb{R}^H\) is
+continuous and exact (or induces a characteristic kernel on that entire
+simplex), then it is injective. Identify the simplex interior with the open
+set \(V=\{x\in\mathbb{R}^{q^m-1}:x_i>0,\sum_i x_i<1\}\). If
+\(H<q^m-1\), padding the encoder into \(\mathbb{R}^{q^m-1}\) gives a
+continuous injection whose image must be open by invariance of domain, yet
+lies in a proper subspace with empty interior. Therefore
+\(H\geq q^m-1\).
+
+The conclusion is scoped to representing every law at a fixed horizon. A
+single process may reach a smaller family; the result does not cover
+approximation, finite-precision bits, or recursive closure. K14's raw
+coordinate count \(\sum_{n=1}^m q^n\) is not minimal because the shorter
+prefix distributions are marginals of the length-m law. The induced finite
+feature has affine dimension \(q^m-1\). The proof is a standard application
+of Brouwer's invariance-of-domain theorem, and is methodologically close to
+the existing fixed-state result and Alvarez (2026, Lemma 11); it is not new
+mathematics or an algorithmic contribution. This strengthens K14's resource
+boundary but does not change its Rejected disposition.
+
+The same audit derived a uniform truncation bound for K14's scalar kernel.
+For each n, prefix-probability vectors are probability vectors, so their
+squared Euclidean difference is at most 2. The omitted direct-sum tail is
+therefore at most \(2\sum_{n>m}2^{-n}=2^{1-m}\). Since
+\(|(e^{-\gamma x})'|\leq\gamma\) for x >= 0,
+\(0\leq K_{\gamma,m}-K_\gamma\leq\gamma2^{1-m}\). This is a kernel-value
+approximation guarantee only; it is not a prediction-risk or recursive
+state-update guarantee. The raw feature coordinate count still grows as
+\(\sum_{n=1}^m q^n\), and the parity closure counterexample remains.
+
+Updated `candidates/K14/DERIVATION.md`, `SIMILARITY_AUDIT.md`,
+`FOUNDATIONS.md`, `ORIGINALITY.md`, `PHASE_STATUS.md`, `PITFALLS.md`
+(P113–P114), `PROVENANCE.md`, and `AI_USAGE.md`. No code, test, benchmark,
+training run, or experiment was added or executed. The dimension derivation
+uses the primary theorem source already inspected in
+`FIXED_STATE_CHARACTERISTICNESS.md` and the primary Alvarez text already
+audited there; targeted web search also confirmed the existing HSE-PSR and
+RPSP prior-art records on the official PMLR pages. Human review remains
+pending.

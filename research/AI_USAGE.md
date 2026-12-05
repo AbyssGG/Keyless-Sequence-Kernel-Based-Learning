@@ -904,3 +904,20 @@ not reproduced and are not treated as KSKBL evidence. A direct Gaussian
 conditioning derivation also found apparent missing inverse factors in the
 Appendix E transport pseudocode; the project records the discrepancy without
 assuming whether it is a typesetting error or an implementation defect.
+
+## 2026-12-05 — finite-horizon predictive-law dimension check
+
+Codex derived a scoped state-dimension lower bound for the full simplex of
+future laws over a finite alphabet. A continuous exact encoder must be
+injective; restricting to the simplex interior and applying invariance of
+domain gives \(H\geq q^m-1\) coordinates for all length-m laws over q
+symbols. The review distinguishes this universal law-class requirement from
+restricted processes, approximate prediction, and recursive closure. It also
+corrects the interpretation of K14's raw cylinder feature count: shorter
+prefix blocks are marginals of the length-m law and are linearly dependent.
+The result is a standard theorem application close to prior dimension
+arguments, not a KSKBL innovation. Codex also derived the scalar-kernel tail
+bound \(0\leq K_{\gamma,m}-K_\gamma\leq\gamma2^{1-m}\). It does not imply a
+prediction-risk or recurrence guarantee. No code, tests, or experiments were
+run. Human review remains pending. See `candidates/K14/DERIVATION.md`,
+`FIXED_STATE_CHARACTERISTICNESS.md`, and P113–P114 in `PITFALLS.md`.

@@ -14,7 +14,7 @@ completion of Phases 4–8.
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
 | 1. Prior art investigation | In progress | Targeted screens cover K0–K14 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kVNN polynomial-kernel Volterra layers, EWS, Volterra signature, K-prop temporal-filter gradient propagation, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, Kernel Analog Forecasting and streaming KAF, SPARE recurrent-state compression, adaptive forgetting, fractional-memory mode banks, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, Kernel Occupation Readout, kernel dynamical models, kernel state-space models, discrete history operators, weighted shared-prefix tree kernels including the Solomonoff prefix kernel, and weighted-automata sequence kernels. The KAPS, multi-state recurrent kernel, FRACTAL, ICML 2026 group-composition, and weighted-automata full-text access is limited as noted in the individual records. Other cited results and experiments were not independently reproduced unless explicitly stated. The search is non-exhaustive and human review is required. |
-| 2. Independent mathematical research | In progress | K0–K14 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. No candidate has survived. |
+| 2. Independent mathematical research | In progress | K0–K14 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. A new K14 resource check derives the standard lower bound H >= q^m - 1 for continuous exact encodings of every q-symbol horizon-m law; it is not a candidate. No candidate has survived. |
 | 3. Originality review | In progress | The candidate register and similarity audit classify K0–K14 as Rejected as KSKBL cores. The automated research review is not a human originality certification. A qualifying candidate is still required. |
 | 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11–K14 have no code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
 | 5. Correctness verification | Not complete | The current 68-test suite exercises diagnostic mechanisms and prior-art regressions only. K8–K10 NumPy witnesses check limited mathematical identities; K11–K14 have no core implementation. No test suite validates an accepted PyTorch KSKBL core. |
@@ -1003,3 +1003,25 @@ open novelty gap, but complete-model equivalence to a neural KSKBL
 architecture is not established. No K15, code, test, or experiment was created.
 Phase 1 remains in progress, Phase 3 remains open, and Phases 4–6 remain
 incomplete. Human review remains pending.
+
+## Phase 2 follow-up — finite-horizon predictive-law dimension bound, 2026-12-05
+
+Checked whether K14's finite-horizon cylinder-coordinate count is minimal
+and whether truncation controls its full kernel value.
+For the unrestricted family of laws on q-symbol words of length m, the law
+space is \(\Delta_{q^m-1}\). A continuous exact encoder is injective; an
+invariance-of-domain argument therefore requires \(H\geq q^m-1\) real
+coordinates. The direct-sum cylinder feature stores \(\sum_{n=1}^m q^n\)
+coordinates, but shorter-prefix blocks are marginals of the final length-m
+law and are linearly dependent. This lower bound applies only to universal
+exact law encoding. It is not an approximate-prediction bound, a recurrence
+closure result, or a new theorem: it uses the same established topological
+argument already recorded in `FIXED_STATE_CHARACTERISTICNESS.md` and
+Alvarez (2026, Lemma 11). The omitted cylinder tail also gives the uniform
+scalar-kernel bound \(0\leq K_{\gamma,m}-K_\gamma\leq\gamma2^{1-m}\); it
+does not bound prediction risk or recursive-update error. Added these
+derivations and cross-references to K14, the similarity audit, foundations,
+originality register, PITFALLS P113–P114, provenance, and AI-use records. No
+candidate, implementation, test, or experiment was added. K0–K14 remain
+rejected; Phase 3 remains open and Phases 4–6 remain incomplete. Human review
+remains pending.

@@ -73,7 +73,7 @@ Before promoting any candidate, record a response for every relevant item:
   mechanisms; compare finite-state filters, recurrent kernel states, budgeted
   dictionaries, recursive high-order kernels, finite-rank limits, temporal
   reservoir kernels, and recurrent GP kernels.
-- [ ] P45–P90: inspect newer source-specific controls, including predictive
+- [ ] P45–P114: inspect newer source-specific controls, including predictive
   sufficiency, random-feature signatures, finite predictive-state witnesses,
   online kernel states, and experiment/provenance traps.
 - [ ] P11–P12: mathematical equivalence and source-code provenance are audited
@@ -1651,3 +1651,42 @@ Treat this as an apparent equation-level inconsistency, not proof that the
 entire method or released implementation is invalid. Do not copy the
 printed transport into a candidate unless the discrepancy is resolved. See
 `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
+
+### P113: treating a feature coordinate count as a minimal state dimension
+
+**Trap.** Calling the raw number of coordinates in a finite-horizon
+predictive-law feature a lower bound on state dimension, or applying a
+universal law-simplex bound to a restricted process family.
+
+**Evidence.** For all probability laws over q-symbol words of length m, the
+law space is the simplex \(\Delta_{q^m-1}\). A continuous exact encoder must
+be injective, so invariance of domain requires at least \(q^m-1\) real
+coordinates. In K14, the shorter cylinder-probability blocks are marginals
+of the length-m law and are linearly dependent; the raw count
+\(\sum_{n=1}^m q^n\) is not the minimal affine dimension. This lower bound
+does not cover approximate prediction, a restricted reachable law family,
+or recursive update closure. It uses the same standard dimension argument
+already documented for fixed-state characteristicness and in Alvarez
+(2026, Lemma 11).
+
+**Control.** State the represented law class, horizon, encoder continuity,
+exactness requirement, and state-coordinate convention. Distinguish the
+dimension of a chosen feature array from a lower bound on all continuous
+representations. Do not present this theorem application as an algorithmic
+contribution. See `candidates/K14/DERIVATION.md`.
+
+### P114: treating kernel truncation error as prediction error
+
+**Trap.** Inferring that a close approximation to a predictive-state kernel
+also gives a close next-token predictor or a recursively closed finite state.
+
+**Evidence.** K14's discounted cylinder-feature tail yields the uniform
+pairwise bound \(0\leq K_{\gamma,m}-K_\gamma\leq\gamma2^{1-m}\). This controls
+the scalar kernel value only. It does not bound conditional log loss,
+estimation error, or state-update error; the parity witness still shows that
+finite-horizon cylinder probabilities are not closed under conditioning for
+unrestricted processes.
+
+**Control.** Name the approximated quantity and prove any transfer to the
+prediction objective separately. Check closure after each observation and
+state the allowed process family. See `candidates/K14/DERIVATION.md`.

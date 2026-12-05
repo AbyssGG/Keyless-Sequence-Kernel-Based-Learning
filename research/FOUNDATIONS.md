@@ -344,6 +344,13 @@ topological obstruction and its precise scope are recorded in
 `research/FIXED_STATE_CHARACTERISTICNESS.md`. This is a design constraint,
 not an accepted KSKBL mechanism.
 
+For a universal exact predictive-law state over a q-symbol alphabet and an
+m-token horizon, the law simplex has dimension \(q^m-1\). Any continuous
+injective real-vector encoder therefore needs at least that many coordinates
+by invariance of domain. This scoped state-dimension bound is not a new
+sequence-learning result and does not apply to restricted process families
+or approximate prediction; see `research/candidates/K14/DERIVATION.md`.
+
 Kernel state-space (KSS) models are direct prior art for one admissible
 family: they combine a finite latent linear recurrence with an RKHS-valued
 observation model and use kernel methods for model fitting, residual

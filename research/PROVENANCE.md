@@ -41,7 +41,7 @@
 | K11: RKHS prediction and innovation correction | 2026-12-05 | Screen whether a causal RKHS state could be updated by a transition prediction and a feature-space observation innovation while avoiding per-token address retrieval. | Rejected as a core direction before implementation: the generic prediction/innovation update is equation-level component overlap with the Kernel Kalman Rule and conditional-embedding filters; no unmet task-level gap was established. See candidates/K11/DERIVATION.md. | `e932684` (research and audit record). |
 | K12: finite-group product state with kernel readout | 2026-12-05 | Explore a causal order-sensitive fixed state by composing finite-group elements, then define a PSD kernel over the terminal states. | Rejected before implementation: equation-level review of Marchetti et al. (ICML 2026) establishes direct overlap in cumulative-product task and decoded prefix computation, while not establishing identity of latent state parameterizations or arbitrary kernel readouts. The state kernel is a standard pullback, and the product quotient loses distinctions not invariant to that product. No task-level gap or separate learning rule was established. See candidates/K12/DERIVATION.md. | `d3b642c` (initial archive); `b95d067` (full-text equation audit). |
 | K13: truncated path-signature state | 2026-12-05 | Derive an order-sensitive finite tensor state from path increments and induce a sequence kernel from its feature map. | Rejected as a distinct core mechanism: it is a truncated path-signature feature state with standard chunk multiplication and inner-product kernel; direct signature-kernel and recurrent signature-feature prior art applies. See `candidates/K13/DERIVATION.md`. | `f03520c` (candidate disposition); `0643f1e`, `8351896`, `c83762c` (subsequent signature-prior-art screens). |
-| K14: predictive-law quotient kernel | 2026-12-05 | Preserve only distinctions between finite-alphabet histories that change the entire conditional future law; construct a positive-definite kernel over those laws. | Rejected before implementation: the base weighted shared-prefix kernel has exact component-level prior art in Hamzi and Hutter (2026, Eq. 16), up to the empty-prefix term and extension to infinite paths. Predictive-law state semantics and conditioning/shift evolution also overlap kernel causal states and HSE-PSRs. The embedding distance is standard MMD under that kernel, and the Gaussian is a standard radial transform. The exact feature is infinite; finite truncation is not recursively closed for unrestricted processes. No separate learner or finite-state guarantee was derived. See `candidates/K14/DERIVATION.md`. | `8912f63` (K14 derivation and audit); `599513a` (MMD decomposition and prior-art extension). |
+| K14: predictive-law quotient kernel | 2026-12-05 | Preserve only distinctions between finite-alphabet histories that change the entire conditional future law; construct a positive-definite kernel over those laws. | Rejected before implementation: the base weighted shared-prefix kernel has exact component-level prior art in Hamzi and Hutter (2026, Eq. 16), up to the empty-prefix term and extension to infinite paths. Predictive-law state semantics and conditioning/shift evolution also overlap kernel causal states and HSE-PSRs. The embedding distance is standard MMD under that kernel, and the Gaussian is a standard radial transform. The exact feature is infinite; finite truncation is not recursively closed for unrestricted processes. A follow-up derives the standard lower bound H >= q^m - 1 for a continuous exact encoder of every q-symbol horizon-m law; it is a scoped design constraint, not a new theorem or candidate. See `candidates/K14/DERIVATION.md` and the provenance note below. | `8912f63` (K14 derivation and audit); `599513a` (MMD decomposition and prior-art extension). |
 
 ## Human responsibility
 
@@ -833,6 +833,34 @@ claim.
 - Candidate dispositions: K0–K14 remain rejected; no K15 was opened. Phase 1
   remains in progress, Phase 3 remains open, Phases 4–6 remain incomplete,
   and human review remains pending.
+
+## Research artifact provenance — finite-horizon predictive-law dimension bound
+
+- Date: 2026-12-05.
+- Artifact: the follow-up section in `research/candidates/K14/DERIVATION.md`.
+- Type: AI-assisted mathematical derivation and prior-art scoping; not a
+  numbered candidate, algorithm, or originality claim.
+- Starting point: determine whether K14's raw finite-horizon cylinder
+  coordinate count is minimal for a universal exact predictive-law state.
+- Result: for the full simplex of laws on q-symbol words of length m, every
+  continuous injective encoder into real state dimension H must satisfy
+  H >= q^m - 1. The proof restricts to the simplex interior and applies
+  Brouwer's invariance-of-domain theorem.
+- Additional bound: the weighted cylinder-feature tail gives
+  0 <= K_(gamma,m) - K_gamma <= gamma * 2^(1-m), uniformly over pairs of
+  future laws. This controls kernel values only, not prediction risk or
+  recursive-update error.
+- Scope: the result does not cover restricted reachable-law families,
+  approximate prediction, bit precision, or recursive closure. It is close
+  methodologically to the project's existing fixed-state characteristicness
+  argument and Alvarez (2026, Lemma 11), not new topology.
+- Validation: proof assumptions and the embedding-dimension implication were
+  checked against the displayed definitions. No code, test, or experiment
+  was warranted or run. Human review remains pending.
+- Sources: the original Brouwer scan and Alvarez primary full text are
+  listed in `research/FIXED_STATE_CHARACTERISTICNESS.md` and the K14 source
+  list; this is a scoped application, not independent validation of a new
+  theorem.
 
 ## Research artifact provenance — HiPPO Functional Memory screen
 

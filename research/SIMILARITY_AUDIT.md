@@ -2154,6 +2154,29 @@ on every proper marginal but induce different remaining m-bit laws after
 conditioning on the first bit. No restricted process family, finite-state
 approximation theorem, or measurable task advantage was established.
 
+For a sharper but narrowly scoped resource statement, let \(q\geq2\) and
+consider a state encoder for every length-\(m\) future law over the q-symbol
+alphabet. These laws form \(\Delta_{q^m-1}\). If the encoder is continuous
+and must exactly recover the law (or induce a characteristic kernel over all
+such laws), it must be injective. Restricting to the simplex interior and
+applying invariance of domain gives \(H\geq q^m-1\) real state coordinates.
+The bound is not for a fixed process family, approximate prediction, or
+recursive closure. It is a standard topological corollary, closely related
+to the argument in `FIXED_STATE_CHARACTERISTICNESS.md` and Alvarez (2026,
+Lemma 11), not a KSKBL result. K14's \(\sum_{n=1}^m q^n\) feature coordinates
+include dependent shorter-prefix marginals; the finite-horizon feature has
+affine dimension \(q^m-1\).
+
+The finite cylinder truncation also has a direct uniform kernel-value bound.
+For probability vectors \(p_P^{(n)},p_Q^{(n)}\),
+\(\|p_P^{(n)}-p_Q^{(n)}\|_2^2\leq2\). Summing the omitted weights gives
+\(0\leq d^2-d_m^2\leq2^{1-m}\), and the outer Gaussian therefore satisfies
+\(0\leq K_{\gamma,m}-K_\gamma\leq\gamma2^{1-m}\). This bounds scalar
+kernel approximation only. It gives no prediction-risk, statistical, or
+recursive-closure guarantee, and the number of raw feature coordinates
+still grows as \(\sum_{n=1}^m q^n\). This is an elementary tail estimate,
+not an independent learning mechanism.
+
 **Disposition:** Rejected before implementation. No code, tests, benchmark,
 or experiment was added. Human review remains pending. See
 `candidates/K14/DERIVATION.md`, `KERNEL_CAUSAL_STATE_SCREEN.md`, and P105 in
