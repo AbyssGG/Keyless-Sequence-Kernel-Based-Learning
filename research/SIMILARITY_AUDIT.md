@@ -2548,3 +2548,19 @@ complete-model equivalence to a KSKBL core whose specified positive-definite
 kernel operates during inference. No candidate was opened. The source-access
 scope and equation comparison are in
 KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.
+
+## Tobar et al. (2015): RKHS state-transition model
+
+Tobar, Djurić, and Mandic represent an unknown latent transition as a finite
+sum of Gaussian-kernel sections over latent-state support points. The online
+method samples time-varying mixing-weight posteriors with particle filtering
+and pseudo-marginal MCMC and adds a support point when a new state estimate
+falls outside the current dictionary. This is direct prior art for the
+kernelized causal state-transition family. Its dictionary can grow, and its
+probabilistic filtering model is not complete-model equivalence to a neural
+KSKBL layer. The support points are latent-state basis centers rather than
+token-indexed key/value history, though the transition does evaluate the
+current state against those centers. No KSKBL candidate was compared at the
+full-model level; this record therefore does not assign an equivalence class
+to a nonexistent candidate. See
+`KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.

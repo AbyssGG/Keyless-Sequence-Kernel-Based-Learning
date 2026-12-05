@@ -2186,3 +2186,23 @@ actual non-Mercer mathematical role. Then show how that kernel participates
 in the inference-time sequence operator or learning rule. Preserve the
 paper's own “state kernel” terminology when describing its contribution;
 do not conflate it with RKHS kernel methods. See `PREFIX_SCAN_SCREEN.md`.
+
+### P138: claiming kernelized latent transitions without state-space comparison
+
+**Trap.** Claiming novelty for an online causal transition because it
+evaluates a Mercer kernel on the current state, or claiming fixed-size
+memory because the support dictionary is sparsified.
+
+**Evidence.** Tobar et al. (2015) parameterize the latent transition with a
+Gaussian-kernel expansion over state support points and recursively update
+the mixing-weight posterior. Their online algorithm adds a new support point
+when the estimated state is outside the current dictionary, increasing the
+dictionary dimension. The method uses particle filtering and
+pseudo-marginal MCMC.
+
+**Control.** Compare the complete transition and learning equations against
+Tobar et al.'s kernel state-space model. Distinguish basis centers from
+token-indexed history, and prove any claimed uniform memory bound rather
+than inferring one from sparsification. State a concrete task or property
+beyond kernelized transition regression. See
+`KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.

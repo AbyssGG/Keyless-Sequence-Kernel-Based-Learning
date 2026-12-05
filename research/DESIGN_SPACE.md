@@ -1212,3 +1212,18 @@ distinct problem, update or learning rule,
 and a direct equation-level comparison. Keep support-dependent kernel
 readout cost separate from fixed-size state cost. See
 `KERNEL_GAMMA_FILTER_SCREEN.md`.
+
+## RKHS-parameterized latent transition
+
+Tobar et al. (2015) already place a Gaussian RKHS expansion directly in a
+latent state transition and adapt its mixing weights and support dictionary
+online with particle filtering and pseudo-marginal MCMC. This occupies the
+generic “evaluate a state-domain kernel expansion to advance a causal latent
+state” mechanism family. Their dictionary may grow as new latent states are
+added, so the method does not establish the project's fixed-size-state goal.
+It is a probabilistic state-space learner, not complete-model equivalence to
+a neural sequence layer. Keep this source distinct from kernel state-space
+methods whose kernels act on observations or whole modeled trajectories.
+Future work must define a specific property beyond kernelized transition
+regression and compare the full inference and learning equations. See
+`KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.

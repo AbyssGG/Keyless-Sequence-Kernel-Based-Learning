@@ -3165,3 +3165,21 @@ require an RKHS kernel, consistent with the KSKBL scope boundary. Added this
 terminology distinction to the PSM screen, prior-art register, design space,
 and P137. No candidate, code, test, experiment, or originality claim was
 added. See `PREFIX_SCAN_SCREEN.md`.
+
+## 2026-12-05 — RKHS-parameterized latent state-transition screen
+
+Inspected the author-accepted full text of Tobar, Djurić, and Mandic (2015),
+“Unsupervised State-Space Modelling Using Reproducing Kernels,” including the
+offline kernel transition, posterior over mixing weights, online recursion,
+and support-dictionary update. The paper directly establishes prior art for
+causal latent transitions represented by Gaussian-kernel sections and
+adapted online with particle filtering and pseudo-marginal MCMC. Its online
+dictionary can grow when a new state estimate is added, so sparsification
+does not establish a fixed-size state. Its inference and objective differ
+from a general trainable neural sequence layer; no complete-model
+equivalence to KSKBL is asserted. Added an equation-level screen,
+prior-art/design/originality cross-references, and P138. No new candidate,
+implementation, test, benchmark, or experiment was added; reported results
+were not reproduced. Phase 1 remains non-exhaustive, Phase 3 remains open,
+and Phases 4–6 remain incomplete. See
+`KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.

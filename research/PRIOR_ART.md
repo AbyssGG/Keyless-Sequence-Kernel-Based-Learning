@@ -1383,3 +1383,20 @@ least-squares state-sequence reconstruction, and then estimates the
 state-space model. The kernel is used in identification; the inference
 equations are an LPV state-space recurrence. Its experiments were not
 reproduced. See KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.
+
+Felipe Tobar, Petar M. Djurić, and Danilo P. Mandic, “Unsupervised
+State-Space Modelling Using Reproducing Kernels,” *IEEE Transactions on
+Signal Processing* 63(19), 5210–5221 (2015),
+[DOI 10.1109/TSP.2015.2448527](https://doi.org/10.1109/TSP.2015.2448527).
+The [author-accepted manuscript](https://api.repository.cam.ac.uk/server/api/core/bitstreams/afddb867-fc94-454f-9b3e-8f4c8fd6132a/content)
+defines a latent transition as a finite sum of Gaussian-kernel sections
+centered at support states. Its online method
+updates posterior mixing weights with particle filtering and pseudo-marginal
+Markov chain Monte Carlo (MCMC) and can add support states as the observed
+process evolves. With fixed centers, its Gaussian-kernel sum is algebraically
+a fixed-center radial basis function (RBF) expansion. This is
+direct prior art for online RKHS-parameterized state transitions. The
+growing dictionary does not establish fixed-size recurrent memory, and the
+probabilistic latent state-space model is not complete-model equivalence to
+a neural sequence layer. See
+`KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.

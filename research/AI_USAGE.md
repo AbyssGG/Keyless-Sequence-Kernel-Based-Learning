@@ -1131,3 +1131,16 @@ positive-definite kernel. The terminology boundary was added to the PSM
 screen, prior-art table, design space, and P137. No candidate, code, test,
 experiment, or originality certification was produced. See
 `PREFIX_SCAN_SCREEN.md`.
+
+## Online RKHS state-transition prior-art screen — 2026-12-05
+
+AI-assisted research inspected the author-accepted primary manuscript by
+Tobar, Djurić, and Mandic (2015) at the equation level. The review covered
+the Gaussian RKHS transition expansion, the latent observation model, the
+posterior over mixing weights, particle-filter likelihood approximation,
+online posterior recursion, and support-dictionary growth. The result is
+recorded as direct mechanism-family prior art, not as complete-model
+equivalence to a KSKBL neural layer. No third-party code, data, or figures
+were used; the source experiments were not reproduced. No candidate,
+implementation, test, or originality certification was produced. See
+`KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.

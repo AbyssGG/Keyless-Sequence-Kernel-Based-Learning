@@ -848,3 +848,16 @@ KSKBL originality claims. This does not establish complete-model equivalence
 to a kernel whose role is part of inference and learning. No new candidate
 was opened; no originality certification is made. See
 KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md.
+
+## Online RKHS state-transition prior art — 2026-12-05
+
+Tobar et al. (2015) already use a positive-definite Gaussian kernel expansion
+to parameterize a latent causal state transition and update its mixing-weight
+posterior and support dictionary online. This is direct mechanism-family
+prior art. It does not prove full-model equivalence to a KSKBL neural layer:
+the objective is probabilistic latent-state identification and filtering,
+and the support dictionary may grow. A KSKBL proposal may not claim the broad
+kernelized transition or online kernel dictionary as its own novelty. No new
+candidate was opened, no originality certification is made, and human review
+remains required. See
+`KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md`.
