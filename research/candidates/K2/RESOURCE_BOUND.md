@@ -568,3 +568,16 @@ mechanism or nontrivial capacity theorem. Relevant equations and assumptions
 are recorded in `../../SIMILARITY_AUDIT.md`; source and access details are in
 `../../PRIOR_ART.md`. Alvarez's preprint results were not independently
 reproduced, and peer-review status was not verified.
+
+## Withdrawn long-context recall bound: 2026-12-05
+
+Zhou's arXiv:2605.05066v1 proposed a closely related finite-state
+associative-recall bound, but the official v2 record withdraws the paper and
+identifies a missing query-key condition in its data-processing step and a
+nonpositive-denominator issue. Do not cite the v1 result as established.
+Conditioning on all value-independent task randomness yields a standard
+finite-state bound for that specific task, with the exact conditional-Fano
+constant. This differs from K2's arbitrary family of finite-horizon
+predictive laws and TV packing formulation; neither result defines a learning
+mechanism. Details are in
+`../../LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md` and P149.

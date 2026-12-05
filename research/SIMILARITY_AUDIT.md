@@ -2728,3 +2728,20 @@ nonzero state-only block on the full, unbounded domain; bounded-domain
 stability is not settled by that statement. K3/K13 remain rejected under
 their existing signature-kernel findings. See
 `TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md` and P148.
+
+## Fixed-state recall-capacity proof audit — 2026-12-05
+
+Zhou's *The Impossibility Triangle of Long-Context Modeling* is relevant
+information-theoretic prior art for arbitrary associative recall, but the
+official arXiv record marks v2 as withdrawn. Its v1 proof omits conditioning
+on the query key in a data-processing step and uses a coarse information
+lower bound whose denominator can be nonpositive within the stated accuracy
+range. The official withdrawal note acknowledges both issues. Conditioning
+on all value-independent task randomness and applying exact conditional
+Fano yields a valid finite-state bound for the specified independent-value
+recall task. This is standard information theory, not a new KSKBL result.
+
+The paper does not define a KSKBL kernel operator or a sequence-learning
+algorithm. The scoped capacity constraint does not rule out learning or
+prediction on structured sources. No candidate status changes. See
+`LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md` and P149.

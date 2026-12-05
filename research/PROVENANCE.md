@@ -1327,3 +1327,17 @@ positive-definite sequence kernels or learning objectives. The source's
 reported experiments were not reproduced, and no source code or data were
 used. No candidate, implementation, or test was created. See
 `TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md` and P148.
+
+## Research artifact provenance — withdrawn long-context capacity audit
+
+- Artifact: `research/LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md`, P149,
+  and cross-references in the research indexes.
+- Source: Yan Zhou, arXiv:2605.05066v1 (2026-05-06). The official record marks
+  v2 as withdrawn and states the proof errors summarized in the audit.
+- Work performed: inspected the official arXiv v1 paper and withdrawal notice;
+  checked the recall definitions and information-theoretic proof; independently
+  wrote a conditional-Fano derivation conditioning on all value-independent
+  task randomness.
+- No source code, data, figures, reported experiments, or architecture
+  implementations were copied or reproduced. No KSKBL candidate or originality
+  certification was produced. Human review remains pending.

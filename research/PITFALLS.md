@@ -2418,3 +2418,26 @@ When comparing high-order recurrences, state the coefficient constraints,
 state dimension, and parameter count. Keep global Lipschitz claims separate
 from bounded-domain stability and trajectory behavior. See
 `TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md`.
+
+### P149: applying data processing without conditioning on a query key
+
+**Trap.** Claiming that a bounded recurrent state must contain all information
+needed by a query-dependent decoder using the unconditional inequality
+`I(value; state) >= I(value; decoded answer)`. If the decoder also receives a
+key or other task variable, that inequality does not follow unless the key is
+included in the Markov chain or conditioned on.
+
+**Evidence.** Zhou's withdrawn v1, *The Impossibility Triangle of Long-Context
+Modeling* (arXiv:2605.05066v1), uses this step in Equation 11. Its official v2
+withdrawal notice cites the omitted query key and an insufficient positivity
+condition in the bound. Conditioning on the complete value-independent task
+randomness `U` gives the valid route
+`I(V_i; decoded_i | U) <= I(V_i; state | U)`, followed by conditional Fano
+and the finite-state entropy bound. The resulting exact constant is
+`log2(A) - h2(epsilon) - epsilon*log2(A - 1)` for alphabet size `A`.
+
+**Control.** Write the decoder's full input before applying data processing.
+Condition on query keys and other value-independent side information, verify
+the conditional independence assumptions, and use a Fano constant that is
+positive over the stated error range. Do not cite the withdrawn theorem as
+valid. See `LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md`.

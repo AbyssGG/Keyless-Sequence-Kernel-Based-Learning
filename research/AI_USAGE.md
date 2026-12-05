@@ -1271,3 +1271,15 @@ K3 and K13 with a constant coordinate. I did not reproduce supplementary
 proofs, reported experiments, or use third-party code or data. No KSKBL
 candidate or implementation was created. See
 `TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md` and P148.
+
+## Withdrawn long-context capacity-paper audit: 2026-12-05
+
+AI-assisted browsing inspected the official arXiv v1 text and v2 withdrawal
+notice for Yan Zhou's *The Impossibility Triangle of Long-Context Modeling*.
+The audit recorded the source's withdrawal status and author-identified proof
+errors, then independently derived the finite-state recall bound using
+conditional Fano with query keys included in the conditioned task randomness.
+The proof uses standard information theory and is not claimed as an original
+KSKBL result. Experiments, code, and architecture classifications were not
+reproduced. No candidate or implementation was created. See
+`LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md` and P149.

@@ -1002,3 +1002,15 @@ interpretations. It does not alter either candidate's existing Rejected
 status. The literature search remains
 non-exhaustive and human review remains pending. See
 `TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md` and P148.
+
+## Fixed-state recall-capacity audit — 2026-12-05
+
+Zhou's arXiv:2605.05066v1 is recorded only as withdrawn prior art for
+resource-limited associative recall. The official v2 withdrawal note states
+that the v1 main proof omitted the query key in a data-processing step and
+used an insufficient positivity condition. A conditional-Fano derivation
+supports a finite-state bound for the stated independent-value task, but this
+is standard information theory and supplies no KSKBL mechanism or originality
+claim. No candidate was opened or admitted. The source's experiments and
+architecture taxonomy were not reproduced; human review remains pending. See
+`LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md` and P149.

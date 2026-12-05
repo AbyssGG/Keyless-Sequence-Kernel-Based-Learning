@@ -1349,3 +1349,26 @@ distinct kernel-dependent inference mechanism to be compared on its own. Its
 non-Lipschitz theorem is global over unbounded states and inputs under a
 nonzero state-only tensor block; it is not a bounded-trajectory divergence
 claim. See `TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md` and P148.
+
+## Fixed-state capacity for arbitrary associative recall
+
+The v1 of Zhou's *The Impossibility Triangle of Long-Context Modeling* is
+withdrawn. Its official v2 notice identifies two proof errors, so the v1 main
+theorem and architecture taxonomy are not established evidence. A conditional-
+Fano argument still gives a standard scoped constraint: if a finite state
+with at most `q` bits must answer each of `n` independent, uniform value
+queries with error at most `epsilon`, then
+
+    n * (log2(A) - h2(epsilon) - epsilon * log2(A - 1)) <= q
+
+for alphabet size `A` and above-chance accuracy. Condition on all
+value-independent task randomness, including query keys, before applying data
+processing. The denominator is positive for every
+`epsilon < 1 - 1/A`; the coarser constant `(1 - epsilon) * log2(A) - 1`
+used in the withdrawn v1 need not be positive throughout that range.
+
+This limits arbitrary-value recall from bounded state. It does not limit
+prediction on structured sources or establish a general lower bound on
+sequence-learning quality. The kernel choice cannot increase the state
+entropy available for this task. See
+`LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md` and P149.

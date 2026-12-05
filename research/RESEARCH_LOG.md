@@ -3395,3 +3395,19 @@ Jacobian conclusion. No code, tests, experiments, or candidate were added;
 no candidate status changed. Phase 1 remains in progress; Phase 3 remains
 open; Phases 4–6 remain incomplete. See
 `TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md` and P148.
+
+## Phase 1/2 follow-up — Withdrawn long-context recall bound, 2026-12-05
+
+Inspected Yan Zhou's official arXiv v1 and v2 records for *The Impossibility
+Triangle of Long-Context Modeling*. The v2 notice withdraws the paper and
+identifies the omitted query-key conditioning in Equation 11 and an insufficient
+positivity condition in the stated bound. I independently re-derived a
+finite-state bound for the narrowly specified independent-uniform-value recall
+task by conditioning on all value-independent task randomness and applying
+conditional Fano. The bound is standard information theory; it does not define
+a KSKBL operator or establish a new theorem contribution. I also noted that
+Theorem 14's finite-precision interpretation requires a more explicit
+quantization or noise model; this concern is separate from the stated withdrawal
+reasons. No candidate, code, test, or experiment was added. Phase 1 remains in
+progress, Phase 3 remains open, and Phases 4–6 remain incomplete. See
+`LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md` and P149.
