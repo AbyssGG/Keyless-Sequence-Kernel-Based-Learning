@@ -3201,3 +3201,24 @@ similarity audits, provenance, Phase 2 status, and P139. No candidate, core
 code, test, benchmark, or experiment was added. K2 remains rejected, Phase 3
 remains open, and Phases 4–6 remain incomplete. See
 `candidates/K2/RESOURCE_BOUND.md`.
+
+## Phase 2 — K2 diagnostic consistency rerun, 2026-12-05
+
+Inspected `finite_state_capacity_witness.py` and
+`tests/test_k2_state_capacity.py` against the point-mass minimax derivation.
+The implementation uses exact rational arithmetic for
+`(ceil(J / M) - 1) / ceil(J / M)` and returns zero when every law can receive
+its own state. The exhaustive test enumerates assignments only through six
+laws and independently checks the smallest possible largest cluster; it does
+not optimize arbitrary decoder distributions or prove the TV radius formula.
+The targeted command below passed all 15 tests in 0.04 seconds on Python
+3.14.7:
+
+```shell
+.venv\Scripts\python.exe -m pytest -q tests/test_k2_state_capacity.py
+```
+
+The code matches the scoped diagnostic, not the general packing,
+recursive-closure, finite-bit, or log-loss statements. No code or test was
+changed. This does not close Phase 5 for KSKBL; K2 remains rejected and Phases
+3–6 remain gated on an admitted candidate.

@@ -1154,5 +1154,7 @@ repository's TV convention. The KL/log-loss identity and triangle-inequality
 packing corollary were derived for the explicitly stated finite-block,
 per-history setting. No third-party code, data, or figures were used. No
 candidate, implementation, test, experiment, or originality certification
-was produced. The result is recorded as a standard implication and does not
-change K2's rejected status.
+was produced. The existing K2 diagnostic test was subsequently rerun: 15
+tests passed in 0.04 seconds on Python 3.14.7. No test was authored for the
+corollary or general theorem. The result is recorded as a standard implication
+and does not change K2's rejected status.

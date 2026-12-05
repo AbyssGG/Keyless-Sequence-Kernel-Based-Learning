@@ -65,6 +65,17 @@ Pyink left the script unchanged and Pylint rated it 10.00/10. These results
 validate only the rejected pooling arithmetic and existing diagnostic suite;
 they do not satisfy Phases 5 or 6 for KSKBL.
 
+The K2 consistency audit ran the following command on 2026-12-05 with Python
+3.14.7; 15 tests passed in 0.04 seconds:
+
+```shell
+.venv\Scripts\python.exe -m pytest -q tests/test_k2_state_capacity.py
+```
+
+This targeted run checks only the existing point-mass diagnostic arithmetic
+and small-partition enumeration. It does not prove the general TV packing or
+minimax results and does not validate a KSKBL core.
+
 ## Gate to continue
 
 Do not implement a rejected candidate as the formal core to make the phase

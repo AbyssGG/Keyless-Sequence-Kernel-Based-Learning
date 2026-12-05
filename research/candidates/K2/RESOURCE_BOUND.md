@@ -129,6 +129,12 @@ partition-counting step. They do not numerically optimize decoder
 distributions, establish the analytic TV minimax bound, verify the general
 triangle-inequality proposition, or test a sequence-learning model.
 
+The existing targeted regression was rerun on 2026-12-05 with Python 3.14.7:
+`tests/test_k2_state_capacity.py` reported 15 passed in 0.04 seconds. This
+checks the finite closed-form arithmetic, input validation, and exhaustive
+small-partition cluster term described above. It does not test the analytic
+minimax argument or any general state-capacity claim.
+
 ## Corollary under worst-case block log loss
 
 Fix a finite block alphabet, update count, and prediction horizon. Let
