@@ -199,6 +199,108 @@ target neural architecture narrows the model-class claim but does not erase
 that broad mechanism overlap. The reviewed equations still do not establish
 complete-model equivalence to an unspecified KSKBL neural learner.
 
+The Gaussian-process kernel is defined over process inputs \(x\) (time
+coordinates in the one-dimensional forecasting setting); the full-history
+memory comes from time-varying interdomain basis functionals and their
+variational posterior. The paper does not define a pairwise Mercer kernel
+\(k(H,H')\) directly between complete sequence histories. Thus, the broad
+operational category overlap is not evidence of a complete-history kernel
+or of full-model equivalence to KSKBL.
+
+## Variational state transfer and objective
+
+The recurrent kernel statistics are part of an online sparse variational
+Gaussian-process learner, not merely a feature recurrence. At a task/time
+boundary \(t_1\), let the previous posterior be
+\(q_{t_1}(u_{t_1})\). At \(t_2>t_1\), the method introduces a current
+variational posterior \(q_{t_2}(u_{t_2})\) and transfers it into the old
+inducing-variable coordinates using
+
+\[
+\widetilde q_{t_2}(u_{t_1})
+=\int p_{t_2}(u_{t_1}\mid u_{t_2})q_{t_2}(u_{t_2})\,du_{t_2}.
+\]
+
+Its online objective (Eq. 3) is
+
+\[
+\begin{aligned}
+\mathcal J_{t_2}={}&
+\sum_{i\in\mathcal D_{t_2}}
+\mathbb E_{q_{t_2}(f_i)}[\log p_{t_2}(y_i\mid f_i)]\\
+&+\operatorname{KL}(\widetilde q_{t_2}(u_{t_1})\Vert p_{t_1}(u_{t_1}))
+-\operatorname{KL}(\widetilde q_{t_2}(u_{t_1})\Vert q_{t_1}(u_{t_1}))\\
+&-\operatorname{KL}(q_{t_2}(u_{t_2})\Vert p_{t_2}(u_{t_2})).
+\end{aligned}
+\]
+
+Thus the new batch likelihood, current GP prior, and transported previous
+posterior all affect learning. This is a substantive online-learning
+mechanism and strengthens the broad category overlap above. It remains an
+online variational GP objective, not a deterministic neural next-token loss.
+
+### Gaussian transport identity and printed-algorithm inconsistency
+
+The conditional-Gaussian definition gives a direct check on the transport
+formulas. Suppose the joint prior at \(t_2\) is zero-mean Gaussian with
+covariance blocks
+
+\[
+\operatorname{Cov}\!\begin{pmatrix}u_{t_1}\\u_{t_2}\end{pmatrix}
+=\begin{pmatrix}K_{11}&K_{12}\\K_{21}&K_{22}\end{pmatrix},
+\qquad K_{21}=K_{12}^{\top},
+\]
+
+Assume \(K_{22}\) is nonsingular and
+\(q_{t_2}(u_{t_2})=\mathcal N(m_2,S_2)\). Standard Gaussian conditioning
+gives
+\[
+p(u_{t_1}\mid u_{t_2})
+=\mathcal N(Au_{t_2},\Sigma),\qquad
+A=K_{12}K_{22}^{-1},\qquad
+\Sigma=K_{11}-K_{12}K_{22}^{-1}K_{21}.
+\]
+Equivalently, the conditional draw can be written as
+\(u_{t_1}=Au_{t_2}+\varepsilon\), where
+\(\varepsilon\sim\mathcal N(0,\Sigma)\) is independent of \(u_{t_2}\).
+Marginalizing this affine Gaussian under
+\(q_{t_2}(u_{t_2})=\mathcal N(m_2,S_2)\) gives
+
+\[
+\widetilde m=K_{12}K_{22}^{-1}m_2,
+\]
+
+\[
+\widetilde S=K_{11}-K_{12}K_{22}^{-1}K_{21}
++K_{12}K_{22}^{-1}S_2K_{22}^{-1}K_{21}.
+\]
+
+The equations in Appendix E, Algorithm 2, as typeset in the inspected
+arXiv v4 source omit \(K_{22}^{-1}\) in the mean transport and omit the
+corresponding inverse factors in the covariance's posterior-uncertainty
+term. In the source archive, the printed terms are
+\(\widetilde m_{\mathrm{Alg2}}=K_{12}K_{22}m_2\) and
+\(K_{12}K_{22}S_2K_{22}^{\top}K_{21}\), respectively. The main-text
+definition of \(\widetilde q\) implies the formulas above under the stated
+Gaussian assumptions. This is an apparent equation-level inconsistency in
+the printed pseudocode; this audit did not inspect the released
+implementation or determine whether the omission is a typesetting error.
+Therefore, the objective and intended transport are prior art, but the
+literal Appendix E transport lines are not treated as a verified executable
+recurrence.
+
+### Retained-state scale
+
+For one scalar-output GP with \(M\) inducing variables, the variational mean
+has \(M\) entries, while its full covariance \(S\) and prior covariance
+\(K_{uu}\) each have \(M^2\) entries. A task-boundary transport also uses
+cross-covariance blocks of size \(M\times M\). The retained dense state is
+therefore \(O(M^2)\) per GP output, independent of the total history length
+when \(M\) is fixed; a new batch of \(B\) observations additionally needs
+cross-covariance working storage of size \(B\times M\). Independent latent
+GP outputs multiply this storage by their count. This shape-based accounting
+does not establish a speed advantage or a minimal-memory implementation.
+
 ## Functional approximation bound
 
 The paper also separates function-space coverage error from learned-memory

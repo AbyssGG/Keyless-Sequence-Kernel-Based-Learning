@@ -82,8 +82,13 @@ variables, updates their kernel statistics recurrently, and performs online
 variational learning. In its time-series setting, this satisfies the
 project's broad operational Keyless, Sequence, Kernel-Based, and Learning
 predicates by equation-level inference, although it is a probabilistic GP
-rather than the target neural architecture. See the detailed prior-art
-classification in `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
+rather than the target neural architecture. Its kernel acts on process
+inputs and determines the inducing statistics; the paper does not define a
+pairwise kernel over complete histories. Its dense variational covariance
+uses \(O(M^2)\) retained storage for \(M\) inducing variables. The paper's
+Appendix E posterior-transport equations also have an apparent missing-
+inverse inconsistency against its main-text Gaussian definition; see the
+detailed audit in `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
 
 Automata-based string sequence kernels are also established. Bellaouar et al.
 report representing subsequence features with weighted automata and

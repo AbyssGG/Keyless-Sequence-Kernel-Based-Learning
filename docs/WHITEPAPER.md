@@ -140,7 +140,14 @@ operational Keyless, Sequence, Kernel-Based, and Learning predicates by
 equation-level inference. It is direct prior art for that broad category,
 although its model is an online variational Gaussian process rather than
 the target deterministic neural architecture. This model-class distinction
-does not erase the shared recurrent kernel-functional mechanism.
+does not erase the shared recurrent kernel-functional mechanism. The GP
+kernel acts on process inputs rather than defining a pairwise kernel over
+complete histories. Its dense
+variational covariance requires \(O(M^2)\) retained storage for \(M\)
+inducing variables. In the [arXiv v4 full text](https://arxiv.org/abs/2502.08736),
+Appendix E Algorithm 2 also appears to omit inverse factors required by the
+main-text Gaussian transport definition; the released implementation has
+not been checked, so this is recorded as a printed-equation inconsistency.
 
 The term keyless also has direct prior art. Keyless Attention replaces the key
 projection with a learned value-space routing map but retains query-conditioned

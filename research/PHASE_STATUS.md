@@ -989,11 +989,17 @@ the inspected paper. OHSVGP already derives recurrent HiPPO interdomain
 kernel cross-covariance and covariance updates. In its time-series setting,
 equation-level review indicates that it meets the broad operational
 Keyless, Sequence, Kernel-Based, and Learning predicates; its GP model class
-does not erase this category overlap. The source's cross-covariance
+does not erase this category overlap. Its GP kernel acts on process inputs,
+not complete histories. The source's cross-covariance
 equation has a row/column notation ambiguity, recorded separately from the
 dimensionally consistent interpretation. Its reported numerical-stability
-finding was not reproduced. This prevents treating generic recurrence as an
-open novelty gap, but does not establish complete-model equivalence to a
-neural KSKBL architecture. No K15, code, test, or experiment was created.
+finding was not reproduced. The online variational objective confirms that
+learning is part of the method; dense full-covariance storage is
+quadratic in inducing dimension. A Gaussian-conditioning derivation also
+found inverse factors missing from the printed Appendix E Algorithm 2
+transport equations. This is an apparent source inconsistency, not evidence
+that the released implementation is defective. Generic recurrence is not an
+open novelty gap, but complete-model equivalence to a neural KSKBL
+architecture is not established. No K15, code, test, or experiment was created.
 Phase 1 remains in progress, Phase 3 remains open, and Phases 4–6 remain
 incomplete. Human review remains pending.

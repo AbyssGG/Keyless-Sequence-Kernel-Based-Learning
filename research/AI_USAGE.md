@@ -900,4 +900,7 @@ equation-level application of the repository criteria classifies OHSVGP's
 time-series setting as broad keyless sequence-kernel-learning prior art,
 while preserving the distinction between its probabilistic GP model and
 the target neural architecture. Source-reported stability findings were
-not reproduced and are not treated as KSKBL evidence.
+not reproduced and are not treated as KSKBL evidence. A direct Gaussian
+conditioning derivation also found apparent missing inverse factors in the
+Appendix E transport pseudocode; the project records the discrepancy without
+assuming whether it is a typesetting error or an implementation defect.

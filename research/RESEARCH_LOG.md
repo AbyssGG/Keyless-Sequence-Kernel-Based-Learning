@@ -2624,16 +2624,55 @@ geometry is already occupied; any future candidate needs a specific
 operator difference and task-level reason beyond transferring HiPPO updates
 into another model class.
 
+### OHSVGP variational state and transport audit
+
+The official arXiv v4 full text and source archive were inspected for the
+online objective and Appendix E Algorithm 2. The main text defines the
+transported old-coordinate posterior as
+\(\widetilde q_{t_2}(u_{t_1})=\int
+p_{t_2}(u_{t_1}\mid u_{t_2})q_{t_2}(u_{t_2})du_{t_2}\). Eq. 3 combines the
+expected log likelihood on the new batch with KL correction terms for this
+transported posterior, the old posterior, and the current inducing prior.
+This confirms an explicit online learning rule, not merely a covariance
+feature update.
+
+As an independent mathematical check, write the joint prior covariance at
+\(t_2\) in blocks \(K_{ij}=\operatorname{Cov}(u_{t_i},u_{t_j})\), with
+\(K_{21}=K_{12}^{\top}\) and nonsingular \(K_{22}\). Gaussian conditioning
+gives
+\[
+\widetilde m=K_{12}K_{22}^{-1}m_2,\qquad
+\widetilde S=K_{11}-K_{12}K_{22}^{-1}K_{21}
++K_{12}K_{22}^{-1}S_2K_{22}^{-1}K_{21}.
+\]
+However, the inspected Appendix E source prints the mean without
+\(K_{22}^{-1}\), and its posterior-uncertainty covariance term omits the
+corresponding inverse factors. The source archive confirms the printed
+expressions; this appears inconsistent with the distribution definition and
+standard Gaussian conditioning. It may be a typesetting error. The released
+implementation was not inspected, and no claim is made that the full method
+or code is invalid. The prior-art record therefore recognizes OHSVGP's
+stated online GP learner while marking the literal Appendix E transport as
+unverified.
+
+For one GP output, the retained variational mean is \(M\)-dimensional and
+the full variational and inducing covariance matrices are \(M\times M\), so
+dense retained state is \(O(M^2)\), independent of total history length
+when \(M\) is fixed. A batch of \(B\) observations additionally needs
+\(B\times M\) cross-covariance working storage. This is a shape-based
+accounting, not a reproduced resource measurement.
+
 ### Decision and record
 
-No candidate was opened because this screen identifies occupied
-kernelized-function-memory components but no unmet task-specific learning
-problem or independent causal update. Added
-`HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`, P108, and cross-references to
-the prior-art, similarity-audit, design-space, phase-status, originality,
-AI-use, provenance, and whitepaper records. The equation audit also added
-P109–P111 for recurrent-kernel overlap, tensor-orientation checks, and
-model-class dismissal. K0–K14 remain rejected; Phase 3
+No KSKBL candidate was opened: this screen identifies occupied
+kernelized-function-memory components and broad OHSVGP category prior art,
+but no specific unmet task with an independently derived mechanism distinct
+from them. Added `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`, P108, and
+cross-references to the prior-art, similarity-audit, design-space,
+phase-status, originality, AI-use, provenance, and whitepaper records. The
+equation audit also added P109–P112 for recurrent-kernel overlap,
+tensor-orientation checks, model-class dismissal, and Gaussian-transport
+verification. K0–K14 remain rejected; Phase 3
 remains open and Phases 4–6 remain incomplete. No code, test, benchmark,
 training run, or experiment was created. The paper's reported results were
 not reproduced. Human review remains pending; the search is targeted, not

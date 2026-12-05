@@ -657,6 +657,9 @@ meet the project's broad operational Keyless, Sequence, Kernel-Based, and
 Learning predicates by equation-level inference. It is direct prior art for
 the broad category, not a complete-equivalence result for an unspecified
 neural KSKBL architecture. The difference in model class and objective
-limits the scope of equivalence but does not erase mechanism overlap. No
-KSKBL candidate is admitted from this comparison; see the equation-level
-audit and P109–P111.
+limits the scope of equivalence but does not erase mechanism overlap. The
+paper's Appendix E posterior-transport equations appear to omit inverse
+factors required by its main-text Gaussian definition; this uncertainty
+limits claims about the literal pseudocode, not the existence of the stated
+online GP mechanism. No KSKBL candidate is admitted from this comparison;
+see the equation-level audit and P109–P112.

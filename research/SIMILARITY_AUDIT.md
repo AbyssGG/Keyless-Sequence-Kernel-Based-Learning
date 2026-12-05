@@ -2231,6 +2231,32 @@ make it a deterministic neural architecture or establish complete-model
 equivalence to an unspecified KSKBL model. It does occupy the broad
 keyless sequence-kernel-learning category, so a neural model-class
 distinction alone cannot support a broad first-of-category claim.
+The GP covariance acts on process inputs (time coordinates in the scalar
+time-series case), while history enters through the evolving inducing
+functionals; OHSVGP does not explicitly define a Mercer kernel between
+complete sequence histories. This scopes the overlap without erasing its
+kernel-dependent causal state computation.
+
+The online learning mechanism is explicit in Eq. 3: the new-batch expected
+log likelihood is combined with KL terms for the current inducing posterior
+and for \(\widetilde q_{t_2}(u_{t_1})=
+\int p_{t_2}(u_{t_1}\mid u_{t_2})q_{t_2}(u_{t_2})du_{t_2}\), the current
+posterior transported into the previous inducing coordinates. For one
+output with \(M\) inducing variables, a full Gaussian covariance and kernel
+covariance each require \(O(M^2)\) retained storage. This is bounded in
+history length when \(M\) is fixed, but it is not an \(O(M)\) state.
+
+There is also a source-equation caveat. Under a joint Gaussian with covariance
+blocks \(K_{ij}\), standard conditioning requires
+\(\widetilde m=K_{12}K_{22}^{-1}m_2\) and
+\(\widetilde S=K_{11}-K_{12}K_{22}^{-1}K_{21}
++K_{12}K_{22}^{-1}S_2K_{22}^{-1}K_{21}\). Appendix E, Algorithm 2, in
+the inspected arXiv v4 source appears to omit inverse factors in its printed
+mean and covariance transport formulas. The objective's main-text
+definition still specifies the transported distribution. Without inspecting
+the released implementation, the audit treats this as an apparent
+pseudocode inconsistency, not as proof that the entire OHSVGP method is
+invalid. See `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md` and P112.
 
 There is a streaming complication in the published parameterization:
 \(a_P(t)=(t-t_{\min})/s_P\) depends on the observed support. When a new

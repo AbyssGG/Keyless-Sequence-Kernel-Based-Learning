@@ -1629,3 +1629,25 @@ and from the project's neural model-class objective. A model-class
 distinction can limit scope, but it does not erase shared core computation
 or justify a broad first-of-category claim. See the equation-level OHSVGP
 classification in `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
+
+### P112: trusting a variational transport formula without deriving it
+
+**Trap.** Treating a pseudocode equation for transporting a Gaussian
+posterior between inducing-variable bases as correct without checking its
+conditional mean and covariance.
+
+**Evidence.** OHSVGP defines the transported posterior through
+\(\widetilde q(u_1)=\int p(u_1\mid u_2)q(u_2)\,du_2\). For joint Gaussian
+blocks \(K_{ij}\) with nonsingular \(K_{22}\), Gaussian conditioning
+requires \(\widetilde m=K_{12}K_{22}^{-1}m_2\) and
+\(\widetilde S=K_{11}-K_{12}K_{22}^{-1}K_{21}
++K_{12}K_{22}^{-1}S_2K_{22}^{-1}K_{21}\). The inspected arXiv v4
+Appendix E, Algorithm 2, omits inverse factors in the printed transport
+formulas.
+
+**Control.** Record the main-text distribution definition, state shapes,
+assumptions, independent derivation, and printed pseudocode separately.
+Treat this as an apparent equation-level inconsistency, not proof that the
+entire method or released implementation is invalid. Do not copy the
+printed transport into a candidate unless the discrepancy is resolved. See
+`HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.

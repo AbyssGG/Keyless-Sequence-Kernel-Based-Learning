@@ -1011,5 +1011,8 @@ model-class difference does not erase that category overlap.
 Neither detail establishes an originality gap: a future mechanism still
 needs its own task, kernel domain, causal update, learning objective, and
 equation-level comparison, including OHSVGP's exact equations and
-variational posterior update. See
+variational posterior update. Its dense Gaussian posterior state is
+quadratic in the inducing dimension, and Appendix E's printed posterior
+transport appears to omit inverse factors implied by its main-text
+definition. See
 `HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md`.
