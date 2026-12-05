@@ -583,6 +583,17 @@ state-coordinate identity and finite Gram positivity only.
 See research/candidates/K9/DERIVATION.md,
 PRIOR_ART.md, SIMILARITY_AUDIT.md, and P48–P50 in PITFALLS.md.
 
+The official FRACTAL arXiv v1 full text has now been checked. It directly
+extends the fractional-memory prior-art boundary beyond finite exponential
+approximations: its fractional measure generates Jacobi/HiPPO projection
+dynamics, which are relaxed to an LTI multi-mode SSM. The unaugmented scalar
+LTI filter intersects the general K9 fixed-mode form, but FRACTAL's complete
+LTV and neural architecture is not equivalent to K9. Its temporal measure
+and projection basis also do not by themselves define a Mercer kernel over
+histories. The v1 matrix equations have endpoint-integrability and operator
+definition inconsistencies; see `FRACTAL_PRIOR_ART_AUDIT.md`. These issues
+do not create a new candidate or a reason to reuse the mechanism.
+
 ### Query-free stable weighted pooling
 
 K10 asked whether learned itemwise scalar scores could provide a causal,

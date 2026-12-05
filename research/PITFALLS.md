@@ -2492,3 +2492,38 @@ endpoint cases such as lag zero before accepting a uniform error claim.
 Separate a mechanism's prior-art status from the validity of a particular
 paper's proof. Record any issue as version-scoped and avoid claiming that a
 corrected theorem is impossible. See `VORT_PRIOR_ART_AUDIT.md`.
+
+### P152: trusting singular Galerkin operators and unchecked discretizations
+
+**Trap.** Accepting a finite Galerkin matrix, triangularity, or quadrature
+result when the displayed operator has a non-integrable endpoint singularity
+and the proof silently treats it as degree-preserving.
+
+**Evidence.** In FRACTAL arXiv v1, main-text Eq. (8) omits the fractional
+rational term that Appendix F Eq. (47) includes. If Eq. (47) is used with the
+stated weight \(w(\eta)=(1-\eta)^{-\alpha}\), its added term has integrand
+proportional near \(\eta=1\) to
+\((1-\eta)^{-1-\alpha}P_n(1)P_k(1)\), whose positive integral diverges for
+every \(\alpha>0\). Eq. (48) does not define a finite-part pairing or
+subtraction rule. The rational factor also does not map degree-\(n\)
+polynomials to degree-\(n\) polynomials, so the stated lower-triangularity
+argument does not follow. These findings are scoped to the inspected v1
+equations and do not establish that a corrected regularized operator is
+impossible.
+
+The same version also defines Eq. (11) as \(\dot{x}=-Ax+Bu\), but the main-
+text discretization paragraph prints \(\bar B=A^{-1}(e^{-\Delta A}-I)B\).
+Direct integration of the stated ODE gives \(A^{-1}(I-e^{-\Delta A})B\).
+Appendix H Eq. (59) uses the latter sign, so the two source sections disagree.
+The implementation was not inspected, and no claim is made about which form
+was used in reported experiments.
+
+**Control.** Derive the weak formulation including moving-boundary terms
+before forming matrix entries. For every basis pair, check endpoint
+integrability and specify any principal value, finite part, or cancellation
+within the definition of the bilinear form. Derive each discretization input
+coefficient from the continuous-time integral and cross-check the appendix
+and implementation. Do not infer coefficient signs from pointwise positivity
+or degree structure from a rational operator. Keep prior-art relevance
+separate from a source's proof validity. See
+`FRACTAL_PRIOR_ART_AUDIT.md`.

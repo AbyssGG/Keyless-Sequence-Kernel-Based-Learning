@@ -3463,3 +3463,34 @@ paper's proofs and experiments were not reproduced. Recorded the audit in
 `VORT_PRIOR_ART_AUDIT.md`, added P151, and updated K9's prior-art records. No
 candidate, code, test, or experiment was added. K9 remains rejected; Phases
 4–6 remain incomplete.
+
+## Phase 1/2 follow-up — FRACTAL fractional-measure SSM audit, 2026-12-05
+
+Inspected the official arXiv v1 full HTML for Li et al.'s FRACTAL and its
+PMLR record. FRACTAL defines a normalized endpoint-singular power-law measure,
+Jacobi/HiPPO projection states, an LTV update, and an LTI diagonal-mode
+architecture. This is direct prior art for fractional recurrent memory. The
+unaugmented scalar LTI filter intersects K9's general fixed-readout
+exponential-mode family under matched real rates and coefficients; it is not
+equivalence of the full FRACTAL or K9 systems. FRACTAL's displayed mechanism
+is operationally Keyless. The paper does not formulate a Mercer sequence-
+history kernel as its learning mechanism. Its finite projection coefficients
+can be interpreted as a feature map, but the source does not establish the
+project's operative-kernel and learning-rule conditions; this screen leaves
+formal Kernel-Based eligibility unresolved.
+
+The v1 equations have an operator mismatch: main-text Eq. (8) omits the
+fractional rational term that Appendix F Eq. (47) includes. If the latter is
+used, the ordinary weighted inner products in Eq. (48) diverge at the right
+endpoint for every positive singularity index. The stated degree-preserving
+argument for this rational operator also does not establish triangularity.
+The main-text zero-order-hold input coefficient has the opposite sign from
+Appendix H Eq. (59) and the direct integral of the stated ODE; the
+implementation was not inspected.
+These are scoped issues in the displayed v1 derivation; a corrected,
+regularized operator is not ruled out and the finding does not create a
+novelty claim. Added `FRACTAL_PRIOR_ART_AUDIT.md` and P152, corrected the K9
+source-access record, and updated the related design-space, originality,
+similarity, prior-art, phase, and provenance entries. No candidate, code,
+test, or experiment was added. K9 remains rejected; Phase 3 is open and
+Phases 4–6 remain incomplete. No reported result was reproduced.

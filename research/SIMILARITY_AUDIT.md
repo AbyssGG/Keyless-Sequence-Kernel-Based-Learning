@@ -2752,3 +2752,46 @@ The paper does not define a KSKBL kernel operator or a sequence-learning
 algorithm. The scoped capacity constraint does not rule out learning or
 prediction on structured sources. No candidate status changes. See
 `LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md` and P149.
+
+## FRACTAL fractional-measure SSM — equation-level comparison and proof audit
+
+The official arXiv v1 defines a normalized endpoint-singular measure
+\(d\mu^{(t)}(x)=(1-\alpha)t^{\alpha-1}(t-x)^{-\alpha}dx\), projects history
+onto Jacobi polynomials, derives an LTV HiPPO-style state, then relaxes it to
+an LTI SSM and diagonal mode bank. It is direct prior art for fractional
+power-law memory and recurrent projection-state construction. In the
+unaugmented scalar LTI setting, every diagonal mode has real decay
+\(\exp(-\Delta(n+1))\); its fixed-coefficient impulse response is therefore
+within the general finite positive-real-pole, fixed-readout filter form
+allowed by K9 when rates and readouts match. This is a restricted linear
+filter intersection, not equivalence of the LTV projection, multi-channel
+FRACTAL layer, optional complex-augmented modes, or full models.
+
+The state update uses no current-query comparison against token-indexed
+historical keys, so it is operationally Keyless under the repository rule.
+The paper does not define a positive-definite kernel on prefix histories as
+its learning mechanism. The temporal measure is not itself a Mercer sequence
+kernel. Its finite projection coefficients can be interpreted as a feature
+map on continuous histories and induce a finite-rank PSD Gram function, but a
+post-hoc state-feature Gram interpretation is insufficient under
+`research/FOUNDATIONS.md`. Since the paper does not formulate that kernel or
+show the project's operative-kernel learning conditions, this screen leaves
+formal Kernel-Based eligibility unresolved rather than inferring a pass or a
+failure from terminology alone.
+
+The arXiv v1 matrix derivation is internally unresolved as printed. Main-text
+Eq. (8) uses \(\mathcal L_0=P_n+(1+\eta)P_n'\); Appendix F Eq. (47) adds
+\(\alpha(1+\eta)(1-\eta)^{-1}P_n\), but Eq. (9) points to Eq. (8). If the
+Appendix F operator is intended, Eq. (48)'s ordinary weighted inner product
+contains an endpoint term proportional to
+\((1-\eta)^{-1-\alpha}P_n(1)P_k(1)\), which diverges for \(\alpha>0\).
+The paper notes a diagonal singularity but does not define a regularized
+pairing for all entries. Its proof that the rational operator preserves
+polynomial degree, hence yields a lower-triangular matrix, does not follow
+from the displayed operator. The main-text ZOH formula also uses the opposite
+sign for \(\bar B\) from Appendix H Eq. (59) and the direct ODE integral.
+These observations are scoped to arXiv v1;
+they do not disprove every possible regularized fractional projection or
+reduce the work's prior-art relevance. No equations were copied into code and
+no result was reproduced. See `FRACTAL_PRIOR_ART_AUDIT.md`, K9's audit, and
+P152. No candidate status changed.

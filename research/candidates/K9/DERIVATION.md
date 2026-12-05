@@ -7,7 +7,7 @@
 - Similarity classification: The proposed state is a finite bank of diagonal exponential modes. The power-law target is represented by a positive Laplace mixture and then discretized as a sum of exponentials. This is established fractional-memory / state-space construction; its one-mode case is K0. The explicit history kernel is an ordinary inner product of recurrent features.
 - Human review: Pending.
 - Core implementation and candidate correctness suite: None. An isolated numerical identity witness is recorded below; the candidate failed the Phase 3 originality gate.
-- Prior-art sources inspected: FRAC and RetNet arXiv full texts, the FRACTAL PMLR record, suRNN arXiv full text, PSM ICLR proceedings page, *How Linear Attention Remembers*, Tino's JMLR article, and Al-Shedivat et al.'s JMLR article. Exact access limits are stated below.
+- Prior-art sources inspected: FRAC and RetNet arXiv full texts, the FRACTAL official arXiv v1 full HTML and PMLR record, VORT and Song official arXiv full texts, suRNN arXiv full text, PSM ICLR proceedings page, *How Linear Attention Remembers*, Tino's JMLR article, and Al-Shedivat et al.'s JMLR article. Exact access limits are stated below.
 
 This record preserves a task-derived but rejected hypothesis. It is not an approved algorithm or an originality claim.
 
@@ -110,7 +110,9 @@ surrounding block, and optional direct path are not represented by this
 fixed K9 filter. The proof concerns the filter operator, not novelty of
 K9's additional standard feature-inner-product kernel.
 
-Li et al., *FRACTAL: State Space Model with Fractional Recurrent Architecture for Computational Temporal Analysis of Long Sequences* (ICML 2026), also develop a fractional measure for recurrent state-space memory. The reviewed PMLR record establishes the direction and its claimed operator family, but the full method equations were not inspected here; no equation-level equivalence is claimed.
+Li et al., *FRACTAL: SSM with Fractional Recurrent Architecture for Computational Temporal Analysis of Long Sequences* (arXiv:2605.08833v1; ICML 2026), define a normalized fractional power-law measure, derive Jacobi/HiPPO projection states, relax the time-varying system to an LTI SSM, and diagonalize it for a multi-scale scan architecture. This is direct adjacent prior art for fractional-memory and multi-mode SSM construction. The unaugmented real diagonal LTI filter has an input-output intersection with K9's general fixed-readout exponential bank when its rates and coefficients are matched; this is restricted filter-family overlap, not equivalence to FRACTAL's original LTV projection or complete architecture. The paper does not formulate a Mercer sequence-history kernel as its learning mechanism. Its finite projection coordinates could be viewed as a feature map on continuous histories, but the paper does not establish the project's operative-kernel and learning-rule conditions; this screen does not assign FRACTAL a formal KSKBL Kernel-Based eligibility verdict.
+
+The equation-level review also found version-scoped internal issues in the arXiv v1 text: main-text Eq. (8) omits the fractional rational term included in Appendix F Eq. (47); Appendix F Eq. (48)'s ordinary weighted inner products diverge at the right endpoint for every `alpha > 0`; the degree-preservation argument for the rational term does not establish the claimed lower-triangular matrix; and the main-text zero-order-hold input coefficient has the opposite sign from Appendix H Eq. (59) and the direct integral of Eq. (11). A regularized formulation might repair or replace the matrix statements, but the v1 equations do not define one; the source's implementation was not checked. These issues do not negate the paper's prior-art status or establish a novelty opportunity. The full derivation, exact endpoint argument, and limits are in `research/FRACTAL_PRIOR_ART_AUDIT.md`.
 
 ### Variable-order fractional retention
 
@@ -220,7 +222,7 @@ a uniform approximation bound nor tests learning, performance, or originality.
 ## References and access record
 
 - Kobyzev et al. (2026), [Fractional State Space Transition for Long Sequence Modeling](https://arxiv.org/html/2609.36314), arXiv:2609.36314v1. Full official HTML inspected, including the nonnegative diffusive representation, finite sum-of-exponentials approximation theorem, discretized mode recurrence, and selective read/write equations.
-- Li et al. (2026), [FRACTAL](https://proceedings.mlr.press/v306/li26cx.html), PMLR 306. Official proceedings record and abstract inspected; equations were not reviewed.
+- Li et al. (2026), [FRACTAL](https://arxiv.org/abs/2605.08833v1), arXiv:2605.08833v1 and PMLR 306. Official arXiv v1 full HTML inspected for Eqs. (4)–(13), (47)–(48), and Appendices B–H. The endpoint divergence and equation mismatch are independently derived in `FRACTAL_PRIOR_ART_AUDIT.md`; the intended regularized operator, proofs, code, and experiments were not reproduced. The PMLR record was checked for publication metadata.
 - Sun et al. (2023), [Retentive Network](https://arxiv.org/html/2307.08621), arXiv:2307.08621v4. Full official HTML inspected, including recurrent retention and multi-scale decay.
 - Yin et al. (2026), [Efficient Sparse Selective-Update RNNs](https://arxiv.org/html/2603.02226), arXiv:2603.02226v2. Full official HTML inspected, including the binary identity-carry update.
 - Yau et al. (2026), [Sequential Parallel Duality in Prefix Scannable Models](https://proceedings.iclr.cc/paper_files/paper/2026/hash/4fef2f009c960581664363987fbe34d5-Abstract-Conference.html), ICLR 2026. Official proceedings abstract inspected.

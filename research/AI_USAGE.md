@@ -1307,3 +1307,17 @@ scoped source issues and did not rely on the paper's stated approximation
 guarantee or reported experiments. No code, data, or experiments were used
 or reproduced. No KSKBL candidate was opened. See
 `VORT_PRIOR_ART_AUDIT.md` and P151.
+
+## FRACTAL prior-art and equation audit — 2026-12-05
+
+AI-assisted browsing inspected Li et al.'s official arXiv v1 HTML equations
+and the PMLR publication record. I compared the fractional-measure Jacobi/
+HiPPO projection and diagonal LTI realization with K9, separated a scalar
+linear-filter intersection under matched modes from full-model equivalence,
+and applied the repository's Keyless and Kernel-Based criteria. I
+independently checked the operator definitions, endpoint integrability,
+degree-preservation argument, and zero-order-hold coefficient sign in the
+displayed v1 derivation.
+These issues are source-version scoped; no result was reproduced and no
+candidate, code, tests, data, or experiments were created. No originality
+certification was made. See `FRACTAL_PRIOR_ART_AUDIT.md` and P152.
