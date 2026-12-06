@@ -362,7 +362,7 @@ def run_experiment(output_dir: Path) -> dict[str, object]:
         "branch": "main",
         "working_tree_dirty_at_start": dirty_at_start,
         "command": [
-            sys.executable,
+            ".\\.venv\\Scripts\\python.exe",
             "-m",
             "experiments.synthetic.equal_quality_comparison",
             "--output",

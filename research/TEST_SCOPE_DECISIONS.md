@@ -46,6 +46,16 @@ and limits are linked from [`TEST_DATA_INDEX.md`](../docs/TEST_DATA_INDEX.md).
 These are diagnostic CPU comparisons with unequal parameter counts; the
 RWKV/AAN equation ports and RetNet TorchScale adapter are scoped as recorded.
 
+## Completed equal-quality diagnostic
+
+TG-P12 completed under the frozen [protocol](protocols/TG-P12_EQUAL_QUALITY.md)
+from clean commit `26737353756ff367b3a953abac6dd9c40e1fa29f`. Signature and
+GRU met the validation and held-out quality thresholds on all three seeds.
+The measured latency and parameter-count differences are documented in the
+[run record](../results/test_gaps/equal_quality.json) and
+[test index](../docs/TEST_DATA_INDEX.md); interpretation is limited to the
+single synthetic task and CPU setup.
+
 ## Experiments not yet executed
 
 The following groups have no result data. Their current `NOT_RUN` states are
@@ -53,7 +63,6 @@ intentional and must not be upgraded by analogy to another experiment.
 
 | IDs | Missing work | Next concrete step |
 | --- | --- | --- |
-| TG-P12 | No target accuracy tolerance or tuning budget was preregistered; the compact Transformer control in Phase 8 remained near chance on the order task. | First choose a task and quality target attainable by all compared conditions using validation only; then freeze the search budget and test protocol. |
 | TG-A01 | No one-mechanism-at-a-time ablation has run for a scoped attributed candidate. Lack of an originality-approved core is not an exclusion criterion. | Freeze an E2/E4 mechanism and task, define its removal without changing other components, then record quality and resources over paired seeds. |
 | TG-A02 | Existing E4 sketch-width results are exploratory and lack the full registered latency, activation-memory, and held-fixed-readout measurements. | Preregister state widths and a task-specific readout, then measure accuracy, state bytes, activation memory, latency, and parameters. |
 | TG-A03 | Phase 8 has approximate nearby model sizes, not a controlled parameter-budget ablation. | Define parameter-count targets and train/evaluation budgets before selecting configurations; report achieved counts and resource outcomes. |

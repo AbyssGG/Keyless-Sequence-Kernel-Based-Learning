@@ -179,6 +179,6 @@ its three JSON records, protocol, failed-attempt retention, coverage and
 provenance are linked in `docs/TEST_DATA_INDEX.md`. The register currently has
 13 PASS, 2 FAIL, 13 SKIP, 20 BLOCKED, and 6 NOT_RUN groups. The initial status
 tables above remain the inventory-time snapshot; current statuses are governed
-by the test register and the dated research log. TG-P12 and TG-A01–A05 remain
+by the test register and the dated research log. TG-P12 is complete under a validation-gated protocol; TG-A01–A05 remain
 unrun and require preregistered conditions before measurement. Full host-only,
 blocked-device, and non-test portions of the five systems remain under review.
