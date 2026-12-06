@@ -44,14 +44,15 @@ the full test environment and records license metadata for every component.
 
 ## Package and workflow checks
 
-The local package check built a wheel and source archive, inspected archive
-names, installed the wheel into a target directory outside the checkout, and
-ran a finite forward/backward classifier smoke test. The passing checkpoint
-record is
-[`package-build-review-checkpoint.json`](../results/test_gaps/package-build-review-checkpoint.json);
-the first checker failure is retained at
+The clean-commit package check built a wheel and source archive, inspected
+archive names, installed the wheel into a target directory outside the
+checkout, and ran a finite forward/backward classifier smoke test. The record
+is [`package-build-clean-commit.json`](../results/test_gaps/reproducibility/package-build-clean-commit.json);
+it identifies clean commit `0ad1256e995bc4a3a3c77c55053486efabaf73f9` and
+includes both artifact hashes. Earlier dirty builds and the first checker
+failure are retained at
 [`package-build-review.json`](../results/test_gaps/package-build-review.json).
-Both builds were made from a dirty worktree and are not release artifacts.
+This local build is not a signed or published release artifact.
 
 The CI workflow uses read-only repository permissions and pins its two
 third-party Actions to full commit SHAs. No GitHub Actions run has yet
@@ -65,7 +66,7 @@ From the repository root in the documented Python environment:
 
 ```shell
 python -m benchmarks.validate_security_inventory --output-prefix results/test_gaps/security-inventory-review-checkpoint --sbom research/sbom/kskbl-python314-cpu-dev-test-checkpoint.cdx.json
-python -m benchmarks.validate_package_build --output-prefix results/test_gaps/package-build-review-checkpoint
+python -m benchmarks.validate_package_build --output-prefix results/test_gaps/reproducibility/package-build-clean-commit
 ```
 
 The records contain the exact commands, commit, dirty-tree state, environment,

@@ -42,14 +42,15 @@ CUDA BF16 tolerance failures remain open; XPU LogSignature/E2 and several
 accelerator paths remain blocked by bounded timeouts.
 
 The latest local wheel/sdist build and installed-wheel forward/backward smoke
-passed, with hashes and dirty-worktree scope in
-[`package-build-review-fixed.json`](../results/test_gaps/package-build-review-fixed.json).
+passed from clean commit `0ad1256e995bc4a3a3c77c55053486efabaf73f9`, with
+hashes in
+[`package-build-clean-commit.json`](../results/test_gaps/reproducibility/package-build-clean-commit.json).
 Pyink, Mypy, Pylint, compileall, and `pip check` passed in the local static
 quality record. The dependency/secret audit and development-environment SBOM
 are detailed in [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md).
 
 This is a review checkpoint, not a clean release candidate. TG-R01 clean
-replay passed; a clean-source package build, remote CI execution, and several
+replay and clean-source package build passed; remote CI execution and several
 registered learning/ablation experiments remain open. No release was
 published from this worktree.
 
