@@ -2,7 +2,7 @@
 
 ## Status
 
-This record maps the test requirements in `AGENTS.md` to executable evidence
+This record maps project test requirements to executable evidence
 collected on the hardware available on 2026-12-06. A skipped or timed-out
 path is not treated as a pass. Accelerator support is reported per device and
 per tested operation.
@@ -20,7 +20,7 @@ unchanged. Details are in `CUDA_VALIDATION.md` and `XPU_VALIDATION.md`.
 
 ## Requirement coverage
 
-| AGENTS.md area | Existing or added evidence | Status and boundary |
+| Requirement area | Existing or added evidence | Status and boundary |
 | --- | --- | --- |
 | Shapes and boundary inputs | Core tests cover varied batch/path dimensions, empty chunks, single increments, zeros, and bounded long inputs. CUDA adds empty, single, zero, and length-512 checks. | Verified on CPU; CUDA finite-value checks cover four feature cores through length 512. |
 | Causality | Signature prefix tests check that future increments do not change earlier features. The causal Transformer control is tested against future-token changes. | Verified for tested paths; no general model-family claim. |

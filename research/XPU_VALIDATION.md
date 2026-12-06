@@ -11,7 +11,7 @@
 | PyTorch | 2.15.0+xpu |
 | Device | Intel Graphics |
 | Intel graphics driver | 32.0.101.9033 |
-| Environment | `D:\py\.venvs\kskbl-xpu` |
+| Environment | Isolated XPU environment; workstation path omitted. |
 
 The XPU backend was available in this environment. The separately installed
 CUDA and CPU environments were not modified by this check.
@@ -51,7 +51,7 @@ did not complete the bounded probes.
 ## Release wheel smoke — 2026-12-06
 
 The final `kskbl-research 0.0.1` wheel was installed into an isolated target
-using `D:\py\.venvs\kskbl-xpu` (PyTorch 2.15.0+xpu, Intel Graphics). A small
+using the isolated XPU environment (PyTorch 2.15.0+xpu, Intel Graphics). A small
 `KSKBLSequenceClassifier` forward/backward smoke did not return within the
 60-second bound and was interrupted. It produced no pass or failure result;
 the installed-wheel XPU path remains unverified. The full source-tree XPU

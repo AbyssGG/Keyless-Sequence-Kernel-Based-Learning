@@ -27,11 +27,11 @@ environment, without checking the machine's other Python environments or
 the installed device and driver.
 
 **Evidence.** The repository `.venv` contains `torch 2.15.0+cpu`, which has
-no CUDA runtime. The host has an NVIDIA GeForce RTX 5080, and
-`D:\py\.venvs\kskbl-cuda` contains `torch 2.15.0+cu132` with a working CUDA
-device. Its full suite passed 181 tests with one XPU-only skip, and all three
+no CUDA runtime. The host has an NVIDIA GeForce RTX 5080. A separate isolated
+CUDA environment contains `torch 2.15.0+cu132` with a working CUDA device.
+Its full suite passed 181 tests with one XPU-only skip, and all three
 classifiers from the isolated release wheel passed CUDA forward/backward
-checks. A separate `D:\py\.venvs\kskbl-xpu` environment also detected Intel
+checks. A separate isolated XPU environment also detected Intel
 Graphics and passed 149 tests with 30 CUDA-only skips. The installed-wheel
 truncated-signature XPU smoke did not return within 60 seconds and remains
 unverified.

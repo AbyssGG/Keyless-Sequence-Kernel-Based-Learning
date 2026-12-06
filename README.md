@@ -1,5 +1,7 @@
 # Keyless Sequence Kernel-Based Learning
 
+**中文名称：无键序列核学习** · [简体中文](README.zh-CN.md)
+
 KSKBL is an experimental sequence-modeling research project developed by
 Isvik-Team. It investigates causal sequence learning with compact history
 representations.

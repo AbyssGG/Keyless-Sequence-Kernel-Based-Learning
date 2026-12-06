@@ -13,10 +13,9 @@ under terms that the repository has not adopted. Contact the project
 maintainers before preparing a contribution intended for inclusion in a public
 release.
 
-Review the current research status and repository rules before proposing
-algorithm changes:
+Review the current research status and public contribution requirements
+before proposing algorithm changes:
 
-- [`AGENTS.md`](AGENTS.md)
 - [`research/ORIGINALITY.md`](research/ORIGINALITY.md)
 - [`research/PRIOR_ART.md`](research/PRIOR_ART.md)
 - [`research/SIMILARITY_AUDIT.md`](research/SIMILARITY_AUDIT.md)
