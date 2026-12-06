@@ -13,6 +13,12 @@ The following latest full pytest suites ran on 2026-12-07 after the PSD diagnost
 
 The Python 3.10 run verifies the declared Python floor with PyTorch 2.2.2. Accelerator skips in CPU environments and CUDA-only skips in XPU are not passes for those devices. These four reruns used commit `402949da3cd1552812035939f8277b6157f8d644` with the worktree dirty; each JSON record includes source hashes and exact runtime metadata. TG-R01 subsequently passed in a clean worktree at commit `85e033f021ac696178cd2cb8d757e0143d2b8cb1` (149 passed, 31 skipped); see the [clean replay](../results/test_gaps/reproducibility/clean-replay-python310-torch22.json). The new GitHub Actions workflow has not run remotely.
 
+The complete suite was rerun after the registered experiment additions from
+clean `main` commit `f8c123fa47f881eb76b4e65241f38d7bfedbdcc6` using Python
+3.14.7/PyTorch 2.15.0+cpu: 149 passed, 31 skipped. See the [clean-main
+record](../results/test_gaps/reproducibility/clean-main-cpu-py314.json) and
+[raw output](../results/test_gaps/reproducibility/clean-main-cpu-py314.txt).
+
 ## Correctness gaps TG-C01–TG-C07
 
 | Gap | Result | Evidence and limitation |

@@ -349,6 +349,10 @@ results are:
 These latest full-suite records were captured at commit
 `402949da3cd1552812035939f8277b6157f8d644` with a dirty worktree; per-run
 source hashes and raw output are indexed in [`TEST_DATA_INDEX.md`](TEST_DATA_INDEX.md).
+After the registered learning scripts were added, the full suite was rerun from
+clean `main` commit `f8c123fa47f881eb76b4e65241f38d7bfedbdcc6` on Python
+3.14.7/PyTorch 2.15.0+cpu (149 passed, 31 skipped); see the clean-main record
+and raw output linked in the [test/data index](TEST_DATA_INDEX.md).
 The Python 3.10.11/PyTorch 2.2.2 run validates that declared floor pair. The
 suite records do not establish cross-version compatibility or approve a
 distinct KSKBL core.

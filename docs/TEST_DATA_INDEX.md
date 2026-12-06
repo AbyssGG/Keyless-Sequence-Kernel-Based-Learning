@@ -37,6 +37,13 @@ Details: [`CUDA_VALIDATION.md`](../research/CUDA_VALIDATION.md),
 
 The four environment reruns used commit `402949da3cd1552812035939f8277b6157f8d644` with a dirty worktree and contain exact Python source hashes plus per-environment software/hardware metadata. TG-R01 then passed from clean commit `85e033f021ac696178cd2cb8d757e0143d2b8cb1`: [Python 3.10.11/PyTorch 2.2.2 replay JSON](../results/test_gaps/reproducibility/clean-replay-python310-torch22.json) and [raw output](../results/test_gaps/reproducibility/clean-replay-python310-torch22.txt). The latest wheel/sdist build also passed from clean commit `0ad1256e995bc4a3a3c77c55053486efabaf73f9`; the dependency/secret audit remains a dirty-tree local-environment scan, not a release artifact audit.
 
+After adding the registered learning diagnostics, the full pytest suite was
+rerun from clean commit `f8c123fa47f881eb76b4e65241f38d7bfedbdcc6` on the
+current `main`: 149 passed and 31 skipped under Python 3.14.7/PyTorch
+2.15.0+cpu. The [run record](../results/test_gaps/reproducibility/clean-main-cpu-py314.json)
+includes the command, source hashes, hardware and exact skip boundary; see its
+[raw output](../results/test_gaps/reproducibility/clean-main-cpu-py314.txt).
+
 ## Registered synthetic learning diagnostics
 
 TG-L03–L06 were executed under the frozen [protocol](../research/protocols/TG-L03-L06_LEARNING_TASKS.md) from clean commit `9c8eb74c40c26924c7689f65e404b4de527b7c5c`. The run used CPU only, Python 3.14.7, PyTorch 2.15.0+cpu, Intel Core Ultra 7 270K Plus (24 cores), one PyTorch intra-op thread, and seeds 20261231–20261233. The command was `python -m experiments.synthetic.registered_learning_capabilities --output-prefix results/test_gaps/learning/registered-learning`. All 24 task/model/seed runs completed with finite metrics; all 36 serialized split hashes were independently checked against the three raw split files. The [machine-readable record](../results/test_gaps/learning/registered-learning.json) includes per-seed train/validation/test results, exact configuration, source hashes, parameter counts, update counts, gradient norms, wall times, and token-derived controls. Raw splits: [seed 20261231](../results/test_gaps/learning/registered-learning-raw-seed-20261231.json), [seed 20261232](../results/test_gaps/learning/registered-learning-raw-seed-20261232.json), [seed 20261233](../results/test_gaps/learning/registered-learning-raw-seed-20261233.json).
