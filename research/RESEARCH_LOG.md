@@ -5471,3 +5471,20 @@ on CPU. The installed wheel passed a CPU forward/backward smoke check with
 finite `[2, 3]` logits and gradients. Citation metadata validated against CFF
 schema 1.2.0. These checks cover packaging and local consistency; they do not
 establish algorithm originality or broad performance.
+
+## Public-content privacy and Chinese documentation — 2026-12-06
+
+Simplified the public project README and added `README.zh-CN.md`, using
+**无键序列核学习** as the Chinese project name. Removed the internal
+instruction file from the current public tree and source manifest, removed
+workstation paths from public documents, and normalized two result-file
+source-hash keys to relative paths. The measurement values and hash strings
+were not changed. The repository's earlier public Git history was not
+rewritten.
+
+A targeted credential-pattern scan found no matches. The first local source
+distribution still included the ignored internal file because the generated
+setuptools source list was stale. After regenerating that file, the rebuilt
+archive excluded the internal instructions and included the Chinese README.
+This local packaging check is not a release artifact. No Python test suite or
+experiment was run. See P237 in `PITFALLS.md`.
