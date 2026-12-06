@@ -2933,3 +2933,16 @@ used. No candidate, implementation, or test was created. See
   commit, per-seed accuracy, training time, persistent buffers, and latency.
   All hashes matched the files used by the completed run. Human review
   remains pending.
+## 2026-12-06 — public research whitepaper
+
+- Source records: research/FOUNDATIONS.md, research/PHASE_STATUS.md,
+  research/TEST_COVERAGE.md, research/PHASE8_FAIR_COMPARISON.md, the
+  associative-recall and E4 research notes, and their linked raw results.
+- Work product: docs/WHITEPAPER.md, its README/index/changelog links, and an
+  Isvik-Team-created SVG showing the attributed sequence-classification
+  data path. No third-party figure or experimental result was used.
+- Bibliography: checked primary records for the cited sequence-kernel,
+  signature, attention, SSM, GRU, and TensorSketch sources. Corrected an
+  unrelated arXiv identifier in the TensorSketch citation; see P236.
+- Validation: local links in the edited Markdown files and the SVG XML were
+  checked. No experiment or test suite was run for this documentation work.

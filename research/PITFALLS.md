@@ -2,6 +2,23 @@
 
 Use [`PITFALLS_INDEX.md`](PITFALLS_INDEX.md) to search all numbered records.
 
+## P236: publishing an unverified bibliography identifier
+
+**Trap.** Copying an arXiv identifier into a citation without checking that
+the resolved record has the cited title and authors.
+
+**Evidence.** The earlier TensorSketch reference linked
+[arXiv:1303.1956](https://arxiv.org/abs/1303.1956), which resolves to an
+unrelated astrophysics paper. The correct paper by Pham and Pagh is the KDD
+2013 publication with
+[DOI 10.1145/2487575.2487591](https://doi.org/10.1145/2487575.2487591).
+The public whitepaper now links to that DOI.
+
+**Control.** Resolve each DOI or arXiv identifier against its primary
+publisher or repository record. Compare the title, author list, year, and
+venue before publication. Do not treat a syntactically valid URL as a
+verified citation.
+
 ## P235: inferring unavailable hardware from one Python environment
 
 **Trap.** Reporting CUDA as unavailable because

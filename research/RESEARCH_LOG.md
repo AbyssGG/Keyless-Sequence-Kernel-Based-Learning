@@ -1,5 +1,23 @@
 # Research log
 
+## Public research whitepaper — 2026-12-06
+
+Replaced the stale Phase 0-facing document at docs/WHITEPAPER.md with a
+public research whitepaper that summarizes the current audited baseline,
+candidate dispositions, measured synthetic results, hardware coverage, and
+open limitations. Preserved the prior note at
+research/PHASE0_RESEARCH_NOTE_ARCHIVE.md; added an attributed data-path
+figure and linked the whitepaper from the README, document index, and
+changelog.
+
+During bibliography verification, found that the previous TensorSketch
+reference's arXiv identifier resolved to an unrelated astrophysics paper.
+Replaced it with the correct KDD DOI and recorded the citation-check control
+as P236. No algorithm, experiment, or test result was added or reinterpreted.
+The document's reported values were checked against the existing phase,
+coverage, and result records. No test suite or experiment was rerun for this
+documentation change; local Markdown links and SVG XML were checked.
+
 ## Release validation rerun — 2026-12-06
 
 Ran the full suite in three separate Windows environments (Python 3.14.7):

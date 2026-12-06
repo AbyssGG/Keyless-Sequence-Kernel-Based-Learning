@@ -2235,3 +2235,16 @@ were slower than GRU in this CPU setup. These results are limited to one
 synthetic task and do not establish general quality or speed rankings. Model
 sources are attributed in `PHASE8_FAIR_COMPARISON.md`; raw data and hashes are
 in `results/phase8_comparative_evaluation.json`.
+
+## 2026-12-06 — public research whitepaper
+
+AI assistance was used to consolidate existing research notes, test records,
+and raw experiment summaries into a public-facing whitepaper; revise the
+README, document index, and changelog; and prepare an attributed data-path
+figure. No algorithm, experiment, or test result was generated for this
+writing task.
+Bibliographic checking found an incorrect arXiv identifier for the
+TensorSketch reference; the citation was corrected to the publisher DOI and
+the control was added as P236. The project lead remains responsible for
+reviewing citations, mathematical statements, and interpretations before
+formal submission.
