@@ -1,5 +1,7 @@
 # Keyless Sequence Kernel-Based Learning
 
+[![Concept DOI: 10.5281/zenodo.24899865](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.24899865-blue)](https://doi.org/10.5281/zenodo.24899865)
+
 **中文名称：无键序列核学习** · [简体中文](README.zh-CN.md)
 
 KSKBL is an experimental sequence-modeling research project developed by

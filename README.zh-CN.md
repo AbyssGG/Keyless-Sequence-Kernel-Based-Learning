@@ -1,5 +1,7 @@
 # 无键序列核学习
 
+[![概念 DOI：10.5281/zenodo.24899865](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.24899865-blue)](https://doi.org/10.5281/zenodo.24899865)
+
 [English](README.md) · 简体中文
 
 - **项目英文名称：** Keyless Sequence Kernel-Based Learning（KSKBL）
