@@ -1,5 +1,30 @@
 # Research log
 
+## Test completion follow-up — 2026-12-06
+
+Ran the complete test suite in the existing CPU environment and the isolated
+CUDA and Intel XPU environments. Results were 148 passed/31 skipped on CPU,
+181 passed/1 skipped on CUDA, and 149 passed/30 skipped on XPU. A focused XPU
+test verifies truncated-signature CPU parity, state, gradients, and chunked
+execution. XPU log-signature, classifier, and E2/E4 sketch probes did not
+complete within bounded waits and are recorded as unverified, not as failures
+or passes.
+
+Added CPU/CUDA classifier checkpoint round trips and CUDA regression cases
+for empty, single, zero, and bounded length-512 paths. Added a synchronized
+CUDA core benchmark and repeated the existing three-seed Phase 8 comparison
+on the same CUDA device. The benchmark uses four feature cores, two batch
+sizes, three sequence lengths, three warmups, and 15 samples per mode. The
+learning repeat evaluated six small models under the same 201-update budget.
+The KSKBL feature classifiers learned this synthetic task but were slower
+than the compact GRU; the result supports no speed or generalization claim.
+
+Pyink, Mypy, and Pylint passed for the new and modified test/benchmark code.
+Raw records and scope limitations are documented in `TEST_COVERAGE.md`,
+`CUDA_VALIDATION.md`, and `XPU_VALIDATION.md`. The new run records capture
+revision `e0676155dad0d4c92494f2c68973ccd6e6501235` with a dirty working tree;
+they include source hashes for the measured code.
+
 ## Phase 6 follow-up — frozen one-hot compositional recall — 2026-12-06
 
 **Question.** Does the larger compositional recall task become learnable by a

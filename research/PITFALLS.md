@@ -1,5 +1,51 @@
 # Research pitfalls and recurrence controls
 
+## P232: running project modules as file paths
+
+**Trap.** Launching a repository script such as
+`python benchmarks/sequence_core.py` when it imports packages from the
+repository root.
+
+**Evidence.** Direct file execution set the import root to `benchmarks/` and
+raised `ModuleNotFoundError: No module named 'experiments'`. Running the
+module from the repository root with
+`python -m benchmarks.sequence_core` completed the benchmark.
+
+**Control.** Document and use `python -m package.module` from the repository
+root for project scripts that use root-level imports. Keep the module command
+in the reproduction instructions.
+
+## P233: putting unresponsive accelerator probes in the default suite
+
+**Trap.** Treating a probe that stalls on one backend as a correctness
+failure, or retaining it in the default suite where it can block all tests.
+
+**Evidence.** The Intel XPU truncated-signature test completed and passed.
+Earlier log-signature and classifier probes did not return within bounded
+waits. A focused E2/E4 sketch-core probe also did not return within 90 seconds
+and was interrupted. These runs establish neither correctness nor
+incorrectness for the unresponsive paths.
+
+**Control.** Keep only completed XPU paths in the normal test suite. Record
+unresponsive probes as unverified, isolate follow-up probes, and use a bounded
+wait before deciding whether to continue. Do not infer that a backend lacks
+support solely from a timeout. See `XPU_VALIDATION.md`.
+
+## P234: interpreting `torch.compile` failure as a model failure
+
+**Trap.** Treating a missing compiler backend as a KSKBL execution error, or
+reporting `torch.compile` performance from a non-compiling fallback.
+
+**Evidence.** A CUDA compile smoke test on the Windows environment reached
+PyTorch Inductor and raised `TritonMissing` because no working Triton
+installation was available. The eager PyTorch CUDA path completed and was
+measured separately.
+
+**Control.** Record compilation as unavailable on the current stack. Do not
+replace it with `backend="eager"` and label that result compiled performance.
+Revisit compilation only with a supported compiler toolchain and report
+compile time separately from steady-state execution.
+
 ## P198: treating a kernel mean embedding as an automatically closed state
 
 **Trap.** Mapping a history to a characteristic embedding of one finite

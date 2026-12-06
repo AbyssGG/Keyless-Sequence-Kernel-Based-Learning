@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+from typing import cast
 
 import pytest
 import torch
@@ -12,15 +13,12 @@ from experiments.synthetic.recursive_signature3_tensorsketch import (
     CompressedSignature3State,
     RecursiveSignature3TensorSketch,
 )
-from kskbl.config import KSKBLConfig
 from kskbl.core import TruncatedSignatureCore
 from kskbl.logsignature import LogSignatureCore, SelectiveTensorSketchCore
-from kskbl.model import (
-    KSKBLSequenceClassifier,
-    LogSignatureSequenceClassifier,
-    SelectiveTensorSketchSequenceClassifier,
-)
 from kskbl.state import KSKBLState, LogSignatureState
+from tests.model_helpers import (
+    create_classifier,
+)
 
 CUDA_REQUIRED = pytest.mark.skipif(
     not torch.cuda.is_available(), reason="CUDA is not available."
@@ -67,7 +65,10 @@ def _assert_states_close(
         _state_tensors(cuda_state), _state_tensors(cpu_state)
     ):
         torch.testing.assert_close(
-            cuda_tensor.cpu(), cpu_tensor.detach(), rtol=2e-4, atol=2e-5
+            cuda_tensor.detach().cpu(),
+            cpu_tensor.detach().cpu(),
+            rtol=2e-4,
+            atol=2e-5,
         )
 
 
@@ -182,26 +183,72 @@ def test_core_mixed_precision_forward_backward_is_finite(
     assert torch.isfinite(increments.grad).all()
 
 
-def _create_model(model_name: str) -> nn.Module:
-    """Create one small sequence classifier for device-parity tests."""
-    config = KSKBLConfig(
-        vocab_size=8,
-        embedding_dim=2,
-        signature_depth=2,
-        num_classes=2,
-        padding_idx=0,
+@CUDA_REQUIRED
+@pytest.mark.parametrize(
+    "core_name",
+    [
+        "signature",
+        "log_signature",
+        "selective_tensor_sketch",
+        "recursive_tensor_sketch",
+    ],
+)
+def test_core_empty_single_zero_and_reinitialized_state(core_name: str) -> None:
+    """Check empty, one-token, zero-input, and fresh-state CUDA behavior."""
+    core = _create_core(core_name).cuda()
+    empty = torch.empty(2, 0, 3, device="cuda")
+    empty_features, empty_state = core(empty)
+    assert empty_features.shape == (2, 0, core.feature_size)
+
+    stateful_core = cast(
+        TruncatedSignatureCore
+        | LogSignatureCore
+        | SelectiveTensorSketchCore
+        | RecursiveSignature3TensorSketch,
+        core,
     )
-    if model_name == "signature":
-        return KSKBLSequenceClassifier(config)
-    if model_name == "log_signature":
-        return LogSignatureSequenceClassifier(config)
-    if model_name == "selective_tensor_sketch":
-        return SelectiveTensorSketchSequenceClassifier(
-            config,
-            sketch_dim=8,
-            seed=11,
-        )
-    raise ValueError(f"Unknown model: {model_name}")
+    initial_state = stateful_core.init_state(2, device="cuda")
+    zeros = torch.zeros(2, 1, 3, device="cuda")
+    single_features, single_state = core(zeros)
+    restarted_features, restarted_state = core(zeros, initial_state)
+    assert single_features.shape == (2, 1, core.feature_size)
+    assert torch.isfinite(single_features).all()
+    _assert_states_close(empty_state, initial_state)
+    _assert_states_close(single_state, initial_state)
+    _assert_states_close(restarted_state, initial_state)
+    torch.testing.assert_close(single_features, restarted_features)
+    torch.cuda.synchronize()
+
+
+@CUDA_REQUIRED
+@pytest.mark.parametrize(
+    "core_name",
+    [
+        "signature",
+        "log_signature",
+        "selective_tensor_sketch",
+        "recursive_tensor_sketch",
+    ],
+)
+def test_core_bounded_long_sequence_remains_finite(core_name: str) -> None:
+    """Check finite features and gradients on a longer bounded path."""
+    generator = torch.Generator(device="cpu").manual_seed(97)
+    increments = (
+        (1e-3 * torch.randn(2, 512, 3, generator=generator))
+        .cuda()
+        .requires_grad_(True)
+    )
+    core = _create_core(core_name).cuda()
+
+    features, state = core(increments)
+    loss = features.square().mean()
+    loss.backward()
+    torch.cuda.synchronize()
+
+    assert torch.isfinite(features).all()
+    assert all(torch.isfinite(value).all() for value in _state_tensors(state))
+    assert increments.grad is not None
+    assert torch.isfinite(increments.grad).all()
 
 
 @CUDA_REQUIRED
@@ -212,7 +259,7 @@ def _create_model(model_name: str) -> nn.Module:
 def test_classifier_forward_backward_matches_cpu(model_name: str) -> None:
     """Compare classifier logits and parameter gradients across devices."""
     torch.manual_seed(53)
-    cpu_model = _create_model(model_name)
+    cpu_model = create_classifier(model_name)
     cuda_model = copy.deepcopy(cpu_model).cuda()
     token_ids = torch.randint(1, 8, (3, 7), dtype=torch.long)
     token_ids[1, 5:] = 0
@@ -255,7 +302,7 @@ def test_classifier_cuda_autocast_forward_backward_is_finite(
     dtype: torch.dtype,
 ) -> None:
     """Check mixed-precision classifier execution and parameter gradients."""
-    model = _create_model(model_name).cuda()
+    model = create_classifier(model_name).cuda()
     token_ids = torch.randint(1, 8, (3, 7), device="cuda")
     token_ids[1, 5:] = 0
     token_ids[2, 4:] = 0
