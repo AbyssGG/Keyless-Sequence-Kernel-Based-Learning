@@ -1,5 +1,40 @@
 # Research log
 
+## Registered synthetic learning diagnostics — 2026-12-07
+
+Executed TG-L03–L06 under the frozen
+[protocol](protocols/TG-L03-L06_LEARNING_TASKS.md) from clean commit
+`9c8eb74c40c26924c7689f65e404b4de527b7c5c` on CPU (Python 3.14.7,
+PyTorch 2.15.0+cpu, Intel Core Ultra 7 270K Plus, 24 cores, one PyTorch
+intra-op thread). The command was
+`python -m experiments.synthetic.registered_learning_capabilities --output-prefix results/test_gaps/learning/registered-learning`.
+Three seeds produced 24 task/model runs, 36 train/validation/test split hashes,
+and three archived raw split files. The [record](../results/test_gaps/learning/registered-learning.json)
+contains per-seed loss and accuracy, model parameter counts, gradient norms,
+update counts, run times, source hashes, and exact controls. Run status PASS
+means the registered diagnostics completed with finite values; it does not
+mean the depth-two signature model learned each task or exceeded a baseline.
+
+On selected held-out conditions, depth-two signature versus GRU mean accuracy
+(sample SD across three seeds) was 0.549 ± 0.032 versus 0.524 ± 0.022 for
+TG-L03 delay 32; 0.698 ± 0.184 versus 0.691 ± 0.535 for TG-L04 distance 128;
+0.503 ± 0.016 versus 1.000 ± 0.000 for TG-L05 length 32 with the withheld
+(TOGGLE, SET1) order; and 0.528 ± 0.039 versus 0.604 ± 0.110 for TG-L06 load 8
+with 64 distractor tokens. The models have 128 and 1,154 trainable parameters,
+so this is not a matched-budget comparison. The exact key-value, first-cue,
+and finite-state references are deterministic rules over inputs and achieved
+1.0 accuracy; they are not learned-model baselines. These results are limited
+to the specified synthetic conditions and do not imply a general ranking.
+
+Two earlier attempts are preserved but excluded from the passing status: the
+first used target-derived controls, and the next lacked TG-L05's held-out event
+order. Their raw data and validity notes are in
+[`superseded-control-leak`](../results/test_gaps/learning/superseded-control-leak/VALIDITY.md)
+and [`superseded-no-order-holdout`](../results/test_gaps/learning/superseded-no-order-holdout/VALIDITY.md).
+TG-L01/L02 sequence-copy tasks and TG-A01–A05 ablations remain outstanding.
+
+## v0.0.1 source release and Zenodo archive — 2026-12-07
+
 ## v0.0.1 source release and Zenodo archive — 2026-12-07
 
 The GitHub pre-release `v0.0.1` was published from commit

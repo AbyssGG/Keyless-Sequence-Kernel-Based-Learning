@@ -58,7 +58,7 @@ The CUDA study recorded six small models on one RTX 5080. It found the tiny GRU 
 
 ## Learning, ablation, generation, deployment, reproducibility
 
-- **TG-L01–L06 — NOT_RUN:** task generators, target/readout adapters, split hashes, controls and multi-seed protocols were not frozen. No learning outcome is claimed for these tasks.
+- **TG-L03–L06 — PASS, exploratory protocol execution:** three-seed CPU diagnostics ran from clean commit `9c8eb74c40c26924c7689f65e404b4de527b7c5c`; per-seed metrics, token-derived controls, and split hashes are in [the registered record](../results/test_gaps/learning/registered-learning.json) and [protocol](protocols/TG-L03-L06_LEARNING_TASKS.md). The depth-two signature model had 128 parameters and the GRU 1,154; this is not a matched-budget comparison and establishes no general learning or superiority claim. **TG-L01–L02 — NOT_RUN:** sequence-copy output heads and their frozen split protocols are not implemented.
 - **TG-L07 — SKIP:** no autoregressive next-token model interface.
 - **TG-A01–A05 — SKIP/NOT_RUN:** no formal KSKBL core mechanism set is admitted; candidate-specific ablations cannot yet be scoped. Initialization and sequence-length protocols were also not frozen.
 - **TG-G01–G04 — SKIP:** there is no autoregressive generation API, decode state or cache.
