@@ -3004,3 +3004,14 @@ revalidate the digests against their run-time snapshots.
   made.
 - Public-file check: the released source tree does not contain `AGENTS.md`.
   Internal instructions remain outside the public archive.
+
+## 2026-12-07 — documentation and research data license scope
+
+- The project owner selected CC BY 4.0 for first-party documentation and a
+  CC0 1.0 dedication for first-party research data.
+- First-party software source remains licensed under Apache-2.0 OR MIT.
+- Third-party material, private files, and the archived v0.0.1 snapshot remain
+  outside the new documentation and data terms.
+- The decision is reflected in the README files, contribution guidance,
+  documentation and data license notices, and release records. Package
+  license metadata remains Apache-2.0 OR MIT because it describes the software.

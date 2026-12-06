@@ -2,6 +2,7 @@
 
 [![Concept DOI: 10.5281/zenodo.24899865](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.24899865-blue)](https://doi.org/10.5281/zenodo.24899865) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB)](https://www.python.org/) [![PyTorch 2.2+](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C)](https://pytorch.org/)
 [![ONNX deferred](https://img.shields.io/badge/ONNX-deferred-9CA3AF)](docs/TEST_DATA_INDEX.md) [![CUDA tested on one GPU](https://img.shields.io/badge/CUDA-tested%20on%201%20GPU-76B900)](docs/TEST_DATA_INDEX.md) [![Intel XPU limited verification](https://img.shields.io/badge/Intel_XPU-limited%20verification-0071C5)](docs/TEST_DATA_INDEX.md)
+[![Documentation: CC BY 4.0](https://img.shields.io/badge/Docs-CC_BY_4.0-efbf00)](docs/LICENSE.md) [![Research data: CC0 1.0](https://img.shields.io/badge/Data-CC0_1.0-lightgrey)](DATA_LICENSE.md)
 
 **中文名称：无键序列核学习** · [简体中文](README.zh-CN.md)
 
@@ -112,15 +113,16 @@ limits.
 
 ## License and citation
 
-Unless a file states otherwise, Isvik-Team's first-party software,
-documentation, and research records in the current public source tree are
-dual-licensed under Apache-2.0 OR MIT. You may choose either license. See
-[`LICENSE-APACHE`](LICENSE-APACHE) and [`LICENSE-MIT`](LICENSE-MIT) for the
-license texts. Third-party materials retain their own terms; see
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). This statement applies to
-the current public source tree and does not cover private internal materials
-or earlier repository snapshots. Third-party works in repository history are
-also outside this license grant.
+Unless a file states otherwise, Isvik-Team's first-party software source in
+the current public source tree is licensed under Apache-2.0 OR MIT. See
+[`LICENSE-APACHE`](LICENSE-APACHE) and [`LICENSE-MIT`](LICENSE-MIT). First-party
+documentation remains available under Apache-2.0 OR MIT and is also offered
+under CC BY 4.0; original research data is dedicated under CC0 1.0. See
+[`docs/LICENSE.md`](docs/LICENSE.md) and
+[`DATA_LICENSE.md`](DATA_LICENSE.md) for the distinct scopes. Third-party
+materials retain their own terms; see
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). These terms apply to the
+current public source tree, not private materials or earlier snapshots.
 
 Use the version-specific Zenodo DOI when citing the v0.0.1 software snapshot:
 [10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866). The
@@ -129,7 +131,7 @@ Zenodo version. Citation metadata is in [CITATION.cff](CITATION.cff).
 
 GitHub-to-Zenodo automatic archiving failed to load citation metadata for
 v0.0.1. The Zenodo record was created manually from the GitHub tag's source
-archive. The archived record uses the MIT license; the public repository's
-first-party materials remain dual-licensed under Apache-2.0 OR MIT.
+archive and uses MIT. The later documentation and data terms do not change the
+archived `v0.0.1` snapshot.
 
 Developed by Isvik-Team.

@@ -1,6 +1,13 @@
 # Changelog
 
-This file records user-facing changes to the KSKBL research software.
+This file records user-facing changes to the KSKBL software and research
+repository.
+
+## Unreleased
+
+- Added CC BY 4.0 for first-party documentation and CC0 1.0 for first-party
+  research data. First-party software source remains Apache-2.0 OR MIT. The
+  v0.0.1 Zenodo archive is unchanged.
 
 ## 0.0.1 (2026-12-06)
 

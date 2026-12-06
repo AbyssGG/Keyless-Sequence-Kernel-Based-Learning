@@ -7,11 +7,12 @@ work.
 
 ## Before contributing
 
-Unless a file states otherwise, first-party material in the current public
-source tree is dual-licensed under Apache-2.0 OR MIT. Contributions accepted
-into this repository are made available under the same terms. By submitting a
-contribution, you confirm that you have the right to contribute it under these
-terms, including the project's right to distribute it under either license.
+First-party software source contributions are distributed under Apache-2.0 OR
+MIT. First-party documentation contributions follow
+[`docs/LICENSE.md`](docs/LICENSE.md), including CC BY 4.0. First-party research
+data contributions follow [`DATA_LICENSE.md`](DATA_LICENSE.md) and may be
+dedicated under CC0 1.0. By submitting data, you confirm that you have the
+authority to make that dedication. CC0 cannot be withdrawn for released data.
 No separate contributor license agreement is currently used. Third-party
 material must retain its own license and attribution; see
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

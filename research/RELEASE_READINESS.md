@@ -8,8 +8,12 @@ Zenodo software record is [10.5281/zenodo.24899866](https://doi.org/10.5281/zeno
 the concept DOI is [10.5281/zenodo.24899865](https://doi.org/10.5281/zenodo.24899865).
 The Zenodo record was created manually from the GitHub tag's source archive
 after automatic archiving returned `Citation metadata load failed`. The
-record is public, identifies Isvik-Team, and uses the MIT license. The GitHub
-repository remains dual-licensed under Apache-2.0 OR MIT. The release contains
+record is public, identifies Isvik-Team, and uses the MIT license. First-party
+software source in the current repository remains licensed under Apache-2.0
+OR MIT. First-party documentation is additionally offered under CC BY 4.0;
+first-party research data is dedicated under CC0 1.0. See
+[`docs/LICENSE.md`](../docs/LICENSE.md) and [`DATA_LICENSE.md`](../DATA_LICENSE.md).
+These later terms do not change the v0.0.1 archive. The release contains
 source archives only; no wheel, Python package-index upload, or model weights
 were published.
 

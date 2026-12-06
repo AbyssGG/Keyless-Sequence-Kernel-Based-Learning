@@ -2,6 +2,7 @@
 
 [![概念 DOI：10.5281/zenodo.24899865](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.24899865-blue)](https://doi.org/10.5281/zenodo.24899865) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB)](https://www.python.org/) [![PyTorch 2.2+](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C)](https://pytorch.org/)
 [![ONNX deferred](https://img.shields.io/badge/ONNX-deferred-9CA3AF)](docs/TEST_DATA_INDEX.md) [![CUDA tested on one GPU](https://img.shields.io/badge/CUDA-tested%20on%201%20GPU-76B900)](docs/TEST_DATA_INDEX.md) [![Intel XPU limited verification](https://img.shields.io/badge/Intel_XPU-limited%20verification-0071C5)](docs/TEST_DATA_INDEX.md)
+[![文档许可：CC BY 4.0](https://img.shields.io/badge/Docs-CC_BY_4.0-efbf00)](docs/LICENSE.md) [![科研数据：CC0 1.0](https://img.shields.io/badge/Data-CC0_1.0-lightgrey)](DATA_LICENSE.md)
 
 [English](README.md) · 简体中文
 
@@ -97,11 +98,14 @@ logits = model(token_ids, lengths)
 
 ## 许可证与引用
 
-除非文件另有说明，Isvik-Team 在当前公开源码树中的自有软件、文档和研究记录
-采用 Apache-2.0 OR MIT 双许可，使用者可以任选其一。许可证正文见
-[`LICENSE-APACHE`](LICENSE-APACHE) 和 [`LICENSE-MIT`](LICENSE-MIT)。第三方材料
-仍适用各自的许可条件，详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
-此说明仅适用于当前公开源码树，不覆盖私有内部资料、此前提交中的版本，或仓库历史中的第三方作品。
+除非文件另有说明，当前公开源码树中的 Isvik-Team 自有软件源码采用
+Apache-2.0 OR MIT。许可证正文见 [`LICENSE-APACHE`](LICENSE-APACHE) 和
+[`LICENSE-MIT`](LICENSE-MIT)。第一方文档继续采用 Apache-2.0 OR MIT，并额外提供
+CC BY 4.0；第一方科研数据依据 CC0 1.0 奉献至公有领域。两者的适用范围分别见
+[`docs/LICENSE.md`](docs/LICENSE.md)
+和 [`DATA_LICENSE.md`](DATA_LICENSE.md)。第三方材料仍适用各自条款，详见
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。这些条款适用于当前公开源码树，
+不适用于私有资料或此前的发行快照。
 
 引用 v0.0.1 软件快照时，请使用版本 DOI：
 [10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866)。
@@ -109,7 +113,7 @@ logits = model(token_ids, lengths)
 引用元数据见 [CITATION.cff](CITATION.cff)。
 
 GitHub 自动归档因无法读取引用元数据而失败。Zenodo 记录由 v0.0.1 GitHub
-标签源码包手动创建，记录采用 MIT 许可；公开仓库的第一方材料仍采用
-Apache-2.0 OR MIT 双许可。
+标签源码包手动创建，归档记录采用 MIT 许可。本次后续添加的文档与数据条款不改变
+已归档的 `v0.0.1` 快照。
 
 由 Isvik-Team 开发。
