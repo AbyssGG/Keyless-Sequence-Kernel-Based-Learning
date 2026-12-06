@@ -2249,3 +2249,14 @@ TensorSketch reference; the citation was corrected to the publisher DOI and
 the control was added as P236. The project lead remains responsible for
 reviewing citations, mathematical statements, and interpretations before
 formal submission.
+
+## 2026-12-06 — public-content privacy and Chinese documentation
+
+AI assistance was used to simplify the public README, prepare the
+`README.zh-CN.md` translation, remove workstation-specific paths from public
+records, and review the source-distribution manifest. A targeted scan found no
+matches for common credential patterns; it is not a comprehensive security
+audit. The first package build exposed stale ignored setuptools metadata that
+still included the private instruction file. The metadata was regenerated,
+the archive was rebuilt and inspected, and the pitfall was recorded as P237.
+No algorithm or experiment was added, and no Python test suite was run.

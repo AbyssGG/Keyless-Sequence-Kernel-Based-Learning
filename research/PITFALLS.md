@@ -4302,3 +4302,20 @@ configuration failed under the fixed protocol.
 capacity point. Use a separate validation split and a predeclared size sweep
 before drawing model-family conclusions. Do not tune against the test set.
 See `PHASE8_FAIR_COMPARISON.md` and its raw JSON result.
+
+### P237: stale build metadata can reinclude excluded private files
+
+**Trap.** Assuming that removing a private file from `MANIFEST.in` is enough
+to exclude it from a source distribution while reusing an old generated
+setuptools source list.
+
+**Evidence.** The first local source-distribution build after removing the
+manifest entry still copied the local internal instructions because the
+ignored `kskbl_research.egg-info/SOURCES.txt` retained a stale entry. After
+regenerating that file, rebuilding, and inspecting the archive, the new source
+distribution excluded the instructions and included `README.zh-CN.md`. The
+archive remained a local validation artifact and was not distributed.
+
+**Control.** Regenerate build metadata after changing the manifest. Before
+publishing a source archive, build from a clean tracked tree and inspect its
+contents for files that must remain private.
