@@ -838,6 +838,21 @@
 - Dependency versions and license metadata for the local environment are
   inventoried in THIRD_PARTY_NOTICES.md and research/third_party_inventory.json.
 
+## 2026-12-06 — first-party dual-license selection
+
+- Project owner selected Apache-2.0 OR MIT for Isvik-Team first-party material
+  in the current public source tree. Users may choose either license.
+- License texts are stored separately as `LICENSE-APACHE` and `LICENSE-MIT`.
+  Package metadata, citation metadata, contribution terms, and English and
+  Chinese project documentation record the same selection.
+- Third-party materials remain under their respective terms. Private internal
+  materials and earlier repository snapshots are outside the license scope.
+  This selection does not rewrite repository history or grant rights to
+  third-party works in that history.
+- No package was uploaded, no release tag was created, and no DOI was issued.
+- AI assistance helped update metadata and documentation. The project lead
+  remains responsible for reviewing the scope and license texts.
+
 ## Candidate provenance
 
 | Candidate | Date | Independent starting point | Related work and disposition | Commit |

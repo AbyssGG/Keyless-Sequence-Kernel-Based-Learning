@@ -12,6 +12,9 @@ abstract: >-
   attributed log-signature and TensorSketch variants. No KSKBL core mechanism
   has passed originality review.
 version: "0.0.1"
+license:
+  - "Apache-2.0"
+  - "MIT"
 repository-code: "https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning"
 url: "https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning"
 keywords:

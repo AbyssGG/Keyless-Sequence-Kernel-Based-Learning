@@ -7,11 +7,14 @@ work.
 
 ## Before contributing
 
-The repository has not selected a software license or an inbound contribution
-agreement. Do not assume that code or documentation can be redistributed
-under terms that the repository has not adopted. Contact the project
-maintainers before preparing a contribution intended for inclusion in a public
-release.
+Unless a file states otherwise, first-party material in the current public
+source tree is dual-licensed under Apache-2.0 OR MIT. Contributions accepted
+into this repository are made available under the same terms. By submitting a
+contribution, you confirm that you have the right to contribute it under these
+terms, including the project's right to distribute it under either license.
+No separate contributor license agreement is currently used. Third-party
+material must retain its own license and attribution; see
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 Review the current research status and public contribution requirements
 before proposing algorithm changes:

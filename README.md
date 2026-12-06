@@ -19,7 +19,7 @@ representations.
 
 KSKBL is not a pretrained model or a general-purpose sequence-generation
 system. No large model weights are included. The project has no approved core
-algorithm and no selected software license.
+algorithm.
 
 Internal development instructions are maintained separately in a private
 repository and are not part of this public source repository.
@@ -95,9 +95,15 @@ limits.
 
 ## License and citation
 
-No software license has been selected. Do not assume that this repository is
-licensed for redistribution. See [release readiness](research/RELEASE_READINESS.md)
-and [contributing guidance](CONTRIBUTING.md) before reuse.
+Unless a file states otherwise, Isvik-Team's first-party software,
+documentation, and research records in the current public source tree are
+dual-licensed under Apache-2.0 OR MIT. You may choose either license. See
+[`LICENSE-APACHE`](LICENSE-APACHE) and [`LICENSE-MIT`](LICENSE-MIT) for the
+license texts. Third-party materials retain their own terms; see
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). This statement applies to
+the current public source tree and does not cover private internal materials
+or earlier repository snapshots. Third-party works in repository history are
+also outside this license grant.
 
 Draft citation metadata is in [CITATION.cff](CITATION.cff). No research DOI
 has been assigned.
