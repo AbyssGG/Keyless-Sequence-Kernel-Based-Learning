@@ -386,13 +386,14 @@ def _process_working_set_bytes() -> int | None:
         return None
 
     import ctypes
+    from ctypes import wintypes
 
     class ProcessMemoryCounters(ctypes.Structure):
         """Subset of PROCESS_MEMORY_COUNTERS used for working-set size."""
 
         _fields_ = [
-            ("cb", ctypes.c_ulong),
-            ("PageFaultCount", ctypes.c_ulong),
+            ("cb", wintypes.DWORD),
+            ("PageFaultCount", wintypes.DWORD),
             ("PeakWorkingSetSize", ctypes.c_size_t),
             ("WorkingSetSize", ctypes.c_size_t),
             ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
@@ -405,8 +406,19 @@ def _process_working_set_bytes() -> int | None:
 
     counters = ProcessMemoryCounters()
     counters.cb = ctypes.sizeof(ProcessMemoryCounters)
-    success = ctypes.windll.psapi.GetProcessMemoryInfo(
-        ctypes.windll.kernel32.GetCurrentProcess(),
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    psapi = ctypes.WinDLL("psapi", use_last_error=True)
+    get_current_process = kernel32.GetCurrentProcess
+    get_current_process.restype = wintypes.HANDLE
+    get_process_memory_info = psapi.GetProcessMemoryInfo
+    get_process_memory_info.argtypes = (
+        wintypes.HANDLE,
+        ctypes.POINTER(ProcessMemoryCounters),
+        wintypes.DWORD,
+    )
+    get_process_memory_info.restype = wintypes.BOOL
+    success = get_process_memory_info(
+        get_current_process(),
         ctypes.byref(counters),
         counters.cb,
     )
@@ -487,6 +499,8 @@ def _fit_condition(
     loss_function = nn.CrossEntropyLoss()
     initial_loss: float | None = None
     rss_start = _process_working_set_bytes()
+    if rss_start is None:
+        raise RuntimeError("process working-set measurement is unavailable")
     peak_rss = rss_start
     start = time.perf_counter()
     gradient_values_finite = True
@@ -511,8 +525,9 @@ def _fit_condition(
             raise FloatingPointError(f"non-finite gradient at update {epoch}")
         optimizer.step()
         rss = _process_working_set_bytes()
-        if rss is not None:
-            peak_rss = rss if peak_rss is None else max(peak_rss, rss)
+        if rss is None:
+            raise RuntimeError("process working-set measurement failed mid-run")
+        peak_rss = max(peak_rss, rss)
 
     training_seconds = time.perf_counter() - start
     model.eval()
@@ -699,7 +714,6 @@ def run_experiment(
             ["git", "branch", "--show-current"], text=True
         ).strip(),
         "working_tree_dirty_at_start": working_tree_dirty_at_start,
-        "working_tree_dirty_after_output": _working_tree_dirty(),
         "command": command,
         "python_version": sys.version.split()[0],
         "pytorch_version": torch.__version__,
@@ -867,11 +881,14 @@ def main() -> None:
     )
     args = parser.parse_args()
     command = [
-        sys.executable,
-        "-m",
-        "experiments.synthetic.attributed_baseline_comparison",
+        "$env:PYTHONPATH = Join-Path $env:TEMP 'kskbl-upstream-review/torchscale'",
+        ".\\.venv\\Scripts\\python.exe -m "
+        "experiments.synthetic.attributed_baseline_comparison "
+        "--torchscale-path (Join-Path $env:TEMP 'kskbl-upstream-review/torchscale') "
+        "--rwkv-path (Join-Path $env:TEMP 'kskbl-upstream-review/RWKV-LM') "
+        "--aan-path (Join-Path $env:TEMP 'kskbl-upstream-review/transformer-aan') "
+        "--output-dir results/test_gaps/baselines",
     ]
-    command.extend(sys.argv[1:])
     result = run_experiment(
         torchscale_path=args.torchscale_path.resolve(),
         rwkv_path=args.rwkv_path.resolve(),

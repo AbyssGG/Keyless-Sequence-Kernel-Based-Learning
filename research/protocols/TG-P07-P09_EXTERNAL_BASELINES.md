@@ -29,9 +29,13 @@ generally superior.
   and do not satisfy TG-P10.
 - Report per-seed initial/final train loss, held-out loss/accuracy, update and
   training time, train-sequences/s, valid-tokens/s, parameter bytes, process
-  working-set measurements, and synchronized CPU inference latency samples
+  working-set measurements, and wall-clock CPU inference latency samples
   for batch 128 / padded length 24. Report mean and population standard
   deviation over the three seeds. No hyperparameter search is performed.
+- Sample the Windows process working set at training start and after every
+  optimizer update using the typed Win32 process-memory API. A missing sample
+  fails the run's evidence check; report process-wide scope and allocator
+  retention rather than attributing the total to one model.
 - Check finite forward values and gradients and test that changing a suffix
   after a declared valid length does not change the corresponding final
   sequence output. A failed check is reported as FAIL and is not excluded.

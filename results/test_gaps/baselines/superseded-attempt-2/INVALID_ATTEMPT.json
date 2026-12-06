@@ -1,0 +1,40 @@
+{
+  "test_ids": ["TG-P07", "TG-P08", "TG-P09"],
+  "attempt_status": "FAIL",
+  "eligible_as_final_result": false,
+  "git_commit": "16b72ef9c24647b4258e2a66ed2275af5bbe2f14",
+  "working_tree_dirty_at_start": false,
+  "exit_code": 0,
+  "timestamp_utc": "2026-12-06T23:07:25.340805+00:00",
+  "environment": {
+    "python_version": "3.14.7",
+    "pytorch_version": "2.15.0+cpu",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "device": "cpu",
+    "nvidia_smi_device": "NVIDIA GeForce RTX 5080, 16303 MiB, driver 621.24",
+    "cuda_available_in_pytorch": false
+  },
+  "reason": "All three baseline records were written and the command exited zero, but the required process working-set readings are null. The script also sampled working_tree_dirty_after_output before writing the result JSON files. Both omissions prevent this from satisfying the frozen evidence requirements.",
+  "preserved_quality_and_timing_metrics": "The archived raw records contain per-seed losses, accuracy, finite gradients, causal suffix checks, training throughput, parameter bytes, and CPU inference latency. Those measurements are retained as partial evidence but do not make these tests PASS.",
+  "raw_record_sha256_before_path_normalization": {
+    "rwkv.json": "ec90c860bcbeaf814f493dd22ea12d45c9accdc1e3b5aca026b8f44a5fb035d1",
+    "retnet.json": "d8725041cf178b42336e640154b91d90cd6218308514d43ba7fa8bccdfb2bc15",
+    "average_attention.json": "618f5b5ce08aa3c75af711a38fe6baafe427f8fcdde5dd663edb7fb16eb323c9"
+  },
+  "committed_raw_record_sha256": {
+    "rwkv.json": "be2333288755f2e26b7ea319a1a634405c5f844c0f6aea9e571af419d985b01a",
+    "retnet.json": "98478f1a5cde7a782f73c07370bf6e8669f477566565d44ffff72bd11a0db005",
+    "average_attention.json": "2d177bcd63f4566f3f8b12379d1ea7f63c6694bcd095ee10d5794ee197213d53"
+  },
+  "redacted_failed_attempt_output_sha256": "56ab712dffc9b885d5e4194cfedcb81b024fdd74db439973c1f416125e8f26db",
+  "raw_records": [
+    "raw-output/rwkv.json",
+    "raw-output/retnet.json",
+    "raw-output/average_attention.json"
+  ],
+  "reviewed_changes": [
+    "Use a correctly typed Win32 GetProcessMemoryInfo call and fail the run if a required memory sample is unavailable.",
+    "Remove the misleading post-output worktree field; preserve the verified clean-at-start state.",
+    "Normalize local executable and temporary checkout paths in committed command metadata."
+  ]
+}
