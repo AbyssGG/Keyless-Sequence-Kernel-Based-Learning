@@ -23,14 +23,19 @@ project's core before it may be studied.
 
 ## Completed exploratory learning protocol
 
-TG-L03–L06 completed as synthetic classification diagnostics from clean commit
-`9c8eb74c40c26924c7689f65e404b4de527b7c5c` on CPU with three seeds. The
-protocol, raw splits, metrics, and run limits are in
-[`TG-L03-L06_LEARNING_TASKS.md`](protocols/TG-L03-L06_LEARNING_TASKS.md) and
+TG-L01–L02 completed as synthetic sequence-output diagnostics using a
+research-only parallel readout from clean commit
+`e237bb698fadbec9036cf97c07e3c1f5706c12f1`. TG-L03–L06 completed as
+classification diagnostics from clean commit
+`9c8eb74c40c26924c7689f65e404b4de527b7c5c`. The protocols, raw splits,
+metrics, and limitations are in [`TG-L01-L02_SEQUENCE_COPY.md`](protocols/TG-L01-L02_SEQUENCE_COPY.md),
+[`registered-copy.json`](../results/test_gaps/learning/registered-copy.json),
+[`TG-L03-L06_LEARNING_TASKS.md`](protocols/TG-L03-L06_LEARNING_TASKS.md), and
 [`registered-learning.json`](../results/test_gaps/learning/registered-learning.json).
-These results do not cover sequence-copy generation (TG-L01/L02), public data,
-parameter-matched comparisons, or broad sequence-learning claims. Superseded
-attempts are retained under `results/test_gaps/learning/` with validity notes.
+Longer copy exact-match accuracy is poor; parameter budgets are unequal and
+no autoregressive or general sequence-learning capability is established.
+Superseded attempts are retained under `results/test_gaps/learning/` with
+validity notes.
 
 ## Experiments not yet executed
 
@@ -39,7 +44,6 @@ intentional and must not be upgraded by analogy to another experiment.
 
 | IDs | Missing work | Next concrete step |
 | --- | --- | --- |
-| TG-L01–L02 | No sequence-copy or selective-copy output head, held-out split, or exact-match diagnostic exists. Existing order and associative-recall experiments are different tasks. | Implement a task-specific sequence-output readout over causal prefix features; preregister generator, disjoint splits, length/selection conditions, simple controls, seeds, stopping rules, and exact-match metrics before training. |
 | TG-P07–P09 | No pinned RWKV, RetNet, or Average Attention implementation was selected and license-reviewed; there is no task adapter with a matched quality/update budget. | Select upstream versions, record licenses and source hashes, then freeze an identical dataset, parameter/search/training budgets and hardware protocol. |
 | TG-P12 | No target accuracy tolerance or tuning budget was preregistered; the compact Transformer control in Phase 8 remained near chance on the order task. | First choose a task and quality target attainable by all compared conditions using validation only; then freeze the search budget and test protocol. |
 | TG-A01 | No one-mechanism-at-a-time ablation has run for a scoped attributed candidate. Lack of an originality-approved core is not an exclusion criterion. | Freeze an E2/E4 mechanism and task, define its removal without changing other components, then record quality and resources over paired seeds. |

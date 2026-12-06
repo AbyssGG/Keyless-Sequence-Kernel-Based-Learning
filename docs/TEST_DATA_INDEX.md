@@ -50,6 +50,21 @@ TG-L03–L06 were executed under the frozen [protocol](../research/protocols/TG-
 
 The models have 128 and 1,154 trainable parameters respectively; this is not a parameter-matched comparison. Exact lookup, cue read, and finite-state controls are deterministic rules over input tokens, not learned models. `PASS` records completion of the frozen diagnostic, not successful learning, generalization, or superiority. The first run with target-derived controls and the intermediate TG-L05 run without a held-out event order are preserved as [superseded control-leak evidence](../results/test_gaps/learning/superseded-control-leak/VALIDITY.md) and [partial-scope evidence](../results/test_gaps/learning/superseded-no-order-holdout/VALIDITY.md); neither is counted as a passing result.
 
+## Registered sequence-copy diagnostics
+
+TG-L01/L02 were run under the frozen [sequence-copy protocol](../research/protocols/TG-L01-L02_SEQUENCE_COPY.md) from clean commit `e237bb698fadbec9036cf97c07e3c1f5706c12f1`. The CPU run used Python 3.14.7, PyTorch 2.15.0+cpu, Intel Core Ultra 7 270K Plus (24 cores), one PyTorch intra-op thread, and seeds 20261241–20261243. It completed 12 model/seed runs and recorded 18 split hashes. The [machine-readable record](../results/test_gaps/learning/registered-copy.json) includes per-length train/validation/test losses, active-token and exact-sequence accuracy, parameters, gradients, updates, timing, source hashes, and token-derived reference outputs. Raw splits: [seed 20261241](../results/test_gaps/learning/registered-copy-raw-seed-20261241.json), [seed 20261242](../results/test_gaps/learning/registered-copy-raw-seed-20261242.json), [seed 20261243](../results/test_gaps/learning/registered-copy-raw-seed-20261243.json).
+
+| Task | Item count | Signature exact sequence accuracy | GRU exact sequence accuracy | Parser reference |
+| --- | ---: | ---: | ---: | ---: |
+| TG-L01 copy | 4 | 0.035 ± 0.012 | 0.076 ± 0.016 | 1.000 |
+| TG-L01 copy | 8 | 0.000 ± 0.000 | 0.000 ± 0.000 | 1.000 |
+| TG-L01 copy | 16 | 0.000 ± 0.000 | 0.000 ± 0.000 | 1.000 |
+| TG-L02 selective copy | 4 | 0.264 ± 0.074 | 0.382 ± 0.115 | 1.000 |
+| TG-L02 selective copy | 8 | 0.038 ± 0.026 | 0.094 ± 0.058 | 1.000 |
+| TG-L02 selective copy | 16 | 0.000 ± 0.000 | 0.000 ± 0.000 | 1.000 |
+
+Values are mean ± sample SD over three seeds. The signature and GRU systems have 3,296 and 2,822 trainable parameters. The exact-sequence results are poor at longer lengths; these negative outcomes remain visible. The output head predicts all slots in parallel from the final feature and is an experimental readout, not the public autoregressive API. `PASS` means the registered measurement completed; it does not indicate successful copying.
+
 ## Test modules
 
 The current tests use small generated tensors and synthetic tasks. No
@@ -88,11 +103,11 @@ external benchmark dataset is required by the test suite.
 
 | Status | Groups |
 | --- | ---: |
-| PASS | 8 |
+| PASS | 10 |
 | FAIL | 2 |
 | SKIP | 13 |
 | BLOCKED | 20 |
-| NOT_RUN | 11 |
+| NOT_RUN | 9 |
 
 `PASS` means the complete registered acceptance criteria passed. `FAIL` retains an executed counterexample. `SKIP` retains an explicit resource/scope boundary. `BLOCKED` includes missing platform/dependency conditions and bounded timeouts. `NOT_RUN` means no execution was recorded. None is silently converted to a pass. See [`TEST_EXECUTION_WORKFLOW.md`](../research/TEST_EXECUTION_WORKFLOW.md) for the run-record contract and [`ARTIFACT_MANIFEST.csv`](../results/test_gaps/ARTIFACT_MANIFEST.csv) for SHA-256 hashes and metadata of every JSON/raw text artifact in `results/test_gaps/`.
 
@@ -120,8 +135,8 @@ external benchmark dataset is required by the test suite.
 | TG-P13 | Performance | Training-throughput shape sweep | P1 | SKIP | [results/test_gaps/TG-P13-P15-phase8-cuda-current.json](../results/test_gaps/TG-P13-P15-phase8-cuda-current.json) |
 | TG-P14 | Performance | Inference-throughput shape sweep | P1 | SKIP | [results/test_gaps/TG-P13-P15-phase8-cuda-current.json](../results/test_gaps/TG-P13-P15-phase8-cuda-current.json) |
 | TG-P15 | Performance | Training and activation-memory sweep | P1 | SKIP | [results/test_gaps/TG-P13-P15-phase8-cuda-current.json](../results/test_gaps/TG-P13-P15-phase8-cuda-current.json) |
-| TG-L01 | Learning | Sequence Copy | P1 | NOT_RUN | Next: `results/test_gaps/sequence_copy.json` |
-| TG-L02 | Learning | Selective Copy | P1 | NOT_RUN | Next: `results/test_gaps/selective_copy.json` |
+| TG-L01 | Learning | Sequence Copy | P1 | PASS | [registered run](../results/test_gaps/learning/registered-copy.json); [protocol](../research/protocols/TG-L01-L02_SEQUENCE_COPY.md) |
+| TG-L02 | Learning | Selective Copy | P1 | PASS | [registered run](../results/test_gaps/learning/registered-copy.json); [protocol](../research/protocols/TG-L01-L02_SEQUENCE_COPY.md) |
 | TG-L03 | Learning | Delayed Recall | P1 | PASS | [registered run](../results/test_gaps/learning/registered-learning.json); [protocol](../research/protocols/TG-L03-L06_LEARNING_TASKS.md) |
 | TG-L04 | Learning | Long-range dependency | P1 | PASS | [registered run](../results/test_gaps/learning/registered-learning.json); [protocol](../research/protocols/TG-L03-L06_LEARNING_TASKS.md) |
 | TG-L05 | Learning | State tracking | P1 | PASS | [registered run](../results/test_gaps/learning/registered-learning.json); [held-out order protocol](../research/protocols/TG-L03-L06_LEARNING_TASKS.md) |

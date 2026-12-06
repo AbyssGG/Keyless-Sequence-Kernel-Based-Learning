@@ -456,6 +456,31 @@ hashes, raw data, and scope limits are in the
 [test/data index](TEST_DATA_INDEX.md) and
 [machine-readable record](../results/test_gaps/learning/registered-learning.json).
 
+### 9.6 Registered sequence-copy diagnostics
+
+A separate frozen CPU experiment evaluated four-, eight-, and sixteen-item
+copy and selective-copy tasks. The task-specific output head predicts all
+output positions in parallel from the final signature or GRU feature; it is
+not an autoregressive decoder or public package interface. Mean exact-sequence
+accuracy ± sample standard deviation over three seeds was:
+
+| Task | Items | Depth-two signature | GRU |
+| --- | ---: | ---: | ---: |
+| Copy | 4 | 0.035 ± 0.012 | 0.076 ± 0.016 |
+| Copy | 8 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| Copy | 16 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| Selective copy | 4 | 0.264 ± 0.074 | 0.382 ± 0.115 |
+| Selective copy | 8 | 0.038 ± 0.026 | 0.094 ± 0.058 |
+| Selective copy | 16 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+
+The deterministic token parser reproduced every reference output. These
+negative outcomes show that the tested learned readouts did not solve the
+longer tasks under this fixed budget. The parameter counts differ (3,296 for
+the signature readout and 2,822 for the GRU), so the experiment supports no
+quality or efficiency ranking. The protocol, raw results, and execution scope
+are in the [test/data index](TEST_DATA_INDEX.md) and
+[machine-readable record](../results/test_gaps/learning/registered-copy.json).
+
 ## 10. Performance and hardware interpretation
 
 The CUDA core benchmark measured 24 conditions across four feature cores,

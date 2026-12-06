@@ -1,5 +1,33 @@
 # Research log
 
+## Registered sequence-copy diagnostics — 2026-12-07
+
+Executed TG-L01/L02 under the frozen
+[protocol](protocols/TG-L01-L02_SEQUENCE_COPY.md) from clean commit
+`e237bb698fadbec9036cf97c07e3c1f5706c12f1` on CPU (Python 3.14.7,
+PyTorch 2.15.0+cpu, Intel Core Ultra 7 270K Plus, 24 cores, one PyTorch
+intra-op thread). The command was
+`python -m experiments.synthetic.registered_sequence_copy --output-prefix results/test_gaps/learning/registered-copy`.
+Three seeds produced 12 model/task runs, 18 split hashes, and three raw split
+files. The [record](../results/test_gaps/learning/registered-copy.json)
+contains per-length train/validation/test loss, active-token and exact-sequence
+accuracy, parameter counts, gradient norms, update counts, timing, source
+hashes, and token-derived output references.
+
+Mean exact-sequence accuracy ± sample SD was 0.035 ± 0.012, 0, and 0 for the
+depth-two signature readout at item counts 4, 8, and 16; the GRU scored
+0.076 ± 0.016, 0, and 0. Selective-copy scores were 0.264 ± 0.074,
+0.038 ± 0.026, and 0 for the signature readout, and 0.382 ± 0.115,
+0.094 ± 0.058, and 0 for the GRU. A deterministic token parser produced the
+target exactly in all held-out cases. This is a negative outcome for these
+models and budgets at longer lengths. The signature and GRU parameter counts
+are 3,296 and 2,822, so they are not matched.
+
+The readout predicts all output slots in parallel from the final sequence
+feature. It is an experimental adapter, not the public API or an
+autoregressive decoder. The run demonstrates diagnostic completion only; it
+does not establish general copy or sequence-learning capability.
+
 ## Registered synthetic learning diagnostics — 2026-12-07
 
 Executed TG-L03–L06 under the frozen

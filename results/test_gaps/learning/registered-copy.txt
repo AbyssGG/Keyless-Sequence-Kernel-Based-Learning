@@ -1,0 +1,190 @@
+{
+  "test_ids": [
+    "TG-L01",
+    "TG-L02"
+  ],
+  "status": "PASS",
+  "error": "",
+  "summary": {
+    "TG-L01": {
+      "signature_d2_parallel_readout": {
+        "items_16": {
+          "loss": {
+            "mean": 2.0271060466766357,
+            "sample_std": 0.0974945229534908
+          },
+          "token_accuracy": {
+            "mean": 0.41156045751633985,
+            "sample_std": 0.0023198155007354295
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.0,
+            "sample_std": 0.0
+          }
+        },
+        "items_4": {
+          "loss": {
+            "mean": 0.8768403795030382,
+            "sample_std": 0.00807452751162361
+          },
+          "token_accuracy": {
+            "mean": 0.6229166666666667,
+            "sample_std": 0.021750638560230337
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.034722222222222224,
+            "sample_std": 0.012028130608117202
+          }
+        },
+        "items_8": {
+          "loss": {
+            "mean": 1.1413396464453802,
+            "sample_std": 0.06554376031579581
+          },
+          "token_accuracy": {
+            "mean": 0.4949845679012346,
+            "sample_std": 0.02071511382509076
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.0,
+            "sample_std": 0.0
+          }
+        }
+      },
+      "gru_parallel_readout": {
+        "items_16": {
+          "loss": {
+            "mean": 1.235033048523797,
+            "sample_std": 0.012368507012813272
+          },
+          "token_accuracy": {
+            "mean": 0.41013071895424835,
+            "sample_std": 0.01743185318084305
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.0,
+            "sample_std": 0.0
+          }
+        },
+        "items_4": {
+          "loss": {
+            "mean": 0.7837157315678066,
+            "sample_std": 0.0537456670885749
+          },
+          "token_accuracy": {
+            "mean": 0.6826388888888889,
+            "sample_std": 0.010485881160098227
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.0763888888888889,
+            "sample_std": 0.015911721163041112
+          }
+        },
+        "items_8": {
+          "loss": {
+            "mean": 1.0623656908671062,
+            "sample_std": 0.01821327138587196
+          },
+          "token_accuracy": {
+            "mean": 0.535108024691358,
+            "sample_std": 0.028733867563835558
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.0,
+            "sample_std": 0.0
+          }
+        }
+      }
+    },
+    "TG-L02": {
+      "signature_d2_parallel_readout": {
+        "items_16": {
+          "loss": {
+            "mean": 6.240741255303553,
+            "sample_std": 1.0622301327427417
+          },
+          "token_accuracy": {
+            "mean": 0.35573352852442525,
+            "sample_std": 0.02518300867950165
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.0,
+            "sample_std": 0.0
+          }
+        },
+        "items_4": {
+          "loss": {
+            "mean": 0.9706710012675442,
+            "sample_std": 0.17812836519947386
+          },
+          "token_accuracy": {
+            "mean": 0.6255371712096992,
+            "sample_std": 0.056426893682826745
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.2638888888888889,
+            "sample_std": 0.0739020717145582
+          }
+        },
+        "items_8": {
+          "loss": {
+            "mean": 1.8831939232107613,
+            "sample_std": 0.12035260077923883
+          },
+          "token_accuracy": {
+            "mean": 0.41326265276694324,
+            "sample_std": 0.033801975656072146
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.03819444444444444,
+            "sample_std": 0.02621470290024566
+          }
+        }
+      },
+      "gru_parallel_readout": {
+        "items_16": {
+          "loss": {
+            "mean": 1.345332124681898,
+            "sample_std": 0.03472510660931393
+          },
+          "token_accuracy": {
+            "mean": 0.3919912598078966,
+            "sample_std": 0.031904991913063147
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.0,
+            "sample_std": 0.0
+          }
+        },
+        "items_4": {
+          "loss": {
+            "mean": 0.7211766231176613,
+            "sample_std": 0.0655453637221768
+          },
+          "token_accuracy": {
+            "mean": 0.6994719402289624,
+            "sample_std": 0.07430251175346732
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.3819444444444444,
+            "sample_std": 0.11521291682664622
+          }
+        },
+        "items_8": {
+          "loss": {
+            "mean": 1.0510801915845935,
+            "sample_std": 0.08232857909810039
+          },
+          "token_accuracy": {
+            "mean": 0.5450647708200363,
+            "sample_std": 0.07998353411218481
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.09375,
+            "sample_std": 0.05799754544614606
+          }
+        }
+      }
+    }
+  }
+}
