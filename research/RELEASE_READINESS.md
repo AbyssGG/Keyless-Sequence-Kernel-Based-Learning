@@ -49,7 +49,7 @@ quality record. The dependency/secret audit and development-environment SBOM
 are detailed in [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md).
 
 This is a review checkpoint, not a clean release candidate. TG-R01 clean
-replay, a clean-source package build, remote CI execution, and several
+replay passed; a clean-source package build, remote CI execution, and several
 registered learning/ablation experiments remain open. No release was
 published from this worktree.
 

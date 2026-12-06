@@ -19,7 +19,7 @@ performance, compatibility, or learning claim may exceed its evidence.
 
 This is a staged review checkpoint. The five systems are **partially
 complete**, not accepted as finished. The test register has 54 groups:
-3 PASS, 2 FAIL, 13 SKIP, 20 BLOCKED, and 16 NOT_RUN. The detailed evidence
+4 PASS, 2 FAIL, 13 SKIP, 20 BLOCKED, and 15 NOT_RUN. The detailed evidence
 and next actions are authoritative in
 [`TEST_DATA_INDEX.md`](../docs/TEST_DATA_INDEX.md) and
 [`TEST_GAP_REGISTER.csv`](TEST_GAP_REGISTER.csv).
@@ -27,7 +27,7 @@ and next actions are authoritative in
 | System | Current state | Evidence and remaining gate |
 | --- | --- | --- |
 | Algorithm and model | Partially complete | [`ALGORITHM_AND_MODEL_SYSTEM.md`](ALGORITHM_AND_MODEL_SYSTEM.md) defines admission, API, attribution, and evidence boundaries. No distinct KSKBL core is approved; TG-C04 numerical-stress and TG-C05 CUDA BF16 tolerance failures remain unresolved. |
-| Testing and validation | Partially complete | Four full suites and the registered correctness/performance probes are recorded. TG-R01 clean replay is NOT_RUN; XPU timeouts and the two correctness FAIL groups remain visible. |
+| Testing and validation | Partially complete | Four environment suites and a clean Python 3.10 replay are recorded. XPU timeouts and the two correctness FAIL groups remain visible. |
 | Research and experimentation | Partially complete | Prior synthetic studies remain scoped to their exact tasks. TG-L01–L06 and TG-A01–A05 remain NOT_RUN; no learning or ablation result is inferred from unrelated prior experiments. |
 | Software engineering | Partially complete | CI, package validation, support-floor CPU suite, static checks, and docs/evidence tools exist. The local package build used a dirty tree and the remote workflow has not run. |
 | Security and governance | Partially complete | Project policies, current-tree pattern scan, dependency audit, and an environment SBOM exist. The Black Action advisory remains disclosed with a narrow contextual exception; the SBOM is not for a release artifact and no signed provenance exists. |
