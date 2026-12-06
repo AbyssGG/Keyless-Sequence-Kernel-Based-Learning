@@ -189,6 +189,25 @@ docs/WHITEPAPER.md.
 Sakamoto and Sato (arXiv:2510.14542v3) derive a finite-horizon layer-weighted output-error bound to guide model-order reduction in a specified deep-SSM class. This is relevant to compression and layer allocation, not a minimax prediction-risk result or a sequence kernel. The proof was not fully audited and reported results were not reproduced. See `research/RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md` and `research/PITFALLS.md` (P104).
 The related Sakamoto and Sato (2025) IEEE Control Systems Letters paper applies finite-time H2 reduction to deep diagonal SSM blocks. It narrows neural SSM compression claims while remaining distinct from the later full-stack output-error bound. Neither contribution defines the KSKBL sequence kernel.
 
+## Repository and release records
+
+- [Repository and research index](docs/INDEX.md): complete documentation,
+  test, experiment, and research-record map.
+- [Test and data index](docs/TEST_DATA_INDEX.md): executed test results, raw
+  experiment records, and all open validation groups.
+- [Pitfalls index](research/PITFALLS_INDEX.md): searchable links to every
+  numbered entry in the full research pitfalls log.
+- [Changelog](CHANGELOG.md): current unpublished package contents, validation
+  snapshot, and known release limits.
+- [Contributing guide](CONTRIBUTING.md): code, research, and provenance
+  requirements.
+- [Citation metadata](CITATION.cff): draft metadata for package version
+  `0.0.1`; confirm the author list before a public release.
+- [Third-party notices](THIRD_PARTY_NOTICES.md): dependency and research
+  attribution notes.
+- [Release readiness](research/RELEASE_READINESS.md): validation results,
+  unresolved checks, and release blockers.
+
 Projectron (ICML 2008) and Ahpatron (AAAI 2024) are adjacent prior art for
 bounded-memory online kernel hypotheses. Their support-example budgets and
 projection rules do not define a recurrent keyless sequence state; replacing

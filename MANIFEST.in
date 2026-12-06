@@ -1,0 +1,12 @@
+# Preserve research records and runnable tests in source distributions.
+include AGENTS.md
+include CHANGELOG.md
+include CITATION.cff
+include CONTRIBUTING.md
+include THIRD_PARTY_NOTICES.md
+recursive-include docs *.md *.svg
+recursive-include experiments *.py
+recursive-include research *.md *.json *.csv
+recursive-include research/candidates *.py
+recursive-include results *.json *.csv
+recursive-include tests *.py

@@ -327,7 +327,7 @@ inner-product estimate is
 \[
 \widehat{k}(x,y) = \langle CS_m(x), CS_m(y) \rangle
 = x^\top y + \sum_{i<j} \sigma_i\sigma_j
-\mathbf{1}[h_i=h_j](x_i y_j + x_j y_i).
+\mathbf{1}_{\{h_i=h_j\}}(x_i y_j + x_j y_i).
 \]
 
 The diagonal terms equal \(x^\top y\). Each off-diagonal summand has zero

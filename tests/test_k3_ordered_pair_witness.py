@@ -37,7 +37,7 @@ def test_direct_pair_sum_and_gradient() -> None:
 
 
 def test_chunk_composition_and_collisions() -> None:
-    """Checks chunk composition and two analytically indistinguishable inputs."""
+    """Checks composition and analytically indistinguishable inputs."""
     sequence = torch.tensor([[1.0, 2.0], [3.0, -1.0], [2.0, 4.0]])
     first, second = ordered_pair_state(sequence)
     left_first, left_second = ordered_pair_state(sequence[:1])

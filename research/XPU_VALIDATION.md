@@ -47,3 +47,19 @@ The log-signature core, TensorSketch cores, classifiers, mixed precision,
 long sequences, performance, and peak memory remain unverified on XPU. No
 claim is made that those paths are generally unsupported; the current stack
 did not complete the bounded probes.
+
+## Release wheel smoke — 2026-12-06
+
+The final `kskbl-research 0.0.1` wheel was installed into an isolated target
+using `D:\py\.venvs\kskbl-xpu` (PyTorch 2.15.0+xpu, Intel Graphics). A small
+`KSKBLSequenceClassifier` forward/backward smoke did not return within the
+60-second bound and was interrupted. It produced no pass or failure result;
+the installed-wheel XPU path remains unverified. The full source-tree XPU
+suite passed 149 tests with 30 CUDA-only skips in 3.46 seconds on the same
+environment.
+
+An instrumented rerun confirmed that the installed-wheel smoke imported the
+package, created and moved the classifier to XPU, and created the input
+tensor. The call to `model(tokens)` did not return during a further 30-second
+bounded wait and was interrupted. No output or gradient result was produced;
+this remains unverified rather than a correctness failure.

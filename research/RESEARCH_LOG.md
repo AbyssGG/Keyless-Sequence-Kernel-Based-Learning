@@ -1,5 +1,57 @@
 # Research log
 
+## Release validation rerun — 2026-12-06
+
+Ran the full suite in three separate Windows environments (Python 3.14.7):
+the CPU environment with PyTorch 2.15.0+cpu passed 148 tests with 31
+accelerator skips; the CUDA environment with PyTorch 2.15.0+cu132 passed 181
+tests with one XPU skip; and the Intel XPU environment with PyTorch
+2.15.0+xpu passed 149 tests with 30 CUDA skips. The CUDA device was an
+NVIDIA GeForce RTX 5080. The XPU device was Intel Graphics. MPS was
+unavailable.
+
+The CPU-installed wheel and the wheel rebuilt from the final source
+distribution passed finite forward/backward smokes for all three classifiers.
+The final wheel also passed the same three checks on CUDA. A truncated-
+signature classifier smoke using the installed wheel on XPU did not return
+within 60 seconds and was interrupted; an instrumented rerun confirmed that
+the stall occurs in the classifier forward call after model/input placement,
+with no return during a further 30-second bound. That path remains
+unverified. The focused source XPU test passed independently (1 passed in
+5.48 seconds), and the full source-tree XPU suite passed.
+
+The first source-distribution attempt exposed omitted experiment and
+test-helper modules. Added `MANIFEST.in` entries for experiment,
+research-candidate, and test Python sources; the final sdist then passed the
+full CPU suite and rebuilt into an installable wheel. Pyink left 56 files
+unchanged, Mypy passed for eight `kskbl` source files, and Pylint scored
+`kskbl`, `tests`, and `benchmarks` 10.00/10. Whole-repository Pylint scored
+9.85/10 and exited 8 with 62 `R0801` duplicate-code findings in synthetic
+experiment scripts; these findings were not disabled. `pip check` found no
+broken requirements. Artifact hashes and remaining limitations are recorded
+in `RELEASE_READINESS.md`.
+
+An earlier check inspected only the CPU project virtual environment and
+incorrectly said CUDA was unavailable. The machine had a working RTX 5080 and
+separate CUDA and XPU environments. P235 in `PITFALLS.md` records the
+environment-discovery correction and the control for future runs.
+
+## Current core prior-art cross-check — 2026-12-06
+
+Inspected the implemented token classifier and compared its equations with
+the JMLR sequential-signature-kernel paper, the KSig guide's truncated
+signature and recursive TensorSketch sections, and the Logsig-RNN paper.
+The truncated path-signature state and induced feature-kernel family are
+established prior art. KSig also directly documents recursive TensorSketch
+signature features used by E4. Log-signature sequence features likewise have
+prior art. The reviewed sources do not prove complete-model equivalence for
+the token-embedding/optional-clock/linear-readout wrapper or E2's exact
+block allocation, but no distinct KSKBL core is established. K13 remains
+rejected as a distinct core; E1–E4 remain attributed variants or experiments.
+This scoped check is not an exhaustive global novelty search or human
+originality certification. Details and primary-source links are in
+`SIMILARITY_AUDIT.md`.
+
 ## Release usability review — 2026-12-06
 
 Built `kskbl-research` 0.0.1 as a pure-Python wheel and installed it into a
@@ -5376,3 +5428,26 @@ module 10.00/10. This validates functional correctness on one RTX 5080 for
 small inputs; it does not measure CUDA performance, full training quality,
 peak memory, or cross-platform behavior. See `CUDA_VALIDATION.md` and
 `tests/test_cuda_execution.py`.
+
+## Repository transparency and documentation audit — 2026-12-06
+
+Added `docs/INDEX.md` as the inventory for all 154 Markdown files under
+`docs/` and `research/`. Added `docs/TEST_DATA_INDEX.md` for the 24 test
+modules, 20 stored result JSON files, 19 synthetic experiment scripts, and all
+54 validation groups. Added `research/PITFALLS_INDEX.md` with line links to all
+193 numbered entries. The source log has gaps at P1–P34, P38–P44, and P197;
+the index records those gaps without reconstructing entries. The 50 unique
+planned outputs in the test register do not exist and remain unrun.
+
+A Markdown link audit checked 157 files and 473 local links. It found one
+math-expression false positive: the E2 CountSketch indicator was written in a
+form the simple link scanner read as a Markdown link. Rewrote the same
+indicator as `\mathbf{1}_{\{h_i=h_j\}}`; the mathematical expression is
+unchanged. The rerun found no broken local file links.
+
+The source distribution contains the indexes and research records. Its
+extracted test suite reported 148 passed and 31 accelerator-dependent skips
+on CPU. The installed wheel passed a CPU forward/backward smoke check with
+finite `[2, 3]` logits and gradients. Citation metadata validated against CFF
+schema 1.2.0. These checks cover packaging and local consistency; they do not
+establish algorithm originality or broad performance.

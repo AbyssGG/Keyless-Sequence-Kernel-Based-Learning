@@ -1,5 +1,31 @@
 # Research pitfalls and recurrence controls
 
+Use [`PITFALLS_INDEX.md`](PITFALLS_INDEX.md) to search all numbered records.
+
+## P235: inferring unavailable hardware from one Python environment
+
+**Trap.** Reporting CUDA as unavailable because
+`torch.cuda.is_available()` is false in the repository's current virtual
+environment, without checking the machine's other Python environments or
+the installed device and driver.
+
+**Evidence.** The repository `.venv` contains `torch 2.15.0+cpu`, which has
+no CUDA runtime. The host has an NVIDIA GeForce RTX 5080, and
+`D:\py\.venvs\kskbl-cuda` contains `torch 2.15.0+cu132` with a working CUDA
+device. Its full suite passed 181 tests with one XPU-only skip, and all three
+classifiers from the isolated release wheel passed CUDA forward/backward
+checks. A separate `D:\py\.venvs\kskbl-xpu` environment also detected Intel
+Graphics and passed 149 tests with 30 CUDA-only skips. The installed-wheel
+truncated-signature XPU smoke did not return within 60 seconds and remains
+unverified.
+
+**Control.** Inventory the host device and driver, then inspect each
+designated CPU, CUDA, and XPU environment before reporting hardware status.
+Record the interpreter, PyTorch build tag, `torch.version.cuda`, and device
+availability for the environment that ran each test. Do not equate an
+unavailable backend in one environment with absent hardware. Record bounded
+timeouts as unverified, not as passes or algorithm failures.
+
 ## P232: running project modules as file paths
 
 **Trap.** Launching a repository script such as

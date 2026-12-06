@@ -1,5 +1,45 @@
 # Mathematical similarity audit
 
+## Current core implementation cross-check — 2026-12-06
+
+The implemented `KSKBLSequenceClassifier` embeds tokens, treats the embedded
+vectors (optionally with a clock channel) as path increments, updates the
+standard truncated path-signature state, and applies a linear classifier to
+the final prefix feature. This was checked against the current source in
+`kskbl/core.py` and `kskbl/model.py` and against primary literature.
+
+The central state/feature mechanism is established prior art, not a new
+KSKBL operator. Király and Oberhauser's sequential-kernel framework uses
+ordered signature features for sequence learning and establishes the
+signature-induced kernel family ([JMLR 2019](https://www.jmlr.org/papers/v20/16-314.html)).
+Tóth, Dela Cruz, and Oberhauser describe the truncated signature-kernel
+recurrence and its Chen-identity basis, and separately give recursive
+TensorSketch signature features in Eqs. 31–36 ([KSig guide, 2025](https://arxiv.org/abs/2501.07145)).
+The current classifier's explicit feature inner product is positive
+semidefinite by the ordinary feature-map argument; that property does not
+make the feature map or recurrence novel.
+
+The log-signature variant also inherits established log-signature
+calculations and sequence-model use: Logsig-RNN defines a log-signature
+sequence layer paired with recurrent networks ([Liao et al., BMVC 2021](https://discovery.ucl.ac.uk/id/eprint/10138576/)).
+This is component/model-family overlap, not a finding that its complete
+network is equation-for-equation identical to E1. E2's exact-area / sketched-
+endpoint allocation remains a scoped attributed specialization; the reviewed
+sources do not establish full equation-level equivalence or independent
+research value. E4's recursive TensorSketch signature-feature recurrence is
+directly present in KSig; its exact level allocation is only an unverified
+delta, not a novelty result.
+
+**Conclusion:** the current KSKBL package has no admitted original core. The
+principal sequence update and kernel feature family have already been
+studied. The token-embedding / optional-clock / linear-readout wrapper is a
+specific implementation configuration; this review did not establish that
+the complete wrapper is identical to one named prior model, but it also found
+no substantive independent core contribution in that configuration. The
+conclusion is scoped to the inspected code and sources, not a global novelty
+certificate. K13 remains rejected as a distinct core; E1–E4 remain
+attributed variants or experiments. Human review remains pending.
+
 ## E4 recursive third-level signature TensorSketch — 2026-12-06
 
 The E4 recurrence is obtained by applying a fixed TensorSketch to the

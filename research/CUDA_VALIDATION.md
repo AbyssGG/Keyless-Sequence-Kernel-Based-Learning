@@ -59,6 +59,19 @@ The one skip is the Intel XPU-only test. The separate CPU-only environment
 reported 148 passed and 31 expected accelerator skips. See
 `TEST_COVERAGE.md` for the three-environment matrix.
 
+## Release wheel verification — 2026-12-06
+
+Re-ran the full suite from the current worktree with the CUDA environment:
+181 passed, 1 Intel XPU-only test skipped. Installed the release wheel
+`kskbl_research-0.0.1-py3-none-any.whl` into a separate target directory and
+ran `KSKBLSequenceClassifier`, `LogSignatureSequenceClassifier`, and
+`SelectiveTensorSketchSequenceClassifier` on the NVIDIA GeForce RTX 5080.
+Each model produced finite logits with shape `[2, 3]` and finite parameter
+gradients. The wheel SHA-256 was
+`4895cb54c124642684df502032817cc8a701e919b3df64561b877dbde1c0304b`.
+This verifies the tested CUDA path for this wheel and configuration; it does
+not establish general model quality or CUDA performance.
+
 ## Core benchmark
 
 `results/sequence_core_device_performance.json` records 24 conditions: four
