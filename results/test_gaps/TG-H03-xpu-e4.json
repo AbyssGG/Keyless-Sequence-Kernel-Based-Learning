@@ -1,0 +1,39 @@
+{
+  "gap_id": "TG-H03",
+  "status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "SKIP",
+    "BLOCKED",
+    "NOT_RUN"
+  ],
+  "timestamp_utc": "2026-12-06T20:18:02.519949+00:00",
+  "command": "python -m benchmarks.validate_xpu_e4 results\\test_gaps\\TG-H03-xpu-e4.json",
+  "git": [
+    "156ab7d360aeb1770c11b3c4345fdab1cb3c93c4",
+    true
+  ],
+  "protocol": "research/protocols/TG-H01-H06_XPU.md",
+  "source_hashes": {
+    "benchmarks\\validate_xpu_e4.py": "04d934bfc5b9c711660f5cfad4d17312e9d844f9930359cc07c8e534add3a3c9",
+    "experiments\\synthetic\\recursive_signature3_tensorsketch.py": "bf035d7ead92ed48060c0a81ddb2d43bf01724d00197d38651c900ee30806782"
+  },
+  "seed": 20261213,
+  "shape": [
+    1,
+    8,
+    3
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+xpu",
+    "numpy": "2.5.5",
+    "xpu_name": "Intel(R) Graphics",
+    "xpu_memory_bytes": 26786144256
+  },
+  "status": "FAIL",
+  "exception_type": "AttributeError",
+  "exception_message": "'RecursiveSignature3TensorSketch' object has no attribute 'forward_chunk'",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\benchmarks\\validate_xpu_e4.py\", line 105, in main\n    chunk_output, state = xpu_core.forward_chunk(\n                          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\build\\test-envs\\xpu\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1976, in __getattr__\n    raise AttributeError(\n        f\"'{type(self).__name__}' object has no attribute '{name}'\"\n    )\nAttributeError: 'RecursiveSignature3TensorSketch' object has no attribute 'forward_chunk'. Did you mean: '_forward_hooks'?\n"
+}

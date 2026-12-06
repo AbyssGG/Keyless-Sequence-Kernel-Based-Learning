@@ -1,0 +1,37 @@
+.....................................................sssssssssssssssssss [ 40%]
+ssssssssss..........................................................F..s [ 80%]
+..................................s                                      [100%]
+================================== FAILURES ===================================
+___________ test_fixed_projected_features_define_a_psd_gram_matrix ____________
+
+    def test_fixed_projected_features_define_a_psd_gram_matrix() -> None:
+        """Any fixed explicit projected feature map yields a PSD Gram matrix."""
+        torch.manual_seed(19)
+        increments = torch.randn(12, 5, 2)
+        model = RecursiveSignature3TensorSketch(2, 9, seed=20)
+        prefix_features, _ = model(increments)
+        final_features = prefix_features[:, -1]
+        gram = final_features @ final_features.T
+        minimum_eigenvalue = torch.linalg.eigvalsh(gram).min().item()
+    
+>       assert minimum_eigenvalue >= -1e-5
+E       assert -2.0169816707493737e-05 >= -1e-05
+
+tests\test_recursive_signature3_tensorsketch.py:150: AssertionError
+============================== warnings summary ===============================
+build\test-envs\python310\lib\site-packages\torch\nn\modules\transformer.py:20
+  D:\py\Keyless-Sequence-Kernel-Based-Learning\build\test-envs\python310\lib\site-packages\torch\nn\modules\transformer.py:20: UserWarning: Failed to initialize NumPy: _ARRAY_API not found (Triggered internally at ..\torch\csrc\utils\tensor_numpy.cpp:84.)
+    device: torch.device = torch.device(torch._C._get_default_device()),  # torch.device('cpu'),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [4] tests\test_cuda_execution.py:99: CUDA is not available.
+SKIPPED [8] tests\test_cuda_execution.py:150: CUDA is not available.
+SKIPPED [4] tests\test_cuda_execution.py:186: CUDA is not available.
+SKIPPED [4] tests\test_cuda_execution.py:223: CUDA is not available.
+SKIPPED [3] tests\test_cuda_execution.py:254: CUDA is not available.
+SKIPPED [6] tests\test_cuda_execution.py:294: CUDA is not available.
+SKIPPED [1] tests\test_recursive_signature3_tensorsketch.py:207: CUDA is not available.
+SKIPPED [1] tests\test_xpu_execution.py:19: Intel XPU is not available in this PyTorch environment.
+FAILED tests/test_recursive_signature3_tensorsketch.py::test_fixed_projected_features_define_a_psd_gram_matrix
+1 failed, 147 passed, 31 skipped, 1 warning in 2.96s

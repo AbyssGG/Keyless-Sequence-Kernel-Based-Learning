@@ -1,0 +1,6 @@
+status=BLOCKED
+test_id=TG-C05
+device=xpu
+dtype=fp16
+elapsed_limit_seconds=90
+No correctness conclusion was reached.

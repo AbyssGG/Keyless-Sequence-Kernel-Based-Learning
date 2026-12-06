@@ -1,0 +1,5 @@
+status=BLOCKED
+test_id=TG-C01
+core=log_signature
+elapsed_limit_seconds=90
+No correctness conclusion was reached.

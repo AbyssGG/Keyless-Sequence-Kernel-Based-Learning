@@ -1,0 +1,13 @@
+{
+  "test_id": "TG-C03",
+  "device": "cpu",
+  "status": "BLOCKED",
+  "timestamp_utc": "2026-12-06T19:46:53.1297805Z",
+  "command": ".venv/Scripts/python.exe -m benchmarks.validate_test_gaps --gap TG-C03 --device cpu --output results/test_gaps/TG-C03-cpu.json",
+  "git_commit": "156ab7d360aeb1770c11b3c4345fdab1cb3c93c4",
+  "working_tree_dirty": true,
+  "environment": "Python 3.14.7; PyTorch 2.15.0+cpu; Windows 11",
+  "elapsed_seconds_over_60": true,
+  "observed": "The full multi-core sweep had not completed after more than 60 seconds; the active Python process used approximately 1.35 GiB RSS. It was stopped before a result record was written; no correctness conclusion was reached.",
+  "next_action": "Isolate each core and use one CPU thread under the frozen 30-second per-condition limit."
+}

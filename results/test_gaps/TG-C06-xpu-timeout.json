@@ -1,0 +1,13 @@
+{
+  "test_id": "TG-C06",
+  "status": "BLOCKED",
+  "attempt": "TG-C06-xpu-timeout",
+  "timestamp_utc": "2026-12-06T19:33:11.5099500Z",
+  "command": "build/test-envs/xpu/Scripts/python.exe -m benchmarks.validate_test_gaps --gap TG-C06 --device xpu --output results/test_gaps/TG-C06-xpu.json",
+  "git_commit": "156ab7d360aeb1770c11b3c4345fdab1cb3c93c4",
+  "working_tree_dirty": true,
+  "environment": "Python 3.14.7; PyTorch 2.15.0+xpu; Intel(R) Graphics",
+  "timeout_seconds": 90,
+  "observed": "No stdout or result JSON was produced before termination; isolated multi-core validation process did not return within 90 seconds.",
+  "next_action": "Re-run one core per isolated process; preserve this timeout as an inconclusive result."
+}

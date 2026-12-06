@@ -1,0 +1,17 @@
+run_id=cuda-suite-numpy-20261207-031218
+date=2026-12-07T03:12:28.9878326+08:00
+commit=156ab7d360aeb1770c11b3c4345fdab1cb3c93c4
+working_tree_dirty=True
+command=build/test-envs/cuda/Scripts/python.exe -m pytest -q
+seed=No global seed supplied; individual tests control local randomness where specified
+python=3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)] platform=Windows-11-10.0.26200-SP0 torch=2.15.0+cu132 numpy=2.5.5 cuda_runtime=13.2 cuda_available=True gpu=NVIDIA GeForce RTX 5080
+nvidia_smi=NVIDIA GeForce RTX 5080, 621.24, 16303 MiB
+exit_code=0
+
+--- raw pytest output ---
+........................................................................ [ 39%]
+........................................................................ [ 79%]
+.....................................s                                   [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_xpu_execution.py:19: Intel XPU is not available in this PyTorch environment.
+181 passed, 1 skipped in 6.76s

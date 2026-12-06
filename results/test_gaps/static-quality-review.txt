@@ -1,0 +1,29 @@
+$ D:\py\Keyless-Sequence-Kernel-Based-Learning\.venv\Scripts\python.exe -m pyink --check kskbl tests benchmarks experiments/synthetic
+exit=0
+All done! \u2728 \U0001f370 \u2728
+70 files would be left unchanged.
+
+
+$ D:\py\Keyless-Sequence-Kernel-Based-Learning\.venv\Scripts\python.exe -m mypy kskbl
+exit=0
+Success: no issues found in 8 source files
+
+
+$ D:\py\Keyless-Sequence-Kernel-Based-Learning\.venv\Scripts\python.exe -m pylint kskbl tests
+exit=0
+
+--------------------------------------------------------------------
+Your code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)
+
+
+
+$ D:\py\Keyless-Sequence-Kernel-Based-Learning\.venv\Scripts\python.exe -m compileall -q kskbl tests benchmarks experiments
+exit=0
+
+
+$ D:\py\Keyless-Sequence-Kernel-Based-Learning\.venv\Scripts\python.exe -m pip check
+exit=0
+No broken requirements found.
+
+
+STATUS=PASS

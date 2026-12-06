@@ -30,6 +30,29 @@ The published tag and Zenodo archive are immutable source snapshots. This
 branch updates the supporting publication records after that snapshot; the
 `v0.0.1` archive itself is not rewritten.
 
+## Systematic validation checkpoint — 2026-12-07
+
+Four full suites were rerun at commit `402949da3cd1552812035939f8277b6157f8d644`
+with a dirty worktree: Python 3.14/PyTorch 2.15 CPU (149 passed, 31
+skipped), Python 3.10/PyTorch 2.2.2 CPU (149/31), CUDA on one RTX 5080
+(182/1), and Intel XPU on one Intel Graphics device (150/30). Each run has
+source hashes and hardware/software metadata in
+[`TEST_DATA_INDEX.md`](../docs/TEST_DATA_INDEX.md). The numerical-stress and
+CUDA BF16 tolerance failures remain open; XPU LogSignature/E2 and several
+accelerator paths remain blocked by bounded timeouts.
+
+The latest local wheel/sdist build and installed-wheel forward/backward smoke
+passed, with hashes and dirty-worktree scope in
+[`package-build-review-fixed.json`](../results/test_gaps/package-build-review-fixed.json).
+Pyink, Mypy, Pylint, compileall, and `pip check` passed in the local static
+quality record. The dependency/secret audit and development-environment SBOM
+are detailed in [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md).
+
+This is a review checkpoint, not a clean release candidate. TG-R01 clean
+replay, a clean-source package build, remote CI execution, and several
+registered learning/ablation experiments remain open. No release was
+published from this worktree.
+
 ## Decision
 
 The Python package is usable as a small research prototype. The GitHub

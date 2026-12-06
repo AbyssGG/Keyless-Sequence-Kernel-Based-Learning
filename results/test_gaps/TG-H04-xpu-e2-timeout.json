@@ -1,0 +1,34 @@
+{
+  "gap_id": "TG-H04",
+  "attempt": "e2_classifier",
+  "status": "BLOCKED",
+  "status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "SKIP",
+    "BLOCKED",
+    "NOT_RUN"
+  ],
+  "timestamp_utc": "2026-12-06T20:23:23.220792+00:00",
+  "command": "python -m benchmarks.validate_accelerator_inputs --device xpu --model e2 --output results/test_gaps/TG-H04-xpu-e2.json",
+  "timeout_seconds": 90.0,
+  "git": [
+    "156ab7d360aeb1770c11b3c4345fdab1cb3c93c4",
+    true
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+xpu",
+    "numpy": "2.5.5",
+    "device": "xpu",
+    "cuda_available": false,
+    "xpu_available": true,
+    "device_name": "Intel(R) Graphics",
+    "device_memory_bytes": 26786144256
+  },
+  "reason": "Classifier forward/backward, right-padding and checkpoint behavior did not finish within the 90-second bounded attempt.",
+  "stdout_artifact": "results\\test_gaps\\TG-H04-xpu-e2-timeout.stdout.txt",
+  "source_hashes": {}
+}

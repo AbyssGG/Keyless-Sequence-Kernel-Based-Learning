@@ -1,0 +1,57 @@
+{
+  "gap_id": "TG-H03",
+  "status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "SKIP",
+    "BLOCKED",
+    "NOT_RUN"
+  ],
+  "timestamp_utc": "2026-12-06T20:18:28.018979+00:00",
+  "command": "python -m benchmarks.validate_xpu_e4 results\\test_gaps\\TG-H03-xpu-e4-rerun.json",
+  "git": [
+    "156ab7d360aeb1770c11b3c4345fdab1cb3c93c4",
+    true
+  ],
+  "protocol": "research/protocols/TG-H01-H06_XPU.md",
+  "source_hashes": {
+    "benchmarks\\validate_xpu_e4.py": "feab2000bde5ef4966a75b88d5bf553e4631e72a215b490454004b0313d4ffd3",
+    "experiments\\synthetic\\recursive_signature3_tensorsketch.py": "bf035d7ead92ed48060c0a81ddb2d43bf01724d00197d38651c900ee30806782"
+  },
+  "seed": 20261213,
+  "shape": [
+    1,
+    8,
+    3
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+xpu",
+    "numpy": "2.5.5",
+    "xpu_name": "Intel(R) Graphics",
+    "xpu_memory_bytes": 26786144256
+  },
+  "status": "PASS",
+  "finite": true,
+  "nonzero_continuation_state": true,
+  "max_feature_absolute_error": 1.3075768947601318e-06,
+  "max_state_absolute_errors": [
+    0.0,
+    0.0,
+    0.0,
+    1.3075768947601318e-06
+  ],
+  "max_input_gradient_absolute_error": 4.76837158203125e-07,
+  "max_chunk_feature_absolute_error": 0.0,
+  "max_chunk_final_state_absolute_errors": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "tolerances": {
+    "rtol": 0.0003,
+    "atol": 3e-05
+  }
+}

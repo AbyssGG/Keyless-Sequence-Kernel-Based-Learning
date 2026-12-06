@@ -295,6 +295,20 @@ class RecursiveSignature3TensorSketch(nn.Module):
             )
         return torch.stack(prefix_features, dim=1), state
 
+    def forward_chunk(
+        self,
+        increments: torch.Tensor,
+        state: CompressedSignature3State,
+        mask: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, CompressedSignature3State]:
+        """Process a chunk from an explicit continuation state.
+
+        This convenience method preserves the same mask, dtype, and state
+        semantics as :meth:`forward`; it does not introduce a separate
+        chunk-composition rule.
+        """
+        return self.forward(increments, state, mask)
+
     def features(self, state: CompressedSignature3State) -> torch.Tensor:
         """Concatenate exact levels and the projected third-level state."""
         return torch.cat(

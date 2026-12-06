@@ -1,0 +1,162 @@
+{
+  "experiment": "test_gap_validation_tg-c06",
+  "timestamp_utc": "2026-12-06T19:38:37.614767+00:00",
+  "test_id": "TG-C06",
+  "status": "PASS",
+  "git_commit": "156ab7d360aeb1770c11b3c4345fdab1cb3c93c4",
+  "working_tree_dirty": true,
+  "command": "\"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\build\\test-envs\\xpu\\Scripts\\python.exe\" -m benchmarks.validate_test_gaps --gap TG-C06 --device xpu --core e4 --output results/test_gaps/TG-C06-xpu-e4.json",
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "logical_cpu_count": 24,
+    "system_memory_bytes": 50873466880,
+    "device": "xpu",
+    "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch_version": "2.15.0+xpu",
+    "numpy_version": "2.5.5",
+    "psutil_version": "7.2.2",
+    "cuda_runtime": null,
+    "cuda_available": false,
+    "xpu_available": true,
+    "device_name": "Intel(R) Graphics",
+    "device_total_memory_bytes": 26786144256
+  },
+  "protocol": {
+    "path": "research/protocols/TG-C06_CHUNK_GRADIENTS.md",
+    "compiler": "eager",
+    "dtype": "float32 unless the protocol specifies otherwise",
+    "seed_base": 20261207,
+    "accelerator_synchronization": true
+  },
+  "source_sha256": {
+    "benchmarks\\validate_test_gaps.py": "eaba96270fe14473d817d140a65578aae8986aad61f5f0e370b4ec7bebaf859f",
+    "kskbl\\core.py": "06f28be71f1a61654d20c9bbe5760867c8f3575ff069456bb27d937862473b0d",
+    "kskbl\\logsignature.py": "c57849c9376aad2c7137331e08d09ba478d71bee4a63ea4d71aa293806ef40be",
+    "kskbl\\model.py": "2311fca2a842c3c1fab85dc2be1f3a47b20ba4dc5083d2bc5725aaaaa200ea90",
+    "experiments\\synthetic\\recursive_signature3_tensorsketch.py": "bf035d7ead92ed48060c0a81ddb2d43bf01724d00197d38651c900ee30806782"
+  },
+  "records": [
+    {
+      "gap_id": "TG-C06",
+      "core": "e4",
+      "device": "xpu",
+      "partition": [
+        1,
+        11
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261212,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C06",
+      "core": "e4",
+      "device": "xpu",
+      "partition": [
+        3,
+        4,
+        5
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261212,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C06",
+      "core": "e4",
+      "device": "xpu",
+      "partition": [
+        5,
+        7
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261212,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+.....................................................sssssssssssssssssss [ 40%]
+ssssssssss.............................................................. [ 80%]
+s...................................                                     [100%]
+=========================== short test summary info ===========================
+SKIPPED [4] tests\test_cuda_execution.py:99: CUDA is not available.
+SKIPPED [8] tests\test_cuda_execution.py:150: CUDA is not available.
+SKIPPED [4] tests\test_cuda_execution.py:186: CUDA is not available.
+SKIPPED [4] tests\test_cuda_execution.py:223: CUDA is not available.
+SKIPPED [3] tests\test_cuda_execution.py:254: CUDA is not available.
+SKIPPED [6] tests\test_cuda_execution.py:294: CUDA is not available.
+SKIPPED [1] tests\test_recursive_signature3_tensorsketch.py:245: CUDA is not available.
+150 passed, 30 skipped in 3.91s

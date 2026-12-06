@@ -70,6 +70,7 @@ including nested candidate derivations and prior-art screens.
 | [docs/WHITEPAPER.md](WHITEPAPER.md) | KSKBL research status and evaluated prototypes |
 | [research/AI_USAGE.md](../research/AI_USAGE.md) | AI use disclosure |
 | [research/ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md](../research/ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md) | Algebraically periodic RNN prior-art screen |
+| [research/ALGORITHM_AND_MODEL_SYSTEM.md](../research/ALGORITHM_AND_MODEL_SYSTEM.md) | Algorithm and model system audit |
 | [research/ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md](../research/ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md) | Associative kernel-state composition boundary |
 | [research/ASSOCIATIVE_RECALL_CAPACITY_DIAGNOSTIC.md](../research/ASSOCIATIVE_RECALL_CAPACITY_DIAGNOSTIC.md) | Fixed-feature associative-recall capacity diagnostic |
 | [research/ASSOCIATIVE_RECALL_EXPERIMENT.md](../research/ASSOCIATIVE_RECALL_EXPERIMENT.md) | Associative-recall experiment |
@@ -200,6 +201,7 @@ including nested candidate derivations and prior-art screens.
 | [research/SELECTIVE_TENSORSKETCH_PRIOR_ART_SCREEN.md](../research/SELECTIVE_TENSORSKETCH_PRIOR_ART_SCREEN.md) | Selective TensorSketch prior-art screen |
 | [research/SIGNATURE_LEVEL3_COUNTSKETCH_PRIOR_ART_SCREEN.md](../research/SIGNATURE_LEVEL3_COUNTSKETCH_PRIOR_ART_SCREEN.md) | Third-order signature CountSketch prior-art screen |
 | [research/SIMILARITY_AUDIT.md](../research/SIMILARITY_AUDIT.md) | Mathematical similarity audit |
+| [research/SYSTEMATIC_BUILD_TASKS.md](../research/SYSTEMATIC_BUILD_TASKS.md) | Five-system work plan and completion record |
 | [research/SPARE_PRIOR_ART_SCREEN.md](../research/SPARE_PRIOR_ART_SCREEN.md) | SPARE prior-art screen |
 | [research/SPECTRAL_MEAN_FLOW_SCREEN.md](../research/SPECTRAL_MEAN_FLOW_SCREEN.md) | Spectral mean flow prior-art screen |
 | [research/STABLE_KERNEL_SEQUENCE_SCREEN.md](../research/STABLE_KERNEL_SEQUENCE_SCREEN.md) | Stable kernel sequence prediction and contraction screen |
@@ -210,6 +212,8 @@ including nested candidate derivations and prior-art screens.
 | [research/TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md](../research/TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md) | Tensor-power recurrent models and high-order causal state updates |
 | [research/TEST_COVERAGE.md](../research/TEST_COVERAGE.md) | Test coverage and execution status |
 | [research/TEST_EXECUTION_WORKFLOW.md](../research/TEST_EXECUTION_WORKFLOW.md) | Test execution workflow |
+| [research/TEST_SCOPE_DECISIONS.md](../research/TEST_SCOPE_DECISIONS.md) | Conditional skips and unrun research prerequisites |
+| [research/SECURITY_AUDIT.md](../research/SECURITY_AUDIT.md) | Dependency, source-tree, SBOM, and packaging security audit |
 | [research/TKRNN_PRIOR_ART_SCREEN.md](../research/TKRNN_PRIOR_ART_SCREEN.md) | Temporal-kernel recurrent neural network screen |
 | [research/TRIADIC_LINEAR_ATTENTION_PRIOR_ART_SCREEN.md](../research/TRIADIC_LINEAR_ATTENTION_PRIOR_ART_SCREEN.md) | Triadic linear attention prior-art screen |
 | [research/VARIABLE_LENGTH_ORDER_EXPERIMENT.md](../research/VARIABLE_LENGTH_ORDER_EXPERIMENT.md) | Variable-length order-learning experiment |
@@ -228,6 +232,11 @@ including nested candidate derivations and prior-art screens.
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | Contribution and provenance requirements. |
 | [CITATION.cff](../CITATION.cff) | Software citation metadata for the v0.0.1 Zenodo snapshot. |
 | [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) | Dependencies, license records, and attribution boundaries. |
+| [SECURITY.md](../SECURITY.md) | Vulnerability reporting and response. |
+| [GOVERNANCE.md](../GOVERNANCE.md) | Maintainer authority and research decision rules. |
+| [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | Contributor behavior and reporting route. |
+| [AUTHORS.md](../AUTHORS.md) | Project authorship and contribution credit. |
+| [RELEASE_POLICY.md](../RELEASE_POLICY.md) | Release validation, versioning, and artifact integrity. |
 
 ## Test, data, and pitfalls catalogs
 

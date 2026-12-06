@@ -1,0 +1,6 @@
+status=BLOCKED
+test_id=TG-C03
+device=cpu
+elapsed_wall_seconds>60
+peak_observed_process_rss_bytes=1346596864
+No complete result or correctness conclusion was produced.

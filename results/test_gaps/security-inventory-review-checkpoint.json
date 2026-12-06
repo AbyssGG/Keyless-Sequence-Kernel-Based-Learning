@@ -1,0 +1,106 @@
+{
+  "test_id": "SECURITY-INVENTORY",
+  "scope": "active-python-environment-current-tree-secret-patterns-and-cpu-test-environment-sbom",
+  "status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "SKIP",
+    "BLOCKED",
+    "NOT_RUN"
+  ],
+  "status": "PASS",
+  "started_utc": "2026-12-06T21:55:01.725409+00:00",
+  "finished_utc": "2026-12-06T21:55:11.950403+00:00",
+  "duration_seconds": 10.224994,
+  "command": [
+    "D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\.venv\\Scripts\\python.exe",
+    "-m",
+    "benchmarks.validate_security_inventory"
+  ],
+  "git_commit": "08deb61c85f5bb45290de62cde7823ba21dbea97",
+  "working_tree_dirty_at_start": true,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "audited_file_count": 481
+  },
+  "source_hashes": {
+    "pyproject.toml": "abe5ec3c702aef26091bf0c1dc30fa59878ab8cb7aebb73931c4a61316f2d5d0",
+    "requirements-cpu.lock": "8cda748210adc5bed346dfaa0d9bf3c83aedd6ba6051330549b9ecf921550d93",
+    "benchmarks\\validate_security_inventory.py": "53310c4441aabb7e190e3f878eef23e9ad375e835a4ad46ce85a6501ca7c8e50"
+  },
+  "dependency_audit": {
+    "command": [
+      "D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pip_audit",
+      "--progress-spinner",
+      "off",
+      "--format",
+      "json"
+    ],
+    "exit_code": 1,
+    "vulnerabilities": [
+      {
+        "name": "black",
+        "version": "26.5.1",
+        "id": "CVE-2026-114134",
+        "fix_versions": [
+          "26.10.1"
+        ]
+      }
+    ],
+    "contextual_exceptions": [
+      {
+        "name": "black",
+        "version": "26.5.1",
+        "id": "CVE-2026-114134",
+        "fix_versions": [
+          "26.10.1"
+        ]
+      }
+    ],
+    "unresolved_vulnerabilities": [],
+    "black_github_action_configured": false,
+    "context": "CVE-2026-114134 affects Black's bundled GitHub Action when use_pyproject=true; this repository invokes Pyink and does not configure psf/black as an Action. The finding remains visible and is reclassified only for the exact package, version, advisory, and workflow condition. See the linked GitHub advisory."
+  },
+  "secret_scan": {
+    "method": "Targeted high-confidence patterns on git-tracked and non-ignored new files; findings expose path/line/rule only.",
+    "patterns": [
+      "aws-access-key",
+      "credential-url",
+      "github-token",
+      "literal-secret-assignment",
+      "private-key-block",
+      "slack-token",
+      "stripe-live-secret"
+    ],
+    "findings": [],
+    "scope_limit": "Does not scan unreachable or historical Git objects and is not a general DLP scanner."
+  },
+  "sbom": {
+    "command": [
+      "D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\.venv\\Scripts\\python.exe",
+      "-m",
+      "cyclonedx_py",
+      "environment",
+      "--pyproject",
+      "pyproject.toml",
+      "D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\.venv\\Scripts\\python.exe",
+      "--output-reproducible",
+      "--output-file",
+      "research\\sbom\\kskbl-python314-cpu-dev-test-checkpoint.cdx.json"
+    ],
+    "exit_code": 0,
+    "path": "research/sbom/kskbl-python314-cpu-dev-test-checkpoint.cdx.json",
+    "sha256": "cc16c9130d4d5139b84f3680f7f69339e9cbcfc19bf825d70cea9005d94ede32",
+    "component_count": 81,
+    "components_without_declared_license": [],
+    "spec_version": "1.6"
+  },
+  "notes": [
+    "The SBOM describes the active Python 3.14 CPU development/test environment plus the KSKBL root component; it is not an SBOM for an unpublished release artifact.",
+    "License metadata gaps, if any, require review against upstream package notices before binary redistribution."
+  ]
+}

@@ -1,0 +1,23 @@
+run_id=cuda-suite-20261207-031043
+date=2026-12-07T03:10:57.5866204+08:00
+commit=156ab7d360aeb1770c11b3c4345fdab1cb3c93c4
+working_tree_dirty=True
+command=build/test-envs/cuda/Scripts/python.exe -m pytest -q
+seed=No global seed supplied; individual tests control local randomness where specified
+python=3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)] platform=Windows-11-10.0.26200-SP0 torch=2.15.0+cu132 cuda_runtime=13.2 cuda_available=True gpu=NVIDIA GeForce RTX 5080 xpu_available=False
+nvidia_smi=NVIDIA GeForce RTX 5080, 621.24, 16303 MiB
+exit_code=0
+
+--- raw pytest output ---
+........................................................................ [ 39%]
+........................................................................ [ 79%]
+.....................................s                                   [100%]
+============================== warnings summary ===============================
+build\test-envs\cuda\Lib\site-packages\torch\_subclasses\functional_tensor.py:377
+  D:\py\Keyless-Sequence-Kernel-Based-Learning\build\test-envs\cuda\Lib\site-packages\torch\_subclasses\functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:82.)
+    cpu = _conversion_method_template(device=torch.device("cpu"))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_xpu_execution.py:19: Intel XPU is not available in this PyTorch environment.
+181 passed, 1 skipped, 1 warning in 7.08s

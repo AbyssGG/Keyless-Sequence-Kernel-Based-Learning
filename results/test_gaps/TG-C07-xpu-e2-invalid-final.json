@@ -1,0 +1,143 @@
+{
+  "gap_id": "TG-C07",
+  "status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "SKIP",
+    "BLOCKED",
+    "NOT_RUN"
+  ],
+  "timestamp_utc": "2026-12-06T20:34:26.729067+00:00",
+  "command": "python -m benchmarks.validate_accelerator_inputs --device xpu --core e2 --invalid-only --output results/test_gaps/TG-C07-xpu-e2-invalid-final.json",
+  "git": [
+    "156ab7d360aeb1770c11b3c4345fdab1cb3c93c4",
+    true
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+xpu",
+    "numpy": "2.5.5",
+    "device": "xpu",
+    "cuda_available": false,
+    "xpu_available": true,
+    "device_name": "Intel(R) Graphics",
+    "device_memory_bytes": 26786144256
+  },
+  "seed": 20261213,
+  "protocol": "research/protocols/TG-C07_ACCELERATOR_INPUTS.md",
+  "source_hashes": {
+    "benchmarks\\validate_accelerator_inputs.py": "68fb26ad00e15ff6493d4fc5fa5f2a76d1a56c0bda40207e1678bae0df2aa58e",
+    "kskbl\\config.py": "c98024c9d077842829d3e9ff97a60910fda6fad75cde3dbc879d635def9d3442",
+    "kskbl\\core.py": "06f28be71f1a61654d20c9bbe5760867c8f3575ff069456bb27d937862473b0d",
+    "kskbl\\logsignature.py": "c57849c9376aad2c7137331e08d09ba478d71bee4a63ea4d71aa293806ef40be",
+    "kskbl\\model.py": "2311fca2a842c3c1fab85dc2be1f3a47b20ba4dc5083d2bc5725aaaaa200ea90",
+    "experiments\\synthetic\\recursive_signature3_tensorsketch.py": "bf035d7ead92ed48060c0a81ddb2d43bf01724d00197d38651c900ee30806782"
+  },
+  "cores": [
+    {
+      "name": "e2",
+      "status": "BLOCKED",
+      "checks": [
+        {
+          "check": "invalid_rank",
+          "status": "PASS",
+          "exception_type": "ValueError",
+          "exception_message": "increments must have rank three.",
+          "expected_exception_types": [
+            "ValueError"
+          ]
+        },
+        {
+          "check": "invalid_width",
+          "status": "PASS",
+          "exception_type": "ValueError",
+          "exception_message": "increment width does not match path_dim.",
+          "expected_exception_types": [
+            "ValueError"
+          ]
+        },
+        {
+          "check": "integer_increments",
+          "status": "PASS",
+          "exception_type": "ValueError",
+          "exception_message": "increments must use a floating-point dtype.",
+          "expected_exception_types": [
+            "ValueError"
+          ]
+        },
+        {
+          "check": "mask_wrong_shape",
+          "status": "PASS",
+          "exception_type": "ValueError",
+          "exception_message": "mask must have shape [batch, length].",
+          "expected_exception_types": [
+            "ValueError"
+          ]
+        },
+        {
+          "check": "mask_wrong_dtype",
+          "status": "PASS",
+          "exception_type": "ValueError",
+          "exception_message": "mask must use Boolean dtype.",
+          "expected_exception_types": [
+            "ValueError"
+          ]
+        },
+        {
+          "check": "mask_wrong_device",
+          "status": "PASS",
+          "exception_type": "ValueError",
+          "exception_message": "mask and increments must share a device.",
+          "expected_exception_types": [
+            "ValueError"
+          ]
+        },
+        {
+          "check": "state_wrong_batch",
+          "status": "PASS",
+          "exception_type": "ValueError",
+          "exception_message": "first-level state has an incompatible shape.",
+          "expected_exception_types": [
+            "ValueError"
+          ]
+        },
+        {
+          "check": "state_wrong_device",
+          "status": "PASS",
+          "exception_type": "ValueError",
+          "exception_message": "state and input must share a device.",
+          "expected_exception_types": [
+            "ValueError"
+          ]
+        },
+        {
+          "check": "state_wrong_dtype",
+          "status": "PASS",
+          "exception_type": "ValueError",
+          "exception_message": "state and input must share a dtype.",
+          "expected_exception_types": [
+            "ValueError"
+          ]
+        },
+        {
+          "check": "empty_batch",
+          "status": "PASS",
+          "exception_type": "ValueError",
+          "exception_message": "batch size must be positive.",
+          "expected_exception_types": [
+            "ValueError"
+          ]
+        },
+        {
+          "check": "valid_mask_matches_compact_sequences",
+          "status": "BLOCKED",
+          "reason": "Skipped by --invalid-only after repeated bounded valid-path timeout; see linked H01/H02 records."
+        }
+      ]
+    }
+  ],
+  "models": [],
+  "status": "BLOCKED"
+}

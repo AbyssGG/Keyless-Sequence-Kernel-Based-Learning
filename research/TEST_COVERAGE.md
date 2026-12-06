@@ -1,72 +1,68 @@
 # Test coverage and execution status
 
-## Status
+## Run context
 
-This record maps project test requirements to executable evidence
-collected on the hardware available on 2026-12-06. A skipped or timed-out
-path is not treated as a pass. Accelerator support is reported per device and
-per tested operation.
+The following latest full pytest suites ran on 2026-12-07 after the PSD diagnostic was changed to compute its Gram matrix/eigenspectrum in float64 and the E4 chunk API regression was added. They validate diagnostic and attributed prototypes; they do not approve a distinct KSKBL core. Each record stores its captured Git SHA and dirty-tree state, source hashes, environment, command, suite summary, and raw output.
 
-## Test matrix
-
-| Environment | Full-suite result | Skipped paths |
+| Environment | Result | Evidence |
 | --- | --- | --- |
-| Project CPU environment, PyTorch 2.15.0+cpu | 148 passed, 31 skipped | CUDA-only checks and one XPU-only check |
-| CUDA environment, PyTorch 2.15.0+cu132 | 181 passed, 1 skipped | One Intel XPU-only check |
-| Intel XPU environment, PyTorch 2.15.0+xpu | 149 passed, 30 skipped | CUDA-only checks |
+| Python 3.14.7, PyTorch 2.15.0+cpu | 149 passed, 31 skipped | [record](../results/test_gaps/review-full-suite-cpu-py314.json), [raw output](../results/test_gaps/review-full-suite-cpu-py314.txt) |
+| Python 3.10.11, PyTorch 2.2.2+cpu | 149 passed, 31 skipped | [record](../results/test_gaps/review-full-suite-cpu-py310-torch2.json), [raw output](../results/test_gaps/review-full-suite-cpu-py310-torch2.txt) |
+| Python 3.14.7, PyTorch 2.15.0+cu132, RTX 5080 | 182 passed, 1 skipped | [record](../results/test_gaps/review-full-suite-cuda.json), [raw output](../results/test_gaps/review-full-suite-cuda.txt) |
+| Python 3.14.7, PyTorch 2.15.0+xpu, Intel Graphics | 150 passed, 30 skipped | [record](../results/test_gaps/review-full-suite-xpu.json), [raw output](../results/test_gaps/review-full-suite-xpu.txt) |
 
-The CPU, CUDA, and XPU environments are separate. The CPU environment remains
-unchanged. Details are in `CUDA_VALIDATION.md` and `XPU_VALIDATION.md`.
+The Python 3.10 run verifies the declared Python floor with PyTorch 2.2.2. Accelerator skips in CPU environments and CUDA-only skips in XPU are not passes for those devices. These reruns used commit `402949da3cd1552812035939f8277b6157f8d644` with the worktree dirty; each JSON record includes source hashes and exact runtime metadata. TG-R01 remains open for a clean-commit replay. The new GitHub Actions workflow has not run remotely.
 
-## Requirement coverage
+## Correctness gaps TG-C01–TG-C07
 
-| Requirement area | Existing or added evidence | Status and boundary |
+| Gap | Result | Evidence and limitation |
 | --- | --- | --- |
-| Shapes and boundary inputs | Core tests cover varied batch/path dimensions, empty chunks, single increments, zeros, and bounded long inputs. CUDA adds empty, single, zero, and length-512 checks. | Verified on CPU; CUDA finite-value checks cover four feature cores through length 512. |
-| Causality | Signature prefix tests check that future increments do not change earlier features. The causal Transformer control is tested against future-token changes. | Verified for tested paths; no general model-family claim. |
-| State and streaming | Step, full-sequence, chunk composition, state transfer, masks, empty chunks, reset, and nonzero initial state have reference tests. | CPU verified; CUDA chunk parity verified for four cores; XPU verified only for truncated signature. |
-| Gradients | Analytic/reference comparisons and `gradcheck` cover signature, log-signature, TensorSketch, and diagnostic mechanisms. CUDA checks core input gradients and classifier parameter gradients. | Verified in tested dtype/device paths. |
-| Checkpoint persistence | Classifier state-dict round trips check predictions and persistent sketch maps. | CPU and CUDA verified for signature, log-signature, and selective TensorSketch; E4 has a CPU round trip. |
-| Numerical behavior | Zero paths, finite gradients, long bounded paths, and mixed precision are checked. | CUDA FP16/BF16 checks establish finite execution only. XPU mixed precision and long paths are unverified. |
-| Intel XPU | One targeted truncated-signature parity, gradient, state, and streaming check. | Verified only for that core; sketch/log-signature probes did not complete within bounded waits. |
-| CUDA | Full suite plus four-core parity and mixed-precision regression tests. | Verified on one RTX 5080; no cross-device generalization. |
-| Learning ability | Existing CPU Phase 6 and Phase 8 synthetic experiments; new CUDA repeat of the three-seed variable-length order comparison. | Narrow synthetic evidence only. No language-model or broad task claim. |
-| Performance | CUDA core forward and forward/backward benchmark; CUDA full-classifier training and inference measurements. | Eager-only and local to one device. `torch.compile` could not initialize because Triton was unavailable. No measured FLOPs, energy, or tuned external baselines. |
-| Fair comparison | Matched splits and update counts for small signature variants, GRU, and causal Transformer. | Approximate parameter matching, not FLOP matching; baselines are compact controls. Mamba-family baselines are absent. |
-| Ablations | Existing paired feature-width, embedding-trainability, and dense-versus-sketch experiments. | Existing small studies remain task-specific; no new universal ablation conclusion. |
-| Metadata and reproducibility | Raw JSON records include hardware/runtime, seeds, configurations, Git revision/dirty status, and source hashes. | Hashes were checked against benchmark sources; run records identify a dirty working tree and are not a clean-commit reproduction. |
+| TG-C01 batch sweep | BLOCKED | CPU and CUDA sweeps passed for four feature candidates at B=1,4,8,16,32. XPU Signature and E4 passed; LogSignature and E2 bounded probes timed out. See [CPU](../results/test_gaps/TG-C01-cpu.json), [CUDA](../results/test_gaps/TG-C01-cuda.json), and XPU attempt records. |
+| TG-C02 width sweep | SKIP | CPU/CUDA widths 64–1024 were measured; dense signature depth-3 widths 512 and 1024 were skipped by the preregistered allocation guard. XPU width coverage is absent. See [CPU](../results/test_gaps/TG-C02-cpu.json) and [CUDA](../results/test_gaps/TG-C02-cuda.json). |
+| TG-C03 long sequences | BLOCKED | CPU/CUDA records include finite outputs, state, gradients, time, and memory through resource-limited lengths. XPU Signature and E4 were measured through N=8192; XPU LogSignature/E2 did not finish their bounded probes. See [CPU Signature](../results/test_gaps/TG-C03-cpu-signature.json), [CUDA Signature](../results/test_gaps/TG-C03-cuda-signature.json), and [XPU Signature](../results/test_gaps/TG-H06-xpu-signature-8192.json). |
+| TG-C04 numerical stress | FAIL | The frozen 20-case FP32-vs-FP64 suite had 7 PASS and 13 FAIL at its stated output/state/gradient tolerances; all recorded tensors were finite. The failure is retained in [the rerun](../results/test_gaps/TG-C04-cpu-rerun.json). An 80-case growth diagnostic finds errors increasing with sequence magnitude/horizon while E4 double precision agrees with its dense reference; it does not convert the frozen suite to PASS. See [diagnostic](../results/test_gaps/TG-C04-error-growth-diagnostic.json). |
+| TG-C05 mixed precision | FAIL | CUDA FP16 passed 3/3 seeds. CUDA BF16 exceeded the preregistered maximum logit error in 2/3 seeds, although gradients and the small task's final accuracy remained usable. XPU FP16/BF16 attempts each timed out at 90 seconds. See [FP16](../results/test_gaps/TG-C05-cuda-fp16.json), [BF16](../results/test_gaps/TG-C05-cuda-bf16.json), and XPU timeout records. |
+| TG-C06 chunk gradients | BLOCKED | CPU/CUDA and XPU Signature/E4 full-versus-chunk output, state, input-gradient and readout-gradient checks passed. XPU LogSignature/E2 timed out. The feature cores expose no trainable parameters; readout parameter gradients are tested. See [CPU](../results/test_gaps/TG-C06-cpu-rerun.json), [CUDA](../results/test_gaps/TG-C06-cuda.json), and XPU records. |
+| TG-C07 accelerator contracts | BLOCKED | CPU/CUDA invalid-input, mask, state, empty-batch/chunk checks passed across four cores and three classifiers. XPU invalid-input checks passed; valid masked-prefix paths did not finish within 90 seconds, even at batch 2/length 2. See [CPU](../results/test_gaps/TG-C07-cpu-final.json), [CUDA](../results/test_gaps/TG-C07-cuda-final.json), and XPU records. |
 
-## New raw records
+The PSD regression test originally failed on Python 3.10/PyTorch 2.2.2 because the FP32 eigensolver returned -2.02e-5 for a rank-deficient Gram matrix. The test now casts the explicit features to float64 before the Gram product and tightens the eigenspectrum tolerance to -1e-10. The resulting implementation still tests the same F Fᵀ PSD property with less eigensolver noise; both the Python 3.10 and current-PyTorch suites pass with that correction. The original failure logs remain in `results/test_gaps/python310-suite-*.txt`.
 
-- `results/sequence_core_device_performance.json`: 24 core conditions across
-  four feature maps, two batch sizes, and three lengths. Each forward and
-  forward/backward mode uses three warmups and 15 synchronized samples.
-- `results/phase8_cuda_evaluation.json`: 18 model/seed training results and
-  36 batch-size latency records for the six-model CUDA comparison.
+## Performance and baseline gaps TG-P01–TG-P15
 
-The measurements do not establish that the KSKBL variants are faster. On the
-tested order task, their feature classifiers were slower than the small GRU.
-The results also do not change the rejected status of K0–K18 or the attributed
-status of E1–E4.
+| Gap | Result | Evidence and limitation |
+| --- | --- | --- |
+| TG-P01 compile | BLOCKED | CUDA `torch.compile` raised `TritonMissing`; no compile-time or steady-state result is claimed. [Record](../results/test_gaps/compiled-performance-cuda.json). |
+| TG-P02 profiler | PASS | CPU and CUDA PyTorch profiler runs record operators, shapes, timings, memory and reported FLOPs for four cores. The FLOP estimator omits or incompletely counts FFT, scatter, reductions and Python-loop operations. See [CPU](../results/test_gaps/flops-cpu.json) and [CUDA](../results/test_gaps/flops-cuda.json). |
+| TG-P03 energy | BLOCKED | No calibrated energy meter. `nvidia-smi` instantaneous power telemetry was not integrated or presented as an energy measurement. [Inventory record](../results/test_gaps/platforms/energy.json). |
+| TG-P04 SDPA Transformer | PASS, scoped | The PyTorch causal Transformer profiler observes `scaled_dot_product_attention` on CPU and CUDA. CUDA selected the math backend for this tiny model. The paired Phase 8 study uses three seeds, the same A-before-B data splits and 201 updates; the CUDA repeat records quality, throughput, median/p95 latency, parameters and peak allocation. It is a compact synthetic control, not a tuned SOTA result. See [CPU dispatch](../results/test_gaps/sdpa-baseline-cpu.json), [CUDA dispatch](../results/test_gaps/sdpa-baseline-cuda.json), [CPU experiment](../results/test_gaps/TG-P04-phase8-current.json), and [CUDA experiment](../results/test_gaps/TG-P13-P15-phase8-cuda-current.json). |
+| TG-P05/P06 Mamba/Mamba-2 | BLOCKED | The official upstream Mamba repository lists Linux as a core requirement; this Windows host has no Linux baseline environment. No Mamba package was installed or run. See [Mamba](../results/test_gaps/platforms/baselines/mamba.json), [Mamba-2](../results/test_gaps/platforms/baselines/mamba2.json), and the [upstream README](https://github.com/state-spaces/mamba/blob/main/README.md). |
+| TG-P07–P09 RWKV/RetNet/AAN | NOT_RUN | No version-pinned implementation, license review, model adapter, or matched run budget was frozen. No results are claimed. See the register for the required next setup. |
+| TG-P10 equal parameters | SKIP | Phase 8 parameter counts were approximate (31–52), not exactly matched as required. |
+| TG-P11 equal compute | BLOCKED | Profiler FLOPs are incomplete for relevant operators and the external baselines are absent; no equal-compute budget can yet be supported. |
+| TG-P12 equal quality | NOT_RUN | No target tolerance/tuning budget was preregistered; the Transformer stayed near chance on the order task, preventing a meaningful matched-quality run. |
+| TG-P13 training throughput | SKIP | Phase 8 records sequences/s and valid tokens/s across three seeds on CPU/CUDA, but not the complete B/D/N grid or XPU classifiers. |
+| TG-P14 inference throughput | SKIP | Synchronized warmup/repeated median and p95 were measured at B=1,128 and padded length 24; the registered full grid is incomplete. |
+| TG-P15 training memory | SKIP | CUDA peak/incremental allocation and core state/RSS/device peaks are recorded. Full training activation decomposition across the B/D/N grid is absent. |
 
-## Remaining tests
+The CUDA study recorded six small models on one RTX 5080. It found the tiny GRU and Transformer controls faster on this task than the feature-recursive candidates. This does not establish general speed superiority or inferiority outside the exact task/configuration.
 
-The current machine cannot execute ROCm or Apple MPS tests. No second Windows,
-Linux, macOS, Intel discrete GPU, or additional NVIDIA device is available.
-Mamba, Mamba-2, RWKV, RetNet, Average Attention Network, and other official
-baseline implementations were not configured, so no measured comparison to
-them is claimed. Energy use and hardware-counter FLOPs were not measured.
-Prefill, autoregressive decode, KV-cache size, and time-to-first-token tests
-do not apply to the current sequence-classification models. They remain
-future tests if a causal generation model is implemented.
+## Device gaps TG-H01–TG-H12
 
-The XPU E2/E4 probes and earlier log-signature/classifier probes did not
-complete within bounded waits. This is a validation limitation, not a
-correctness result. See `XPU_VALIDATION.md`.
+- **TG-H01 LogSignature — BLOCKED:** bounded XPU core probe timed out.
+- **TG-H02 E2 — BLOCKED:** bounded XPU core probe timed out.
+- **TG-H03 E4 — PASS:** focused CPU parity, states, input gradients, step-wise continuation, and `forward_chunk` parity passed. The initial harness API error remains recorded. [Core record](../results/test_gaps/TG-H03-xpu-e4-rerun.json), [chunk API record](../results/test_gaps/TG-H03-xpu-e4-forward-chunk-api.json).
+- **TG-H04 classifiers — BLOCKED:** independent Signature, LogSignature and E2 model probes exceeded 90 seconds; core support is not generalized to classifiers.
+- **TG-H05 XPU mixed precision — BLOCKED:** FP16 and BF16 quality/gradient probes exceeded 90 seconds.
+- **TG-H06 XPU long sequences — SKIP/partial:** Signature and E4 have exploratory B=1 measurements from N=1024 to N=8192 with finite forward/backward values, RSS and device allocator peaks. The preregistered warmups/repeats and long-sequence batch sweep are incomplete; other XPU cores remain unverified.
+- **TG-H07–H12 — BLOCKED:** current host has no ROCm, MPS, Linux, macOS, Intel Arc discrete GPU or second NVIDIA GPU. Individual inventory artifacts are under `results/test_gaps/platforms/`.
 
-The open work is tracked as 54 validation groups in
-`TEST_GAP_REGISTER.csv`. The count treats each independent validation target
-as one group; each shape sweep or model task can expand into multiple runs.
-Use `TEST_EXECUTION_WORKFLOW.md` to freeze protocols, execute runs, preserve
-raw evidence, and update the register without treating skips or timeouts as
-passes.
+## Learning, ablation, generation, deployment, reproducibility
+
+- **TG-L01–L06 — NOT_RUN:** task generators, target/readout adapters, split hashes, controls and multi-seed protocols were not frozen. No learning outcome is claimed for these tasks.
+- **TG-L07 — SKIP:** no autoregressive next-token model interface.
+- **TG-A01–A05 — SKIP/NOT_RUN:** no formal KSKBL core mechanism set is admitted; candidate-specific ablations cannot yet be scoped. Initialization and sequence-length protocols were also not frozen.
+- **TG-G01–G04 — SKIP:** there is no autoregressive generation API, decode state or cache.
+- **TG-D01/D02 — SKIP:** no stable export target or deployment protocol is admitted. **TG-D03 — BLOCKED:** no Intel NPU target/runtime is available.
+- **TG-R01 — NOT_RUN:** a clean committed replay has not been performed. Current results were recorded with a dirty worktree; the replay remains after review/commit.
+
+The complete 54-group status register is [`TEST_GAP_REGISTER.csv`](TEST_GAP_REGISTER.csv); test/data link index is [`docs/TEST_DATA_INDEX.md`](../docs/TEST_DATA_INDEX.md). Failure, timeout, skip and not-run evidence remains distinct. No missing platform or interface is represented as a successful test.
