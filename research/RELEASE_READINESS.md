@@ -172,28 +172,27 @@ forward path remains unverified.
 
 | Item | Current state | Action before public release |
 | --- | --- | --- |
-| Software license | No `LICENSE` file and no license field in package metadata | The project owner must select and authorize a license. Do not choose one on the owner's behalf. |
+| Software license | The source archive and wheel built locally with Python 3.14.7 and setuptools 78.1.0 include both license texts; the wheel declares `Apache-2.0 OR MIT`. The source archive includes the whitepaper, and neither artifact contains `AGENTS.md`. `CITATION.cff` lists both SPDX identifiers. | Rebuild and verify the exact source archive and wheel from the clean, reviewed release commit. Third-party, private, and earlier-snapshot materials remain outside this grant. |
 | Release authorization | No formal release has been issued | The project owner must authorize the specific public release action. |
 | Release target | The package wheel builds locally; no public package upload exists | Choose GitHub source release, Python package index, or both. |
 | Citation metadata | A draft `CITATION.cff` now records the project entity, repository, and package metadata version `0.0.1`; it has no release date or DOI. | The project owner must confirm the author list and final version before creating a tag or public release. |
 | Release notes | `CHANGELOG.md` records the unpublished package state, attributed prototypes, the 2026-12-06 validation snapshot, and known limits. | Review the notes against the exact clean commit and artifact before any release. |
-| Contribution guidance | `CONTRIBUTING.md` documents research provenance, code standards, and local checks; it states that the repository has no license or inbound contribution agreement. | The project owner must settle contribution and redistribution terms before accepting contributions for a public release. |
+| Contribution guidance | `CONTRIBUTING.md` documents research provenance, code standards, local checks, and contribution terms under Apache-2.0 OR MIT. No separate contributor license agreement is used. | Review the contribution terms as part of the exact release commit. |
 | Clean release artifact | All recorded artifacts were built from a dirty, untagged worktree. | Build and verify the exact wheel and source archive from the clean, reviewed release commit. |
 | Minimum-version and device matrix | Python 3.14.7 and PyTorch 2.15.0 were tested; the rebuilt wheel had a CPU smoke test. Python 3.10, PyTorch 2.2, MPS, and the rebuilt wheel on XPU remain untested. | Test the advertised support floor and intended release devices, or document those limits in the release announcement. |
 | Automated release build | No `.github` workflow is present | Add a build/check workflow only after the release channel and credential model are selected. |
 | Research validation | Full available suites have recorded results; additional tests remain open | A clearly labeled experimental release can state the remaining backlog. Do not call it stable or publication-ready. |
 
-Internal project controls require project-lead authorization for a formal
-release and for selecting or changing the license. The current request
-prioritizes release preparation; the missing license choice remains a
-decision for the project owner.
+The project owner selected Apache-2.0 OR MIT for first-party material in the
+current public source tree. This license selection does not authorize a package
+upload, tagged release, or research DOI; each remains pending.
 
 ## Suggested release sequence
 
 1. Confirm whether the intended target is a GitHub source release, a package
    index release, or both.
-2. Select and authorize the software license. Add the license text and
-   package metadata only after that decision.
+2. Verify the two license texts and their inclusion in the clean source archive
+   and wheel.
 3. Confirm the author list, review the citation and change records, and
    preserve the attribution and originality status above.
 4. Build the wheel from a clean, recorded commit and verify its metadata,

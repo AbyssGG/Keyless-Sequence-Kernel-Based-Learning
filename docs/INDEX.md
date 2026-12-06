@@ -238,5 +238,7 @@ including nested candidate derivations and prior-art screens.
 Result files are task- and hardware-specific; many record a dirty working
 tree. Planned test outputs are not results. Check each JSON record's
 commit, seed, source hash, protocol, and device before reusing it.
-The repository has no software license. Citation metadata remains a
-draft pending author confirmation. See the release-readiness record.
+First-party material in the current public source tree is dual-licensed under
+Apache-2.0 OR MIT, unless a file states otherwise. Third-party materials retain
+their own terms. Citation metadata remains a draft pending author confirmation.
+See the release-readiness record.

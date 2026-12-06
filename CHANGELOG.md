@@ -19,6 +19,8 @@ package metadata version, not a statement that a public release has occurred.
 - Public research whitepaper with the current mathematical scope, attributed
   prototype architecture, measured results, hardware coverage, limitations,
   and links to the underlying research records.
+- First-party material in the current public source tree is dual-licensed
+  under Apache-2.0 OR MIT; package and citation metadata list both options.
 - CPU, CUDA, and Intel XPU validation records, with the tested device and
   unresolved-path boundaries documented in
   [`research/RELEASE_READINESS.md`](research/RELEASE_READINESS.md).
@@ -40,5 +42,5 @@ for full conditions, artifact hashes, and limitations.
   release or an originality-approved KSKBL architecture.
 - Python 3.10, the minimum declared PyTorch version, MPS, and public package
   installation were not verified in the recorded release validation.
-- No software license or package distribution channel has been selected. No
-  package release authorization, release tag, or research DOI has been issued.
+- No package distribution channel has been selected. No package release
+  authorization, release tag, or research DOI has been issued.

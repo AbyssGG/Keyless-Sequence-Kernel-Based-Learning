@@ -78,11 +78,11 @@ This report has four purposes:
 
 ## 2. Problem statement and working definitions
 
-Let \(X_t\) take values in an observation space \(\mathcal{X}\), and let
-\(H_t=(X_1,\ldots,X_t)\) be the ordered history through step \(t\). A causal
-output \(Y_t\) must be a function of \(H_t\) only. For stochastic prediction,
-this means \(Y_t\) is measurable with respect to
-\(\mathcal{F}_t=\sigma(X_1,\ldots,X_t)\). A task is sequence-sensitive when
+Let $X_t$ take values in an observation space $\mathcal{X}$, and let
+$H_t=(X_1,\ldots,X_t)$ be the ordered history through step $t$. A causal
+output $Y_t$ must be a function of $H_t$ only. For stochastic prediction,
+this means $Y_t$ is measurable with respect to
+$\mathcal{F}_t=\sigma(X_1,\ldots,X_t)$. A task is sequence-sensitive when
 permuting the same observations can change the correct output.
 
 The terms below are project-specific audit definitions. They are not claims
@@ -104,10 +104,10 @@ only for tasks whose target is also permutation invariant.
 
 ### 2.3 Kernel-based
 
-A kernel \(k: \mathcal{U}\times\mathcal{U}\to\mathbb{R}\) must be symmetric
+A kernel $k: \mathcal{U}\times\mathcal{U}\to\mathbb{R}$ must be symmetric
 and positive semidefinite on its stated domain. Equivalently, the model may
-use an explicit feature map \(\phi\) for which
-\(k(u,v)=\langle\phi(u),\phi(v)\rangle\). For a KSKBL core, this kernel or
+use an explicit feature map $\phi$ for which
+$k(u,v)=\langle\phi(u),\phi(v)\rangle$. For a KSKBL core, this kernel or
 feature map must materially determine inference-time history-state
 formation, state updating, or prediction readout. A kernel used only in a
 training loss or post-hoc analysis does not meet this criterion.
@@ -198,17 +198,17 @@ source-specific screens.
 
 The principal reference implementation maps token sequences to paths and
 computes a truncated path signature for each valid prefix. Let
-\(\Delta x_t\in\mathbb{R}^{d}\) denote the path increment at step \(t\).
-For truncation depth \(M\), let \(S_t^{(k)}\) be the degree-\(k\) signature
+$\Delta x_t\in\mathbb{R}^{d}$ denote the path increment at step $t$.
+For truncation depth $M$, let $S_t^{(k)}$ be the degree-$k$ signature
 component after processing that increment. With an empty-path initial state,
 
-\[
+$$
 S_0^{(0)}=1,\qquad S_0^{(k)}=0\quad (k>0).
-\]
+$$
 
 The standard update is
 
-\[
+$$
 S_t^{(k)}
 =
 \sum_{j=0}^{k}
@@ -216,35 +216,35 @@ S_{t-1}^{(k-j)}
 \otimes
 \frac{(\Delta x_t)^{\otimes j}}{j!},
 \qquad 0\leq k\leq M.
-\]
+$$
 
 The prefix feature map is
 
-\[
+$$
 \phi_M(x_{1:t}) =
 \left(S_t^{(0)},S_t^{(1)},\ldots,S_t^{(M)}\right).
-\]
+$$
 
 It induces the finite feature kernel
 
-\[
+$$
 K_{M,\theta}(u,v)
 =
 \left\langle
 \phi_M(E_\theta(u)),\phi_M(E_\theta(v))
 \right\rangle,
-\]
+$$
 
-where \(E_\theta\) maps tokens to path increments using learned embeddings
+where $E_\theta$ maps tokens to path increments using learned embeddings
 and may append a clock coordinate when configured. For any finite histories
-\(u_1,\ldots,u_n\) and coefficients \(c_1,\ldots,c_n\),
+$u_1,\ldots,u_n$ and coefficients $c_1,\ldots,c_n$,
 
-\[
+$$
 \sum_{i,j=1}^{n}c_i c_j K_{M,\theta}(u_i,u_j)
 =
 \left\|\sum_{i=1}^{n}c_i\phi_M(E_\theta(u_i))\right\|^2
 \geq 0.
-\]
+$$
 
 Thus the induced kernel is positive semidefinite by construction. The model
 uses the explicit feature vector and does not materialize a pairwise
@@ -278,47 +278,47 @@ prior art and remains an experimental adaptation.
 
 ## 8. Computational complexity
 
-Let \(B\) be batch size, \(N\) the padded sequence length, \(D\) embedding
-width, \(d\) path dimension, \(M\) truncation depth, \(H\) the signature
-feature width, \(L\) the number of stacked sequence cores, \(V\) vocabulary
-size, and \(C\) class count. The current classifier uses one core, so \(L=1\).
+Let $B$ be batch size, $N$ the padded sequence length, $D$ embedding
+width, $d$ path dimension, $M$ truncation depth, $H$ the signature
+feature width, $L$ the number of stacked sequence cores, $V$ vocabulary
+size, and $C$ class count. The current classifier uses one core, so $L=1$.
 For the exact truncated signature,
 
-\[
+$$
 H=\sum_{k=0}^{M}d^k.
-\]
+$$
 
-One core update computes \(k+1\) tensor-product terms at degree \(k\). Its
+One core update computes $k+1$ tensor-product terms at degree $k$. Its
 per-token cost is
 
-\[
+$$
 O\!\left(B\sum_{k=0}^{M}(k+1)d^k\right).
-\]
+$$
 
-For \(L\) similar stacked cores, the full-sequence cost is
+For $L$ similar stacked cores, the full-sequence cost is
 
-\[
+$$
 O\!\left(LBN\sum_{k=0}^{M}(k+1)d^k\right)
-\]
+$$
 
-For fixed \(M\) and \(d>1\), this is commonly summarized as
-\(O(LBNMH)\); the explicit sum is more informative for concrete
-configurations. This repository currently uses \(L=1\). Token embedding
-adds \(O(BND)\) data movement, and the final linear classifier adds
-\(O(BCH)\) arithmetic.
+For fixed $M$ and $d>1$, this is commonly summarized as
+$O(LBNMH)$; the explicit sum is more informative for concrete
+configurations. This repository currently uses $L=1$. Token embedding
+adds $O(BND)$ data movement, and the final linear classifier adds
+$O(BCH)$ arithmetic.
 
-The exact recurrent state across a batch uses \(O(BLH)\) values. Returning
-all prefix features materializes \(O(BNH)\) output values for the current
+The exact recurrent state across a batch uses $O(BLH)$ values. Returning
+all prefix features materializes $O(BNH)$ output values for the current
 single-core classifier. Reverse-mode training retains intermediate tensors
-with a reference upper-order \(O(LBNMH)\) storage requirement, in addition
+with a reference upper-order $O(LBNMH)$ storage requirement, in addition
 to outputs and embeddings. The signature recurrence has no trainable
 parameters. For the current classifier, embedding and readout parameters
-scale as \(VD+C(H+1)\), apart from configuration-dependent buffers.
+scale as $VD+C(H+1)$, apart from configuration-dependent buffers.
 
 The formulas describe arithmetic and tensor sizes, not latency. The current
 reference loops over tokens in PyTorch and does not implement an associative
 parallel scan or fused kernel. The state width grows exponentially with
-truncation depth when \(d>1\). A linear sequence-length bound therefore does
+truncation depth when $d>1$. A linear sequence-length bound therefore does
 not imply a practical long-context advantage.
 
 ## 9. Validation and experimental method
@@ -380,8 +380,8 @@ A separate CPU experiment froze token embeddings to one-hot vectors and
 trained only a linear readout on a four-key, four-value associative-recall
 task. Eighteen of 24 key-value mappings were used for training and six were
 held out; each condition used three split/initialization seeds. Depth-three
-signature features reached mean held-out accuracy \(0.872\pm0.049\), above
-the test-split count-only oracle \(0.444\pm0.039\). Depth-two signature,
+signature features reached mean held-out accuracy $0.872\pm0.049$, above
+the test-split count-only oracle $0.444\pm0.039$. Depth-two signature,
 depth-two log-signature, and the tested E2 variants remained near the
 train-fitted count-only baseline.
 
@@ -475,7 +475,9 @@ non-Intel devices; mixed-precision training checks; compiler and kernel
 profiling; and evaluation on memory, latency, and numerical stability at
 larger sequence lengths.
 
-The repository has no selected license. The package is a research prototype
+First-party material in the current public source tree is dual-licensed under
+Apache-2.0 OR MIT, unless a file states otherwise. Third-party materials
+retain their own terms. The package is a research prototype
 and its validation on one installed CPU wheel does not establish a stable
 release. Release status and checks are tracked in
 [release readiness](../research/RELEASE_READINESS.md).

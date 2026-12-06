@@ -18,7 +18,7 @@ KSKBL 是一个序列建模科研项目，研究如何使用紧凑的历史表�
 - CPU、一台 NVIDIA CUDA 设备以及有限 Intel XPU 路径的测试结果。
 
 KSKBL 不是预训练模型，也不是通用序列生成系统。仓库不包含大型模型权重。
-项目尚无获准的核心算法，也尚未选择软件许可证。
+项目尚无获准的核心算法。
 
 内部研发规范保存在单独的私有仓库中，不属于本公开源码仓库或公开发行包。
 
@@ -84,9 +84,11 @@ logits = model(token_ids, lengths)
 
 ## 许可证与引用
 
-项目尚未选择软件许可证。不要假设本仓库已获准再分发。复用前请阅读
-[发布准备状态](research/RELEASE_READINESS.md)和
-[贡献指南](CONTRIBUTING.md)。
+除非文件另有说明，Isvik-Team 在当前公开源码树中的自有软件、文档和研究记录
+采用 Apache-2.0 OR MIT 双许可，使用者可以任选其一。许可证正文见
+[`LICENSE-APACHE`](LICENSE-APACHE) 和 [`LICENSE-MIT`](LICENSE-MIT)。第三方材料
+仍适用各自的许可条件，详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+此说明仅适用于当前公开源码树，不覆盖私有内部资料、此前提交中的版本，或仓库历史中的第三方作品。
 
 草案引用元数据见 [CITATION.cff](CITATION.cff)。项目尚未获得科研 DOI。
 

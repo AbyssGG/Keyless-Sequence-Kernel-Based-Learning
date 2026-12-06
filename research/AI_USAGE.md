@@ -2260,3 +2260,16 @@ audit. The first package build exposed stale ignored setuptools metadata that
 still included the private instruction file. The metadata was regenerated,
 the archive was rebuilt and inspected, and the pitfall was recorded as P237.
 No algorithm or experiment was added, and no Python test suite was run.
+
+## 2026-12-06 — dual-license metadata and documentation
+
+At the project owner's direction, AI assistance added the Apache-2.0 and MIT
+license texts for Isvik-Team first-party material in the current public source
+tree, and synchronized package metadata, citation metadata, contribution terms,
+release-readiness records, and English and Chinese documentation. The license
+scope explicitly excludes private internal materials and preserves separate
+terms for third-party works and earlier repository snapshots. The whitepaper's
+inline and display math delimiters were also changed to the GitHub-supported
+`$...$` and `$$...$$` forms after inspecting its rendered output. No algorithm,
+experiment, or Python test suite was added or run. Source-distribution and
+wheel contents were checked separately.
