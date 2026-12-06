@@ -109,10 +109,19 @@ This confirms basic usability of the attributed signature-feature research
 prototype. It does not change the status that no distinct KSKBL core has
 passed originality review, and it establishes no general learning or speed
 claim. Updated the README's stale accelerator/test status and added
-`RELEASE_READINESS.md`. No public release was made: the repository still has
-no selected software license, citation file, changelog, or explicit formal
-release action. The owner-controlled release and license gates in the internal
-project specification remain in effect.
+`RELEASE_READINESS.md`. At this review checkpoint, no public release had yet
+been made, and no software license, citation file, changelog, or formal release
+action had been selected. The owner-controlled release and license gates in
+the internal project specification remained in effect.
+
+### Update — 2026-12-07
+
+The repository subsequently selected Apache-2.0 OR MIT for first-party
+software, CC BY 4.0 for first-party documentation, and CC0 1.0 for first-party
+research data. GitHub pre-release `v0.0.1` and the Zenodo record are now
+available. See the current [README](../README.md),
+[`docs/LICENSE.md`](../docs/LICENSE.md), and [`DATA_LICENSE.md`](../DATA_LICENSE.md)
+for current terms and scope.
 
 ## Test backlog and execution workflow — 2026-12-06
 
