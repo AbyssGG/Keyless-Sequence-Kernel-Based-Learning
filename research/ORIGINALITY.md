@@ -1,5 +1,318 @@
 # Originality review
 
+## E4 recursively maintained third-level TensorSketch — 2026-12-06
+
+Applying TensorSketch to the standard depth-three Chen recurrence yields the
+E4 projected-state update through the established circular-convolution
+identity. KSig already gives recursive TensorSketch signature-feature
+updates; the recurrence is attributed prior art, not an Isvik-Team
+algorithm. The tested delta keeps levels zero through two exact and
+maintains only the projected third-level block. This level allocation is a
+scoped engineering hypothesis whose novelty has not been established by the
+targeted review. E4 is an attributed adaptation with Potential Overlap and
+no originality claim.
+
+The prototype matches the same fixed projection of the dense third-level
+state and its input gradient. On three fixed-one-hot associative-recall
+splits, mean accuracy was 0.788 at \(R=512\) versus 0.872 for the dense
+feature, while recurrent state-coordinate count fell by 43.9%. A CPU pilot
+also measured the repository's reference core, but does not establish broad
+speed or system-level efficiency. See the E4 derivation, prior-art screen,
+and raw result record.
+
+A separate trainable-embedding follow-up on three fresh seeds reached mean
+test accuracy 0.336 for dense depth three and 0.275, 0.295, and 0.318 for
+E4 widths 8, 16, and 32. Dense depth three was higher on all paired seeds.
+At R=32, E4 used 29.6% fewer parameters with 1.79 points lower mean test
+accuracy. The result is weak capability evidence and does not change E4's
+attributed status.
+
+A frozen one-hot follow-up on a different set of three seeds reached mean
+test accuracy 0.473 for exact depth three and 0.289, 0.318, 0.372, and 0.423
+for E4 widths 128, 256, 512, and 1,024. E4 R=1,024 reduced feature width by
+84.7% with 5.08 points lower mean accuracy. Dense depth three fit all
+training examples and had a test generalization gap. This is task-specific
+capacity evidence, not an originality or generalization claim.
+
+A paired trainability ablation copied each dense and E4 R=32 initialization
+into a frozen-embedding condition and reused the same three data splits. The
+mean trainable-minus-frozen test-accuracy changes were -0.23 and +0.88
+percentage points, respectively, with mixed per-seed signs. This changes no
+mechanism or prior-art assessment; E4 remains an attributed adaptation with
+Potential Overlap and no originality claim. See
+`E4_PAIRED_EMBEDDING_TRAINABILITY.md` and its raw result.
+
+## Contribution scope
+
+The project does not require every KSKBL contribution to be a wholly new
+algorithm. An attributed implementation, adaptation, or extension of an
+established method may be investigated when the inherited mechanism is
+identified and the proposed contribution is stated and tested separately.
+Do not claim inherited equations, state updates, or results as Isvik-Team
+work. A renamed reproduction or mechanical combination without a distinct,
+verifiable contribution does not pass the research gate. Any novelty claim
+must be limited to the specific delta and the prior-art search actually
+completed; human review remains required.
+
+## K13 attributed implementation scope — 2026-12-06
+
+K13 remains rejected as a novel or distinct core because its truncated
+signature state and induced PSD feature kernel are established methods.
+Following the research lead's scope update, the recurrence is permitted as an
+explicitly attributed baseline for implementation and learning tests. This
+does not change K13's originality status and does not establish a new
+contribution. Any future claim must identify and test a separate extension.
+See K13's derivation and docs/SIGNATURE_BASELINE.md.
+
+## E1 attributed extension scope — 2026-12-06
+
+E1 implements the established step-two log-signature in compact Lie
+coordinates and uses an explicit feature inner product. Its BCH recurrence,
+dimension reduction, and PSD property are known mathematical consequences
+of the log-signature construction. Direct model and software prior art
+includes Logsig-RNN, pathsig, and LogSig-SSM. The feature kernel differs
+from K13's ordinary signature kernel, but that mathematical difference is
+not an originality claim. E1 is an attributed adaptation and is not assigned
+Distinct Candidate status. See its derivation and
+LOGSIGNATURE_FEATURE_KERNEL_PRIOR_ART_SCREEN.md.
+
+## E2 selective TensorSketch allocation — 2026-12-06
+
+E2 retains the standard exact step-two antisymmetric log-signature
+coordinates and applies the established TensorSketch construction to the
+symmetric endpoint outer product. KSig directly develops TensorSketch for
+signature features; random-feature signature methods and signature
+compression are additional prior art. The project-specific choice of which
+coordinates to keep exact is an attributed engineering variant, not a
+Distinct Candidate or an originality finding. Across three path samples and
+dimensions 2, 4, and 8, the measured approximation crossover depended on
+dimension and width. E2 had lower error at some intermediate widths for
+dimensions 4 and 8, while the whole-level sketch was lower at the largest
+tested dimension-2 width. Both reached the same mean score on a tiny
+one-token quadratic probe. This suggests an allocation tradeoff but does not
+establish a general advantage. A five-seed finite
+event-order task gave K13, E1, and both E2 widths 1.0 test accuracy on four
+held-out examples per seed. This shows task feasibility only. No runtime
+comparison or human review has been completed. See the E2 candidate and
+SELECTIVE_TENSORSKETCH_PRIOR_ART_SCREEN.md.
+The degree-two TensorSketch variance bound is inherited from Pham and Pagh;
+the project only specializes it to E2's feature scaling. An exhaustive
+counterexample also prevents treating the exact generic CountSketch
+variance formula as an exact TensorSketch result. Neither result supports an
+originality claim.
+
+The official full text of Ghanem and Finkbeiner (2026),
+arXiv:2611.13005v1, adds direct prior art for the depth-two symmetric /
+antisymmetric signature decomposition and reports little accuracy change
+from removing the redundant symmetric coordinates in its program-induction
+experiments. The paper does not use TensorSketch or E2's hybrid feature map,
+so full equivalence is not established. This evidence further limits E2 to
+an attributed, task-specific engineering hypothesis: its general
+feature-allocation benefit remains unproven. The status remains Potential
+Overlap pending broader search and human review.
+
+Cuchiero et al. (2021) and Compagnoni et al. (2023) establish low-dimensional
+randomized signature projections and their recurrent reservoir realizations.
+The anonymized ICLR 2022 submission *Randomized Signature Layers for Signal
+Extraction in Time Series Data* gives a concrete random-vector-field
+realization and time-series classification evaluation. It is direct prior
+art for low-dimensional random signature representations, but its displayed
+state update is not E2's TensorSketch block map. The anonymized PDF does not
+allow us to verify its author/version relationship to arXiv:2201.00384, so
+the records are treated as related, not independent, evidence.
+In orthogonal depth-two coordinates, E2 is the block map that keeps the
+constant, endpoint, and area components unchanged while TensorSketching only
+the symmetric endpoint outer product. The sources inspected do not give
+this exact TensorSketch block map, but E2 is a structured specialization of
+the existing projected-signature feature family rather than a new general
+compression principle. See the expanded equation-level screen.
+
+A follow-up synthetic teacher probe found a task-specific learning signal:
+at equal feature widths, E2 outscored whole-level CountSketch in 30-seed
+paired means across all tested budgets at dimensions 4 and 8, while the exact
+full signature remained strongest. The teacher was deliberately constructed
+from endpoint-quadratic and area features, and some dimension-2 paired
+intervals included zero. This supports a limited engineering question only;
+it does not raise the originality status. See
+`research/E2_AREA_ENDPOINT_ALLOCATION.md`, P221, and the raw JSON artifact.
+
+## Context-conditioned SSM operator modulation — P215
+
+MaRK is adjacent prior art for bounded, context-conditioned changes to SSM
+operators and for low-dimensional context-to-parameter maps. Its
+“Markov-adapted recurrent kernel” terminology does not establish a Mercer
+kernel on ordered prefixes, and its evaluated Hydra BERT backbone is
+bidirectional. This is a scoped comparison, not a complete-model equivalence
+claim or an assessment of the source's overall originality. No KSKBL
+candidate is admitted. See P215 and MARK_PRIOR_ART_SCREEN.md.
+
+## MinMax recurrent sequence computation — P214
+
+MinMax RNC is adjacent prior art for address-free recurrent state updates,
+scan-based evaluation, and formal expressivity results. Its max/min
+transition is a distinct published mathematical mechanism and must not be
+reused or renamed as a KSKBL core. The inspected formulation does not specify
+an operative Mercer kernel on sequence prefixes or a kernel-dependent
+prediction operator. This is not a complete-model equivalence claim or an
+assessment of the paper's overall originality. No KSKBL candidate is
+admitted. See P214 and `MINMAX_RNC_PRIOR_ART_SCREEN.md`.
+
+## Kernel-attention capacity boundary — P213
+
+The exponential-rank result for normalized nonnegative kernel attention and
+the symmetric-cone KATA feature family establish direct prior art for
+query–key kernel feature geometry and associative-recall capacity analysis.
+They do not supply a Keyless complete-prefix sequence core, and the lower
+bound is scoped to its stated attention and resource model. The sources are
+not asserted equivalent to K0–K18; no KSKBL candidate is admitted. This
+screen does not audit either paper's overall originality. See P213 and
+`KERNEL_ATTENTION_CAPACITY_PRIOR_ART_SCREEN.md`.
+
+## Generalized Residual Closure boundary — P212
+
+GRC (arXiv:2612.04596v1) is a broad continual-learning theory and wrapper
+around arbitrary backends, not a specified KSKBL sequence-prediction core.
+Its finite Hankel–Schur rank condition and constrained stable–plastic
+response operator are relevant component-level precedents. The paper's
+“callable relation kernel” is not shown to be a positive-definite function
+on complete sequence prefixes, and the positive-semidefinite plasticity
+operator is not such a kernel. This screen neither establishes full-model
+equivalence nor judges the paper's overall originality. No KSKBL candidate
+is admitted; human review is pending. See P212 and
+`GENERALIZED_RESIDUAL_CLOSURE_PRIOR_ART_SCREEN.md`.
+
+## Streaming Recurrent Memory boundary — P211
+
+Elsayed, Pham, and Mahmood's SRM (arXiv:2610.34833v1) combines a fixed
+content-time key-value write, a learned query-addressed read, and a separate
+Householder tracking state under one-step streaming learning. The unrolled
+read remains query-to-key retrieval. This occupies that adjacent mechanism
+family and fails KSKBL's strict Keyless criterion; it does not define a
+Mercer kernel over complete prefixes. This finding does not assess SRM's own
+originality or prove complete-model equivalence. No KSKBL candidate is
+admitted. See P211 and
+`STREAMING_RECURRENT_MEMORY_PRIOR_ART_SCREEN.md`.
+
+## Query-conditioned delta state writes — P210
+
+Park, Kim, and Park's Q-Delta (ICML 2026) adds query feedback to the residual
+of a key-directed delta write. The update uses
+\(x_t=k_t+\lambda_tq_t\), while its output reads \(S_tq_t\); the
+paper's own recurrence expansion expresses that read as query matching with
+time-evolved historical keys. This is direct prior art for query-conditioned
+delta feedback, not a Keyless sequence-kernel core. It supplies no Mercer
+kernel on complete ordered prefixes. No complete-model equivalence, copying
+claim, or KSKBL candidate follows. See P210 and
+`Q_DELTA_PRIOR_ART_SCREEN.md`.
+
+## Factorized higher-order attention — P206–P208
+
+The order-two product of query–key scores is exactly a linear inner product
+after Kronecker lifting. Its causal numerator can be represented either by a
+lifted matrix state or by a reshaped three-way rank-one tensor state, so this
+representation change alone is not a distinct mechanism. HLA v1 predates TLA
+and already defines the tied-query F-factor score and additive lifted state;
+TLA's independent-query and delta-write variants require separate
+comparison. RunningTensor and TLA occupy the same additive tensor state/read
+family under an explicit mode permutation. HOLA v2 supplies a later
+factor-untied formulation and tied-query rank analysis. Based and TaylorShift
+are earlier prior art for the tied quadratic Taylor term; their full
+degree-two Taylor score also includes constant and linear components.
+PolySketchFormer is prior art for sketched polynomial attention. These
+methods use query-addressed historical-value retrieval and do not meet the
+strict Keyless gate; the reviewed papers do not define an operative Mercer
+kernel over complete ordered prefixes. This screen does not establish
+plagiarism or priority between authors. No KSKBL candidate is admitted. See
+P206–P208 and
+`HADAMARD_HIGHER_ORDER_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+## Triadic linear attention — P205
+
+Sieberling et al. (2026) define a third-order key–second-key–value state
+whose additive update and two-query read are exactly equivalent, after
+permuting tensor modes, to RunningTensor's value–key–address core. The
+scalar-decay delta updates also coincide under matched features and gates;
+TLA's per-slice forgetting and the papers' surrounding blocks differ. This
+is direct prior art for the tensorized linear-attention mechanism family,
+not evidence of full-model equivalence between the papers and not a KSKBL
+candidate. TLA also cites tensor-product representation foundations and a
+2018 recurrent model using third-order tensor-product memory for graph
+reasoning; that is component/family prior art with task-specific operations,
+not full-model equivalence. The query-key read fails the strict Keyless
+condition, and no Mercer kernel on complete prefixes is established. No
+candidate is admitted. See P205 and
+`TRIADIC_LINEAR_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+## Higher-order recurrent tensor memory — P203
+
+RunningTensor (Herranz-Celotti, Rrapaj, and Guigue, 2026) is direct prior
+art for order-three recurrent state, multi-axis query/address reads,
+rank-one tensor writes, forgetting, and a lifted DeltaNet-style update.
+Its current read uses query vectors to score stored key/address pairs and
+weight historical values, so it fails the strict Keyless gate. Its
+tensor-product token-feature score is not by itself a Mercer kernel on
+complete prefixes. This is family-level prior art, not complete-model
+equivalence to K0–K18. No candidate is admitted. See P203 and
+`RUNNINGTENSOR_PRIOR_ART_SCREEN.md`.
+
+## Innovation-driven selective state updates — P202
+
+KOSLM and KOSS already occupy the broad mechanism family in which an
+input/state prediction residual drives a learned gain that modulates a
+recurrent or state-space transition. This blocks novelty claims for
+innovation-conditioned selection alone. Their reviewed equations do not
+define an operative Mercer sequence kernel, and no KSKBL candidate was
+compared at complete-model level. The exact-Kalman-gain interpretation also
+requires care: one innovation value does not identify the prior covariance
+across regimes. Human review remains pending. See P202 and
+`KALMAN_GAIN_SELECTIVITY_PRIOR_ART_SCREEN.md`.
+
+## Kernel Bayes filters — P198
+
+Fukumizu, Song, and Gretton (2013) and Xu et al. (2022) establish recursive
+kernel Bayes filters that represent latent-state beliefs by RKHS mean
+embeddings, update them with conditional kernel operators, and propagate
+them with learned latent transition models. This directly occupies the
+family of causal kernel belief-state updates. The empirical representation
+uses training-example support coefficients, and the task is latent-state
+filtering rather than generic next-token prediction. No complete-model
+equivalence to a KSKBL candidate is asserted. A marginal future embedding
+without the conditional/joint state is insufficient for unrestricted
+recursive prediction; KBF supplies an established solution under its
+latent-Markov assumptions. See P198 and
+`KERNEL_BAYES_FILTER_PRIOR_ART_SCREEN.md`.
+
+## Online KKL-KPCA observer — P196
+
+Tang (2023) is direct mechanism-family prior art for a causal KKL observer
+whose state is mapped by online Mercer-kernel PCA, with a dictionary grown
+from the same observation stream and updated alongside the component
+coefficients. Its current-state read compares against stored stream-derived
+supports, but combines KPCA coefficients rather than returning the stored
+past observations as values. This leaves the project's exact Keyless
+classification at **Potential Overlap** pending human review. The source is
+a nonlinear physical-state observer, not a generic sequence predictor; no
+full-model equivalence to any K0–K18 candidate is established. The broader
+kernel state-space sequence family is already direct prior art in Siyahjani
+et al. (2014) and Motiian et al. (2017). Do not claim the broad causal
+kernelized-state-map family as unexplored. See P196,
+`KERNEL_KKL_KPCA_ONLINE_PRIOR_ART_SCREEN.md`.
+
+## Causal observer-state kernel ridge readout — P195
+
+Tang's 2025 data-driven KKL observer is broad-category prior art for a causal
+fixed-size recurrent state with a kernel ridge readout that remains active
+at inference. Its state-space kernel induces a PSD prefix kernel by
+composition with the causal state map. This rules out presenting that broad
+combination as an unexplored KSKBL mechanism. The paper addresses
+system-specific state estimation, not generic sequence prediction. This
+screen does not decide equivalence to any individual K0–K18 candidate. It
+uses an offline support set, so
+support memory and per-stream history memory must remain separate in any
+comparison. Human review is pending; this is not a global originality
+determination. See P195 and
+`KERNEL_KKL_OBSERVER_PRIOR_ART_SCREEN.md`.
+
 ## Variable-order fractional memory prior art
 
 LOFT-RNN's accessible abstract describes an input/state-conditioned order
@@ -149,6 +462,15 @@ rejection; they do not validate a new candidate.
 | K16: kernel-smoothed renewal-age hazard | Rejected | Pending | The renewal age and discrete hazard are standard; the next-event likelihood is the ordinary discrete hazard likelihood. The proposed age-kernel estimator is a kernel-weighted conditional event rate, within established kernel hazard estimation and kernel-weighted risk-set methods. Recursive and one-pass kernel hazard estimators are also prior art. The kernel is operative in the prediction readout for this task; the deterministic age transition is not itself kernel-dependent. These are estimator-level/component overlaps, not equivalence of complete architectures. Direct support evaluation grows with the number of distinct training ages; one-pass estimation alone does not imply a fixed-size sequence state. No core implementation or experiment was made. See `candidates/K16/DERIVATION.md` and `K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md`. |
 | K17: RKHS projection transition | Rejected | Pending | For finite features, the transition is a generalized Householder rank-one recurrence; the same factor occurs in DeltaProduct and the same vector equation occurs in SRM's tracking channel. This is scoped transition/component overlap, not full-model equivalence. The exact infinite-RKHS form can require growing section support, and no distinct task or learning rule was established. No implementation or tests were made. See `candidates/K17/DERIVATION.md`. |
 | K18: discounted finite-history kernel regression | Rejected | Pending | The objective is standard exponentially weighted least squares in explicit history-kernel features. With discounted ridge, the inverse recursion is EW-RLS; fixed ridge adds an isotropic correction but does not create a new estimator. KRLS-T and nonstationary RKHS online-learning methods constrain the broader direction. No distinct sequence operator, capability, or guarantee was established. This is not complete-model equivalence to one source. No implementation, tests, or experiments were made. See `candidates/K18/DERIVATION.md` and `NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md`. |
+
+## Attributed extension register
+
+| Extension | Status | Human review | Decision |
+| --- | --- | --- | --- |
+| E1: depth-two log-signature feature kernel | Established-method adaptation; no originality claim | Pending | The recurrence and compact Lie coordinates are standard. The project implements a keyless causal prefix feature kernel and compares it with K13; the five-seed toy result is limited to the event-order task. It is not a Distinct Candidate. See candidates/E1_LOGSIGNATURE_FEATURE_KERNEL.md and LOGSIGNATURE_FEATURE_KERNEL_PRIOR_ART_SCREEN.md. |
+| E2: selective TensorSketch of the symmetric degree-two term | Established-method adaptation; Potential Overlap; no originality claim | Pending | TensorSketch of signature features, randomized signature projections, and the depth-two signature decomposition are prior art. A 30-seed-per-dimension task-aligned probe found E2 above equal-width whole-level CountSketch at all budgets for dimensions 4 and 8; two dimension-2 intervals included zero. A separate variable-length order task gave E2 R=4 1.0 held-out accuracy across three seeds at 11 features, while the exact signature averaged 0.9987 at 13 features and exact log-signature used 7 features with 1.0 accuracy. These scoped results test an engineering allocation hypothesis only and do not change the originality status. See candidates/E2_SELECTIVE_TENSORSKETCH.md, E2_AREA_ENDPOINT_ALLOCATION.md, VARIABLE_LENGTH_ORDER_EXPERIMENT.md, and SELECTIVE_TENSORSKETCH_PRIOR_ART_SCREEN.md. |
+| E3: third-level CountSketch readout | Established-method adaptation; Potential Overlap; no originality claim | Pending | CountSketch and compressed signature features are established. A three-split task experiment tested fixed one-hot associative recall at four sketch widths. R=512 reduced readout parameters by 43.9% and lowered mean accuracy from 0.872 to 0.802; the dense signature core remained unchanged. This is a readout-width tradeoff, not a new sketching mechanism or system-efficiency result. See candidates/E3_LEVEL3_COUNTSKETCH_READOUT.md and SIGNATURE_LEVEL3_COUNTSKETCH_PRIOR_ART_SCREEN.md. |
+| E4: recurrent third-level TensorSketch state | Established-method adaptation; Potential Overlap; no originality claim | Pending | KSig already gives recursive TensorSketch signature features. E4 keeps levels zero through two exact and recursively maintains a sketch of level three. Fixed-feature tests and a CPU pilot show a state-width / accuracy / reference-latency tradeoff. A separate trainable-embedding test scored below dense depth three on all three fresh seeds, with weak absolute fit. A frozen one-hot task reached 0.423 mean test accuracy at R=1,024 versus 0.473 for dense depth three, with 84.7% lower feature width. These results do not establish novelty, end-to-end speed, or broad learning performance. See candidates/E4_RECURSIVE_TENSORSKETCH_STATE.md, E4_TRAINABLE_ASSOCIATIVE_RECALL.md, E4_FIXED_ONEHOT_COMPOSITIONAL_RECALL.md, and RECURSIVE_SIGNATURE3_TENSORSKETCH_PRIOR_ART_SCREEN.md. |
 
 K14's base future-path kernel also has an exact formula-level predecessor:
 Hamzi and Hutter's 2026 Solomonoff prefix-tree kernel sums the same shared
@@ -1419,3 +1741,28 @@ compression technique rather than a Mercer sequence-kernel learner. No
 KSKBL candidate was opened and no equivalence to an unspecified core is
 asserted. Human review remains pending. See
 `RECURRENT_STATE_QUANTIZATION_PRIOR_ART_SCREEN.md` and P190.
+
+## Contracting observer prior-art boundary
+
+Andrieu et al. (2026, arXiv:2611.09217v1) prove injectivity of an
+observation-driven contracting latent state for an observable deterministic
+physical system under explicit observability and filter-rank conditions.
+This is prior art for stable recurrent state estimation. It does not define
+an operative sequence kernel or a generic sequence predictor. Its injective
+state map does not contradict the same-input contraction–recall bound,
+because distinct physical states can generate distinct observation paths.
+No complete-model equivalence to K0–K18 is claimed; no candidate was opened.
+Human review remains pending. See
+`CONTRACTING_RNN_OBSERVER_PRIOR_ART_SCREEN.md` and P194.
+
+## Causal recurrent embedding of an infinite past — P199
+
+Manjunath et al. establish conditional topological embedding of a
+left-infinite deterministic input history by a pair of consecutive driven
+states. This blocks novelty claims for causal recurrent history
+representations, universal state-pair observables, and deterministic
+forecasting from those pairs as broad ideas. The paper defines no operative
+sequence kernel or generic stochastic sequence-learning rule. No complete
+equivalence to K0–K18 is established, and no new candidate is admitted. See
+`CAUSAL_EMBEDDING_PRIOR_ART_SCREEN.md` and P199. Human review remains
+pending.

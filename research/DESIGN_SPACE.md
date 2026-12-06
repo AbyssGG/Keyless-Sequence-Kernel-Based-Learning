@@ -1,5 +1,250 @@
 # Mathematical design space
 
+## Selective recurrent TensorSketch for signature level three — E4
+
+The dense depth-three Chen recurrence can be followed by a fixed
+TensorSketch, with rank-one tensor products evaluated as circular
+convolutions. KSig already applies recursive TensorSketch to signature
+features, so E4 inherits the core mechanism. The prototype keeps levels zero
+through two exact and stores only the projected third level. At path
+dimension ten, R=512 reduced state coordinates by 43.9% and mean accuracy
+on the fixed-one-hot recall task from 0.872 to 0.788 across three splits.
+Smaller sketches saved more coordinates but reduced accuracy further. A
+single-CPU reference comparison measured lower median core-forward times in
+the tested shapes; those timings are narrow and do not establish general
+speed or accelerator performance. A separate trainable-embedding task gave
+lower mean test accuracy for E4 than dense depth three on all three fresh
+seeds, with weak fit overall. On a separate frozen one-hot task with three
+new seeds, E4 test accuracy rose from 0.289 at R=128 to 0.423 at R=1024;
+dense depth three reached 0.473 while fitting the training set exactly.
+This remains a task-specific width/accuracy tradeoff. E4 is an attributed
+engineering adaptation, not a novelty claim. See its derivation, prior-art
+screen, and task reports.
+
+## Selective sketching of the symmetric degree-two term — E2
+
+At depth two, the signature tensor splits orthogonally into a symmetric
+endpoint outer product and an antisymmetric path-area component. E2 uses a
+fixed TensorSketch for the symmetric rank-one term and keeps the area
+coordinates exact. This gives a PSD finite feature kernel for every fixed
+hash/sign map and an unbiased estimate of the exact degree-two kernel for
+fixed inputs under the standard random-map assumptions. The update inherits
+step-two log-signature mathematics; the sketch inherits TensorSketch. A
+three-seed sweep across dimensions 2, 4, and 8 found non-monotonic,
+dimension-dependent approximation crossovers. E2 had lower error at some
+intermediate widths for dimensions 4 and 8, while the full-level sketch was
+lower at the largest tested width for dimension 2. A one-token quadratic
+probe gave equal mean test accuracy, and no runtime was measured. This is a
+preliminary feature-budget tradeoff, not a general performance advantage.
+On a separate finite event-order task, end-to-end E2 matched K13
+and E1 at 1.0 accuracy across five small splits, with no accuracy difference.
+E2 remains an attributed engineering variant. See the E2
+derivation and
+SELECTIVE_TENSORSKETCH_PRIOR_ART_SCREEN.md.
+
+## Log-signature compact-feature variant — E1
+
+The step-two log-signature gives an exact compact coordinate state for the
+same geometric path information represented by K13's depth-two signature.
+Its explicit Euclidean feature kernel is PSD but is not the ordinary
+signature kernel: the feature metric and linear readout class change.
+The feature dimension falls from \(1+d+d^2\) to
+\(1+d+d(d-1)/2\), while both per-token updates remain \(O(d^2)\). Logsig-RNN,
+pathsig, and LogSig-SSM already occupy log-signature sequence computation and
+compression. E1 is an attributed implementation variant; its open project
+question is the task and hardware tradeoff, not algorithmic originality. See
+the E1 derivation and LOGSIGNATURE_FEATURE_KERNEL_PRIOR_ART_SCREEN.md.
+
+## Truncated signatures are implemented as an attributed baseline
+
+The repository now has a native PyTorch implementation of the standard
+truncated signature recurrence, finite prefix kernel, state passing, and
+chunk composition. K13 remains rejected as a novel core; this implementation
+provides a small learning and correctness baseline under the clarified scope
+that permits attributed prior-art foundations. Its state width grows
+exponentially with signature depth for path dimension greater than one. See
+K13's derivation and docs/SIGNATURE_BASELINE.md.
+
+## Context-conditioned operator maps are established adjacent work
+
+MaRK maps a continuous diffusion-time coordinate through Hypernet,
+Chebyshev, or DCT bases into bounded changes to SSM recurrence and
+input/output parameters. This is relevant prior art for context-conditioned
+operator modulation. Its “kernel” adapters are not specified as Mercer
+functions on ordered sequence prefixes, its Markov response sequence is not
+a prefix Gram kernel, and the evaluated Hydra BERT backbone is bidirectional.
+Any derivative must identify its inherited modulation mechanism and test a
+separate contribution; the MaRK parameterization itself is not a KSKBL
+novelty claim. See P215 and MARK_PRIOR_ART_SCREEN.md.
+
+## Kernelized attention feature geometry is occupied prior art
+
+Opazo's three-token lower bound shows that a normalized nonnegative
+kernel-attention head can require exponential feature rank under its
+Boolean Min-IP and worst-case error assumptions. KATA studies cone-constrained
+token features and associative-recall capacity, but retains query-to-key
+retrieval and a key-feature/value state. These results constrain attention-
+feature and associative-capacity claims; they are not general lower bounds
+for address-free recurrent sequence operators and do not provide KSKBL's
+complete-prefix kernel. See P213 and
+`KERNEL_ATTENTION_CAPACITY_PRIOR_ART_SCREEN.md`.
+
+## MinMax algebra is an established recurrent sequence mechanism
+
+MinMax RNC uses a max/min affine recurrence with an associative scan and
+reports bounded-state, gradient, and formal-language properties. It is
+address-free but does not specify an operative positive-definite prefix
+kernel. Its recurrence and theoretical claims are established adjacent
+mechanisms, not available KSKBL novelty claims. Future efficiency and
+long-range expressivity comparisons must include this family where the task
+and resource assumptions match. See P214 and
+`MINMAX_RNC_PRIOR_ART_SCREEN.md`.
+
+## Residual-closure unification does not specify a sequence kernel
+
+Generalized Residual Closure (GRC) presents a broad continual-learning
+procedure around an arbitrary backend. Its callable relation “kernel” is
+not defined as a positive-definite function on ordered prefixes. The
+positive-semidefinite stable–plastic matrix is a constrained response-space
+operator, and the finite Hankel–Schur rank test is adjacent to predictive-
+state and realization methods. These results constrain claims about generic
+residual closure, future-sufficient state, and Schur-based representation
+growth; they do not provide a KSKBL sequence-learning core. See P212 and
+`GENERALIZED_RESIDUAL_CLOSURE_PRIOR_ART_SCREEN.md`.
+
+## Fixed content-time writes and separate tracking are occupied prior art
+
+Streaming Recurrent Memory (SRM) combines a fixed content-time key-value
+write and learned query-addressed read with a separate Householder tracking
+state. Its fixed matrix does not make the read Keyless: the current query
+still selects historical values by matching stored keys. The one-step-BPTT
+motivation for fixing the write is specific to streaming credit assignment
+and is not a KSKBL requirement. Reusing these components or appending a
+kernel label does not establish a distinct KSKBL mechanism. See P211 and
+`STREAMING_RECURRENT_MEMORY_PRIOR_ART_SCREEN.md`.
+
+## Query feedback inside delta writes is occupied prior art
+
+Q-Delta's recurrence uses a mixed direction \(k_t+\lambda_tq_t\) in the
+prediction residual and writes the correction along \(k_t\). Its read still
+contracts a query with a key-value state and expands to query matching over
+time-evolved historical keys. This does not satisfy KSKBL's strict Keyless
+criterion and is not a complete-prefix sequence kernel. A candidate cannot
+claim query-conditioned recurrent writes or mixed key/query correction alone
+as its distinction. It must derive a different read/write operator and an
+operative positive-definite sequence kernel. See P210 and
+`Q_DELTA_PRIOR_ART_SCREEN.md`.
+
+## Factorized higher-order attention is an occupied mechanism family
+
+A product of two separable query–key scores is a dot product after a
+Kronecker feature lift. Its causal value-read numerator can be stored as a
+matrix in lifted space or as the same rank-one three-way tensor under a
+reshape. HLA v1 (2026-02-12) already defines an F-factor shared-query score
+and additive lifted state; for F=2 it covers the tied-query subfamily of
+TLA's two-query operator under matched features and normalization. TLA and
+RunningTensor occupy the broader additive tensor state/read family under an
+explicit tensor-mode map. HOLA v2 generalizes to untied factors and analyzes
+how tying query maps limits score-matrix rank; the v2 revision postdates TLA
+v1. Based and TaylorShift use the tied quadratic component of second-order
+Taylor attention, and PolySketchFormer covers sketched higher-degree
+polynomial attention. None passes KSKBL's strict Keyless gate, and these
+attention formulations do not by themselves establish a positive-definite
+kernel on complete prefixes. A new design must derive a different keyless
+history-organization/read rule from a specified sequence-kernel problem,
+then account for the full lifted-state width and traffic. See P206–P208 and
+`HADAMARD_HIGHER_ORDER_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+## Higher-order recurrent address tensors are occupied prior art
+
+RunningTensor and Triadic Linear Attention both lift linear-attention
+memory to a third-order tensor, read with two query vectors, and extend the
+state with forgetting and delta updates. Their additive core operators are
+exactly equivalent under a permutation of tensor modes; the scalar-decay
+delta variants also intersect under matched features and gates. TLA adds
+per-slice forgetting, and the complete layer designs differ. These papers
+occupy broad claims about higher-order recurrent interaction state and
+multiple query/address axes. Count the \(d_vd_kd_r\) or \(d^2E\) state and
+update cost; linearity in sequence length assumes fixed feature widths.
+An earlier 2018 TPR-RNN also puts third-order tensor-product memory in an
+RNN for graph-style reasoning; its operations and task differ, but tensor
+product binding and multi-vector unbinding are not new primitives. The
+recent linear-attention reads fail the strict Keyless criterion, and neither
+defines a complete-prefix Mercer kernel as its core. A KSKBL proposal in
+this area must derive a materially different keyless operator and establish its
+kernel domain and resource-matched value. See P203, P205,
+`RUNNINGTENSOR_PRIOR_ART_SCREEN.md`, and
+`TRIADIC_LINEAR_ATTENTION_PRIOR_ART_SCREEN.md`.
+## Innovation-driven recurrent selectivity is established prior art
+
+KOSLM and KOSS parameterize recurrent/state-space transitions with a gain
+learned from the innovation between current input and predicted state. KOSS
+adds a continuous-time formulation, whole-window spectral differentiation,
+and segment-wise scan. These works occupy broad claims about
+innovation-conditioned, context-aware state selection; neither defines an
+operative positive-definite sequence kernel. Also distinguish the
+innovation from the covariance state: the scalar counterexample in P202
+shows that a single residual value does not identify the exact Kalman gain
+across prior-covariance regimes. A future uncertainty-aware kernel update
+must state what covariance/history information it retains and what optimality
+claim it proves. See
+`KALMAN_GAIN_SELECTIVITY_PRIOR_ART_SCREEN.md`.
+
+## Causal embeddings already encode deterministic infinite histories
+
+Manjunath et al.'s Causal Embedding Theorem shows that, under the unique
+solution property (USP), its associated history functional, state-input
+invertibility, and homeomorphic input
+dynamics, a pair of consecutive driven-system states embeds the
+left-infinite input history. This occupies broad claims about causal
+recurrent history representation, state-pair observables, and deterministic
+forecasting from those pairs. It does not specify a Mercer sequence kernel
+or a generic stochastic sequence-learning mechanism. Keep finite-bit memory
+claims separate: the theorem is topological and provides no quantization or
+bit-budget guarantee. See P199, P200, and
+`CAUSAL_EMBEDDING_PRIOR_ART_SCREEN.md`.
+
+## Recursive kernel belief states have direct prior art
+
+Kernel Bayes filters maintain conditional RKHS mean embeddings of latent
+state, apply a kernel Bayes update for each new observation, and propagate
+the posterior through a learned transition conditional embedding. This
+provides recursive closure for the stated latent-Markov filtering problem;
+it does not imply that an arbitrary finite-horizon future marginal is
+closed. HSE-PSRs provide closely related conditional predictive-state
+updates. The empirical filter state is expressed over training supports,
+so its coefficient and Gram storage depend on training sample count. A
+candidate cannot claim a new kernel belief update, conditional embedding, or
+recursive posterior state without a narrower task and mechanism. See P198
+and `KERNEL_BAYES_FILTER_PRIOR_ART_SCREEN.md`.
+
+## Online kernelized state maps have direct prior art
+
+Tang (2023) combines a causal KKL observer with online kernel PCA. Its kernel
+dictionary is populated from the observer-state stream, its current read
+compares against those support states, and its KPCA coefficients adapt
+online. This occupies the broad direction of a causal kernelized state map.
+The broader finite latent-state/RKHS observation and sequence-kernel family
+was already established by the KSS models of Siyahjani et al. (2014) and
+Motiian et al. (2017). Tang's construction is a different KKL-to-KPCA
+realization within this occupied area. Replacing the KKL recurrence, the
+base Mercer kernel, or the coordinate update alone does not establish a
+distinct KSKBL mechanism. The support dictionary's query-address semantics
+remain Potential Overlap under the project Keyless rule because it stores
+stream-derived states but returns basis coordinates rather than those
+states as values. Any candidate must give its exact read/write graph,
+learning objective, state semantics, and a falsifiable capability beyond
+online kernel feature maps. See P196 and
+`KERNEL_KKL_KPCA_ONLINE_PRIOR_ART_SCREEN.md`.
+
+Online KPCA memory is only conditionally bounded. With a Gaussian kernel,
+positive novelty threshold, fixed observer dimension, and compact
+post-transient observer-state domain, support points are separated and a
+finite packing bound follows. The bound depends on the domain, dimension,
+bandwidth, and threshold; include the inverse-Gram and coefficient memory
+when counting resources. Do not infer universal fixed-size state or low
+latency from the word “online.”
+
 ## Adaptive fractional order is occupied prior art
 
 Do not treat a state- or input-conditioned fractional order as an
@@ -1332,6 +1577,15 @@ must state its task horizon, robustness margin, state precision, and exact
 stability notion before selecting a state update. The derivation and scope
 are recorded in STABLE_KERNEL_SEQUENCE_SCREEN.md.
 
+Andrieu et al. (2026, arXiv:2611.09217v1) prove an adjacent observer result:
+under differential observability and a filter-rank condition, a contracting
+observation-driven recurrent state can encode the current physical state
+injectively. This does not contradict the same-input recurrence bound above,
+because different physical states generally generate different observation
+paths. It does not establish arbitrary delayed recall after a shared,
+uninformative suffix, and it does not define a sequence kernel. See
+`CONTRACTING_RNN_OBSERVER_PRIOR_ART_SCREEN.md` and P194.
+
 ## Kernel memory functionals and fading-memory realizations
 
 The closest reviewed prior art for the broad “kernel-based sequence”
@@ -1753,3 +2007,14 @@ matrix-valued; any KSKBL precision guarantee must propagate local residuals
 through the full state-transition products and readout rather than equating a
 scalar decay score with a worst-case bound. See
 `RECURRENT_STATE_QUANTIZATION_PRIOR_ART_SCREEN.md` and P190.
+
+## Causal observer state with an operative kernel readout
+
+Tang's data-driven KKL observer combines a fixed-size causal linear state
+with an inference-time KRR readout. The state-space Mercer kernel pulls back
+to a PSD kernel on observed prefixes, so this is broad mechanism-family
+prior art for causal history state plus kernel-dependent readout. Its KRR
+support points are dataset-level observer states, not current-stream token
+values; count their memory and query cost separately. Do not claim the broad
+combination as new or equate the paper to a generic sequence predictor. See
+`KERNEL_KKL_OBSERVER_PRIOR_ART_SCREEN.md` and P195.

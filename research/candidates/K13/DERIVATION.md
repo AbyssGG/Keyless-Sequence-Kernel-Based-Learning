@@ -264,3 +264,21 @@ the tensor-power function class. The source does not define K13's induced
 signature kernel as a kernel-learning method or equate its training
 algorithm. This finding is consistent with, and does not change, K13's
 existing rejection as a restricted signature-kernel construction.
+
+## 2026-12-06 scope update: attributed baseline implementation
+
+The research lead clarified that KSKBL work may use established methods as
+attributed foundations and does not require every implementation to contain
+a wholly original algorithm. This does not reverse K13's rejection as a
+distinct KSKBL core. The truncated-signature recurrence is now implemented
+as a research baseline in kskbl/core.py and kskbl/model.py. Its equations
+remain attributed to signature-kernel and path-signature prior art; no
+novelty is claimed for the recurrence, feature kernel, or chunk product.
+
+The baseline passed focused correctness tests and a single-seed synthetic
+order-recognition learning check. Those results validate only the tested
+implementation and tiny task. They do not establish a distinct contribution,
+competitive performance, or generalization. The implementation and its
+scope are documented in docs/SIGNATURE_BASELINE.md. Future work must
+identify a testable KSKBL-specific extension beyond this baseline and the
+screened EWS, RFDSF, Volterra-signature, and signature-kernel methods.

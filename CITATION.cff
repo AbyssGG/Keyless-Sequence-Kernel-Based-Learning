@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, cite it using these metadata. Confirm the author
+  list and release version before creating a public release.
+type: software
+title: "Keyless Sequence Kernel-Based Learning"
+authors:
+  - name: "Isvik-Team"
+abstract: >-
+  Experimental sequence-modeling research software. The repository includes
+  classifiers based on established truncated-signature features and
+  attributed log-signature and TensorSketch variants. No KSKBL core mechanism
+  has passed originality review.
+version: "0.0.1"
+repository-code: "https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning"
+url: "https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning"
+keywords:
+  - "sequence modeling"
+  - "PyTorch"
+  - "research software"

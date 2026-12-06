@@ -1,0 +1,294 @@
+{
+  "experiment": "one_hot_associative_recall_capacity",
+  "protocol_revision": 2,
+  "protocol_revision_reason": "The proposed depth-three coordinate witness was falsified: signature coordinates aggregate time-ordered interactions and do not encode adjacency in the key-value list. The fixed-feature readout conditions and data split were retained.",
+  "timestamp_utc": "2026-12-06T04:36:58.498582+00:00",
+  "git_commit": "0c43ab0065ece1371b09d53f22af24584c7ac22f",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "kskbl\\config.py": "9e17f53f069c2f5adde998a2d20d330e7820c8a93eabd979b6a7ae117e86b88f",
+    "kskbl\\core.py": "b4dfc2d57b9cf1ad919257af7e70e6a475bb0334a3bb8f28e4ee249f839efece",
+    "kskbl\\logsignature.py": "5ee893dcd533f85ec603d6c5ffb93a2434d03ae48342e0d8d901193e85728c21",
+    "kskbl\\model.py": "043909fc359d5e3fd1f5d2bcbe8ee7b56bceae8932284c3115055daacafaae64",
+    "kskbl\\state.py": "6107ee7bd5f5db27654ee1b3d103cc73a2c9e1a40efa17105a7b97110481102e",
+    "experiments\\synthetic\\associative_recall_one_hot.py": "26328e1a472cfc9026a5ec62e9c884a153d7a94c0f3a2e36aa8500dc71207061"
+  },
+  "python_version": "3.14.7",
+  "pytorch_version": "2.15.0+cpu",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 270K Plus",
+    "logical_cpu_count": 24,
+    "total_memory_bytes": 50873466880,
+    "gpu_model": null
+  },
+  "device": "cpu",
+  "torch_num_threads": 1,
+  "dataset": {
+    "rule": "return the value bound to the final query key",
+    "key_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "value_ids": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "query_marker_id": 9,
+    "sequence_length": 10,
+    "all_mapping_count": 24,
+    "train_mappings": 18,
+    "test_mappings": 6,
+    "train_examples_per_seed": 1728,
+    "test_examples_per_seed": 576,
+    "uniform_mapping_reference_accuracy": 0.25,
+    "count_only_rule": "The token bag reveals the repeated query key. The trained baseline predicts its train-split majority label; the oracle baseline uses the test-split majority label.",
+    "mapping_splits_disjoint": true
+  },
+  "embedding": {
+    "type": "fixed one-hot",
+    "dimension": 10,
+    "trainable": false
+  },
+  "training": {
+    "epochs": 301,
+    "optimizer": "Adam",
+    "learning_rate": 0.01,
+    "seeds": [
+      20261217,
+      20261218,
+      20261219
+    ],
+    "full_batch": true,
+    "sketch_seed_offset": 50000,
+    "sketch_dims": [
+      64,
+      128
+    ],
+    "paired_conditions": true,
+    "only_linear_readout_trainable": true
+  },
+  "runs": [
+    {
+      "seed": 20261217,
+      "train_examples": 1728,
+      "test_examples": 576,
+      "train_mappings": 18,
+      "test_mappings": 6,
+      "count_only_train_majority_test_accuracy": 0.0833333358168602,
+      "count_only_test_oracle_accuracy": 0.4166666666666667,
+      "conditions": {
+        "signature_d2": {
+          "initial_train_loss": 1.550459384918213,
+          "final_train_loss": 1.3674967288970947,
+          "test_loss": 1.5202122926712036,
+          "train_accuracy": 0.3177083432674408,
+          "test_accuracy": 0.1111111119389534,
+          "parameter_count": 548,
+          "trainable_parameter_count": 448,
+          "feature_size": 111
+        },
+        "signature_d3": {
+          "initial_train_loss": 1.504875659942627,
+          "final_train_loss": 0.23376372456550598,
+          "test_loss": 0.44698798656463623,
+          "train_accuracy": 1.0,
+          "test_accuracy": 0.9270833134651184,
+          "parameter_count": 4548,
+          "trainable_parameter_count": 4448,
+          "feature_size": 1111
+        },
+        "log_signature_d2": {
+          "initial_train_loss": 1.6779471635818481,
+          "final_train_loss": 1.3674970865249634,
+          "test_loss": 1.5199899673461914,
+          "train_accuracy": 0.31192129850387573,
+          "test_accuracy": 0.0868055522441864,
+          "parameter_count": 328,
+          "trainable_parameter_count": 228,
+          "feature_size": 56
+        },
+        "e2_r64": {
+          "initial_train_loss": 1.6200690269470215,
+          "final_train_loss": 1.3674967288970947,
+          "test_loss": 1.5202120542526245,
+          "train_accuracy": 0.28414350748062134,
+          "test_accuracy": 0.0902777761220932,
+          "parameter_count": 584,
+          "trainable_parameter_count": 484,
+          "feature_size": 120
+        },
+        "e2_r128": {
+          "initial_train_loss": 1.49898362159729,
+          "final_train_loss": 1.3675057888031006,
+          "test_loss": 1.5202769041061401,
+          "train_accuracy": 0.3055555522441864,
+          "test_accuracy": 0.0833333358168602,
+          "parameter_count": 840,
+          "trainable_parameter_count": 740,
+          "feature_size": 184
+        }
+      }
+    },
+    {
+      "seed": 20261218,
+      "train_examples": 1728,
+      "test_examples": 576,
+      "train_mappings": 18,
+      "test_mappings": 6,
+      "count_only_train_majority_test_accuracy": 0.0833333358168602,
+      "count_only_test_oracle_accuracy": 0.4166666666666667,
+      "conditions": {
+        "signature_d2": {
+          "initial_train_loss": 1.8002052307128906,
+          "final_train_loss": 1.3611910343170166,
+          "test_loss": 1.5654710531234741,
+          "train_accuracy": 0.29629629850387573,
+          "test_accuracy": 0.0486111119389534,
+          "parameter_count": 548,
+          "trainable_parameter_count": 448,
+          "feature_size": 111
+        },
+        "signature_d3": {
+          "initial_train_loss": 1.511365294456482,
+          "final_train_loss": 0.21341542899608612,
+          "test_loss": 0.48437997698783875,
+          "train_accuracy": 1.0,
+          "test_accuracy": 0.8802083134651184,
+          "parameter_count": 4548,
+          "trainable_parameter_count": 4448,
+          "feature_size": 1111
+        },
+        "log_signature_d2": {
+          "initial_train_loss": 1.5487234592437744,
+          "final_train_loss": 1.361190915107727,
+          "test_loss": 1.5654698610305786,
+          "train_accuracy": 0.3159722089767456,
+          "test_accuracy": 0.0885416641831398,
+          "parameter_count": 328,
+          "trainable_parameter_count": 228,
+          "feature_size": 56
+        },
+        "e2_r64": {
+          "initial_train_loss": 2.1625378131866455,
+          "final_train_loss": 1.361190915107727,
+          "test_loss": 1.5654698610305786,
+          "train_accuracy": 0.29571759700775146,
+          "test_accuracy": 0.0694444477558136,
+          "parameter_count": 584,
+          "trainable_parameter_count": 484,
+          "feature_size": 120
+        },
+        "e2_r128": {
+          "initial_train_loss": 1.5806663036346436,
+          "final_train_loss": 1.3611910343170166,
+          "test_loss": 1.5654698610305786,
+          "train_accuracy": 0.32523149251937866,
+          "test_accuracy": 0.078125,
+          "parameter_count": 840,
+          "trainable_parameter_count": 740,
+          "feature_size": 184
+        }
+      }
+    },
+    {
+      "seed": 20261219,
+      "train_examples": 1728,
+      "test_examples": 576,
+      "train_mappings": 18,
+      "test_mappings": 6,
+      "count_only_train_majority_test_accuracy": 0.0,
+      "count_only_test_oracle_accuracy": 0.5,
+      "conditions": {
+        "signature_d2": {
+          "initial_train_loss": 1.5557012557983398,
+          "final_train_loss": 1.355033278465271,
+          "test_loss": 1.6110128164291382,
+          "train_accuracy": 0.3333333432674408,
+          "test_accuracy": 0.0,
+          "parameter_count": 548,
+          "trainable_parameter_count": 448,
+          "feature_size": 111
+        },
+        "signature_d3": {
+          "initial_train_loss": 1.5470706224441528,
+          "final_train_loss": 0.2354041337966919,
+          "test_loss": 0.5678797364234924,
+          "train_accuracy": 1.0,
+          "test_accuracy": 0.8072916865348816,
+          "parameter_count": 4548,
+          "trainable_parameter_count": 4448,
+          "feature_size": 1111
+        },
+        "log_signature_d2": {
+          "initial_train_loss": 1.6290476322174072,
+          "final_train_loss": 1.354885220527649,
+          "test_loss": 1.6107280254364014,
+          "train_accuracy": 0.3333333432674408,
+          "test_accuracy": 0.0,
+          "parameter_count": 328,
+          "trainable_parameter_count": 228,
+          "feature_size": 56
+        },
+        "e2_r64": {
+          "initial_train_loss": 2.0875210762023926,
+          "final_train_loss": 1.3548851013183594,
+          "test_loss": 1.6107277870178223,
+          "train_accuracy": 0.3333333432674408,
+          "test_accuracy": 0.0,
+          "parameter_count": 584,
+          "trainable_parameter_count": 484,
+          "feature_size": 120
+        },
+        "e2_r128": {
+          "initial_train_loss": 1.5405322313308716,
+          "final_train_loss": 1.3548851013183594,
+          "test_loss": 1.6107277870178223,
+          "train_accuracy": 0.3333333432674408,
+          "test_accuracy": 0.0,
+          "parameter_count": 840,
+          "trainable_parameter_count": 740,
+          "feature_size": 184
+        }
+      }
+    }
+  ],
+  "count_only_baseline_summary": {
+    "train_majority_mean_test_accuracy": 0.055555557211240135,
+    "train_majority_population_std_test_accuracy": 0.039283711236665096,
+    "test_oracle_mean_accuracy": 0.4444444444444445,
+    "test_oracle_population_std_accuracy": 0.0392837100659193
+  },
+  "summary": {
+    "signature_d2": {
+      "mean_test_accuracy": 0.0532407412926356,
+      "population_std_test_accuracy": 0.04547889547209061,
+      "mean_test_loss": 1.5655653874079387
+    },
+    "signature_d3": {
+      "mean_test_accuracy": 0.8715277711550394,
+      "population_std_test_accuracy": 0.04928841873263984,
+      "mean_test_loss": 0.49974923332532245
+    },
+    "log_signature_d2": {
+      "mean_test_accuracy": 0.05844907214244207,
+      "population_std_test_accuracy": 0.04133581213185843,
+      "mean_test_loss": 1.5653959512710571
+    },
+    "e2_r64": {
+      "mean_test_accuracy": 0.0532407412926356,
+      "population_std_test_accuracy": 0.03859567586095902,
+      "mean_test_loss": 1.5654699007670085
+    },
+    "e2_r128": {
+      "mean_test_accuracy": 0.053819445272286735,
+      "population_std_test_accuracy": 0.0381154492523071,
+      "mean_test_loss": 1.565491517384847
+    }
+  },
+  "scope": "Fixed one-hot feature-capacity diagnostic. It isolates linear readout learnability from token-embedding learning and does not establish broad sequence generalization, runtime, or originality."
+}

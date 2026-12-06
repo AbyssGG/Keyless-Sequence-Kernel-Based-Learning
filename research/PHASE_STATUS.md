@@ -1,5 +1,342 @@
 # Phase 0–8 status
 
+## Current Phase 0–8 snapshot — 2026-12-06
+
+| Phase | Status | Evidence and open limits |
+| --- | --- | --- |
+| 0. Research governance | In place for the current scope | Anti-plagiarism, provenance, prior-art, failure-log, coding, and documentation records exist. The lead's updated scope allows attributed adaptations. |
+| 1. Mathematical foundations and prior art | Active, scoped coverage | K13 signature features provide an attributed baseline; targeted screens cover adjacent sequence methods. The literature search is not exhaustive. |
+| 2. Candidate review | Reviewed for the current candidate set | K0–K18 are not retained as distinct original cores. E1–E4 are treated as attributed adaptations or diagnostic variants. |
+| 3. Candidate selection | No distinct novel core admitted | This is not a gate against attributed work. E4 remains an experimental adaptation with Potential Overlap and no novelty claim. |
+| 4. Implementation | Prototype implemented | Native PyTorch signature models and an isolated recursive TensorSketch E4 prototype are available. E4 is not part of the formal core. |
+| 5. Correctness | CPU, scoped CUDA, and one XPU core path verified | Current full suites report 148 passed/31 skipped on CPU, 181 passed/1 skipped on CUDA, and 149 passed/30 skipped on XPU. CUDA tests include parity, gradients, chunks, edge inputs, bounded length-512 paths, and finite FP16/BF16 execution. XPU verification is limited to the truncated-signature core. See `TEST_COVERAGE.md`, `CUDA_VALIDATION.md`, and `XPU_VALIDATION.md`. |
+| 6. Learning and efficiency evidence | Limited synthetic evidence | E4 passes dense-state projection and gradient checks. Task results are weak and mixed; a small CPU pilot is against the repository reference only. No broad quality or speed advantage is established. |
+| 7. Performance engineering | CPU and scoped CUDA measurements completed; optimization remains open | CUDA core forward/backward latency, throughput, state bytes, and allocator peak memory were measured for four cores. Eager CUDA feature classifiers were slower than the compact GRU on the tested task. No tuned kernels, FLOPs, energy, or external sequence-model baselines were measured. |
+| 8. Comparative evaluation | CPU and CUDA synthetic comparisons completed; broader evaluation remains open | Six compact models use the same three variable-length order splits and 201 updates. CUDA confirms near-perfect accuracy for signature, log-signature, E2, and GRU; the small Transformer remains near chance. The task is narrow, parameter counts are approximate, and KSKBL variants were slower than GRU. |
+
+Phase 0–8 have now been executed at prototype scope with documented limits.
+The open work includes broader prior-art coverage, stronger learning tasks,
+equal-compute comparisons, larger and better-tuned baselines, additional
+hardware, peak-memory measurement, and independent review of whether E4's
+level allocation adds value beyond its established TensorSketch recurrence.
+
+## Current test completion update — 2026-12-06
+
+The suite was rerun in the available CPU-only, CUDA, and Intel XPU environments.
+The CUDA run reported 181 passed and one XPU-only skip. The CPU and XPU full
+suites reported 148 passed/31 skipped and 149 passed/30 skipped respectively.
+An XPU-specific check passed for truncated-signature forward/state/gradient
+parity and chunking. E2/E4 and log-signature XPU probes did not complete within
+bounded waits and remain unverified.
+
+CUDA work now includes a 24-condition core benchmark and a three-seed,
+six-model repeat of the variable-length order task. The raw records are
+`results/sequence_core_device_performance.json` and
+`results/phase8_cuda_evaluation.json`. The CUDA classifier experiment found no
+speed advantage over the small GRU on this task. Full scope, measured values,
+and remaining non-runnable tests are summarized in `TEST_COVERAGE.md`.
+
+## CUDA correctness follow-up — 2026-12-06
+
+The initial Phase 0–8 snapshot used a CPU-only PyTorch build. A later check
+found an RTX 5080 and installed the official PyTorch 2.15.0 CUDA 13.2 wheel
+in an isolated environment, leaving the CPU environment unchanged. The
+CUDA-specific suite checks all four feature cores, three classifier variants,
+CPU/CUDA parity, gradients, chunk equivalence, and finite FP16/BF16 execution.
+The complete CUDA run reported 167 passed. The separate CPU-only run reported
+145 passed and 22 expected CUDA-only skips. This verifies the tested CUDA
+correctness paths but adds no CUDA performance evidence. See
+`CUDA_VALIDATION.md` and `tests/test_cuda_execution.py`.
+
+The research lead clarified that an algorithm need not be wholly original to
+be considered for KSKBL. Work may build on established methods when sources
+are attributed and the project-specific change is stated and tested. This
+does not change originality claims for K0–K18 or the attributed status of
+E1/E2.
+
+A fixed-one-hot associative-recall follow-up now provides a narrow Phase 6
+result for attributed signature features. A proposed depth-three analytic
+witness was falsified by a label-changing counterexample before training and
+removed from the protocol (P224). The counterexample shows that tensor
+signature coordinates aggregate time-ordered interactions rather than
+adjacency. The corrected experiment reached 0.872 mean
+held-out accuracy for depth-three signature features across three
+mapping-split runs; depth two, log-signature, and E2 remained near or below
+the train-fitted count-only baseline (mean 0.056). The test-label count-only
+oracle ranged from 0.417 to 0.500, and depth-three signature exceeded it on
+each split. Feature widths and parameter counts were not matched, only 24
+mapping assignments exist, and the result is limited to this small synthetic
+task. The original trainable-embedding task used a different data
+construction, so its near-chance result cannot be attributed to embedding
+optimization from this comparison. See
+ASSOCIATIVE_RECALL_CAPACITY_DIAGNOSTIC.md, P224–P226, and
+results/associative_recall_one_hot.json.
+
+E3 is an isolated attributed readout-compression experiment, not a formal
+core change. It keeps signature levels zero through two exact and CountSketches
+only level three. Across four widths, mean held-out accuracy increased from 0.376
+at R=64 to 0.802 at R=512, versus 0.872 for the exact feature readout.
+R=512 used 2,496 readout parameters versus 4,448 for the dense readout. The
+full depth-three state is still computed, so this establishes no core-state,
+activation-memory, FLOP, or runtime reduction. CountSketch and projected
+signature features are prior art; E3 remains Potential Overlap. See P227,
+E3_LEVEL3_COUNTSKETCH_READOUT.md, and
+results/signature_level3_countsketch.json.
+
+E4 tests the next step of that allocation: a fixed TensorSketch of level
+three is maintained recursively so the dense \(d^3\) state is not
+materialized. KSig already presents recursive TensorSketch signature
+features, so the recurrence is established prior art and E4 is explicitly an
+attributed adaptation. Tests matched every projected prefix and input
+gradient against the dense reference. In the same three-split task, R=512
+reduced state coordinates by 43.9% with mean accuracy 0.788 versus 0.872.
+A small CPU pilot over d=10,16,24,32 found 1.3–48.5% lower median
+core-forward time across tested shapes compared with this repository's dense
+reference, not an optimized external baseline. E4 remains experimental and
+is not admitted to the formal core. CUDA was unavailable, and training-memory
+savings were not measured. After the experiment-helper refactor, both E4
+follow-up runs were repeated with unchanged reported means. All 8 trainable
+experiment source hashes and all 10 fixed-feature source hashes match the
+current files. At that checkpoint, the full suite reported 140 passed and 1
+skipped. The paired follow-up checkpoint reported 141 passed and 1 skipped;
+after adding Phase 8 tests, the then-current full suite reported 145 passed
+and 1 skipped. The skip was the CUDA-only test because CUDA was unavailable
+at that checkpoint.
+See E4's derivation, prior-art screen, tests, and raw JSON.
+
+A separate end-to-end follow-up used three fresh seeds and trainable token
+embeddings. Dense depth-three signature reached 0.336 mean test accuracy;
+E4 reached 0.275, 0.295, and 0.318 at R=8, 16, and 32, below the dense model
+on every paired seed. At R=32, parameter count fell by 29.6% with a
+1.79-point mean accuracy decrease. Training accuracy stayed low, so this is
+weak task-fit evidence rather than successful associative recall. The task
+differs from the fixed-one-hot diagnostic. See
+E4_TRAINABLE_ASSOCIATIVE_RECALL.md and its raw JSON.
+
+A frozen one-hot follow-up on the same compositional task generator used
+three further seeds to isolate feature/readout behavior. Dense depth three
+reached 0.473 mean test accuracy after fitting the training set exactly.
+E4 reached 0.289, 0.318, 0.372, and 0.423 at R=128,256,512,1024. At R=1024
+the feature width fell by 84.7% with a 5.08-point accuracy decrease.
+Training and test seeds differ from the trainable-embedding follow-up, so
+the two experiments do not establish a causal embedding effect. See
+E4_FIXED_ONEHOT_COMPOSITIONAL_RECALL.md and its result record.
+
+A paired trainability ablation now reuses each fresh data split and model
+initialization for trainable and frozen embedding conditions. For exact depth
+three, mean trainable-minus-frozen test accuracy was -0.23 percentage points;
+for E4 R=32, it was +0.88 points. Both comparisons had mixed signs across
+three seeds and all conditions remained near chance. The study closes the
+seed confound for a random-initialization trainability intervention, but not
+for comparing random embeddings with the earlier orthogonal one-hot lift.
+It adds scoped Phase 6 evidence, not a general learning or originality claim.
+See P230, E4_PAIRED_EMBEDDING_TRAINABILITY.md, and its raw result.
+
+A three-seed variable-length order experiment now tests E2 on held-out
+reversal pairs beyond the earlier 20-sequence universe; its narrow result is
+recorded in `research/VARIABLE_LENGTH_ORDER_EXPERIMENT.md`.
+
+E1 adds an attributed step-two log-signature feature-kernel variant. Its
+log-signature state is a known BCH construction, and direct sequence-model
+prior art was screened; E1 is not a Distinct Candidate. The PyTorch
+implementation verifies the BCH coordinates against K13 and reduces the
+depth-two state width from 21 to 10 coordinates at path dimension four.
+A paired five-seed task check reached 1.0 test accuracy for both variants
+on the same four held-out examples per seed. This narrow result does not
+establish novelty, broader learning ability, or hardware speed. See E1's
+derivation, prior-art screen, tests, and results/logsignature_ablation.json.
+
+E2 is a scoped TensorSketch allocation adaptation built on the depth-two
+signature/log-signature decomposition. It keeps antisymmetric area exact and
+sketches the symmetric endpoint term. A three-seed budget sweep across path
+dimensions 2, 4, and 8 found dimension-dependent, non-monotonic crossovers:
+E2 was consistently lower at some intermediate widths for dimensions 4 and
+8, while the whole-level sketch was lower at the largest tested width for
+dimension 2. The two E2 widths tied K13 and E1 at 1.0 test accuracy in a
+five-seed event-order experiment, with four held-out examples per seed from
+a fixed 20-sequence universe. This is limited capability evidence, not a
+generalization or runtime result. TensorSketch over signature features and
+its degree-two variance bound are prior art; E2 remains an attributed
+adaptation, with potential overlap and no originality claim. An exhaustive
+tiny-map test caught that the exact generic CountSketch variance formula
+does not transfer to structured TensorSketch maps. Phase 4 implementation
+and Phase 5 correctness checks are complete for E2. Phase 6 has a finite
+task validation; longer-range learning remains open. See the E2 candidate,
+prior-art screen, P219, tests, and four result files.
+
+The subsequent three-seed variable-length order task gives additional
+scoped Phase 6 evidence: E2 R=4 matched the exact signature baseline at 1.0
+test accuracy on all seeds using fewer feature coordinates, while exact
+log-signature was still smaller and equally accurate. This does not establish
+an E2 advantage over established log-signature features. The ICLR 2022
+Randomized Signature Layers manuscript was added to the targeted E2 prior-art
+screen; it strengthens projected-signature family overlap but does not state
+the exact E2 TensorSketch block operator.
+
+P215 adds MaRK as adjacent prior art for context-conditioned SSM operator
+modulation and as a terminology boundary: the paper's “kernel” adapters,
+Markov response sequence, and CART training weight are not an operative PSD
+prefix kernel, and its evaluated Hydra BERT backbone is bidirectional.
+P214 adds MinMax Recurrent Neural Cascades as adjacent prior art for
+address-free recurrent computation, associative scan, and formal sequence
+expressivity. The max/min recurrence does not specify an operative Mercer
+sequence kernel, so it is not a KSKBL core; it remains a relevant eventual
+baseline. P213 adds a capacity lower bound for normalized nonnegative
+kernel-attention and KATA's symmetric-cone features. Those use query-to-key
+retrieval and token-domain features, so they do not satisfy the strict
+Keyless complete-prefix kernel requirement. Neither screen admits a KSKBL
+candidate or reproduces source experiments. K0–K18 remain rejected as
+distinct cores; Phase 3 has no admitted novel mechanism. Under the updated
+scope, K13 is implemented as an attributed truncated-signature baseline.
+This allows Phases 4–6 to advance for that baseline without changing its
+originality status. See P213–P215, the three source screens, and
+docs/SIGNATURE_BASELINE.md.
+
+The research lead has clarified that the project need not require a wholly
+original algorithm. An attributed adaptation or extension can be pursued
+when its inherited mechanism and its separately testable contribution are
+explicit. This does not change the status of K0–K18 and does not authorize
+renaming or presenting inherited work as an Isvik-Team contribution.
+
+P212 screens Generalized Residual Closure (arXiv:2612.04596v1) as adjacent
+continual-learning theory. Its callable-relation use of “kernel” does not
+establish a Mercer kernel on complete prefixes; its PSD stable–plastic matrix
+is a response-space update operator, and its finite Hankel–Schur rank test
+connects to predictive-state and realization methods. The screen is not a
+whole-paper originality assessment and opens no KSKBL candidate. K0–K18
+remain rejected, Phase 3 has no admitted candidate, and Phases 4–6 remain
+gated. See P212 and
+`GENERALIZED_RESIDUAL_CLOSURE_PRIOR_ART_SCREEN.md`.
+
+P211 records Streaming Recurrent Memory (arXiv:2610.34833v1) as adjacent
+prior art for fixed content-time key-value writes, learned query-addressed
+reads, and a separate Householder tracking state under one-step streaming
+learning. Its unrolled read explicitly retrieves past values through
+query-to-decayed-key similarity; the separate tracking channel does not make
+the architecture Keyless. It defines no operative Mercer kernel over
+complete prefixes. P209's source-identity check is now complete: the
+misassociated streaming-memory description matches SRM, while the linked
+2605.00662 record is Joy Bose's *Spiking Sequence Machines and Transformers*.
+No candidate or implementation was opened. K0–K18 remain rejected; Phase 3
+has no admitted candidate, and Phases 4–6 remain gated. See P209, P211, and
+`STREAMING_RECURRENT_MEMORY_PRIOR_ART_SCREEN.md`.
+
+P210 records Q-Delta (ICML 2026) as direct prior art for query-conditioned
+feedback inside key-directed delta writes. Its prior-state read unrolls to
+query-to-evolved-key retrieval, so it fails the strict Keyless gate and does
+not define the required complete-prefix sequence kernel. P209 corrects a
+third-party search-index misassociation: the official arXiv record for
+2605.00662 is *Spiking Sequence Machines and Transformers* by Joy Bose. The
+streaming-memory description was matched to SRM (2610.34833v1) and screened
+from its official full text under P211; no mechanism claim is attributed to
+2605.00662.
+
+P206–P208 extend the audit to factorized Hadamard attention, polynomial
+attention, and version chronology. The newly inspected HLA v1 source
+(2026-02-12) already defines the shared-query F-factor score and additive
+lifted state; its F=2 operator covers the tied-query subfamily of TLA's
+two-query score under matched features and normalization. HOLA v2 defines a
+factor-untied form but postdates TLA v1. Based and TaylorShift predate both
+and contain the tied quadratic component, while their full degree-two
+Taylor score also has constant and linear terms. PolySketchFormer is prior
+art for sketched polynomial-kernel attention. These query–key retrieval
+mechanisms fail the strict Keyless gate and do not establish a Mercer kernel
+on ordered prefixes. No KSKBL candidate is admitted; Phase 3 remains open,
+and Phases 4–6 remain gated. See P206–P208 and
+`HADAMARD_HIGHER_ORDER_ATTENTION_PRIOR_ART_SCREEN.md`. A separate NumPy
+diagnostic verifies the direct, lifted, and tensor score identities at a
+small fixed shape; it does not verify a model or learning behavior. See
+`diagnostics/test_factorized_attention_identity.py`.
+
+P205 adds Triadic Linear Attention to the prior-art boundary. Its order-three
+additive state/read is exactly equivalent to RunningTensor's under a
+tensor-mode permutation; the scalar-decay delta variants also intersect
+under matched features and gates. The full layer designs differ, but both
+retrieve historical values using current key queries, failing the strict
+Keyless gate. TLA also cites tensor-product binding and a 2018 recurrent
+third-order tensor-product reasoning model as antecedents; the latter is
+component/family prior art, with a different graph-traversal task. The
+discovery corrects the previous screen's incomplete coverage; no KSKBL
+candidate is opened. K0–K18 remain rejected, Phase 3 has no admitted
+candidate, and Phases 4–6 remain gated. See P205 and
+`TRIADIC_LINEAR_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+P203 records RunningTensor as prior art for third-order recurrent memory,
+multi-axis query/address reads, and tensor Delta updates. Its read retrieves
+historical values through key/address scores; it does not pass the strict
+Keyless gate or establish a Mercer kernel on complete prefixes. P204 records
+an author-list discrepancy between the source's PDF/HTML and abstract
+metadata; the PDF title page and HTML list all three authors. This screen
+opens no candidate. K0–K18 remain rejected, Phase 3 has no admitted
+candidate, and Phases 4–6 remain gated. See
+`RUNNINGTENSOR_PRIOR_ART_SCREEN.md`.
+
+P202 records KOSLM and KOSS as prior art for innovation-driven, Kalman-gain-
+modulated recurrent state updates. These mechanisms do not define an
+operative positive-definite sequence kernel. A scalar counterexample also
+shows that one innovation value alone cannot identify the exact Kalman gain
+across different prior-covariance regimes. No candidate was opened; Phase 3
+has no admitted candidate and Phases 4–6 remain gated. See
+`KALMAN_GAIN_SELECTIVITY_PRIOR_ART_SCREEN.md`.
+
+P199 records conditional prior art for causal recurrent representations of
+infinite deterministic histories by pairs of successive states. Manjunath
+et al.'s theorem concerns a driven dynamical system and deterministic
+forecasting; it defines no operative positive-definite sequence kernel and
+does not establish equivalence to K0–K18. P200 records why its topological
+embedding result does not contradict K2's finite-bit lower-bound assumptions.
+No candidate was opened. Phase 3 has no admitted candidate; Phases 4–6 remain
+gated. See `CAUSAL_EMBEDDING_PRIOR_ART_SCREEN.md`.
+
+P198 records direct prior art for causal kernel belief-state updates. The
+Kernel Bayes Filter represents latent posteriors as RKHS mean embeddings,
+uses conditional kernel operators to update and propagate them, and stores
+coefficients over training supports. This addresses recursive closure under
+latent-Markov assumptions but does not establish a generic sequence
+predictor or support-independent fixed-width state. No KSKBL candidate was
+compared at complete-model level; Phases 3–6 remain gated. See P198 and
+`KERNEL_BAYES_FILTER_PRIOR_ART_SCREEN.md`.
+
+P197 rechecked K2's metric-packing proof, point-mass minimax formula,
+Pinsker corollary, recursive continuation implication, fixed-bit
+assumption, and diagnostic-code scope. No substantive proof or code
+mismatch was found. The result remains a standard necessary capacity bound;
+it neither constructs a state update nor supplies a KSKBL mechanism. The
+existing targeted tests cover arithmetic and finite assignment enumeration,
+not the analytic proof, and were not rerun in this review. K2 remains
+rejected as a novel contribution.
+
+P196 records direct 2023 prior art for a causal KKL state followed by online
+kernel-PCA coordinates, with a dictionary grown from the active observer
+stream. The dictionary is queried by the current state, although the output
+is a KPCA coordinate rather than a stored past observation; project-specific
+Keyless compliance is Potential Overlap pending human review. The source is
+a state observer rather than a generic sequence predictor, and the broader
+kernel state-space sequence-model family is prior art. This narrows the
+candidate space but does not establish equivalence to K0–K18 or originality
+of any remaining mechanism. K0–K18 remain rejected; Phase 3 has no admitted
+candidate; Phases 4–6 remain incomplete. See P196 and
+`KERNEL_KKL_KPCA_ONLINE_PRIOR_ART_SCREEN.md`.
+
+P195 records direct broad-category prior art for a fixed-size causal KKL
+observer state with an inference-time kernel ridge readout. Its pullback
+kernel is PSD on observed prefixes, and the current-stream state is not read
+from a token-addressed value cache. This narrows any KSKBL novelty claim to a
+more specific mechanism beyond observer-state KRR; it is not a generic
+sequence predictor, and this screen does not decide equivalence to any
+individual K0–K18 candidate. K0–K18 remain
+rejected; Phase 3 has no admitted candidate; Phases 4–6 remain incomplete.
+See `KERNEL_KKL_OBSERVER_PRIOR_ART_SCREEN.md` and P195.
+
+P194 screens a 2026 contracting recurrent observer. Differential
+observability and a filter-rank condition let the observer's recurrent state
+encode a physical state injectively while forgetting arbitrary initialization
+under a shared observation path. This does not contradict the same-input
+contraction–recall bound, and the source defines no operative sequence kernel.
+It is adjacent stability prior art, not a KSKBL candidate. K0–K18 remain
+rejected; Phase 3 has no admitted candidate, and Phases 4–6 remain incomplete.
+See `CONTRACTING_RNN_OBSERVER_PRIOR_ART_SCREEN.md` and P194.
+
 P193 independently verifies that the variable-order Caputo derivative and
 the variable-order fractional integral equation in NvoFDE (AAAI-25, Eqs. 6
 and 7) are not generic inverses. The paper itself notes the general
@@ -100,11 +437,14 @@ incomplete. See
 `NONLINEAR_REALIZATION_HANKEL_BOUNDARY.md`, and P176–P185.
 ## Summary
 
-The project has not completed Phase 6 for a KSKBL algorithm. The Phase 3
-originality gate remains open: K0–K18 have all been rejected as core
-candidates, and no human originality review has occurred. The later phases
-depend on admitting a candidate, so diagnostic code and tests do not count as
-completion of Phases 4–8.
+The research lead permits attributed adaptations and extensions. K0–K18
+remain rejected as distinct KSKBL cores, and no human originality review has
+occurred. Phases 4–6 are complete only for the attributed truncated-signature
+reference baseline: the PyTorch implementation passes the repository suite,
+and one small synthetic order task has been run. These results do not admit
+K13 as an original core or establish a new contribution. Phase 3 remains open;
+Phases 7–8 and broader learning, robustness, and hardware evaluations remain
+unfinished.
 
 Phase 1 screens include Tobar et al. (2015), which parameterize a causal
 latent-state transition with Gaussian RKHS sections and adapt its mixing
@@ -176,14 +516,79 @@ kernel or KSKBL learning rule. No candidate was opened. See
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
 | 0. Research integrity and environment inspection | Completed | Repository policy, provenance and audit records, dependency and hardware inventory, style configuration, and reproducibility notes are present. |
-| 1. Prior art investigation | In progress | Targeted screens cover K0–K18 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kVNN polynomial-kernel Volterra layers, EWS, Volterra signature, K-prop temporal-filter gradient propagation, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, Kernel Analog Forecasting and streaming KAF, SPARE recurrent-state compression, adaptive forgetting, fractional-memory mode banks, fractional HiPPO/SSM projections, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, Kernel Occupation Readout, kernel dynamical models, kernel state-space models, discrete history operators, weighted shared-prefix tree kernels including the Solomonoff prefix kernel, weighted-automata sequence kernels, finite-Fourier circular filtering, finite-dimensional LTI lag filters and Hankel-rank realization, nonlinear/generalized Hankel realization boundaries, Dynamical Kernel Attention, fixed-state finite-order recurrent operators, discrete renewal hazards, kernel survival estimators, generalized Householder recurrences, streaming recurrent memory, dynamic compression by raw-history re-scanning, and nonstationary kernel adaptive filtering including KRLS-T, DynaPOLK, and recursive RKHS gradient methods. Access limits for the KAPS journal equations, MSRKGMC equations, and weighted-automata thesis are recorded in their individual screens. The ICML 2026 finite-group composition source was reviewed through the official proceedings record and the authors' arXiv v2 full text; it is not an access-limited source in the same sense. FRACTAL's official arXiv v1 full HTML was inspected; its displayed matrix derivation has scoped equation-level issues in `FRACTAL_PRIOR_ART_AUDIT.md`, while its intended regularized construction and reported experiments were not reproduced. The search remains non-exhaustive and human review is required. |
-| 2. Independent mathematical research | In progress | K0–K18 have dated derivation or screening records. Each was stopped or retained as a diagnostic after its mathematical relation, failed sequence property, or missing learning mechanism was identified. K14 has a scoped continuous-encoding dimension bound. K15's finite Fourier moments are not closed for unrestricted priors. The finite-feature Bayesian closure constraint also excludes exact updates of normalized finite-feature moment vectors for all priors. K2 records a standard worst-case finite-block log-loss-to-TV corollary. A standard conditional-Fano finite-state bound for independent-value recall and an exact scan-summary condition with a scoped quadratic degree-growth witness are recorded as constraints; neither opens a candidate. K18's discounted-regression derivation was rejected as a standard estimator. The finite-dimensional LTI Hankel-rank screen, P185 ordinary-versus-generalized Hankel boundary, P186 collision-kernel derivation, P187 online-RKHS reduction, and P188 sensitivity-kernel boundary are design constraints or direction screens, not new theorem claims or candidates. No candidate has survived. |
-| 3. Originality review | In progress | The candidate register and similarity audit classify K0–K18 as Rejected as KSKBL cores. P185–P188 open no candidate; P186 rejects a direction, P187 refines the bounded-support boundary, and P188 rejects the bare sensitivity-Gram direction without asserting full-model equivalence. The automated research review is not a human originality certification. A qualifying candidate is still required. |
-| 4. Reference implementation | Not complete | K0 and K3 code are diagnostic implementations of rejected mechanisms. K8, K9, and K10 have isolated NumPy math witnesses only, not core reference implementations. K11–K18 have no core code. No Phase 3 candidate is admitted for a KSKBL reference implementation. |
-| 5. Correctness verification | Not complete | The current 68-test suite exercises diagnostic mechanisms and prior-art regressions only. K8–K10 NumPy witnesses check limited mathematical identities; K11–K18 have no core implementation. No test suite validates an accepted PyTorch KSKBL core. |
-| 6. Learning verification | Not complete | The one-seed K0 lag-one probe is a rejected-candidate sanity check. No learning experiment has tested an accepted KSKBL mechanism. |
+| 1. Prior art investigation | In progress | Targeted screens cover K0–K18 and related sequence, kernel, predictive-state, automata, trace-metric, signature-kernel, recurrent decayed signature-feature GP (RFDSF), kernel epsilon-machine, quantized-filter, recurrent kernel-state, finite-budget kernel, continuation-sufficient memory, exact kernel-attention closure, stable kernel state-space, Volterra reservoir-kernel, kVNN polynomial-kernel Volterra layers, EWS, Volterra signature, K-prop temporal-filter gradient propagation, kernelized NG-RC, temporal reservoir-kernel, recurrent GP-kernel, online recurrent kernel learning, adaptive RKHS subspace filtering, conditional mean embeddings, kernel Kalman filtering, latent RKHS transfer operators, Kernel Analog Forecasting and streaming KAF, SPARE recurrent-state compression, adaptive forgetting, fractional-memory mode banks, fractional HiPPO/SSM projections, multi-scale exponential retention, sparse selective updates, prefix-scannable models, query-free itemwise attention pooling, online softmax, finite-group sequence composition, group kernels, infinite-memory logistic minimax prediction, approximate online Bayesian posterior methods, sparse variational GP, path-valued proper scoring rules, prequential scoring-rule training, signature-kernel path scores, Bai–Xue temporal-kernel forecasting, Spectral Mean Flows, Kernel Occupation Readout, kernel dynamical models, kernel state-space models, discrete history operators, weighted shared-prefix tree kernels including the Solomonoff prefix kernel, weighted-automata sequence kernels, finite-Fourier circular filtering, finite-dimensional LTI lag filters and Hankel-rank realization, nonlinear/generalized Hankel realization boundaries, Dynamical Kernel Attention, fixed-state finite-order recurrent operators, discrete renewal hazards, kernel survival estimators, generalized Householder recurrences, streaming recurrent memory, dynamic compression by raw-history re-scanning, and nonstationary kernel adaptive filtering including KRLS-T, DynaPOLK, and recursive RKHS gradient methods. The E2 follow-up inspected Ghanem and Finkbeiner's official arXiv HTML sections on depth-two signature/log-signature structure and Appendix A.2; this establishes additional prior art for the component split but not full E2 equivalence. Access limits for the KAPS journal equations, MSRKGMC equations, and weighted-automata thesis are recorded in their individual screens. The ICML 2026 finite-group composition source was reviewed through the official proceedings record and the authors' arXiv v2 full text; it is not an access-limited source in the same sense. FRACTAL's official arXiv v1 full HTML was inspected; its displayed matrix derivation has scoped equation-level issues in `FRACTAL_PRIOR_ART_AUDIT.md`, while its intended regularized construction and reported experiments were not reproduced. The search remains non-exhaustive and human review is required. |
+| 2. Independent mathematical research | In progress | K0–K18 remain screened or rejected as distinct cores. E2 uses the standard depth-two symmetric/antisymmetric signature decomposition and an explicit PSD feature. Fixed-input expectation and a degree-two variance upper bound are inherited from TensorSketch prior art and specialized for the one-half feature scaling; exhaustive tiny-map checks verify the bound and preserve a counterexample to naive transfer of the exact CountSketch variance identity. A 30-seed-per-dimension fixed-feature probe found E2 above the equal-width whole-level CountSketch on a teacher task deliberately aligned with endpoint-quadratic and area features; exact full signatures remained strongest, and two dimension-2 intervals included zero. This supports a narrow allocation hypothesis only. Post-training guarantees remain open. See E2, its prior-art screen, and P219–P221. |
+| 3. Attribution and originality review | In progress | K0–K18 remain rejected as distinct cores; E1 and E2 are attributed adaptations. Under the research lead's clarified scope, Phase 3 does not require a wholly original algorithm or global novelty proof. It still requires accurate attribution, overlap analysis, and evidence for any claimed project-specific contribution. E2 has direct TensorSketch-on-signature prior art and direct prior art for the second-level signature decomposition; the inspected sources do not state its exact hybrid map, so full formula-level equivalence is not established. E2 remains Potential Overlap, and broader utility and human review remain unresolved; no global originality claim is made. |
+| 4. Reference implementation | Complete for three attributed variants | Native PyTorch implementations include K13 truncated signatures, E1 step-two log-signatures, and E2 selective TensorSketch features. E1 and E2 are depth-two variants; none is admitted as a novel core. |
+| 5. Correctness verification | Complete for implemented variants and scoped probes | The latest full-suite runs report 181 passed/1 skipped on CUDA, 148 passed/31 skipped on CPU, and 149 passed/30 skipped on Intel XPU. XPU verification remains limited to the truncated-signature core. See `TEST_COVERAGE.md`, `CUDA_VALIDATION.md`, and `XPU_VALIDATION.md`. |
+| 6. Learning verification | Complete for scoped synthetic checks | The five-seed finite event-order probe and the 30-seed-per-dimension fixed-feature allocation probe remain narrow checks. A preregistered variable-length order task used three seeds, 2,048 training and 1,024 held-out examples per seed, and disjoint reversal pairs. Exact signature averaged 0.9987 test accuracy; log-signature and both E2 widths reached 1.0 on every seed. E2 R=4 used 11 features versus 13 for the exact signature, but the established log-signature used only 7 and also reached 1.0. This demonstrates learning on one synthetic order rule, not broad generalization, long-range recall, runtime efficiency, or originality. See `research/VARIABLE_LENGTH_ORDER_EXPERIMENT.md` and `results/variable_length_order.json`. |
+
+The E2 Phase 1 screen inspected KSig's TensorSketch treatment of signature
+features, Pham and Pagh's polynomial-kernel TensorSketch and variance bound,
+the CountSketch construction, Random Fourier Signature Features, Weighted
+Signature Kernels, Convolutional Signature, and pathsig. This is a targeted
+source review, not an exhaustive search. The screen records direct overlap
+in the central sketch method and leaves the exact feature allocation at
+Potential Overlap; human review remains pending. A follow-up inspected
+Ghanem and Finkbeiner's 2026 paper on path signatures for trace-to-program
+induction, including its depth-two decomposition and signature/log-signature
+ablation. This is prior art for the component split and relevant counter-
+evidence to a general feature-budget benefit, but not a TensorSketch hybrid
+equivalence result. See P220. The subsequent fixed-feature probe suggests
+task-specific E2 value against an equal-width whole-level CountSketch for a
+deliberately aligned teacher; it remains an engineering result, not an
+originality conclusion. See P221 and `research/E2_AREA_ENDPOINT_ALLOCATION.md`.
+An additional source review covered randomized signature projections and
+rewrote E2 as a structured block-linear projection of the standard depth-two
+signature coordinates. This is projected-signature family overlap, not a
+finding of complete equation-level equivalence; see P222 and the updated E2
+prior-art screen.
+The official OpenReview PDF for the anonymized ICLR 2022 submission
+`Randomized Signature Layers for Signal Extraction in Time Series Data` was
+then inspected. Its random-vector-field recurrence compresses signature
+features into a low-dimensional random reservoir and includes time-series
+classification. It is direct feature-family prior art, while its displayed
+state equation differs from E2's TensorSketch block map. The OpenReview
+forum page required a browser verification step, but the hosted PDF was
+accessible; authorship/version identity with arXiv:2201.00384 was not
+assumed. The reported results were not reproduced.
 
 ## Recorded test evidence
+
+The post-probe full repository run reported 113 passed in 1.30 seconds.
+Targeted checks on the changed probe, comparator, and test files passed:
+Pyink left 3 files unchanged, Pylint rated them 10.00/10, and Mypy reported
+no issues in 10 checked source files. The new allocation-probe JSON contains
+per-seed data, environment metadata, and source hashes that were checked
+against the final experiment sources. Only CPU execution was tested; no
+latency benchmark was run.
+
+An earlier full repository suite checkpoint reported 115 passed in 1.79
+seconds on 2026-12-06. The focused variable-length order tests also passed after their
+final assertions were added. Pyink left both experiment and test files
+unchanged, Pylint rated them 10.00/10, Mypy reported no issues in the two
+checked files, and all six result-record source hashes matched the current
+files. `git diff --check` passed; Git emitted only existing LF/CRLF
+normalization notices. No latency benchmark was run.
+
+The earlier 94-test record below predates E2 and is retained as historical
+evidence.
+
+On the pre-E2 2026-12-06 rerun, the full repository command
+.venv\Scripts\python.exe -m pytest -q reported 94 passed in 1.28 seconds.
+The environment was Python 3.14.7 with PyTorch 2.15.0+cpu on Windows 11.
+These tests include the attributed signature baseline and existing audit
+diagnostics; passing tests verify implementation behavior, not originality or
+comparative performance.
+
+Final quality checks on 2026-12-06 passed: Pyink --check left 21 checked files
+unchanged; Pylint rated the implementation, tests, and experiments 10.00/10;
+Mypy reported no issues in 8 source files.
+
+The E1-focused command reported 11 passed in 1.02 seconds. It checks BCH
+agreement with the depth-two tensor logarithm, reconstruction of K13's
+signature levels, chunk associativity, masking, causality-compatible
+streaming, PSD, gradients, and the classifier's reduced feature width.
 
 On 2026-12-05, a follow-up run of `.venv\Scripts\python.exe -m pytest -q`
 reported 67 passed in 1.56 seconds with Python 3.14.7 and PyTorch 2.15.0+cpu.
@@ -229,13 +634,15 @@ minimax results and does not validate a KSKBL core.
 
 ## Gate to continue
 
-Do not implement a rejected candidate as the formal core to make the phase
-table appear complete. Continue Phase 1–3 research until a candidate has a
-specific sequence-learning problem, a derived update and kernel, a
-falsifiable capability, and a scoped distinction from the closest prior art.
-Only then begin the Phase 4 reference implementation, Phase 5 correctness
-checks, and Phase 6 learning experiment. If no candidate meets that bar, keep
-Phases 4–6 marked incomplete and record the evidence.
+A rejected candidate may be implemented only as an explicitly attributed
+baseline or diagnostic, not as an original KSKBL core. An attributed
+adaptation may proceed through Phases 4–6 when its inherited mechanism,
+specific change, tests, and experiment claim are stated separately. A claim
+that a mechanism is an original KSKBL contribution still requires a defined
+sequence-learning problem, a derived update and kernel, a falsifiable
+capability, a scoped distinction from prior art, and human review. Phase
+completion for a reference implementation does not change its originality
+status or establish project-wide performance.
 
 ## Phase 1 follow-up — 2026-12-05
 
@@ -377,18 +784,19 @@ chunked identities, associativity, and permutation invariance; this does not
 validate learning or originality. See K10's derivation, the prior-art and
 similarity records, and P51–P52 in PITFALLS.md.
 
-## Phase 7–8 status
+## Phase 7–8 status — updated 2026-12-06
 
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
-| 7. Performance engineering | Not started; upstream gate open | No Phase 3 candidate has passed, and no accepted reference implementation or learning result exists. Profiling rejected diagnostics would not measure KSKBL performance. |
-| 8. Comparative evaluation | Not started; upstream gate open | A fair comparison requires an admitted, correct, learning-validated core and a task/budget protocol. Comparing rejected candidates would not provide KSKBL evidence. |
+| 7. Performance engineering | Scoped CPU performance measurement complete; formal optimization incomplete | The recursive TensorSketch signature benchmark measures 25 eager CPU forwards after five warm-ups across small batches, sequence lengths, and path dimensions. Tested core timings were 1.3–48.5% below the repository's dense reference on the measured shapes. CUDA correctness is tested separately, but CUDA performance, peak memory, backward, energy, and tuned external comparisons remain absent. |
+| 8. Comparative evaluation | Scoped same-task comparison complete; full evaluation incomplete | Six attributed feature and neural models used the same three data splits, 201 full-batch Adam updates, and similar parameter counts. Signature variants and GRU reached near-perfect order accuracy; the 44-parameter Transformer remained near chance. Signature variants were slower than GRU at both tested CPU batch sizes. The task is simple, the controls are tiny, and FLOPs were not matched. |
 
-Phases 7 and 8 were checked against the roadmap in `AGENTS.md`. Neither
-can produce valid KSKBL performance evidence while the Phase 3 gate is open
-and Phases 4–6 have no accepted algorithm to exercise. K10 adds only an
-equation diagnostic and is not eligible for those phases. No latency,
-throughput, memory, hardware comparison, or ablation claim was produced.
+The current scope allows attributed methods to be evaluated without a
+Distinct Candidate novelty status. Phase 7–8 evidence therefore applies only
+to the documented signature and TensorSketch adaptations; it does not change
+their originality status or establish a general KSKBL advantage. The raw
+records are `results/recursive_signature3_tensorsketch.json` and
+`results/phase8_comparative_evaluation.json`.
 
 ## Phase 1 follow-up — adaptive forgetting and nonstationarity, 2026-12-05
 
@@ -404,6 +812,11 @@ issue, not a KSKBL result. No candidate, code, correctness suite, or learning
 experiment was created. Phase 3 remains open; Phases 4–6 remain incomplete.
 
 ## Phase 7–8 gate review — 2026-12-05
+
+Historical status at the time of this review: the later scoped CPU benchmark
+and comparative run had not yet been executed. The gate rationale below was
+superseded on 2026-12-06 after the research lead permitted attributed
+adaptations to proceed to controlled evaluation.
 
 The roadmap defines Phase 7 as performance engineering and Phase 8 as fair
 comparative evaluation. Both depend on an admitted and validated KSKBL core.
@@ -1981,3 +2394,41 @@ correction, not a new candidate or equivalence claim. No source code was
 copied, and no experiment was reproduced. K0–K18 remain rejected; Phase 3
 has no admitted candidate and Phases 4–6 remain incomplete. Human review is
 pending.
+
+## Phase 1 follow-up — contracting recurrent observers — 2026-12-05
+
+Reviewed Andrieu et al.'s full arXiv v1 PDF for a recently posted result on
+recurrent state stability and observability. Under differential
+observability, sufficient latent dimension, input-to-dynamics injectivity,
+and a local filter-rank condition, the paper proves that a contracting
+observation-driven latent flow has an injective state-to-latent map; it also
+derives an Euler residual-RNN implementation and a sampling condition.
+Independently checked that this does not contradict P125: the observer's
+contraction compares latent trajectories under the same observation path,
+whereas P125's recall bound compares states under a shared arbitrary input
+suffix. Distinct physical states generally produce distinct observations.
+The source is deterministic observer theory, not an operative PSD sequence
+kernel or a generic sequence-learning algorithm. No K19 was opened, no
+candidate or core code was added, and no test or experiment was run. K0–K18
+remain rejected; Phase 3 has no admitted candidate; Phases 4–6 remain
+incomplete. Added P194 and
+`CONTRACTING_RNN_OBSERVER_PRIOR_ART_SCREEN.md`; human review is pending.
+
+## Phase 1 follow-up — kernel KKL observer prior art — 2026-12-05
+
+Reviewed Tang's full arXiv:2509.20596v2 HTML for its KKL recurrence,
+injectivity result, Koopman/RKHS connection, kernel ridge objective, and
+inference-time readout. The recurrence gives a fixed-dimensional causal
+prefix state. Composing the state-space Mercer kernel with this causal map
+induces a PSD kernel on observed prefixes; the source does not name this
+pullback a sequence kernel. Its support set stores training observer states
+and physical-state targets and is separate from current-stream history
+memory. At order one, its scalar recurrence matches K0 after an invertible
+state rescaling; this is not full-model equivalence because its readout is
+KRR state estimation. This establishes broad mechanism-family prior art but not a generic
+sequence predictor. This screen does not decide equivalence to any
+individual K0–K18 candidate. No K19 was
+opened, no implementation or test was added, and the source's Lorenz results
+were not reproduced. Added P195 and
+`KERNEL_KKL_OBSERVER_PRIOR_ART_SCREEN.md`. Phase 3 has no admitted candidate;
+Phases 4–6 remain incomplete. Human review is pending.

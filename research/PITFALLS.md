@@ -1,5 +1,180 @@
 # Research pitfalls and recurrence controls
 
+Use [`PITFALLS_INDEX.md`](PITFALLS_INDEX.md) to search all numbered records.
+
+## P235: inferring unavailable hardware from one Python environment
+
+**Trap.** Reporting CUDA as unavailable because
+`torch.cuda.is_available()` is false in the repository's current virtual
+environment, without checking the machine's other Python environments or
+the installed device and driver.
+
+**Evidence.** The repository `.venv` contains `torch 2.15.0+cpu`, which has
+no CUDA runtime. The host has an NVIDIA GeForce RTX 5080, and
+`D:\py\.venvs\kskbl-cuda` contains `torch 2.15.0+cu132` with a working CUDA
+device. Its full suite passed 181 tests with one XPU-only skip, and all three
+classifiers from the isolated release wheel passed CUDA forward/backward
+checks. A separate `D:\py\.venvs\kskbl-xpu` environment also detected Intel
+Graphics and passed 149 tests with 30 CUDA-only skips. The installed-wheel
+truncated-signature XPU smoke did not return within 60 seconds and remains
+unverified.
+
+**Control.** Inventory the host device and driver, then inspect each
+designated CPU, CUDA, and XPU environment before reporting hardware status.
+Record the interpreter, PyTorch build tag, `torch.version.cuda`, and device
+availability for the environment that ran each test. Do not equate an
+unavailable backend in one environment with absent hardware. Record bounded
+timeouts as unverified, not as passes or algorithm failures.
+
+## P232: running project modules as file paths
+
+**Trap.** Launching a repository script such as
+`python benchmarks/sequence_core.py` when it imports packages from the
+repository root.
+
+**Evidence.** Direct file execution set the import root to `benchmarks/` and
+raised `ModuleNotFoundError: No module named 'experiments'`. Running the
+module from the repository root with
+`python -m benchmarks.sequence_core` completed the benchmark.
+
+**Control.** Document and use `python -m package.module` from the repository
+root for project scripts that use root-level imports. Keep the module command
+in the reproduction instructions.
+
+## P233: putting unresponsive accelerator probes in the default suite
+
+**Trap.** Treating a probe that stalls on one backend as a correctness
+failure, or retaining it in the default suite where it can block all tests.
+
+**Evidence.** The Intel XPU truncated-signature test completed and passed.
+Earlier log-signature and classifier probes did not return within bounded
+waits. A focused E2/E4 sketch-core probe also did not return within 90 seconds
+and was interrupted. These runs establish neither correctness nor
+incorrectness for the unresponsive paths.
+
+**Control.** Keep only completed XPU paths in the normal test suite. Record
+unresponsive probes as unverified, isolate follow-up probes, and use a bounded
+wait before deciding whether to continue. Do not infer that a backend lacks
+support solely from a timeout. See `XPU_VALIDATION.md`.
+
+## P234: interpreting `torch.compile` failure as a model failure
+
+**Trap.** Treating a missing compiler backend as a KSKBL execution error, or
+reporting `torch.compile` performance from a non-compiling fallback.
+
+**Evidence.** A CUDA compile smoke test on the Windows environment reached
+PyTorch Inductor and raised `TritonMissing` because no working Triton
+installation was available. The eager PyTorch CUDA path completed and was
+measured separately.
+
+**Control.** Record compilation as unavailable on the current stack. Do not
+replace it with `backend="eager"` and label that result compiled performance.
+Revisit compilation only with a supported compiler toolchain and report
+compile time separately from steady-state execution.
+
+## P198: treating a kernel mean embedding as an automatically closed state
+
+**Trap.** Mapping a history to a characteristic embedding of one finite
+future marginal and assuming that this vector alone can be recursively
+updated after the next observation.
+
+**Evidence.** K1's two-history witness has equal one-step laws but different
+continuations after the same observed symbol. Kernel Bayes filters instead
+maintain a latent belief embedding and use conditional observation and
+transition operators to update it. HSE-PSRs provide a related predictive
+state update. These mechanisms are established and rely on their
+conditional/joint structure and process assumptions; a characteristic
+marginal embedding alone does not provide that structure. See P198,
+`KERNEL_BAYES_FILTER_PRIOR_ART_SCREEN.md`, and K1.
+
+**Control.** Prove closure under every valid appended observation, including
+the conditioning and transition operations. State the latent-Markov or
+predictive-test assumptions. Audit the training support count and all Gram
+operators separately from per-stream state width. Do not present kernel
+Bayesian filtering or HSE-PSR updates as a new KSKBL mechanism.
+
+## P196: clearing online kernel reads because they return basis coefficients
+
+**Trap.** Treating a query-to-dictionary kernel read as automatically
+Keyless because its output is not a raw historical token value, or treating
+an online support dictionary as independent training memory when it is
+populated from the active stream.
+
+**Evidence.** Tang's online KKL-KPCA observer stores transformed states
+sampled from the active trajectory, evaluates the current observer state
+against those supports, and combines KPCA coefficients to produce a
+coordinate. This is not the same readout as retrieving token values through
+keys, but it is a query-to-history-support operation. The current project
+definition requires explicit audit of such support sets; exact Keyless
+compliance remains Potential Overlap. See
+`KERNEL_KKL_KPCA_ONLINE_PRIOR_ART_SCREEN.md`.
+
+The source's finite dictionary claim is conditional on a bounded observer
+trajectory and a positive novelty threshold. The packing bound depends on
+the domain diameter, observer dimension, kernel bandwidth, and threshold.
+It does not provide a universal constant-memory or resource-independent
+guarantee. The dictionary and inverse Gram matrix also incur costs beyond
+the KKL recurrence.
+
+**Control.** Draw the read/write graph with each support's provenance and
+the exact object returned by the kernel sum. Count dictionary, Gram-inverse,
+and coefficient storage. State compactness and threshold assumptions before
+calling the total state bounded, and compare against online KPCA prior art
+and the earlier kernel state-space sequence models in
+`KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md` before proposing an adaptive kernel
+basis.
+
+## P195: treating a causal observer-state kernel readout as unexplored
+
+**Trap.** Claiming as a new broad mechanism the combination of a fixed-size
+causal recurrent history state, an inference-time positive-semidefinite
+(PSD) kernel readout, and no current-stream token-addressed value retrieval.
+
+**Evidence.** Tang's KKL observer uses a fixed-dimensional causal linear
+observer state and learns its physical-state readout with kernel ridge
+regression over training support states. Pulling the Mercer kernel back
+through the causal observer-state map gives a PSD kernel on observed
+prefixes. The paper does not formulate generic sequence prediction, and its
+support set is dataset-level memory rather than a per-token cache. This is
+broad mechanism-family overlap; this screen does not decide equation-level
+equivalence for any individual K0–K18 candidate.
+
+At observer order one, its scalar recurrence reduces to K0 under the invertible
+scale change \(s=z/(1-\beta)\). This is an exact state-update subcase, not
+equivalence of the full KKL/KRR observer to K0. See
+`candidates/K0/DERIVATION.md`.
+
+**Control.** Compare any kernel-sequence proposal against both the causal
+state map and the actual KRR inference read. Count support memory separately
+from per-stream state. Do not claim the broad observer-state/kernel-readout
+combination as new; require a narrower contribution and a fresh prior-art
+search. See `KERNEL_KKL_OBSERVER_PRIOR_ART_SCREEN.md`.
+
+## P194: confusing same-input contraction with observable-state retention
+
+**Trap.** Treating contraction under a shared input path as proof that a
+recurrent observer cannot encode an observable physical state, or treating
+an injective observer state map as proof of arbitrary long-delay recall.
+
+**Evidence.** Andrieu et al. (2026, arXiv:2611.09217v1) prove that a
+contracting observation-driven latent flow can induce an injective map of a
+physical state under differential observability and filter-rank assumptions.
+Their contraction comparison is for latent trajectories driven by the same
+observation path. Different physical states generally produce different
+observation paths. By contrast, the KSKBL contraction–recall bound compares
+states after a shared future input suffix. For a bounded state set, uniform
+same-input contraction \(q<1\), and \(L\)-Lipschitz readout, an old-state
+distinction is at most \(LRq^k\) after \(k\) common inputs. The observer
+result does not contradict that bound or establish arbitrary payload recall.
+The observer paper does not define an operative PSD sequence kernel.
+
+**Control.** State whether the future input path is shared or generated by a
+state-observable physical process. Separate observer convergence, injective
+state representation, and arbitrary sequence recall. Preserve the task,
+observability, sampling, precision, and readout assumptions. Do not infer
+KSKBL originality from contraction or an injective embedding. See
+`CONTRACTING_RNN_OBSERVER_PRIOR_ART_SCREEN.md` and P125.
+
 ## P193: applying a constant-order inverse identity to variable order
 
 **Trap.** Treating a variable-order Caputo differential equation and a
@@ -3432,3 +3607,681 @@ minimal-realization arguments. Keep ordinary word-Hankel rank, generalized
 nonlinear realization invariants, numeric state dimension, and finite-bit
 memory distinct. Do not treat this counterexample as a KSKBL candidate or
 novelty claim. See `NONLINEAR_REALIZATION_HANKEL_BOUNDARY.md` and P185.
+
+### P199: treating causal embedding of histories as a new KSKBL mechanism
+
+**Trap.** Claiming novelty for a recurrent state that represents an infinite
+causal past, a universal observable, or a pair of consecutive states that
+supports deterministic forecasting, without checking dynamical-systems
+embedding results.
+
+**Evidence.** Manjunath, de Clercq, and Steynberg prove that a driven system
+with USP, its universal history functional, and state-input invertibility
+yields a state-pair embedding of inverse-limit histories when the input
+dynamics is a homeomorphism. Their RNN realization learns a forecasting map
+on state pairs.
+The paper does not define an operative Mercer sequence kernel or a generic
+stochastic sequence learner, so this is representation-level prior art, not
+complete-model equivalence to K0–K18.
+
+**Control.** Compare the exact transition, history domain, assumptions,
+state-pair readout, and learning objective. Do not call a post-hoc Gram
+matrix an operative kernel. Audit the actual read graph before equating
+state-pair inversion with token-addressed retrieval. See
+`CAUSAL_EMBEDDING_PRIOR_ART_SCREEN.md` and P199.
+
+### P200: equating topological state dimension with finite-bit memory
+
+**Trap.** Using a continuous injective encoding theorem to dismiss a memory
+lower bound that assumes a finite number of representable states or bits.
+
+**Evidence.** The causal embedding theorem concerns compact metric spaces and
+topological injectivity under its stated assumptions. It supplies no
+quantization, noise robustness, finite-precision, or bit-budget guarantee.
+K2's lower bound has an explicit fixed-bit and task-class premise. These
+statements concern different state models and are not contradictory.
+
+**Control.** State whether a result concerns exact real-valued coordinates,
+topological embedding, finite numeric dimension, or a finite-bit machine.
+For finite-resource claims, include precision, noise, horizon, and decoder
+assumptions. See `CAUSAL_EMBEDDING_PRIOR_ART_SCREEN.md`, P199, and K2's
+`RESOURCE_BOUND.md`.
+
+### P201: expanding a theorem acronym from context instead of its definition
+
+**Trap.** Guessing a paper's acronym expansion from nearby stability
+terminology and carrying that guess into the mathematical audit.
+
+**Evidence.** The causal embedding paper defines USP as the unique solution
+property and separately names the uniform attraction property UAP. An initial
+draft incorrectly expanded USP as uniform pointwise stability. The source
+text corrected the expansion before the audit was finalized.
+
+**Control.** Verify acronym definitions at their first use in the primary
+source. Keep USP, UAP, and any separately stated stability condition distinct
+in derivations and indexes. See
+`CAUSAL_EMBEDDING_PRIOR_ART_SCREEN.md` and P199.
+
+### P202: treating one innovation as the exact covariance state
+
+**Trap.** Claiming that a single prediction residual determines the exact
+Kalman gain across changing prior uncertainty or observation-noise regimes.
+
+**Evidence.** In the scalar linear-Gaussian model with observation variance
+1, prior variances 1 and 4 give exact gains 1/2 and 4/5. Both innovation
+distributions have positive density on all real values, so they are mutually
+absolutely continuous. A deterministic function of one innovation alone
+cannot recover both exact gains with probability one. This does not prevent
+gain prediction within a restricted distribution.
+
+**Control.** Carry covariance/noise context or another proved state when
+claiming exact optimality. Otherwise describe the gain as a learned
+approximation and evaluate it across held-out regimes. Do not infer exact
+gain identification from the relation \(\nu=e^-+v\). See
+`KALMAN_GAIN_SELECTIVITY_PRIOR_ART_SCREEN.md` and P202.
+
+### P203: treating higher-order address memory as Keyless
+
+**Trap.** Assuming that replacing a matrix state with a higher-order tensor
+removes query-addressed retrieval, or that additional tensor modes alone
+establish a new keyless sequence mechanism.
+
+**Evidence.** RunningTensor stores value–key–address outer products and
+contracts the state with two query vectors. Its expanded read weights each
+past value by a product of query-to-key and query-to-address scores. It is
+direct prior art for higher-order recurrent state and multi-axis retrieval,
+but fails the project's strict Keyless criterion. A tensor-product inner
+product interpretation requires tied feature maps and is not a Mercer
+kernel over complete prefixes. See
+`RUNNINGTENSOR_PRIOR_ART_SCREEN.md`.
+
+**Control.** Expand the recurrence into its per-history-item read equation.
+Classify semantics from the read/write graph, not tensor order or the absence
+of a raw KV cache. Count (d_vd_kd_r) state scalars and update work; do not
+describe linearity in sequence length as constant cost in width.
+
+### P204: trusting inconsistent author metadata across arXiv views
+
+**Trap.** Copying an author list from one rendered arXiv page without
+checking the primary manuscript.
+
+**Evidence.** For arXiv:2609.12814, the abstract metadata lists Luca
+Herranz-Celotti and Vincent Guigue, while the official PDF title page and
+full HTML list Luca Herranz-Celotti, Ermal Rrapaj, and Vincent Guigue.
+
+**Control.** When primary-source metadata conflicts, check the PDF title
+page and full-text front matter, record the discrepancy, and use the
+manuscript's byline with a note until the repository metadata is corrected.
+See `RUNNINGTENSOR_PRIOR_ART_SCREEN.md`.
+
+### P205: stopping a prior-art search after the first matching formulation
+
+**Trap.** Finding one recent paper with a mechanism and treating it as a
+complete coverage of the design space, especially when a second paper uses
+a different name, tensor indexing convention, or application framing.
+
+**Evidence.** Triadic Linear Attention (2026) and RunningTensor (2026)
+write the same additive order-three state/read operator after a permutation
+of tensor modes. Their scalar-decay delta updates also intersect under
+matched features and gates, despite differences between their complete
+architectures. A search that ended after RunningTensor missed this direct
+equation-level relationship, TLA's cited recurrent third-order tensor
+predecessor, and the separate TLA source.
+
+**Control.** After locating a direct match, search the defining equations,
+alternate names, cited related work, and recent preprints for equivalent
+state/read operators. Compare full recurrences by explicit index or tensor
+permutation maps. Record exact core equivalence separately from differences
+in complete architectures and experiments. See P203, P205, and
+`TRIADIC_LINEAR_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+### P206: mistaking a lifted or tensorized form for a distinct operator
+
+**Trap.** Treating a Hadamard product of query–key scores, its Kronecker
+feature lift, and a rank-one higher-order memory tensor as independent
+mechanisms because their symbols, tensor layouts, or paper names differ.
+
+**Evidence.** For two factors,
+$(q^{(1)\top}k^{(1)})(q^{(2)\top}k^{(2)})
+= (q^{(1)}\otimes q^{(2)})^\top(k^{(1)}\otimes k^{(2)})$. Accumulating
+the lifted key–value outer product gives the exact causal numerator, and
+reshaping it gives the TLA/RunningTensor three-way rank-one state when maps
+and dimensions align. HOLA v2 writes the general factor-untied version.
+
+**Control.** Expand every score into index notation, apply the row-wise
+Kronecker identity, and construct an explicit reshape/permutation between
+states and reads before assigning distinctness. Count the lifted state and
+per-token work in all factor widths; do not infer minimal computation from
+linear sequence-length complexity. See P206 and
+`HADAMARD_HIGHER_ORDER_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+### P207: treating a polynomial component as the complete attention rule
+
+**Trap.** Calling a whole second-order Taylor attention operator equivalent
+to an isolated squared-score term, or attributing the lower-order terms to
+the quadratic tensor product.
+
+**Evidence.** The full second-order Taylor score used by Based and TaylorShift
+is $1+x+x^2/2$, where $x=q^\top k$. The tied tensor identity factors
+only $x^2=(q\otimes q)^\top(k\otimes k)$; at $x=0$, the full score is
+one while this isolated term is zero. The constant, linear, quadratic,
+normalization, and causal-mask components must be compared separately.
+
+**Control.** Write the complete scalar score and normalized output, split all
+polynomial degrees, and compare the target mechanism against each component
+and their sum. Label a match as component overlap unless the full operator
+matches under stated conditions. See P207 and
+`HADAMARD_HIGHER_ORDER_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+### P208: using a revised preprint as evidence of earlier public priority
+
+**Trap.** Applying the claims, title, or equations of a recent paper revision
+to its initial version, or using the current revision date to imply that a
+mechanism was publicly available before another paper.
+
+**Evidence.** The arXiv record for 2602.12128 reports v1 on 2026-02-12 and
+v2 on 2026-11-25. The inspected v1 HLA HTML already defines a shared-query
+F-factor Hadamard score and an additive lifted context state. This covers the
+tied-query two-factor score/read subfamily later expressed in TLA v1
+(2026-09-29), subject to aligned features and normalization. The v2 HOLA HTML
+adds the factor-untied query formulation and still postdates TLA; the abstract
+metadata continues to show the v1 title.
+
+**Control.** Check the version history, dated manuscript, and versioned
+equations. Attribute a claim only to the version actually inspected. If an
+older full text is unavailable, keep its contents unknown; when it is
+available, compare equations before making chronology claims. Preserve the
+version chronology and infer no author relationship from equation-level
+overlap. See P208 and
+`HADAMARD_HIGHER_ORDER_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+### P209: trusting search-index snippets without checking the linked source
+
+**Trap.** Treating a search engine's title and abstract snippet as belonging
+to the linked arXiv identifier without opening the official record.
+
+**Evidence.** A third-party result associated a description of streaming
+recurrent memory with arXiv:2605.00662. The official arXiv record identifies
+that ID as Joy Bose's “Spiking Sequence Machines and Transformers,” submitted
+2026-05-01, with an abstract about functional similarities between spiking
+sparse distributed memory and Transformers. The streaming-memory description
+matches Elsayed, Pham, and Mahmood's “Streaming Recurrent Memory,”
+arXiv:2610.34833v1, submitted 2026-10-26. Its official full text confirms
+one-step BPTT and a fixed content-time write with a learned associative read.
+
+**Control.** Resolve every candidate by its primary-source identifier; check
+the title, author list, date, and abstract before reading equations or adding
+a source to the prior-art map. If a snippet and identifier disagree, search
+the distinctive wording to identify its actual source, then inspect that
+source's primary text before making a mechanism inference. See P209,
+[arXiv:2605.00662](https://arxiv.org/abs/2605.00662), and
+[arXiv:2610.34833](https://arxiv.org/abs/2610.34833).
+
+### P210: treating query feedback in a write as a Keyless read
+
+**Trap.** Calling a recurrent update Keyless because query information enters
+the state transition, while the state still stores key–value associations
+and the output still retrieves values with a query.
+
+**Evidence.** Q-Delta forms a mixed residual direction
+\(x_t=k_t+\lambda_tq_t\), writes the correction along \(k_t\), and reads
+\(S_tq_t\). Its own unrolled prior-state read weights historical values by
+inner products between the current query and time-evolved keys. Query feedback
+changes the write but does not remove function-level query-to-key retrieval.
+The method also does not define a Mercer kernel on complete prefixes.
+
+**Control.** Expand the state read over the history and identify what
+selects each past value. Test the read and write separately against the
+project's strict Keyless definition, then check for an operative sequence
+kernel. Do not infer Keyless status from where the query appears in the
+equation. See P210 and `Q_DELTA_PRIOR_ART_SCREEN.md`.
+
+### P211: treating a fixed-write associative memory as Keyless
+
+**Trap.** Calling a fixed-size recurrent matrix Keyless because it stores no
+explicit token table, even though a current query still retrieves values by
+matching stored keys. Treating a separate order-tracking state as though it
+removed that associative read is the same error.
+
+**Evidence.** Streaming Recurrent Memory uses \(H_t=\Lambda(x_t)H_{t-1}
++k_tv_t^\top\) and reads \(q_t^\top H_t\). Its unrolled read weights past
+values by query similarities to decayed historical keys. It adds an
+independent Householder tracking state, but that state does not change the
+content-memory read. See P211 and
+`STREAMING_RECURRENT_MEMORY_PRIOR_ART_SCREEN.md`.
+
+**Control.** Expand the proposed readout over past writes. Name the quantity
+that chooses each historical contribution. Apply the strict Keyless test to
+the complete read path, and separately test whether a positive-definite
+kernel on complete ordered prefixes materially participates in the state or
+learning rule.
+
+### P212: treating a relation “kernel” or PSD update operator as a sequence kernel
+
+**Trap.** Inferring KSKBL's kernel-based property from a paper's use of the
+word “kernel,” or from positive semidefiniteness of a matrix that acts on
+residual coordinates.
+
+**Evidence.** Generalized Residual Closure (arXiv:2612.04596v1) calls its
+persistent callable relation store a kernel and derives a PSD stable–plastic
+operator on response coordinates. The inspected operator specializes to the
+neural tangent kernel; it is not defined as a scalar positive-definite
+function on complete ordered prefixes. The paper connects its finite
+Hankel–Schur rank test to predictive-state, system-identification, and
+weighted-automata methods. The rank identity uses the stated invertible-block
+assumption and does not by itself identify a sequence-learning advantage.
+This is a scoped component boundary, not full-paper equivalence or a
+judgment about the paper's overall originality.
+
+**Control.** Name the kernel's domain and codomain. If claiming a Mercer
+sequence kernel, verify symmetry and finite-Gram positive semidefiniteness
+on prefix pairs, then show that the feature or kernel materially affects the
+causal state update or prediction readout. Distinguish a response-space PSD
+operator, a callable relation store, and a prefix kernel. Compare a Schur
+rank test under matching Hankel/probe assumptions with predictive-state and
+realization literature before claiming it as a new representation-growth
+mechanism. See P212 and
+`GENERALIZED_RESIDUAL_CLOSURE_PRIOR_ART_SCREEN.md`.
+
+### P213: extending an attention lower bound to every keyless sequence model
+
+**Trap.** Treating a feature-rank lower bound for normalized nonnegative
+kernel attention as a lower bound for any fixed-state sequence learner, or
+assuming that changing attention feature geometry removes query-addressed
+memory.
+
+**Evidence.** Opazo's bound assumes a specific normalized nonnegative
+query–key head, task, worst-case error, and feature factorization. It also
+separates finite-alphabet communication from unrestricted exact-real
+decoding. KATA uses symmetric-cone token features but still reads a
+key-feature/value state with the current query. Neither result classifies
+all causal recurrent sequence operators, and neither yields KSKBL's
+complete-prefix kernel. See P213 and
+`KERNEL_ATTENTION_CAPACITY_PRIOR_ART_SCREEN.md`.
+
+**Control.** State the exact architecture class, read/write graph, task,
+error threshold, feature rank, precision model, and length regime of every
+capacity claim. Expand the attention read over historical writes before
+classifying Keyless behavior. Do not transfer an attention lower bound to a
+different recurrence without a reduction.
+
+### P214: treating an address-free recurrence as a kernel-based sequence core
+
+**Trap.** Inferring KSKBL's full definition from fixed state, causal
+processing, scan parallelism, or long-range sensitivity alone.
+
+**Evidence.** MinMax RNC uses a published max/min algebra recurrence and
+reports expressivity, bounded-state, gradient, and scan properties. The
+inspected mechanism does not define a positive-definite kernel on ordered
+prefixes or use one to determine the state update or prediction readout. It
+is relevant address-free sequence-model prior art, but it does not satisfy
+the project's Kernel-Based condition. No equivalence to K0–K18 is asserted.
+See P214 and `MINMAX_RNC_PRIOR_ART_SCREEN.md`.
+
+**Control.** Check Keyless, Sequence, Kernel-Based, and Learning separately.
+For the kernel condition, specify the sequence domain, prove positive
+definiteness or give an equivalent feature map, and show an inference-time
+dependency. Keep address-free recurrent models in the related-work and
+eventual benchmark boundary even when they fail that kernel condition.
+
+### P215: treating an SSM response or adapter map as a Mercer sequence kernel
+
+**Trap.** Equating a control-theory Markov response sequence, a context-to-
+operator adapter called a “kernel,” or a training-loss distance weighting
+with a positive-definite kernel on ordered prefixes.
+
+**Evidence.** MaRK's Markov parameters \(C'\bar A'^k\bar B'\) describe an
+SSM input-output response. Its Hypernet, Chebyshev, and DCT adapters map a
+diffusion-time context to bounded SSM parameter changes. Its CART objective
+uses geometric token-distance weights during training. The inspected paper
+does not define a Mercer prefix kernel, and its evaluated Hydra BERT
+backbone is bidirectional. These are distinct mathematical objects. See
+P215 and MARK_PRIOR_ART_SCREEN.md.
+
+**Control.** For every claimed kernel, state the paired domain and Gram
+function, prove symmetry and finite-Gram positive semidefiniteness, and show
+where it enters the causal inference-time state update or readout. Record
+control-system impulse responses and training-only weights under their
+actual roles. If a KSKBL method extends an existing SSM adapter, identify the
+inherited operator map and test the new contribution separately.
+
+### P216: treating a baseline's passing task as an originality result
+
+**Trap.** Inferring a novel algorithm or broad sequence-learning ability
+from exact implementation tests or perfect accuracy on one tiny synthetic
+split.
+
+**Evidence.** The truncated-signature baseline reproduces an established
+signature feature recurrence. Its focused tests verify implementation
+properties, and one seed reached perfect accuracy on four held-out sequences
+from a 20-example order task. Neither result tests an original mechanism,
+comparative performance, robustness, or generalization beyond that task.
+K13 remains rejected as a distinct core. See K13's derivation and
+docs/SIGNATURE_BASELINE.md.
+
+**Control.** Label attributed baselines as baselines. Separate mathematical
+correctness tests, task capability checks, performance comparisons, and
+novelty review. For an extension, specify the inherited method, the exact
+change, a baseline-matched experiment, and the claim each result supports.
+
+### P217: equating log-signature state equivalence with kernel equivalence
+
+**Trap.** Assuming that a bijective change of state coordinates preserves an
+explicit feature inner-product kernel, linear readout capacity, or runtime.
+
+**Evidence.** At depth two, the geometric signature can be reconstructed
+from the log-signature, but K13 and E1 place different Euclidean metrics on
+those coordinates. For a one-dimensional path with total increment a, the
+signature feature (1, a, a^2/2) induces
+1 + a c + (a c)^2/4 between prefixes with increments a and c. The
+log-signature feature (1, a) induces 1 + a c. The path-state information is
+recoverable, while these kernels and their linear readout classes differ.
+E1 also reduces the tested feature width, but no latency or memory benchmark
+was run. See the E1 derivation and results/logsignature_ablation.json.
+
+**Control.** Distinguish state information, feature coordinates, feature
+metric, induced kernel, and readout class. Give a small algebraic witness
+when claiming two kernels differ. Measure runtime and memory directly before
+claiming that fewer coordinates improve execution. Treat repeated splits of
+a tiny finite task as a capability check, not independent population-level
+evidence.
+
+### P218: carrying fixed-input sketch guarantees through model training
+
+**Trap.** Treating an unbiased random-feature kernel estimate for fixed
+inputs as an unbiased statement about representations learned using the same
+sampled sketch.
+
+**Evidence.** TensorSketch's expectation identity averages over hash and
+sign maps while the vectors are fixed independently of those maps. If a
+trainable embedding adapts to one sampled map, its output is statistically
+dependent on that map, so the fixed-input argument no longer establishes
+unbiasedness after training. Each realized explicit feature map still
+induces a PSD kernel. In the E2 experiment, kernel approximation used fixed
+paths and the one-token learning probe froze the feature maps. A separate
+event-order classifier trained embeddings end to end against each fixed
+sketch, but finite-task accuracy does not validate the fixed-input kernel
+expectation after training. See the E2 derivation and
+SELECTIVE_TENSORSKETCH_PRIOR_ART_SCREEN.md.
+
+**Control.** State whether inputs are fixed independently of the sketch.
+Separate fixed-input kernel approximation from training with a sampled
+feature map. For an end-to-end claim, evaluate held-out inputs across
+independent map seeds and training seeds, and report the exact training
+objective and whether the map changes during optimization. Do not infer
+runtime or model quality from unbiasedness alone.
+
+### P219: transferring an exact CountSketch variance formula to TensorSketch
+
+**Trap.** Applying the exact generic CountSketch inner-product variance
+formula to a TensorSketch map by treating its tensor-product coordinates as
+if they had independent CountSketch hashes and signs.
+
+**Evidence.** Pham and Pagh give both an exact CountSketch variance identity
+and a variance upper bound for TensorSketch. TensorSketch uses structured,
+decomposable hashes and signs, so the exact identity does not transfer
+unchanged. Exhaustive enumeration with dimension 2 and sketch width 2 gives
+raw TensorSketch variance 804 for \(x=(1,-2)\) and \(y=(-0.5,3)\); naive
+flattened CountSketch substitution gives 648. The E2 feature scales each
+TensorSketch vector by one half, so the inherited variance bound scales by
+one sixteenth. Tests preserve the counterexample and check exhaustive
+TensorSketch maps against the published upper bound. See the E2 candidate,
+its prior-art screen, and Pham and Pagh (2013),
+https://doi.org/10.1145/2487575.2487591.
+
+**Control.** Distinguish exact variance identities from upper bounds. Check
+the joint distribution of structured hash and sign maps before transferring
+a sketching result. Use small exhaustive enumeration to seek counterexamples,
+and attribute any specialized guarantee to its source.
+
+### P220: treating a known signature decomposition as an independent hybrid mechanism
+
+**Trap.** Presenting the exact split between the symmetric endpoint term and
+the antisymmetric path-area term in a depth-two signature as an independent
+mechanism, or assuming that preserving area exactly improves learning under a
+feature budget.
+
+**Evidence.** The depth-two shuffle identity already decomposes the second
+signature level into a symmetric product of first-level increments and
+antisymmetric Lévy area. Ghanem and Finkbeiner (2026) use this decomposition
+in their signature/log-signature comparison for program induction and
+report little accuracy difference from retaining the symmetric coordinates
+on their tested domains. This does not prove their task result transfers to
+other sequence tasks, nor does the paper use E2's TensorSketch hybrid; it
+does establish that the component split and its compact Lie representation
+are prior mathematical structure. See the E2 prior-art screen and
+https://arxiv.org/abs/2611.13005.
+
+**Control.** Attribute the decomposition to signature and log-signature
+theory. Describe selective sketching as an adaptation. Test its incremental
+value against an equal-budget whole-level sketch and exact log-signature on
+tasks where path area has a justified role. Separate a task-specific result
+from any general claim about feature allocation.
+
+### P221: using a mechanism-aligned synthetic teacher as general evidence
+
+**Trap.** Treating a synthetic task whose teacher is constructed from the
+candidate's retained and approximated feature components as evidence of
+general sequence-learning superiority or originality.
+
+**Evidence.** The E2 endpoint/area probe labels paths by the sign of a sum
+containing both a rank-one endpoint quadratic and a path-area projection.
+Across 30 paired seeds per dimension, equal-width E2 features exceeded a
+whole-level CountSketch on this task at every tested budget, but exact full
+signature features had the highest mean accuracy. At dimension 2, nominal
+paired intervals included zero at two of four budgets. The teacher was
+deliberately aligned with E2's feature partition, and the intervals were not
+adjusted for 12 comparisons. These data support only a narrow allocation
+hypothesis. See `research/E2_AREA_ENDPOINT_ALLOCATION.md` and
+`results/area_endpoint_allocation.json`.
+
+**Control.** Record the teacher equation before running the experiment. Use
+exact full-feature and component-ablation controls, matched feature widths,
+paired independent seeds, and held-out inputs. Report the alignment, all
+tested budgets, seed-level results, uncertainty method, and multiplicity
+handling. Follow with tasks not designed around the candidate's feature
+partition before making broader learning claims.
+
+### P222: obscuring a signature projection behind a component split
+
+**Trap.** Describing selective compression of signature coordinates as a new
+sequence representation without expressing it as an operator on the common
+signature feature space.
+
+**Evidence.** In orthogonal depth-two coordinates, E2 is
+\[
+\phi_{E2,\omega}(X)=
+\operatorname{diag}(1,I_d,I_q,\mathrm{TS}_\omega)
+\left(1,a,\sqrt2 b,\tfrac12\operatorname{vec}(aa^\top)\right),
+\quad q=d(d-1)/2.
+\]
+It is the identity on the constant, endpoint, and area blocks and applies
+TensorSketch only to the symmetric endpoint block. Randomized-signature
+research, including the ICLR 2022 Randomized Signature Layers submission,
+already establishes lower-dimensional random signature representations.
+The inspected sources do not specify E2's exact block map, so this is family
+overlap, not proof of full equivalence. See the E2 prior-art screen and the
+primary sources therein.
+
+**Control.** Rewrite proposed feature maps in a shared mathematical basis.
+State the projection operator, its inherited blocks, its random-map law, and
+the exact incremental property. Search prior art for the operator family,
+not only for the implementation's algorithm name. Treat a particular block
+allocation as an attributed specialization until an independent contribution
+is demonstrated.
+
+### P223: executing a package experiment by file path
+
+**Trap.** Starting `experiments/synthetic/variable_length_order.py` directly
+from the repository root even though it imports the `experiments` package.
+
+**Evidence.** The command
+`.venv\Scripts\python.exe experiments/synthetic/variable_length_order.py`
+failed before the experiment began with `ModuleNotFoundError: No module named
+'experiments'`. It produced no result file. Running the package module with
+`.venv\Scripts\python.exe -m experiments.synthetic.variable_length_order`
+from the repository root completed and wrote the metadata and metrics.
+
+**Control.** Run package-based experiments with `python -m` from the
+repository root, or explicitly configure the project import path. Confirm the
+result file timestamp and run metadata before treating a command as an
+experiment.
+
+### P224: treating a signature subsequence coordinate as an adjacency test
+
+**Trap.** Inferring that a level-three signature coordinate
+\(S^{(3)}_{k,c,k}\) isolates a key-value binding because the key appears once
+in the binding list and again as the final query.
+
+**Evidence.** On the fixed one-hot associative-recall task, the proposed sum
+\(\sum_k S^{(3)}_{k,c,k}\) returned the same four-class score vector for two
+sequences that bind different values to the queried key. In each input, the
+coordinate \((1,c,1)\) receives a contribution from the ordered positions of
+the first key, value \(c\), and final query key, even when other tokens
+separate them. Tensor-signature coordinates aggregate time-ordered increment
+interactions; they do not assert adjacency. A focused test preserves this
+counterexample. The analytic witness was removed before the main training
+run; planned feature conditions and data split were retained.
+
+**Control.** Test proposed feature identities on label-changing counterexample
+pairs before using them as capacity proofs. Distinguish ordered-subsequence
+information from adjacency or binding information, and revise the derivation
+and protocol before measuring the planned outcomes.
+
+### P225: training a readout from inference-mode feature tensors
+
+**Trap.** Computing fixed features under PyTorch inference mode and then
+using those tensors as inputs to a trainable linear readout.
+
+**Evidence.** The first fixed-feature experiment invocation stopped before
+training with PyTorch's “Inference tensors cannot be saved for backward”
+error. The failure occurred because autograd needed to retain the feature
+input while computing the readout weight gradient. No result file was
+produced. Feature extraction now uses no-gradient mode, and a regression
+test checks that the resulting features can participate in readout
+backpropagation.
+
+**Control.** Use no-gradient mode when freezing a feature extractor whose
+outputs feed trainable downstream layers. Reserve inference mode for
+evaluation tensors that will not enter an autograd-tracked computation.
+
+### P226: calling a population reference a finite-split count-only ceiling
+
+**Trap.** Describing 25% as a strict count-only test ceiling when the token
+bag reveals the query key and the held-out split contains only a few mappings.
+
+**Evidence.** In this task, all keys and values occur once per mapping, while
+the queried key occurs twice. A count-only rule can therefore condition on
+the query key. Across the full set of 24 bijections, the uniform-mapping
+reference is 25%; the three six-mapping test splits have oracle count-only
+accuracies of 41.7%, 41.7%, and 50.0%. A query-key majority rule fitted on
+the training mappings obtains 8.3%, 8.3%, and 0% on those splits. The original
+metadata called 25% a ceiling, which was inaccurate for each finite split.
+
+**Control.** Separate a population chance reference from empirical
+split-specific baselines. Report a train-fitted count-only classifier and,
+when useful, an explicitly labeled test-label oracle upper bound. Do not
+interpret a small-split difference from the population reference as a model
+capability result.
+
+### P227: equating readout projection with core-state compression
+
+**Trap.** Claiming sequence-state, activation-memory, FLOP, or latency
+reductions from a smaller classifier input when the model still computes the
+full feature state before projection.
+
+**Evidence.** The E3 CountSketch prototype projects the dense third-level
+signature only after the exact depth-three core has emitted its full feature
+vector. It reduces learned readout parameters from 4,448 to as few as 704,
+but retains the dense signature recurrence and intermediate. No runtime or
+whole-model memory measurement was made.
+
+**Control.** Name the compressed object precisely. Report feature or
+readout-width savings separately from recurrent-state size, total activation
+memory, arithmetic, and runtime. Measure the full execution path before
+claiming system-level efficiency.
+
+### P228: treating recursive TensorSketch of signatures as a new recurrence
+
+**Trap.** Deriving a recurrent TensorSketch state from Chen's identity and
+claiming the recursive projection mechanism as new without searching for
+signature-kernel feature recurrences.
+
+**Evidence.** KSig's *A User's Guide to KSig* (arXiv:2501.07145, Section
+3.5, equations 31–36) defines TensorSketch through circular convolution and
+gives a recursive TensorSketch signature-feature construction. E4's
+level-three update is the standard truncated-signature recurrence followed
+by the same rank-one projection identity. The targeted screen did not find
+the exact level-allocation choice—levels zero through two exact and level
+three sketched—in that section, but this limited absence is not evidence of
+global novelty.
+
+**Control.** Search the recurrence and projection family before naming a
+candidate. Attribute the inherited update explicitly, state the allocation
+delta separately, and keep it Potential Overlap until wider review. Verify
+the proposed implementation against the dense projected state and do not
+confuse fixed-map PSD with exact preservation of the dense kernel.
+
+### P229: equating differentiability with learned task capability
+
+**Trap.** Treating a differentiable recurrent feature path or finite
+backpropagated gradients as evidence that the trained model learned the
+target behavior.
+
+**Evidence.** The E4 trainable-embedding classifier passed gradient-flow
+checks, but after 301 epochs its mean training accuracy ranged from 0.290
+to 0.357 and mean test accuracy from 0.275 to 0.336 across the compared
+conditions. Exact depth-three signature scored higher than E4 on all three
+fresh splits. Every mean was only modestly above the task's 25% count-only
+reference. The fixed-one-hot E4 diagnostic used a different task construction
+and cannot be used to claim end-to-end learning on this task.
+
+**Control.** Report optimizer outcomes, train and test metrics, and a valid
+task-specific baseline. Treat gradient correctness as an implementation
+check, not a learning result. Preserve weak fits and do not transfer
+capability claims between differently constructed datasets.
+
+### P230: comparing frozen and learned lifts on unpaired task seeds
+
+**Trap.** Attributing a difference between a frozen one-hot representation
+and trainable token embeddings solely to embedding optimization when the
+experiments use different sampled train/test groups.
+
+**Evidence.** The E4 trainable-embedding follow-up used seeds
+20261220–20261222 and reached mean test accuracies 0.336 for exact depth
+three and 0.275–0.318 for E4. The fixed-one-hot follow-up used different
+seeds, 20261223–20261225, and reached 0.473 for exact depth three and
+0.289–0.423 for E4. Both used the same generator and training recipe, but
+the test groups were not paired across these experiments.
+
+**Control.** Report the results as separate replications. To estimate a
+causal embedding effect, preregister paired fixed and trainable conditions
+on the same fresh seeds and keep the remaining data and training protocol
+identical.
+
+**Follow-up.** The paired study in `E4_PAIRED_EMBEDDING_TRAINABILITY.md`
+used the same fresh data seeds and copied each trainable model's complete
+initialization to its frozen counterpart. The frozen embedding stayed
+unchanged. Mean trainable-minus-frozen test accuracy was -0.23 percentage
+points for exact depth three and +0.88 points for E4 R=32, with mixed signs
+across the three seeds. This resolves the sampled-data confound for the
+random-initialization trainability intervention. It does not compare random
+and orthogonal one-hot lifts under a paired protocol, and it does not support
+a broad embedding-learning claim. See the raw JSON result.
+
+### P231: using a tiny underfit baseline to generalize about an architecture
+
+**Trap.** Treating a low-capacity baseline's failure on one task as evidence
+that its model family is inferior, or using it to support a competing
+architecture's general advantage.
+
+**Evidence.** In the Phase 8 order-task comparison, a 44-parameter, one-layer
+causal Transformer reached 0.505 training and 0.507 test accuracy, while a
+52-parameter GRU and 31–47 parameter signature feature models reached
+near-perfect accuracy. This only shows that the tested tiny Transformer
+configuration failed under the fixed protocol.
+
+**Control.** Report exact sizes and task budget. Treat the result as one
+capacity point. Use a separate validation split and a predeclared size sweep
+before drawing model-family conclusions. Do not tune against the test set.
+See `PHASE8_FAIR_COMPARISON.md` and its raw JSON result.

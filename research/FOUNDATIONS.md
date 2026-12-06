@@ -45,6 +45,28 @@ called a kernel does not meet this condition. If a proposed function is not
 positive definite, its actual role must be named without claiming an RKHS
 kernel.
 
+Generalized Residual Closure (GRC) is a terminology boundary for this
+definition. Its callable relation “kernel” is not specified as a Mercer
+function on sequence prefixes, while its positive-semidefinite stable–plastic
+operator acts on response residuals. GRC's finite Hankel–Schur rank test is
+adjacent to predictive-state and realization methods, not by itself a
+sequence-kernel operator. See P212 and
+`GENERALIZED_RESIDUAL_CLOSURE_PRIOR_ART_SCREEN.md`.
+
+Kernelized Linear Attention Activations (KATA) gives a token-feature kernel
+inside a query-to-key associative read. The feature inner product may be
+positive definite on token features, but this does not make the read
+Keyless or define the required kernel on complete ordered prefixes. Recent
+feature-rank lower bounds for nonnegative kernel attention are scoped to
+their stated attention and communication models; they do not bound all
+keyless recurrent sequence learners. MinMax RNC supplies adjacent
+address-free recurrence and scan prior art without an operative sequence
+kernel. MaRK uses “kernel” for context-to-operator parameterizations and for
+an SSM Markov response sequence; neither is defined as a PSD Gram function
+on ordered prefixes. Its position-distance weighting is in the CART
+training loss, while the evaluated SSM backbone is bidirectional. See
+P213–P215 and the linked prior-art screens.
+
 ### Sequence-kernel scope
 
 For this project, a sequence kernel must be defined on ordered prefixes or
@@ -68,6 +90,73 @@ the project-specific Keyless condition when those similarities retrieve
 token-indexed historical values by query-address. These are admission rules,
 not novelty claims; recurrent sequence kernels and kernelized state
 estimators are established prior art.
+
+Manjunath, de Clercq, and Steynberg's causal embedding result is additional
+representation-level prior art: under its unique solution property and
+state-input invertibility assumptions, a pair of consecutive driven-system
+states embeds the inverse-limit history space for invertible input dynamics.
+This does not supply an operative kernel or make the recurrent map
+kernel-based. It rules out novelty claims for causal recurrent encoding of
+an infinite deterministic past or state-pair observables alone. See
+`CAUSAL_EMBEDDING_PRIOR_ART_SCREEN.md` and P199.
+
+KOSLM and KOSS are additional prior art for state/input-dependent recurrent
+selection: they modulate state-space updates with a learned function of the
+innovation. Their reviewed equations do not define an operative
+positive-definite sequence kernel. KOSS's whole-window spectral derivative
+also does not establish strict per-token causal streaming. See P202 and
+`KALMAN_GAIN_SELECTIVITY_PRIOR_ART_SCREEN.md`.
+
+RunningTensor is prior art for higher-order recurrent memory, with a
+third-order value–key–address state and two query axes. Its tensor-product
+score has a PSD feature interpretation only when query and stored-feature
+maps are tied; the full read is query-addressed historical-value retrieval.
+It does not define a Mercer kernel over complete prefixes and does not meet
+the strict Keyless condition. See P203 and
+`RUNNINGTENSOR_PRIOR_ART_SCREEN.md`.
+
+Triadic Linear Attention is equation-level prior art for the same broad
+operator: its key–second-key–value additive state is exactly RunningTensor's
+value–key–address additive state after permuting tensor modes. The scalar
+decay delta updates coincide under matched features and gates, while
+per-slice forgetting and the full layer designs differ. It also retrieves
+historical values by query-key scores and does not define a Mercer kernel on
+complete prefixes. See P205 and
+`TRIADIC_LINEAR_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+Factorized higher-order attention gives another exact view of this operator
+family. For two factors, a product of query–key inner products is the inner
+product of Kronecker-lifted query and key features, and the causal numerator
+is ordinary linear attention in that lifted space. Reshaping its state gives
+the same third-order rank-one tensor memory as TLA when maps and dimensions
+are aligned. HLA v1 (2026-02-12) already defines a shared-query F-factor
+score and additive lifted state; its F=2 operator covers the tied-query
+subfamily of TLA under matched features and normalization. HOLA v2 formulates
+arbitrary-order untied factors and analyzes the rank ceiling caused by tied
+query maps; v2 postdates TLA v1. Based and TaylorShift precede these works and
+include the tied degree-two query–key monomial, while their complete degree-
+two Taylor scores also contain lower-order terms. PolySketchFormer is prior
+art for sketched polynomial-kernel attention. These methods retrieve values
+by query-key scores and do not define the required Keyless complete-prefix
+kernel. See P206–P208 and
+`HADAMARD_HIGHER_ORDER_ATTENTION_PRIOR_ART_SCREEN.md`.
+
+Q-Delta adds query feedback to the prediction residual of a key-directed
+delta write. Its recurrent output remains a query-to-key read: unrolling the
+state expresses it as current-query matching against time-evolved historical
+keys. This is prior art for query-conditioned state writes, not a Keyless
+sequence kernel or a complete-prefix Mercer kernel. See P210 and
+`Q_DELTA_PRIOR_ART_SCREEN.md`.
+
+Third-order tensor-product memory also predates the 2026 linear-attention
+formulations in recurrent reasoning models. Schlag and Schmidhuber (2018)
+store entity–relation–target bindings in a recurrent tensor-product
+representation and use multiple unbindings for graph traversal. This is
+component/family prior art, but its task-specific graph operations do not
+prove full-model equivalence to TLA or RunningTensor. TLA itself cites this
+work and Smolensky's tensor-product representation account; the latter's
+full text was not inspected in this screen. See P205 and
+`TRIADIC_LINEAR_ATTENTION_PRIOR_ART_SCREEN.md`.
 
 Do not confuse a causal input-output coefficient array with a
 positive-definite kernel. For example, an SSM paper may call the lower-
@@ -264,6 +353,35 @@ separately from sequence-history storage and audited for address-based
 retrieval. These conditions are an admission contract, not a claim of
 novelty; recurrent sequence kernels and RKHS filters are established prior
 art.
+
+Tang's 2025 data-driven KKL observer is a concrete broad-category boundary: it
+combines a fixed-size causal observer state with an inference-time kernel
+ridge readout. Pulling its state-space Mercer kernel back through the causal
+state map yields a PSD kernel on observed prefixes. Its support set contains
+training observer states and physical-state targets, not token-indexed
+values from the active stream; therefore distinguish support memory from
+stream-history memory when applying the Keyless test. This is substantial
+mechanism-family prior art, but does not establish a generic sequence
+prediction model. See `KERNEL_KKL_OBSERVER_PRIOR_ART_SCREEN.md` and P195.
+
+Tang's 2023 online KKL-KPCA observer is a separate boundary case. It grows a
+kernel-PCA dictionary from the active stream's causal observer states and
+computes each current coordinate by kernel comparison against those stored
+states. The outputs are KPCA basis coordinates rather than the stored past
+observations, so the equations do not establish retrieval of historical
+token contents; however, this is still query-to-stream-support access and
+must not be silently treated as an independent dataset-level basis. Record
+its KSKBL Keyless classification as Potential Overlap pending human review.
+See `KERNEL_KKL_KPCA_ONLINE_PRIOR_ART_SCREEN.md` and P196.
+
+Kernel Bayes filters provide another causal kernel-state boundary. They
+maintain an RKHS embedding of a latent-state posterior, update it by kernel
+Bayes' rule after each observation, and propagate it through a learned
+transition conditional embedding. The current observation is compared with
+fixed training supports, while the posterior coefficient vector scales with
+the support count. This is direct prior art for recursive kernel belief
+states, not a support-independent fixed-width neural sequence layer. See
+`KERNEL_BAYES_FILTER_PRIOR_ART_SCREEN.md` and P198.
 
 Published mechanisms use the term Keyless Attention in different ways. Long
 et al. (AAAI 2018) score each bidirectional annotation independently and
