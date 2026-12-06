@@ -11,6 +11,45 @@ recorded as a rejected candidate. Its recurrence is a diagonal linear
 time-invariant state-space model. The implementation is retained only for
 mathematical and software checks; it is not presented as a KSKBL architecture.
 
+## Usable research prototype
+
+The repository contains small sequence-classification prototypes built from
+truncated-signature features and attributed log-signature and TensorSketch
+variants. These implementations can run forward and backward passes in
+PyTorch. They are research prototypes based on established mathematical
+mechanisms; none is an originality-approved KSKBL core, a language model, or
+a general sequence-generation system.
+
+The source package has been built as `kskbl-research` version `0.0.1` and
+smoke-tested from an installed wheel on Python 3.14.7 and PyTorch 2.15.0+cpu.
+This verifies basic package use only. It does not establish broad framework
+compatibility or a stable public release. See
+[`research/RELEASE_READINESS.md`](research/RELEASE_READINESS.md) before
+redistributing the package.
+
+Example:
+
+```python
+import torch
+
+from kskbl import KSKBLConfig, KSKBLSequenceClassifier
+
+config = KSKBLConfig(
+    vocab_size=16,
+    embedding_dim=8,
+    signature_depth=2,
+    num_classes=3,
+    padding_idx=0,
+)
+model = KSKBLSequenceClassifier(config)
+token_ids = torch.tensor([[1, 2, 3, 0], [4, 5, 0, 0]])
+lengths = torch.tensor([3, 2])
+logits = model(token_ids, lengths)
+```
+
+The output has shape `[batch, num_classes]`. The repository does not currently
+include a license file. No redistribution license has been selected.
+
 ## Research status
 
 - Accepted KSKBL core: none.
@@ -111,14 +150,18 @@ mathematical and software checks; it is not presented as a KSKBL architecture.
   Removing a Transformer Key projection alone does not meet the originality
   gate.
 - Human originality review: Pending.
-- Diagnostic test suite: 68 passed on 2026-12-05. These tests do not verify
-  an accepted KSKBL core.
+- Current full-suite results: CPU 148 passed/31 skipped, CUDA 181 passed/1
+  skipped, and Intel XPU 149 passed/30 skipped. The XPU suite verifies only
+  the truncated-signature core. See `research/TEST_COVERAGE.md` for scope and
+  skipped-path details.
 - K10 identity witness: direct, streamed, and chunked weighted pooling agreed
   within 2.3e-16 absolute error on one seeded float64 diagnostic; this does not
   validate a KSKBL core or establish originality.
 - K0 synthetic learning probe: one seed on CPU; diagnostic only, not evidence
   for an accepted architecture.
-- Intel XPU and GPU execution: Not Tested.
+- CUDA execution: verified on one NVIDIA GeForce RTX 5080. Intel XPU execution
+  is verified only for the truncated-signature core. Other XPU paths and
+  additional platforms remain unverified.
 - License: no repository license was present; none was added or selected.
 
 ## Run the diagnostic

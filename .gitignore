@@ -4,6 +4,8 @@ __pycache__/
 .mypy_cache/
 .pylint.d/
 .coverage
+build/
+dist/
 *.py[cod]
 kskbl_research.egg-info/
 results/*.tmp

@@ -1,5 +1,24 @@
 # Research log
 
+## Release usability review — 2026-12-06
+
+Built `kskbl-research` 0.0.1 as a pure-Python wheel and installed it into a
+temporary target directory outside the repository. The installed package
+imported from that directory and completed a small CPU classifier
+forward/backward pass using PyTorch 2.15.0+cpu. The two-example smoke run
+produced logits of shape [2, 3], finite loss and gradients, and 404 trainable
+parameters. The wheel was built with `--no-deps`; it does not verify the
+declared minimum PyTorch version or a public package-index installation.
+
+This confirms basic usability of the attributed signature-feature research
+prototype. It does not change the status that no distinct KSKBL core has
+passed originality review, and it establishes no general learning or speed
+claim. Updated the README's stale accelerator/test status and added
+`RELEASE_READINESS.md`. No public release was made: the repository still has
+no selected software license, citation file, changelog, or explicit formal
+release action. The owner-controlled release and license gates in AGENTS.md
+remain in effect.
+
 ## Test backlog and execution workflow — 2026-12-06
 
 Added `TEST_GAP_REGISTER.csv` with 54 outstanding validation groups mapped
