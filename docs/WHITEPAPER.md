@@ -498,10 +498,12 @@ time to first token. See
 
 The complete-classifier comparison and core-only benchmark answer different
 questions. Neither establishes a performance advantage over tuned
-state-of-the-art systems. Mamba, Mamba-2, RWKV, RetNet, and other official
-large sequence baselines were not configured in the recorded environment.
-The compact GRU comparison is a small control, not a substitute for a
-carefully tuned external benchmark.
+state-of-the-art systems. Compact CPU diagnostics now cover pinned RetNet, a
+local RWKV-4 equation/reference port, and a local AAN equation port on one
+synthetic task; their parameter counts are not matched and they do not support
+a general performance ranking. Mamba and Mamba-2 remain blocked on this
+Windows host. The compact GRU and attributed baselines are small controls, not
+substitutes for carefully tuned external benchmarks.
 
 ## 11. Reproducibility and data
 

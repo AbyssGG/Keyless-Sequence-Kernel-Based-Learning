@@ -1,5 +1,25 @@
 # Research log
 
+## Attributed baseline diagnostics TG-P07–P09 — 2026-12-07
+
+Executed the frozen [protocol](protocols/TG-P07-P09_EXTERNAL_BASELINES.md)
+from clean commit `5aa8e5de7543e6a4e71e7cef01e74c056445ed08` on CPU using
+Python 3.14.7/PyTorch 2.15.0+cpu, one thread, and seeds 20261211–20261213.
+Each condition used the same reversal-pair train/test splits (2,048/1,024
+sequences, lengths 8–24), full-batch Adam at 0.03, and 201 updates. The
+held-out mean accuracy ± population SD was 0.999 ± 0.002 for depth-two
+signature (43 parameters), 0.693 ± 0.076 for the local RWKV-4 reference port
+(94), 0.668 ± 0.031 for pinned TorchScale RetNet (66), and 0.521 ± 0.035 for
+the local AAN equation port (40). These are diagnostic results on one small
+synthetic task, not a matched-parameter comparison or superiority claim.
+The host's RTX 5080 was not accessible to the installed CPU PyTorch build.
+RetNet completed while emitting a Python 3.14 TorchScript support warning.
+Per-seed timing, process-wide working-set samples, configurations, split/source
+hashes and attribution are in the three JSON records under
+`../results/test_gaps/baselines/`. The failed evidence-capture attempts remain
+preserved and are excluded from these metrics.
+
+
 ## Clean-main full-suite replay — 2026-12-07
 
 Reran the full pytest suite after adding the registered learning scripts and

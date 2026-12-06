@@ -37,6 +37,15 @@ no autoregressive or general sequence-learning capability is established.
 Superseded attempts are retained under `results/test_gaps/learning/` with
 validity notes.
 
+## Completed attributed baseline diagnostics
+
+TG-P07–P09 completed under the frozen
+[external-baseline protocol](protocols/TG-P07-P09_EXTERNAL_BASELINES.md)
+from clean commit `5aa8e5de7543e6a4e71e7cef01e74c056445ed08`. The run records
+and limits are linked from [`TEST_DATA_INDEX.md`](../docs/TEST_DATA_INDEX.md).
+These are diagnostic CPU comparisons with unequal parameter counts; the
+RWKV/AAN equation ports and RetNet TorchScale adapter are scoped as recorded.
+
 ## Experiments not yet executed
 
 The following groups have no result data. Their current `NOT_RUN` states are
@@ -44,7 +53,6 @@ intentional and must not be upgraded by analogy to another experiment.
 
 | IDs | Missing work | Next concrete step |
 | --- | --- | --- |
-| TG-P07–P09 | No pinned RWKV, RetNet, or Average Attention implementation was selected and license-reviewed; there is no task adapter with a matched quality/update budget. | Select upstream versions, record licenses and source hashes, then freeze an identical dataset, parameter/search/training budgets and hardware protocol. |
 | TG-P12 | No target accuracy tolerance or tuning budget was preregistered; the compact Transformer control in Phase 8 remained near chance on the order task. | First choose a task and quality target attainable by all compared conditions using validation only; then freeze the search budget and test protocol. |
 | TG-A01 | No one-mechanism-at-a-time ablation has run for a scoped attributed candidate. Lack of an originality-approved core is not an exclusion criterion. | Freeze an E2/E4 mechanism and task, define its removal without changing other components, then record quality and resources over paired seeds. |
 | TG-A02 | Existing E4 sketch-width results are exploratory and lack the full registered latency, activation-memory, and held-fixed-readout measurements. | Preregister state widths and a task-specific readout, then measure accuracy, state bytes, activation memory, latency, and parameters. |

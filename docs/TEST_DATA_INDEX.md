@@ -72,6 +72,37 @@ TG-L01/L02 were run under the frozen [sequence-copy protocol](../research/protoc
 
 Values are mean ± sample SD over three seeds. The signature and GRU systems have 3,296 and 2,822 trainable parameters. The exact-sequence results are poor at longer lengths; these negative outcomes remain visible. The output head predicts all slots in parallel from the final feature and is an experimental readout, not the public autoregressive API. `PASS` means the registered measurement completed; it does not indicate successful copying.
 
+## Registered attributed baseline diagnostics TG-P07–P09
+
+The frozen [protocol](../research/protocols/TG-P07-P09_EXTERNAL_BASELINES.md)
+was executed from clean commit `5aa8e5de7543e6a4e71e7cef01e74c056445ed08`
+on Windows 11 with Python 3.14.7, PyTorch 2.15.0+cpu, one CPU thread, and
+seeds 20261211–20261213. The host has an RTX 5080, but this PyTorch build
+cannot access CUDA; all conditions ran on CPU. Each seed used the same
+reversal-pair split (2,048 train / 1,024 test sequences, lengths 8–24),
+full-batch Adam at learning rate 0.03, and 201 updates. No test-set tuning
+was performed. [RWKV](../results/test_gaps/baselines/rwkv.json),
+[RetNet](../results/test_gaps/baselines/retnet.json), and
+[AAN](../results/test_gaps/baselines/average_attention.json) records contain
+per-seed metrics, latency samples, process working-set samples, source hashes,
+upstream pins, commands, environment and split hashes. The [split files](../results/test_gaps/baselines/paired-sequence-order-splits/)
+are retained.
+
+| Condition | Mean held-out accuracy ± population SD (3 seeds) | Trainable parameters | Scope |
+| --- | ---: | ---: | --- |
+| KSKBL depth-two signature | 0.999 ± 0.002 | 43 | Reference condition |
+| RWKV-4 local PyTorch reference port | 0.693 ± 0.076 | 94 | Upstream equations adapted; upstream CUDA kernel not run |
+| RetNet TorchScale | 0.668 ± 0.031 | 66 | Pinned upstream model with local classifier adapter |
+| Average Attention Network local PyTorch equation port | 0.521 ± 0.035 | 40 | Legacy upstream TensorFlow package not run |
+
+The run passed protocol completion, finite-gradient and suffix-causality
+checks. `PASS` does not mean equal-parameter quality, model superiority, or
+SOTA evidence: parameter counts differ and this is one small synthetic task.
+The process working-set readings are process-wide, not isolated model peaks.
+RetNet emitted a Python 3.14 TorchScript support warning while completing
+forward/backward. Superseded failed evidence-capture attempts remain under
+`results/test_gaps/baselines/superseded-attempt-*`; their scores are excluded.
+
 ## Test modules
 
 The current tests use small generated tensors and synthetic tasks. No
@@ -110,11 +141,11 @@ external benchmark dataset is required by the test suite.
 
 | Status | Groups |
 | --- | ---: |
-| PASS | 10 |
+| PASS | 13 |
 | FAIL | 2 |
 | SKIP | 13 |
 | BLOCKED | 20 |
-| NOT_RUN | 9 |
+| NOT_RUN | 6 |
 
 `PASS` means the complete registered acceptance criteria passed. `FAIL` retains an executed counterexample. `SKIP` retains an explicit resource/scope boundary. `BLOCKED` includes missing platform/dependency conditions and bounded timeouts. `NOT_RUN` means no execution was recorded. None is silently converted to a pass. See [`TEST_EXECUTION_WORKFLOW.md`](../research/TEST_EXECUTION_WORKFLOW.md) for the run-record contract and [`ARTIFACT_MANIFEST.csv`](../results/test_gaps/ARTIFACT_MANIFEST.csv) for SHA-256 hashes and metadata of every JSON/raw text artifact in `results/test_gaps/`.
 
@@ -133,9 +164,9 @@ external benchmark dataset is required by the test suite.
 | TG-P04 | Performance | Optimized PyTorch SDPA Transformer baseline | P1 | PASS | [results/test_gaps/sdpa-baseline-cuda.json](../results/test_gaps/sdpa-baseline-cuda.json); related runs in `results/test_gaps/` |
 | TG-P05 | Performance | Mamba baseline | P1 | BLOCKED | [results/test_gaps/platforms/baselines/mamba.json](../results/test_gaps/platforms/baselines/mamba.json) |
 | TG-P06 | Performance | Mamba-2 baseline | P1 | BLOCKED | [results/test_gaps/platforms/baselines/mamba2.json](../results/test_gaps/platforms/baselines/mamba2.json) |
-| TG-P07 | Performance | RWKV baseline | P1 | NOT_RUN | Next: `results/test_gaps/baselines/rwkv.json` |
-| TG-P08 | Performance | RetNet baseline | P1 | NOT_RUN | Next: `results/test_gaps/baselines/retnet.json` |
-| TG-P09 | Performance | Average Attention Network baseline | P1 | NOT_RUN | Next: `results/test_gaps/baselines/average_attention.json` |
+| TG-P07 | Performance | RWKV baseline | P1 | PASS | [results/test_gaps/baselines/rwkv.json](../results/test_gaps/baselines/rwkv.json) |
+| TG-P08 | Performance | RetNet baseline | P1 | PASS | [results/test_gaps/baselines/retnet.json](../results/test_gaps/baselines/retnet.json) |
+| TG-P09 | Performance | Average Attention Network baseline | P1 | PASS | [results/test_gaps/baselines/average_attention.json](../results/test_gaps/baselines/average_attention.json) |
 | TG-P10 | Performance | Equal-parameter comparison | P1 | SKIP | [results/test_gaps/TG-P04-phase8-current.json](../results/test_gaps/TG-P04-phase8-current.json) |
 | TG-P11 | Performance | Equal-compute comparison | P1 | BLOCKED | [results/test_gaps/flops-cuda.json](../results/test_gaps/flops-cuda.json) |
 | TG-P12 | Performance | Equal-quality comparison | P1 | NOT_RUN | Next: `results/test_gaps/equal_quality.json` |
