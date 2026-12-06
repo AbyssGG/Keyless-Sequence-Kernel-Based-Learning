@@ -1,13 +1,16 @@
 # Keyless Sequence Kernel-Based Learning
 
-KSKBL is a research project on causal sequence learning, with native PyTorch classifiers using attributed path-signature features.
+[![Concept DOI: 10.5281/zenodo.24899865](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.24899865-blue)](https://doi.org/10.5281/zenodo.24899865) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB)](https://www.python.org/) [![PyTorch 2.2+](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C)](https://pytorch.org/)
+[![ONNX deferred](https://img.shields.io/badge/ONNX-deferred-9CA3AF)](docs/TEST_DATA_INDEX.md) [![CUDA tested on one GPU](https://img.shields.io/badge/CUDA-tested%20on%201%20GPU-76B900)](docs/TEST_DATA_INDEX.md) [![Intel XPU limited verification](https://img.shields.io/badge/Intel_XPU-limited%20verification-0071C5)](docs/TEST_DATA_INDEX.md)
+[![Documentation: CC BY 4.0](https://img.shields.io/badge/Docs-CC_BY_4.0-efbf00)](docs/LICENSE.md) [![Research data: CC0 1.0](https://img.shields.io/badge/Data-CC0_1.0-lightgrey)](DATA_LICENSE.md)
+[![Software license: Apache-2.0 OR MIT](https://img.shields.io/badge/Software_license-Apache--2.0_OR_MIT-3b82f6)](pyproject.toml)
 
+KSKBL is a research project on causal sequence learning, with native PyTorch classifiers using attributed path-signature features.
 Preprint, not peer reviewed.
 
 ## One-sentence conclusion
 
-KSKBL records K0–K18 candidate reviews and 54 validation groups: 3 PASS, 2 FAIL,
-16 SKIP, 20 BLOCKED, and 13 NOT_RUN ([whitepaper](docs/WHITEPAPER.md); [test and data index](docs/TEST_DATA_INDEX.md)).
+KSKBL records K0–K18 candidate reviews and 54 validation groups: 3 PASS, 2 FAIL, 16 SKIP, 20 BLOCKED, and 13 NOT_RUN ([whitepaper](docs/WHITEPAPER.md); [test and data index](docs/TEST_DATA_INDEX.md)).
 
 ## What runs
 
@@ -25,13 +28,11 @@ model = KSKBLSequenceClassifier(KSKBLConfig(**config_values))
 logits = model(token_ids, lengths)
 ```
 
-Browse [mathematical foundations](research/FOUNDATIONS.md), [originality](research/ORIGINALITY.md), [prior art](research/PRIOR_ART.md), [similarity audit](research/SIMILARITY_AUDIT.md),
-[pitfalls](research/PITFALLS_INDEX.md), [whitepaper](docs/WHITEPAPER.md), and [test, experiment, and data index](docs/TEST_DATA_INDEX.md).
+Browse [mathematical foundations](research/FOUNDATIONS.md), [originality](research/ORIGINALITY.md), [prior art](research/PRIOR_ART.md), [similarity audit](research/SIMILARITY_AUDIT.md), [pitfalls](research/PITFALLS_INDEX.md), [whitepaper](docs/WHITEPAPER.md), and [test, experiment, and data index](docs/TEST_DATA_INDEX.md).
 
 ## Results table
 
-CPU variable-length order task; first recorded run, seed `20261232`; latency is the batch-size-`1` median complete-classifier forward time in milliseconds
-([source JSON](results/phase8_comparative_evaluation.json)).
+CPU variable-length order task; first recorded run, seed `20261232`; latency is the batch-size-`1` median complete-classifier forward time in milliseconds ([source JSON](results/phase8_comparative_evaluation.json)).
 
 | Condition | Parameters | Accuracy | Latency (ms) | Source JSON path |
 | --- | ---: | ---: | ---: | --- |
