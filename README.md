@@ -13,7 +13,7 @@ Preprint, not peer reviewed.
 
 ## Research finding
 
-On the fixed-one-hot associative-recall task, depth-three signature features reached mean held-out accuracy **0.872 ± 0.049**, compared with **0.056 ± 0.039** for the train-fitted count-only rule and **0.053 ± 0.045** for depth-two signature features ([raw results](results/associative_recall_one_hot.json)).
+On the fixed-one-hot associative-recall task, depth-three signature features reached mean held-out accuracy **0.872 ± 0.049** (mean ± standard deviation over 3 seeds), compared with **0.056 ± 0.039** for the train-fitted count-only rule and **0.053 ± 0.045** for depth-two signature features, which are not separable from the count-only rule at this sample size ([raw results](results/associative_recall_one_hot.json)).
 
 The depth-three feature/readout also exceeded the test-split count-only oracle, **0.444 ± 0.039**. That oracle uses held-out labels to choose each key's majority answer, so it is a diagnostic upper bound rather than a deployable classifier. Across **3** seeds, the study trained on **18** of **24** key-value mappings and held out **6**. Depth three used feature width **1,111** and **4,448** trainable parameters, compared with width **111** and **448** parameters at depth two. Depth and capacity changed together, so the result applies to the tested feature/readout bundles and leaves the independent effect of depth unresolved ([raw results](results/associative_recall_one_hot.json); [diagnostic](research/ASSOCIATIVE_RECALL_CAPACITY_DIAGNOSTIC.md)).
 
@@ -84,7 +84,7 @@ Use the [documentation index](docs/INDEX.md), [whitepaper](docs/WHITEPAPER.md), 
 
 ### Variable-length sequence-order comparison
 
-The CPU comparison used **3** seeds. The table reports mean test accuracy and the mean of per-run median classifier-forward times. Latencies are in milliseconds for batch sizes **1** and **128**, respectively. Parameter counts are close; FLOPs were unmatched ([whitepaper](docs/WHITEPAPER.md); [raw results](results/phase8_comparative_evaluation.json)).
+The CPU comparison used **3** seeds. The table reports mean test accuracy and the mean of per-run median classifier-forward times. Latencies are in milliseconds for batch sizes **1** and **128**, respectively. Parameter counts are close; FLOPs were unmatched ([whitepaper](docs/WHITEPAPER.md); [raw results](results/phase8_comparative_evaluation.json)). These records were produced from a dirty working tree and have not been replayed from a clean commit; see TG-R01 in the [test and data index](docs/TEST_DATA_INDEX.md).
 
 | Condition | Trainable parameters | Mean test accuracy | Mean median latency (ms; batch 1 / 128) | Source JSON path |
 | --- | ---: | ---: | ---: | --- |
@@ -104,7 +104,7 @@ Hardware test counts, skipped paths, failures, and device-specific artifacts are
 
 ### Release, citation, and licenses
 
-The [GitHub v0.0.1 pre-release](https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning/releases/tag/v0.0.1) is archived at the version-specific [Zenodo DOI 10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866). The [concept DOI 10.5281/zenodo.24899865](https://doi.org/10.5281/zenodo.24899865) resolves to the latest Zenodo version. Zenodo created the record manually from the tag source archive after automatic archiving failed to load citation metadata. The archived record uses MIT and contains source files; wheel packages and model weights are absent. Citation metadata is in [CITATION.cff](CITATION.cff). See [release readiness](research/RELEASE_READINESS.md) for the release record and scope.
+The [GitHub v0.0.1 pre-release](https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning/releases/tag/v0.0.1) is archived at the version-specific [Zenodo DOI 10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866). The [concept DOI 10.5281/zenodo.24899865](https://doi.org/10.5281/zenodo.24899865) resolves to the latest Zenodo version. Zenodo created the record manually from the tag source archive after automatic archiving failed to load citation metadata. The archived record records the license in force at v0.0.1 (MIT) and contains source files; wheel packages and model weights are absent. Citation metadata is in [CITATION.cff](CITATION.cff). See [release readiness](research/RELEASE_READINESS.md) for the release record and scope.
 
 First-party software is licensed under Apache-2.0 OR MIT. First-party documentation is also offered under CC BY 4.0, and first-party research data is dedicated under CC0 1.0. Third-party materials retain their own terms. See [documentation license](docs/LICENSE.md), [data license](DATA_LICENSE.md), [Apache-2.0 license](LICENSE-APACHE), [MIT license](LICENSE-MIT), and [third-party notices](THIRD_PARTY_NOTICES.md).
 
