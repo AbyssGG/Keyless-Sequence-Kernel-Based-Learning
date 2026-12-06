@@ -9,3 +9,6 @@ dist/
 *.py[cod]
 kskbl_research.egg-info/
 results/*.tmp
+
+# Keep local research instructions out of public commits.
+/AGENTS.md
