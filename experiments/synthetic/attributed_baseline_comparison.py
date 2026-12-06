@@ -618,6 +618,7 @@ def run_experiment(
 ) -> dict[str, object]:
     """Execute all frozen conditions on paired dataset splits."""
     project_root = Path(__file__).resolve().parents[2]
+    output_dir = output_dir.resolve()
     sys.path.insert(0, str(torchscale_path))
     revisions = {
         "rwkv": _revision_at(rwkv_path),
