@@ -63,3 +63,10 @@ future tests if a causal generation model is implemented.
 The XPU E2/E4 probes and earlier log-signature/classifier probes did not
 complete within bounded waits. This is a validation limitation, not a
 correctness result. See `XPU_VALIDATION.md`.
+
+The open work is tracked as 54 validation groups in
+`TEST_GAP_REGISTER.csv`. The count treats each independent validation target
+as one group; each shape sweep or model task can expand into multiple runs.
+Use `TEST_EXECUTION_WORKFLOW.md` to freeze protocols, execute runs, preserve
+raw evidence, and update the register without treating skips or timeouts as
+passes.

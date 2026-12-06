@@ -1,5 +1,19 @@
 # Research log
 
+## Test backlog and execution workflow — 2026-12-06
+
+Added `TEST_GAP_REGISTER.csv` with 54 outstanding validation groups mapped
+from the test, benchmark, learning, ablation, hardware, generation, and
+deployment requirements in `AGENTS.md`. Each row records the input/config
+scope, acceptance criteria, status, priority, blocker, and intended artifact.
+The count is by validation group, not by parameterized test case.
+
+Added `TEST_EXECUTION_WORKFLOW.md` to define protocol freezing, bounded
+accelerator probes, reproducible data generation, run metadata, raw artifact
+storage, review gates, and status updates. Updated `TEST_COVERAGE.md` to link
+the register and workflow. These are plans for unrun tests; no new result or
+success status is implied.
+
 ## Test completion follow-up — 2026-12-06
 
 Ran the complete test suite in the existing CPU environment and the isolated
