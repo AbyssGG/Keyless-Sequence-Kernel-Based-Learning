@@ -12,6 +12,11 @@ attributed prototypes based on established truncated-signature features
 and related variants. The research log retains rejected candidates, prior-
 art findings, raw results, and limitations.
 
+The `v0.0.1` GitHub pre-release source snapshot is archived on Zenodo at
+[10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866). The
+project-level research-framing contribution is documented separately from
+any claim that a distinct KSKBL core algorithm has passed originality review.
+
 | Question | Record |
 | --- | --- |
 | What has been researched and rejected? | [`PHASE_STATUS.md`](../research/PHASE_STATUS.md) and the candidate derivations listed below. |
@@ -19,7 +24,7 @@ art findings, raw results, and limitations.
 | What prior art was screened? | [`PRIOR_ART.md`](../research/PRIOR_ART.md) and the focused screens in the inventory. |
 | What tests ran and what remains? | [`TEST_DATA_INDEX.md`](TEST_DATA_INDEX.md) and [`TEST_COVERAGE.md`](../research/TEST_COVERAGE.md). |
 | Where are the pitfalls? | [`PITFALLS_INDEX.md`](../research/PITFALLS_INDEX.md) and [`PITFALLS.md`](../research/PITFALLS.md). |
-| What can be released now? | [`RELEASE_READINESS.md`](../research/RELEASE_READINESS.md); no KSKBL core is originality-approved. |
+| What has been released? | [`RELEASE_READINESS.md`](../research/RELEASE_READINESS.md); the v0.0.1 source snapshot has a GitHub pre-release and Zenodo DOI. |
 
 ## Start here
 
@@ -219,9 +224,9 @@ including nested candidate derivations and prior-art screens.
 | --- | --- |
 | [README.md](../README.md) | Public project summary and current limitations. |
 | [README.zh-CN.md](../README.zh-CN.md) | 简体中文项目说明。 |
-| [CHANGELOG.md](../CHANGELOG.md) | Unreleased package contents and validation snapshot. |
+| [CHANGELOG.md](../CHANGELOG.md) | v0.0.1 pre-release contents, validation snapshot, and limits. |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | Contribution and provenance requirements. |
-| [CITATION.cff](../CITATION.cff) | Draft software citation metadata; confirm authors before release. |
+| [CITATION.cff](../CITATION.cff) | Software citation metadata for the v0.0.1 Zenodo snapshot. |
 | [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) | Dependencies, license records, and attribution boundaries. |
 
 ## Test, data, and pitfalls catalogs
@@ -240,5 +245,5 @@ tree. Planned test outputs are not results. Check each JSON record's
 commit, seed, source hash, protocol, and device before reusing it.
 First-party material in the current public source tree is dual-licensed under
 Apache-2.0 OR MIT, unless a file states otherwise. Third-party materials retain
-their own terms. Citation metadata remains a draft pending author confirmation.
-See the release-readiness record.
+their own terms. The Zenodo v0.0.1 software record uses MIT. See the
+release-readiness record and `CITATION.cff` for the versioned citation.

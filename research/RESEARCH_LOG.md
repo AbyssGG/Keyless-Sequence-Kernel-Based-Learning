@@ -1,5 +1,30 @@
 # Research log
 
+## v0.0.1 source release and Zenodo archive — 2026-12-07
+
+The GitHub pre-release `v0.0.1` was published from commit
+`7ea3c5dafeeaf6cf90a141b269dec8e5baeabfab` in the project's personal
+repository, owned by AbyssGG and used as the Isvik-Team research project's
+release destination. The versioned Zenodo software record is
+[10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866); the
+concept DOI is [10.5281/zenodo.24899865](https://doi.org/10.5281/zenodo.24899865).
+
+Zenodo's GitHub integration reported `Citation metadata load failed` for the
+release. Created the public Zenodo record manually from the GitHub tag's
+source ZIP. The uploaded file was `kskbl-v0.0.1.zip` (1,578,105 bytes,
+MD5 `d224313a86f4534d7dd964fa349f8218`). The record is Software, version
+0.0.1, attributed to Isvik-Team, and licensed under MIT. The source repository
+continues to offer Apache-2.0 OR MIT for its first-party material. The release
+contains no wheel or model weights.
+
+Updated README files, `CITATION.cff`, `CHANGELOG.md`, the whitepaper metadata,
+documentation index, reproducibility guide, release-readiness report, and
+provenance records to distinguish the project-level research-framing
+contribution from the unapproved status of any distinct core algorithm.
+Preserved the earlier pre-release statements as dated historical evidence.
+Added P238 and P239 for the archiving and publication-record failures.
+No experiment or test suite was run for this documentation update.
+
 ## Public research whitepaper — 2026-12-06
 
 Replaced the stale Phase 0-facing document at docs/WHITEPAPER.md with a

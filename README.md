@@ -11,6 +11,20 @@ representations.
 > features and related variants. Current results do not establish general
 > learning ability or a performance advantage.
 
+> **Project contribution:** Isvik-Team treats KSKBL as a project-level
+> innovation in research framing: it studies causal sequence learning under
+> an explicit combination of kernel-based history organization and a
+> no-query-addressed-retrieval constraint, with a documented process for
+> mathematical screening, attribution, reproducibility, and negative results.
+> This project-level contribution does not establish that the research
+> question is globally unprecedented or that a distinct KSKBL core algorithm
+> has passed originality review.
+
+> **Release:** [v0.0.1 is a pre-release source snapshot](https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning/releases/tag/v0.0.1),
+> archived at [Zenodo DOI 10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866).
+> The Zenodo record contains source files only; no wheel or model weights are
+> attached.
+
 ## What is in this repository
 
 - PyTorch sequence-classification prototypes and synthetic experiments.
@@ -18,8 +32,8 @@ representations.
 - Test results from CPU, one NVIDIA CUDA device, and a limited Intel XPU path.
 
 KSKBL is not a pretrained model or a general-purpose sequence-generation
-system. No large model weights are included. The project has no approved core
-algorithm.
+system. No large model weights are included. No distinct core algorithm has
+passed the project's originality review.
 
 Internal development instructions are maintained separately in a private
 repository and are not part of this public source repository.
@@ -105,7 +119,14 @@ the current public source tree and does not cover private internal materials
 or earlier repository snapshots. Third-party works in repository history are
 also outside this license grant.
 
-Draft citation metadata is in [CITATION.cff](CITATION.cff). No research DOI
-has been assigned.
+Use the version-specific Zenodo DOI when citing the v0.0.1 software snapshot:
+[10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866). The
+[concept DOI](https://doi.org/10.5281/zenodo.24899865) resolves to the latest
+Zenodo version. Citation metadata is in [CITATION.cff](CITATION.cff).
+
+GitHub-to-Zenodo automatic archiving failed to load citation metadata for
+v0.0.1. The Zenodo record was created manually from the GitHub tag's source
+archive. The archived record uses the MIT license; the public repository's
+first-party materials remain dual-licensed under Apache-2.0 OR MIT.
 
 Developed by Isvik-Team.

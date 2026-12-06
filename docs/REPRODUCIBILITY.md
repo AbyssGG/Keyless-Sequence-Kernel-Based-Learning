@@ -1,6 +1,21 @@
 # Reproducibility
 
-## Current status
+## Published source snapshot
+
+The public GitHub pre-release `v0.0.1` points to commit
+`7ea3c5dafeeaf6cf90a141b269dec8e5baeabfab`. Its source archive is recorded at
+[Zenodo DOI 10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866).
+The record was created manually because GitHub-to-Zenodo automatic archival
+could not load the citation metadata. The Zenodo record uses MIT; the public
+repository source tree is dual-licensed under Apache-2.0 OR MIT. The archive
+does not include a wheel or model weights.
+
+The historical K0 diagnostic information below is retained as a record of
+that earlier experiment. Use [`RELEASE_READINESS.md`](../research/RELEASE_READINESS.md)
+and [`TEST_COVERAGE.md`](../research/TEST_COVERAGE.md) for the v0.0.1
+validation snapshot and its boundaries.
+
+## Historical K0 diagnostic environment
 
 Git is initialized. The diagnostic test run recorded below used source at
 commit `c75c4a21101173e9808df137a529a116bf0a7328`; the working tree also

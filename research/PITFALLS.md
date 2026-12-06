@@ -4319,3 +4319,38 @@ archive remained a local validation artifact and was not distributed.
 **Control.** Regenerate build metadata after changing the manifest. Before
 publishing a source archive, build from a clean tracked tree and inspect its
 contents for files that must remain private.
+
+### P238: treating enabled Zenodo integration as a completed deposit
+
+**Trap.** Assuming that enabling GitHub-to-Zenodo archiving or seeing a release
+event in Zenodo means a DOI record was successfully created.
+
+**Evidence.** The `v0.0.1` release appeared in Zenodo's version list with a
+failed status and the error `Citation metadata load failed`. No automatic DOI
+record was created. A public record was created only after uploading the
+GitHub tag's source ZIP manually and verifying the resulting record and DOI.
+The error message does not identify the underlying metadata field or parser
+cause, so the failure cause remains unknown.
+
+**Control.** Verify the version record, uploaded files, access state, license,
+and DOI on Zenodo after every release. If automatic archiving fails, preserve
+the failure evidence and create a manual record from the exact tag archive.
+Record whether the archive is automatic or manual; do not infer success from
+the integration setting.
+
+### P239: leaving publication metadata at the pre-release state
+
+**Trap.** Treating release notes, citation metadata, or documentation as
+automatically synchronized when a tag, release, or DOI is created.
+
+**Evidence.** After publishing `v0.0.1`, the README, changelog, whitepaper,
+documentation index, citation metadata, and release-readiness report still
+contained pre-release statements such as “unreleased” and “no DOI.” The
+historical tag and Zenodo archive remain immutable snapshots, so corrections
+must be made in the current branch and identified as post-release updates.
+
+**Control.** Use a publication checklist covering the README in each language,
+`CITATION.cff`, changelog, whitepaper metadata, documentation index,
+reproducibility guide, release-readiness report, provenance, and research log.
+Update these records after publication while retaining dated historical
+statements and leaving the existing tag and DOI archive unchanged.

@@ -1,21 +1,47 @@
 # Release readiness
 
+## Current release status — 2026-12-07
+
+GitHub published `v0.0.1` as a pre-release source snapshot from commit
+`7ea3c5dafeeaf6cf90a141b269dec8e5baeabfab` on 2026-12-06. The matching
+Zenodo software record is [10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866);
+the concept DOI is [10.5281/zenodo.24899865](https://doi.org/10.5281/zenodo.24899865).
+The Zenodo record was created manually from the GitHub tag's source archive
+after automatic archiving returned `Citation metadata load failed`. The
+record is public, identifies Isvik-Team, and uses the MIT license. The GitHub
+repository remains dual-licensed under Apache-2.0 OR MIT. The release contains
+source archives only; no wheel, Python package-index upload, or model weights
+were published.
+
+Isvik-Team treats KSKBL as a project-level research-framing contribution: it
+organizes a sustained investigation around causal sequence learning,
+kernel-based history organization, and a no-query-addressed-retrieval
+constraint, with explicit mathematical screening, attribution, reproducible
+records, and retained negative results. This project-level contribution is
+distinct from an algorithm-level novelty claim. No candidate has passed
+review as a distinct KSKBL core, and the project does not claim global
+priority for the framing.
+
+The published tag and Zenodo archive are immutable source snapshots. This
+branch updates the supporting publication records after that snapshot; the
+`v0.0.1` archive itself is not rewritten.
+
 ## Decision
 
-The Python package is usable as a small research prototype. It is not an
-originality-approved KSKBL architecture, a general sequence-generation model,
-or a stable public release. The current candidate gate admits no distinct
-KSKBL core. The usable classifier applies established truncated-signature
-features; log-signature and TensorSketch variants are attributed research
-prototypes.
+The Python package is usable as a small research prototype. The GitHub
+pre-release and Zenodo archive make the source snapshot citable; they do not
+make the software a stable public release, a general sequence-generation
+model, or an originality-approved KSKBL architecture. The usable classifier
+applies established truncated-signature features; log-signature and
+TensorSketch variants are attributed research prototypes.
 
-No public GitHub Release or package-index upload was made during this review.
-The current branch is `codex/phase8-comparison` at commit
-`7bd677ba6ac1ae58751ee391ba19bc01bb43f1a6`; no version tag exists. The
-validation below used a dirty worktree and is not a release build from a
-clean tagged commit.
+The initial readiness review recorded below was conducted before the GitHub
+release and tag were created. Its branch, tag, and publication status are
+historical facts for that review point. The validation below remains a record
+of the tested environments and does not imply that every check ran against
+the exact archived tag.
 
-## Latest release validation — 2026-12-06
+## Pre-release validation — 2026-12-06
 
 Validation used three separate Windows environments, all on Python 3.14.7:
 CPU with PyTorch 2.15.0+cpu, CUDA with PyTorch 2.15.0+cu132 on an NVIDIA
@@ -140,7 +166,7 @@ under `docs/` and `research/` and points readers to the main research records.
 [`docs/TEST_DATA_INDEX.md`](../docs/TEST_DATA_INDEX.md) lists all 24 test
 modules, 20 stored result JSON files, 19 synthetic experiment scripts, and all
 54 validation groups with current status and planned output path.
-[`research/PITFALLS_INDEX.md`](PITFALLS_INDEX.md) links all 193 unique numbered
+[`research/PITFALLS_INDEX.md`](PITFALLS_INDEX.md) links all 195 unique numbered
 entries in `PITFALLS.md`. The log's numbering gaps are listed without
 reconstructing missing entries.
 
@@ -168,34 +194,35 @@ rebuilt wheel was not rerun on CUDA or XPU; the earlier CUDA wheel results do
 not transfer automatically to this wheel artifact. The XPU installed-wheel
 forward path remains unverified.
 
-## Public-release blockers and preparation
+## Remaining gaps for a stable release or package distribution
 
-| Item | Current state | Action before public release |
+| Area | Current state | Next action when required |
 | --- | --- | --- |
-| Software license | The source archive and wheel built locally with Python 3.14.7 and setuptools 78.1.0 include both license texts; the wheel declares `Apache-2.0 OR MIT`. The source archive includes the whitepaper, and neither artifact contains `AGENTS.md`. `CITATION.cff` lists both SPDX identifiers. | Rebuild and verify the exact source archive and wheel from the clean, reviewed release commit. Third-party, private, and earlier-snapshot materials remain outside this grant. |
-| Release authorization | No formal release has been issued | The project owner must authorize the specific public release action. |
-| Release target | The package wheel builds locally; no public package upload exists | Choose GitHub source release, Python package index, or both. |
-| Citation metadata | A draft `CITATION.cff` now records the project entity, repository, and package metadata version `0.0.1`; it has no release date or DOI. | The project owner must confirm the author list and final version before creating a tag or public release. |
-| Release notes | `CHANGELOG.md` records the unpublished package state, attributed prototypes, the 2026-12-06 validation snapshot, and known limits. | Review the notes against the exact clean commit and artifact before any release. |
-| Contribution guidance | `CONTRIBUTING.md` documents research provenance, code standards, local checks, and contribution terms under Apache-2.0 OR MIT. No separate contributor license agreement is used. | Review the contribution terms as part of the exact release commit. |
-| Clean release artifact | All recorded artifacts were built from a dirty, untagged worktree. | Build and verify the exact wheel and source archive from the clean, reviewed release commit. |
-| Minimum-version and device matrix | Python 3.14.7 and PyTorch 2.15.0 were tested; the rebuilt wheel had a CPU smoke test. Python 3.10, PyTorch 2.2, MPS, and the rebuilt wheel on XPU remain untested. | Test the advertised support floor and intended release devices, or document those limits in the release announcement. |
-| Automated release build | No `.github` workflow is present | Add a build/check workflow only after the release channel and credential model are selected. |
-| Research validation | Full available suites have recorded results; additional tests remain open | A clearly labeled experimental release can state the remaining backlog. Do not call it stable or publication-ready. |
+| Algorithm status | The project-level research framing is documented. No candidate has passed review as a distinct core; K0–K18 retain their recorded dispositions, and E1–E4 remain attributed or experimental. | Continue prior-art research and mathematical review before making any core-algorithm novelty claim. |
+| Python distribution | GitHub and Zenodo provide source archives only. No wheel or source distribution is attached to the GitHub release, and no package-index upload exists. Previously tested package artifacts came from dirty worktrees. | If a package release is wanted, build from a clean reviewed commit, inspect the archive, validate metadata, install it outside the source tree, and record fresh hashes and smoke results. |
+| Citation and archive | `CITATION.cff`, README, and release notes now identify the version DOI. Zenodo's GitHub integration failed with `Citation metadata load failed`; the public record was created manually and uses MIT. | For later versions, verify the Zenodo record and file set directly; do not infer success from an enabled integration setting. |
+| Minimum-version and device matrix | Python 3.14.7 and PyTorch 2.15.0 were tested. Python 3.10, PyTorch 2.2, and MPS remain untested. XPU verification is limited to the truncated-signature core. | Test the advertised support floor and intended devices, or keep the support statement limited to verified paths. |
+| Installed-wheel XPU path | The classifier forward call did not return within bounded waits; no correctness result was produced. | Diagnose and rerun the isolated installed-wheel path before claiming XPU package support. |
+| Automated build | No `.github` build workflow is recorded. | Add and verify a build/check workflow if repeatable package releases are planned. |
+| Repository-wide lint | Targeted Pylint passed; the full-repository run exited 8 with 62 `R0801` duplicate-code findings in synthetic experiment scripts. | Review repeated experiment code or record a scoped, justified policy before advertising a clean repository-wide lint result. |
+| Learning and comparison evidence | Evidence is limited to small synthetic tasks. The tested feature classifiers were slower than the compact GRU on the order task. No measured FLOPs, energy, `torch.compile` results, or Mamba-family comparison are recorded. | Run task-appropriate, compute-matched and fairly tuned comparisons before making broad capability or performance claims. |
+| Open validation backlog | `TEST_GAP_REGISTER.csv` contains 54 open validation groups; 50 named future result paths are absent. These are unrun items. | Select and execute high-priority groups; preserve each result with environment, seed, commit, and source hashes. |
 
-The project owner selected Apache-2.0 OR MIT for first-party material in the
-current public source tree. This license selection does not authorize a package
-upload, tagged release, or research DOI; each remains pending.
+## Historical readiness checkpoint — 2026-12-06
 
-## Suggested release sequence
+At this checkpoint, no package upload, release tag, or DOI had yet been
+issued. The project owner had selected Apache-2.0 OR MIT for first-party
+material in the public source tree. The subsequent v0.0.1 publication is
+recorded at the top of this document and in `research/PROVENANCE.md`.
 
-1. Confirm whether the intended target is a GitHub source release, a package
-   index release, or both.
-2. Verify the two license texts and their inclusion in the clean source archive
-   and wheel.
-3. Confirm the author list, review the citation and change records, and
-   preserve the attribution and originality status above.
-4. Build the wheel from a clean, recorded commit and verify its metadata,
-   installed import, and smoke behavior.
-5. Publish only the explicitly authorized artifact. Keep the release notes
-   scoped to the tested prototype and link the validation backlog.
+## Suggested sequence for a future package release
+
+1. Choose whether to publish a wheel, source distribution, or both.
+2. Build from a clean, reviewed commit and verify that the archive excludes
+   private instructions and unrelated third-party material.
+3. Validate package metadata and test installation from outside the source
+   tree on the advertised Python and PyTorch support floor.
+4. Run the relevant CPU and accelerator checks; label incomplete device paths
+   as unverified.
+5. Review the new version's citation metadata, change record, artifact
+   hashes, and release notes before publication.

@@ -7,7 +7,8 @@
 | Developed by | Isvik-Team |
 | Version | 1.0 research draft |
 | Date | 2026-12-06 |
-| Status | Research report; not peer reviewed; no digital object identifier (DOI) assigned |
+| Status | Research report; not peer reviewed; included in the archived v0.0.1 software snapshot |
+| Software snapshot DOI | [10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866) |
 
 This document uses concise, evidence-led research writing. It does not imply
 an affiliation with Google or any other research organization.
@@ -39,10 +40,19 @@ verification covers only the truncated-signature core. The prior-art search
 is targeted rather than exhaustive, and human originality review remains
 pending.
 
+At the project level, Isvik-Team presents KSKBL as a research-framing
+contribution: a sustained investigation of causal sequence learning under a
+kernel-based history-organization objective and an explicit exclusion of
+query-addressed retrieval, supported by documented mathematical screening,
+attribution, reproducibility records, and negative results. This is a
+project-level contribution claim. It does not assert global priority for the
+research question or originality of a distinct core algorithm.
+
 ## Executive summary
 
 | Question | Current finding |
 | --- | --- |
+| What is the project-level contribution? | A defined research framing and auditable process for studying kernel-based causal sequence learning under a no-query-addressed-retrieval constraint. This does not establish global priority or a novel core algorithm. |
 | Is there an accepted KSKBL core? | No. No candidate has passed review as a distinct core mechanism. |
 | What can be run? | Native PyTorch sequence classifiers using truncated path-signature features and attributed variants. |
 | What do the experiments show? | Narrow synthetic-task results only. They do not establish general learning ability or superiority. |

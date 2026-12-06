@@ -11,6 +11,16 @@ KSKBL 是一个序列建模科研项目，研究如何使用紧凑的历史表�
 > 可运行分类器采用有明确来源的既有路径签名特征及相关变体。当前实验
 > 不能证明普遍学习能力或性能优势。
 
+> **项目贡献：** Isvik-Team 将 KSKBL 视为项目层面的研究框架创新：它围绕
+> 因果序列学习，明确研究核化历史组织与“不通过查询寻址读取历史内容”的
+> 约束组合，并持续记录数学筛查、来源归属、可复现验证和失败结果。这是对
+> 本项目研究问题组织方式与审查流程的贡献；它不等于证明该研究问题在全球
+> 首次出现，也不代表已有独立 KSKBL 核心算法通过原创性审查。
+
+> **发布：** [v0.0.1 GitHub 预发布源码快照](https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning/releases/tag/v0.0.1)
+> 已归档至 [Zenodo DOI 10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866)。
+> Zenodo 记录包含源码，不含 wheel 安装包或模型权重。
+
 ## 仓库内容
 
 - 基于 PyTorch 的序列分类原型和小规模合成实验。
@@ -18,7 +28,7 @@ KSKBL 是一个序列建模科研项目，研究如何使用紧凑的历史表�
 - CPU、一台 NVIDIA CUDA 设备以及有限 Intel XPU 路径的测试结果。
 
 KSKBL 不是预训练模型，也不是通用序列生成系统。仓库不包含大型模型权重。
-项目尚无获准的核心算法。
+目前没有独立核心算法通过项目的原创性审查。
 
 内部研发规范保存在单独的私有仓库中，不属于本公开源码仓库或公开发行包。
 
@@ -90,6 +100,13 @@ logits = model(token_ids, lengths)
 仍适用各自的许可条件，详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 此说明仅适用于当前公开源码树，不覆盖私有内部资料、此前提交中的版本，或仓库历史中的第三方作品。
 
-草案引用元数据见 [CITATION.cff](CITATION.cff)。项目尚未获得科研 DOI。
+引用 v0.0.1 软件快照时，请使用版本 DOI：
+[10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866)。
+[概念 DOI](https://doi.org/10.5281/zenodo.24899865) 指向 Zenodo 上的最新版本。
+引用元数据见 [CITATION.cff](CITATION.cff)。
+
+GitHub 自动归档因无法读取引用元数据而失败。Zenodo 记录由 v0.0.1 GitHub
+标签源码包手动创建，记录采用 MIT 许可；公开仓库的第一方材料仍采用
+Apache-2.0 OR MIT 双许可。
 
 由 Isvik-Team 开发。

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: >-
-  If you use this software, cite it using these metadata. Confirm the author
-  list and release version before creating a public release.
+  If you use this software, cite the v0.0.1 source snapshot using this
+  version-specific Zenodo record.
 type: software
 title: "Keyless Sequence Kernel-Based Learning"
 authors:
@@ -12,11 +12,16 @@ abstract: >-
   attributed log-signature and TensorSketch variants. No KSKBL core mechanism
   has passed originality review.
 version: "0.0.1"
+date-released: "2026-12-06"
 license:
   - "Apache-2.0"
   - "MIT"
 repository-code: "https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning"
-url: "https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning"
+url: "https://doi.org/10.5281/zenodo.24899866"
+identifiers:
+  - description: "Version-specific Zenodo record for the v0.0.1 source snapshot."
+    type: doi
+    value: "10.5281/zenodo.24899866"
 keywords:
   - "sequence modeling"
   - "PyTorch"

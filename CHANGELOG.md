@@ -1,10 +1,13 @@
 # Changelog
 
-This file records user-facing changes to the KSKBL research software. The
-repository has no tagged or published release. Version `0.0.1` is the current
-package metadata version, not a statement that a public release has occurred.
+This file records user-facing changes to the KSKBL research software.
 
-## 0.0.1 (unreleased)
+## 0.0.1 (2026-12-06)
+
+Published as a GitHub pre-release source snapshot. The version-specific Zenodo
+record is [10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866).
+The Zenodo record was created manually after GitHub's automatic archival
+failed to load citation metadata.
 
 ### Included research software
 
@@ -24,6 +27,9 @@ package metadata version, not a statement that a public release has occurred.
 - CPU, CUDA, and Intel XPU validation records, with the tested device and
   unresolved-path boundaries documented in
   [`research/RELEASE_READINESS.md`](research/RELEASE_READINESS.md).
+- A project-level research-framing contribution that defines the KSKBL
+  investigation and its audit process. This does not claim a globally first
+  research question or an originality-approved core algorithm.
 
 ### Validation snapshot
 
@@ -40,7 +46,8 @@ for full conditions, artifact hashes, and limitations.
 
 - The package is an experimental, attributed research prototype, not a stable
   release or an originality-approved KSKBL architecture.
+- The GitHub pre-release and Zenodo record contain source files; no wheel,
+  source distribution, or model weights are attached to the GitHub release.
 - Python 3.10, the minimum declared PyTorch version, MPS, and public package
   installation were not verified in the recorded release validation.
-- No package distribution channel has been selected. No package release
-  authorization, release tag, or research DOI has been issued.
+- No Python package-index distribution has been made.

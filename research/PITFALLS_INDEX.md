@@ -207,3 +207,5 @@ P1–P34 (before first recorded ID), P38–P44, P197.
 | P235 | inferring unavailable hardware from one Python environment | [Line 5](PITFALLS.md#L5) |
 | P236 | publishing an unverified bibliography identifier | [Line 5](PITFALLS.md#L5) |
 | P237 | stale build metadata can reinclude excluded private files | [Line 4306](PITFALLS.md#L4306) |
+| P238 | treating enabled Zenodo integration as a completed deposit | [Line 4323](PITFALLS.md#L4323) |
+| P239 | leaving publication metadata at the pre-release state | [Line 4341](PITFALLS.md#L4341) |

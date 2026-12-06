@@ -849,7 +849,8 @@
   materials and earlier repository snapshots are outside the license scope.
   This selection does not rewrite repository history or grant rights to
   third-party works in that history.
-- No package was uploaded, no release tag was created, and no DOI was issued.
+- At the time this license-selection checkpoint was recorded, no package had
+  been uploaded, no release tag had been created, and no DOI had been issued.
 - AI assistance helped update metadata and documentation. The project lead
   remains responsible for reviewing the scope and license texts.
 
@@ -2972,3 +2973,34 @@ changed. A historical local source archive created before this change included
 the internal instructions and must not be distributed. The experiment records
 mark their source trees dirty, so this privacy pass does not independently
 revalidate the digests against their run-time snapshots.
+
+## 2026-12-07 — v0.0.1 public source archive and DOI
+
+- GitHub destination: the personal repository
+  `AbyssGG/Keyless-Sequence-Kernel-Based-Learning`; the organization
+  repository could not be edited with the connected account. The user accepted
+  the personal repository as the release destination.
+- GitHub release: pre-release `v0.0.1`, pointing to commit
+  `7ea3c5dafeeaf6cf90a141b269dec8e5baeabfab`, published on 2026-12-06.
+- Zenodo record: [10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866);
+  concept DOI: [10.5281/zenodo.24899865](https://doi.org/10.5281/zenodo.24899865).
+- Archive provenance: uploaded the GitHub v0.0.1 source ZIP to Zenodo as a
+  single file (`kskbl-v0.0.1.zip`, 1,578,105 bytes; MD5
+  `d224313a86f4534d7dd964fa349f8218`). No wheel or model weights were
+  included.
+- Zenodo integration: the GitHub release event appeared in Zenodo's version
+  list as failed with `Citation metadata load failed`. The DOI record was
+  therefore created manually from the tag's GitHub source archive. The cause
+  of the metadata-loader failure is not established by this observation.
+- Metadata: creator Isvik-Team, resource type Software, version 0.0.1, public
+  access, and MIT for the archived record. The public repository's first-party
+  source remains Apache-2.0 OR MIT; third-party terms remain separate.
+- Release record: the GitHub release description now links the version DOI and
+  states that Zenodo archiving was manual after the automatic attempt failed.
+  The versioned archive itself remains unchanged.
+- Scientific scope: the project is described as a project-level research-
+  framing contribution. No distinct KSKBL core has passed originality review;
+  no global-priority, broad-capability, or performance-superiority claim is
+  made.
+- Public-file check: the released source tree does not contain `AGENTS.md`.
+  Internal instructions remain outside the public archive.
