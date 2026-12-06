@@ -5298,3 +5298,23 @@ The task is simple, three seeds are limited, parameter counts are close but
 not identical, and the baselines are small controls. No general ranking or
 performance-superiority claim is made. All seven Phase 8 source hashes match
 the completed raw record at `results/phase8_comparative_evaluation.json`.
+
+## CUDA correctness validation — 2026-12-06
+
+The system has an NVIDIA GeForce RTX 5080, but the project's primary
+environment uses a CPU-only PyTorch wheel. Installed the official
+`torch==2.15.0+cu132` build in the isolated `D:\py\.venvs\kskbl-cuda`
+environment and verified CUDA initialization, device capability 12.0,
+matrix multiplication, and autograd. Added CUDA regression coverage for
+signature, log-signature, selective TensorSketch, and recursive TensorSketch
+cores; the tests check CPU/CUDA parity, gradients, chunking, and finite
+FP16/BF16 execution. Three classifier variants are also checked for logits
+and parameter-gradient parity and finite CUDA autocast execution.
+
+The CUDA test module reported 21 passed, and the full suite reported 167
+passed. The unchanged CPU-only environment reported 145 passed and 22
+expected CUDA-only skips. Pyink and Mypy passed, and Pylint rated the test
+module 10.00/10. This validates functional correctness on one RTX 5080 for
+small inputs; it does not measure CUDA performance, full training quality,
+peak memory, or cross-platform behavior. See `CUDA_VALIDATION.md` and
+`tests/test_cuda_execution.py`.

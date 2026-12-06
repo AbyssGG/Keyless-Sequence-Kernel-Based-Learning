@@ -9,9 +9,9 @@
 | 2. Candidate review | Reviewed for the current candidate set | K0–K18 are not retained as distinct original cores. E1–E4 are treated as attributed adaptations or diagnostic variants. |
 | 3. Candidate selection | No distinct novel core admitted | This is not a gate against attributed work. E4 remains an experimental adaptation with Potential Overlap and no novelty claim. |
 | 4. Implementation | Prototype implemented | Native PyTorch signature models and an isolated recursive TensorSketch E4 prototype are available. E4 is not part of the formal core. |
-| 5. Correctness | Verified on the available CPU environment | The full suite reports 145 passed and one CUDA-only skip. No accelerator backend was available for this run. |
+| 5. Correctness | CPU and CUDA correctness verified on available environments | The current CUDA suite reports 167 passed on one RTX 5080; the separate CPU-only environment reports 145 passed and 22 expected CUDA-only skips. Coverage includes CPU/CUDA parity, gradients, chunking, and finite FP16/BF16 execution for scoped prototypes. See `CUDA_VALIDATION.md`. |
 | 6. Learning and efficiency evidence | Limited synthetic evidence | E4 passes dense-state projection and gradient checks. Task results are weak and mixed; a small CPU pilot is against the repository reference only. No broad quality or speed advantage is established. |
-| 7. Performance engineering | Scoped CPU measurements completed; optimization remains open | E4 core-forward pilots compare with the repository dense reference. They do not cover end-to-end training, peak memory, accelerator execution, or a tuned external implementation. |
+| 7. Performance engineering | Scoped CPU measurements completed; optimization remains open | E4 core-forward pilots compare with the repository dense reference. CUDA correctness is now verified, but no CUDA latency or throughput benchmark has been run. End-to-end training, peak memory, and a tuned external implementation remain uncovered. |
 | 8. Comparative evaluation | Scoped synthetic comparison completed; broader evaluation remains open | Six compact models were compared on the same three variable-length order splits. GRU and signature variants learned the rule; the small Transformer did not. KSKBL variants were slower than GRU in this CPU setup. |
 
 Phase 0–8 have now been executed at prototype scope with documented limits.
@@ -19,6 +19,18 @@ The open work includes broader prior-art coverage, stronger learning tasks,
 equal-compute comparisons, larger and better-tuned baselines, additional
 hardware, peak-memory measurement, and independent review of whether E4's
 level allocation adds value beyond its established TensorSketch recurrence.
+
+## CUDA correctness follow-up — 2026-12-06
+
+The initial Phase 0–8 snapshot used a CPU-only PyTorch build. A later check
+found an RTX 5080 and installed the official PyTorch 2.15.0 CUDA 13.2 wheel
+in an isolated environment, leaving the CPU environment unchanged. The
+CUDA-specific suite checks all four feature cores, three classifier variants,
+CPU/CUDA parity, gradients, chunk equivalence, and finite FP16/BF16 execution.
+The complete CUDA run reported 167 passed. The separate CPU-only run reported
+145 passed and 22 expected CUDA-only skips. This verifies the tested CUDA
+correctness paths but adds no CUDA performance evidence. See
+`CUDA_VALIDATION.md` and `tests/test_cuda_execution.py`.
 
 The research lead clarified that an algorithm need not be wholly original to
 be considered for KSKBL. Work may build on established methods when sources
@@ -491,7 +503,7 @@ kernel or KSKBL learning rule. No candidate was opened. See
 | 2. Independent mathematical research | In progress | K0–K18 remain screened or rejected as distinct cores. E2 uses the standard depth-two symmetric/antisymmetric signature decomposition and an explicit PSD feature. Fixed-input expectation and a degree-two variance upper bound are inherited from TensorSketch prior art and specialized for the one-half feature scaling; exhaustive tiny-map checks verify the bound and preserve a counterexample to naive transfer of the exact CountSketch variance identity. A 30-seed-per-dimension fixed-feature probe found E2 above the equal-width whole-level CountSketch on a teacher task deliberately aligned with endpoint-quadratic and area features; exact full signatures remained strongest, and two dimension-2 intervals included zero. This supports a narrow allocation hypothesis only. Post-training guarantees remain open. See E2, its prior-art screen, and P219–P221. |
 | 3. Attribution and originality review | In progress | K0–K18 remain rejected as distinct cores; E1 and E2 are attributed adaptations. Under the research lead's clarified scope, Phase 3 does not require a wholly original algorithm or global novelty proof. It still requires accurate attribution, overlap analysis, and evidence for any claimed project-specific contribution. E2 has direct TensorSketch-on-signature prior art and direct prior art for the second-level signature decomposition; the inspected sources do not state its exact hybrid map, so full formula-level equivalence is not established. E2 remains Potential Overlap, and broader utility and human review remain unresolved; no global originality claim is made. |
 | 4. Reference implementation | Complete for three attributed variants | Native PyTorch implementations include K13 truncated signatures, E1 step-two log-signatures, and E2 selective TensorSketch features. E1 and E2 are depth-two variants; none is admitted as a novel core. |
-| 5. Correctness verification | Complete for implemented variants and scoped probes | The latest full repository run reported 115 passed on 2026-12-06 with Python 3.14.7 and PyTorch 2.15.0+cpu. Coverage includes K13, E1, and E2 recurrences, signature identities, PSD Gram matrices, state/chunk behavior, causality, masks, gradients, reproducible sketch buffers, classifiers, the exact generic CountSketch variance identity, the TensorSketch variance upper bound, the naive-variance counterexample, the E2 allocation-probe helpers, and variable-length order dataset invariants. Targeted Pyink, Pylint, and Mypy checks passed. |
+| 5. Correctness verification | Complete for implemented variants and scoped probes | The current CUDA full-suite run reports 167 passed with Python 3.14.7, PyTorch 2.15.0+cu132, and one RTX 5080. The separate CPU-only environment reports 145 passed and 22 expected CUDA-only skips. CUDA checks cover core/model parity, gradients, chunking, and finite FP16/BF16 execution; accelerator coverage remains limited to this NVIDIA device. See `CUDA_VALIDATION.md`. |
 | 6. Learning verification | Complete for scoped synthetic checks | The five-seed finite event-order probe and the 30-seed-per-dimension fixed-feature allocation probe remain narrow checks. A preregistered variable-length order task used three seeds, 2,048 training and 1,024 held-out examples per seed, and disjoint reversal pairs. Exact signature averaged 0.9987 test accuracy; log-signature and both E2 widths reached 1.0 on every seed. E2 R=4 used 11 features versus 13 for the exact signature, but the established log-signature used only 7 and also reached 1.0. This demonstrates learning on one synthetic order rule, not broad generalization, long-range recall, runtime efficiency, or originality. See `research/VARIABLE_LENGTH_ORDER_EXPERIMENT.md` and `results/variable_length_order.json`. |
 
 The E2 Phase 1 screen inspected KSig's TensorSketch treatment of signature
@@ -534,8 +546,8 @@ per-seed data, environment metadata, and source hashes that were checked
 against the final experiment sources. Only CPU execution was tested; no
 latency benchmark was run.
 
-The final full repository suite reported 115 passed in 1.79 seconds on
-2026-12-06. The focused variable-length order tests also passed after their
+An earlier full repository suite checkpoint reported 115 passed in 1.79
+seconds on 2026-12-06. The focused variable-length order tests also passed after their
 final assertions were added. Pyink left both experiment and test files
 unchanged, Pylint rated them 10.00/10, Mypy reported no issues in the two
 checked files, and all six result-record source hashes matched the current
@@ -759,7 +771,7 @@ similarity records, and P51–P52 in PITFALLS.md.
 
 | Phase | Status | Evidence and remaining condition |
 | --- | --- | --- |
-| 7. Performance engineering | Scoped CPU performance measurement complete; formal optimization incomplete | The recursive TensorSketch signature benchmark measures 25 eager CPU forwards after five warm-ups across small batches, sequence lengths, and path dimensions. Tested core timings were 1.3–48.5% below the repository's dense reference on the measured shapes. This is not a tuned external comparison, and peak memory, backward, energy, and accelerator metrics are absent. |
+| 7. Performance engineering | Scoped CPU performance measurement complete; formal optimization incomplete | The recursive TensorSketch signature benchmark measures 25 eager CPU forwards after five warm-ups across small batches, sequence lengths, and path dimensions. Tested core timings were 1.3–48.5% below the repository's dense reference on the measured shapes. CUDA correctness is tested separately, but CUDA performance, peak memory, backward, energy, and tuned external comparisons remain absent. |
 | 8. Comparative evaluation | Scoped same-task comparison complete; full evaluation incomplete | Six attributed feature and neural models used the same three data splits, 201 full-batch Adam updates, and similar parameter counts. Signature variants and GRU reached near-perfect order accuracy; the 44-parameter Transformer remained near chance. Signature variants were slower than GRU at both tested CPU batch sizes. The task is simple, the controls are tiny, and FLOPs were not matched. |
 
 The current scope allows attributed methods to be evaluated without a
