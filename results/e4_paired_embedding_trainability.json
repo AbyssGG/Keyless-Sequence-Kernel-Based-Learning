@@ -1,0 +1,264 @@
+{
+  "experiment": "e4_paired_embedding_trainability",
+  "timestamp_utc": "2026-12-06T05:44:44.758256+00:00",
+  "git_commit": "0c43ab0065ece1371b09d53f22af24584c7ac22f",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "kskbl\\config.py": "9e17f53f069c2f5adde998a2d20d330e7820c8a93eabd979b6a7ae117e86b88f",
+    "kskbl\\core.py": "b4dfc2d57b9cf1ad919257af7e70e6a475bb0334a3bb8f28e4ee249f839efece",
+    "kskbl\\model.py": "043909fc359d5e3fd1f5d2bcbe8ee7b56bceae8932284c3115055daacafaae64",
+    "kskbl\\state.py": "6107ee7bd5f5db27654ee1b3d103cc73a2c9e1a40efa17105a7b97110481102e",
+    "experiments\\synthetic\\associative_recall.py": "7f98c5232f445792dd92c412601132faba87cc74275d50fed144cd0c57093528",
+    "experiments\\synthetic\\e4_trainable_associative_recall.py": "7232e7752df3e71098c2629e8ee17d332706de7da45e08af95a349a4f0a7eeff",
+    "experiments\\synthetic\\recursive_signature3_tensorsketch.py": "a1ee433cec78433c6ee89966f37cd6b84c965e80b4d59b8d0134f575eb02ce5f",
+    "experiments\\synthetic\\e4_paired_embedding_trainability.py": "042aa5208dc1db1148b17fe6d248c279b64d9a2defb87c945c8d83bb06ae6ec9"
+  },
+  "python_version": "3.14.7",
+  "pytorch_version": "2.15.0+cpu",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 270K Plus",
+    "logical_cpu_count": 24,
+    "total_memory_bytes": 50873466880,
+    "gpu_model": null
+  },
+  "device": "cpu",
+  "torch_num_threads": 1,
+  "prior_art_status": "Attributed truncated-signature and TensorSketch mechanisms; this is a paired trainability ablation, not an originality claim.",
+  "dataset": {
+    "construction": "compositional associative recall",
+    "seeds": [
+      20261226,
+      20261227,
+      20261228
+    ],
+    "sequence_length": 10,
+    "train_groups_per_seed": 1024,
+    "test_groups_per_seed": 256,
+    "examples_per_group": 4,
+    "key_sets_disjoint_between_splits": true,
+    "count_only_accuracy_reference": 0.25
+  },
+  "training": {
+    "epochs": 301,
+    "optimizer": "Adam",
+    "learning_rate": 0.01,
+    "full_batch": true,
+    "frozen_initialization": "paired copy of trainable initialization",
+    "same_initial_embedding_across_architectures": true,
+    "e4_sketch_dim": 32,
+    "parameter_budgets_matched": false
+  },
+  "conditions": {
+    "signature_d3_trainable": {
+      "mean_train_accuracy": 0.3729654947916667,
+      "mean_test_accuracy": 0.3151041666666667,
+      "mean_test_loss": 1.3598442475001018,
+      "mean_embedding_max_abs_delta": 0.9240368207295736
+    },
+    "signature_d3_frozen": {
+      "mean_train_accuracy": 0.342529296875,
+      "mean_test_accuracy": 0.3173828125,
+      "mean_test_loss": 1.3583006858825684,
+      "mean_embedding_max_abs_delta": 0.0
+    },
+    "e4_r32_trainable": {
+      "mean_train_accuracy": 0.3479817708333333,
+      "mean_test_accuracy": 0.3151041666666667,
+      "mean_test_loss": 1.36058775583903,
+      "mean_embedding_max_abs_delta": 0.8015883167584738
+    },
+    "e4_r32_frozen": {
+      "mean_train_accuracy": 0.31689453125,
+      "mean_test_accuracy": 0.3063151041666667,
+      "mean_test_loss": 1.3751421372095745,
+      "mean_embedding_max_abs_delta": 0.0
+    }
+  },
+  "paired_embedding_effects": {
+    "signature_d3": {
+      "per_seed_trainable_minus_frozen": [
+        0.0166015625,
+        -0.0322265625,
+        0.0087890625
+      ],
+      "mean_trainable_minus_frozen": -0.0022786458333333335
+    },
+    "e4_r32": {
+      "per_seed_trainable_minus_frozen": [
+        0.0263671875,
+        0.01171875,
+        -0.01171875
+      ],
+      "mean_trainable_minus_frozen": 0.0087890625
+    }
+  },
+  "runs": [
+    {
+      "seed": 20261226,
+      "train_examples": 4096,
+      "test_examples": 1024,
+      "train_groups": 1024,
+      "test_groups": 256,
+      "conditions": {
+        "signature_d3_trainable": {
+          "initial_train_loss": 7.593645095825195,
+          "final_train_loss": 1.3043975830078125,
+          "test_loss": 1.3398351669311523,
+          "train_accuracy": 0.36767578125,
+          "test_accuracy": 0.33203125,
+          "parameter_count": 432,
+          "trainable_parameter_count": 432,
+          "feature_size": 85,
+          "embedding_max_abs_delta": 0.9381678104400635
+        },
+        "signature_d3_frozen": {
+          "initial_train_loss": 7.593645095825195,
+          "final_train_loss": 1.3351324796676636,
+          "test_loss": 1.3628867864608765,
+          "train_accuracy": 0.344970703125,
+          "test_accuracy": 0.3154296875,
+          "parameter_count": 432,
+          "trainable_parameter_count": 344,
+          "feature_size": 85,
+          "embedding_max_abs_delta": 0.0
+        },
+        "e4_r32_trainable": {
+          "initial_train_loss": 8.321501731872559,
+          "final_train_loss": 1.3235507011413574,
+          "test_loss": 1.3475239276885986,
+          "train_accuracy": 0.353515625,
+          "test_accuracy": 0.3359375,
+          "parameter_count": 304,
+          "trainable_parameter_count": 304,
+          "feature_size": 53,
+          "embedding_max_abs_delta": 0.6592836976051331
+        },
+        "e4_r32_frozen": {
+          "initial_train_loss": 8.321501731872559,
+          "final_train_loss": 1.3593566417694092,
+          "test_loss": 1.375059723854065,
+          "train_accuracy": 0.323974609375,
+          "test_accuracy": 0.3095703125,
+          "parameter_count": 304,
+          "trainable_parameter_count": 216,
+          "feature_size": 53,
+          "embedding_max_abs_delta": 0.0
+        }
+      }
+    },
+    {
+      "seed": 20261227,
+      "train_examples": 4096,
+      "test_examples": 1024,
+      "train_groups": 1024,
+      "test_groups": 256,
+      "conditions": {
+        "signature_d3_trainable": {
+          "initial_train_loss": 5.610284805297852,
+          "final_train_loss": 1.2972103357315063,
+          "test_loss": 1.3617573976516724,
+          "train_accuracy": 0.3623046875,
+          "test_accuracy": 0.287109375,
+          "parameter_count": 432,
+          "trainable_parameter_count": 432,
+          "feature_size": 85,
+          "embedding_max_abs_delta": 0.6854255199432373
+        },
+        "signature_d3_frozen": {
+          "initial_train_loss": 5.610284805297852,
+          "final_train_loss": 1.3343383073806763,
+          "test_loss": 1.3655802011489868,
+          "train_accuracy": 0.34326171875,
+          "test_accuracy": 0.3193359375,
+          "parameter_count": 432,
+          "trainable_parameter_count": 344,
+          "feature_size": 85,
+          "embedding_max_abs_delta": 0.0
+        },
+        "e4_r32_trainable": {
+          "initial_train_loss": 7.163719177246094,
+          "final_train_loss": 1.335091471672058,
+          "test_loss": 1.3651119470596313,
+          "train_accuracy": 0.3408203125,
+          "test_accuracy": 0.30859375,
+          "parameter_count": 304,
+          "trainable_parameter_count": 304,
+          "feature_size": 53,
+          "embedding_max_abs_delta": 0.5318870544433594
+        },
+        "e4_r32_frozen": {
+          "initial_train_loss": 7.163719177246094,
+          "final_train_loss": 1.3558441400527954,
+          "test_loss": 1.3779897689819336,
+          "train_accuracy": 0.31640625,
+          "test_accuracy": 0.296875,
+          "parameter_count": 304,
+          "trainable_parameter_count": 216,
+          "feature_size": 53,
+          "embedding_max_abs_delta": 0.0
+        }
+      }
+    },
+    {
+      "seed": 20261228,
+      "train_examples": 4096,
+      "test_examples": 1024,
+      "train_groups": 1024,
+      "test_groups": 256,
+      "conditions": {
+        "signature_d3_trainable": {
+          "initial_train_loss": 3.8486244678497314,
+          "final_train_loss": 1.270577073097229,
+          "test_loss": 1.3779401779174805,
+          "train_accuracy": 0.388916015625,
+          "test_accuracy": 0.326171875,
+          "parameter_count": 432,
+          "trainable_parameter_count": 432,
+          "feature_size": 85,
+          "embedding_max_abs_delta": 1.14851713180542
+        },
+        "signature_d3_frozen": {
+          "initial_train_loss": 3.8486244678497314,
+          "final_train_loss": 1.3431249856948853,
+          "test_loss": 1.3464350700378418,
+          "train_accuracy": 0.33935546875,
+          "test_accuracy": 0.3173828125,
+          "parameter_count": 432,
+          "trainable_parameter_count": 344,
+          "feature_size": 85,
+          "embedding_max_abs_delta": 0.0
+        },
+        "e4_r32_trainable": {
+          "initial_train_loss": 5.177074909210205,
+          "final_train_loss": 1.330859899520874,
+          "test_loss": 1.3691273927688599,
+          "train_accuracy": 0.349609375,
+          "test_accuracy": 0.30078125,
+          "parameter_count": 304,
+          "trainable_parameter_count": 304,
+          "feature_size": 53,
+          "embedding_max_abs_delta": 1.2135941982269287
+        },
+        "e4_r32_frozen": {
+          "initial_train_loss": 5.177074909210205,
+          "final_train_loss": 1.3669798374176025,
+          "test_loss": 1.3723769187927246,
+          "train_accuracy": 0.310302734375,
+          "test_accuracy": 0.3125,
+          "parameter_count": 304,
+          "trainable_parameter_count": 216,
+          "feature_size": 53,
+          "embedding_max_abs_delta": 0.0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Three fresh seeds provide narrow synthetic evidence.",
+    "Frozen embeddings are random learned-model initializations, not orthogonal one-hot lifts.",
+    "The study compares embedding trainability only for dense depth three and E4 width 32.",
+    "Parameter budgets differ between architectures.",
+    "No runtime, memory, or accelerator comparison is included."
+  ]
+}

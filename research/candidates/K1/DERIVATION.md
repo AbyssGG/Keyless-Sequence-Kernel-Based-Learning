@@ -149,6 +149,13 @@ tests. They use kernel Bayes' rule for state filtering. Downey et al. define
 PSR states as conditional expectations of future-observation features and
 give both a kernel-embedding PSR update and a bilinear neural update.
 
+Fukumizu et al. (2013) derive the kernel Bayes update for posterior mean
+embeddings and apply it to nonparametric state-space filtering; Xu et al.
+(2022) give an importance-weighted KBR estimator and recursive Kernel Bayes
+Filter. These are concrete latent-Markov filtering examples, not a general
+closure rule for K1's unrestricted future marginal. See P198 and
+`KERNEL_BAYES_FILTER_PRIOR_ART_SCREEN.md`.
+
 The present finite-horizon mean map is a restricted representation of the
 same predictive-law object. It does not supply a new update rule. Replacing
 the full conditional operator with a feature vector is a restriction, not a
@@ -319,34 +326,46 @@ inference, parameter, or activation-memory complexity is claimed.
    PMLR R11, 45–54. Represents PSR state as conditional RKHS embedding
    operators and updates using kernel Bayes' rule. The primary PDF and PMLR
    record were inspected.
-5. Carlton Downey, Ahmed Hefny, Boyue Li, Byron Boots, and Geoffrey Gordon.
+5. Kenji Fukumizu, Le Song, and Arthur Gretton. 2013. [Kernel Bayes' Rule:
+   Bayesian Inference with Positive Definite
+   Kernels](https://www.jmlr.org/papers/v14/fukumizu13a.html). JMLR 14(82),
+   3753–3783. Derives posterior mean embeddings and applies them to
+   nonparametric state-space filtering. The primary JMLR paper was inspected
+   for P198.
+6. Liyuan Xu, Yutian Chen, Arnaud Doucet, and Arthur Gretton. 2022.
+   [Importance Weighted Kernel Bayes'
+   Rule](https://proceedings.mlr.press/v162/xu22a.html). ICML, PMLR 162,
+   24524–24538. Gives an importance-weighted KBR estimator and a recursive
+   kernel Bayes filter for latent-state sequence inference. The official
+   proceedings page and primary PDF were inspected for P198.
+7. Carlton Downey, Ahmed Hefny, Boyue Li, Byron Boots, and Geoffrey Gordon.
    2017. [Predictive State Recurrent Neural
    Networks](https://proceedings.neurips.cc/paper_files/paper/2017/hash/2bb0502c80b7432eee4c5847a5fd077b-Abstract.html).
    NeurIPS 30. Defines feature expectations of future observations as
    predictive states, kernel-embedding PSR filtering, and bilinear recurrent
    updates. The primary full text was inspected.
-6. Susanne Still. 2014. [Information Bottleneck Approach to Predictive
+8. Susanne Still. 2014. [Information Bottleneck Approach to Predictive
    Inference](https://doi.org/10.3390/e16020968). Entropy 16(2), 968–989.
    Derives predictive compression under an information bottleneck objective
    and discusses recursive predictive filtering. The publisher full text
    was inspected.
-7. Michael Hahn and Richard Futrell. 2019. [Estimating Predictive
+9. Michael Hahn and Richard Futrell. 2019. [Estimating Predictive
    Rate–Distortion Curves via Neural Variational
    Inference](https://doi.org/10.3390/e21070640). Entropy 21(7), 640.
    Defines the past-future PRD objective and estimates its trade-off with
    neural encoders and predictors. The publisher full text was inspected.
-8. Ambrus Tamás and Balázs Csanád Csáji. 2024. [Recursive Estimation of
-   Conditional Kernel Mean
-   Embeddings](https://www.jmlr.org/papers/v25/23-0168.html). JMLR 25(264),
-   1–35. Gives a recursive estimator for the conditional mean map with
-   consistency results. Its publisher record and relevant estimator section
-   were inspected. It is adjacent prior art; no identity to K1 is claimed.
-9. Shlomo Marzen and James P. Crutchfield. 2016. [Predictive
-   Rate-Distortion for Infinite-Order Markov
-   Processes](https://doi.org/10.1007/s10955-016-1520-1). Journal of
-   Statistical Physics 163, 1312–1338. Relates PRD to forward- and
-   reverse-time causal states. The publisher abstract was inspected; full
-   text access was not available in this pass.
+10. Ambrus Tamás and Balázs Csanád Csáji. 2024. [Recursive Estimation of
+    Conditional Kernel Mean
+    Embeddings](https://www.jmlr.org/papers/v25/23-0168.html). JMLR 25(264),
+    1–35. Gives a recursive estimator for the conditional mean map with
+    consistency results. Its publisher record and relevant estimator section
+    were inspected. It is adjacent prior art; no identity to K1 is claimed.
+11. Shlomo Marzen and James P. Crutchfield. 2016. [Predictive
+    Rate-Distortion for Infinite-Order Markov
+    Processes](https://doi.org/10.1007/s10955-016-1520-1). Journal of
+    Statistical Physics 163, 1312–1338. Relates PRD to forward- and
+    reverse-time causal states. The publisher abstract was inspected; full
+    text access was not available in this pass.
 
 ## Unresolved questions and next research constraints
 

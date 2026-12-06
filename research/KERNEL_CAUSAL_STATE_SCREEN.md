@@ -23,6 +23,17 @@ continuation set, state budget, learning objective, and measurable capability
 or approximation guarantee. Those
 items have not yet been fixed, so this is not a candidate mechanism.
 
+Generalized Residual Closure (GRC) is an additional adjacent boundary, not a
+solution to this open question. Its finite Hankel–Schur section relates
+registered past and future tests and explicitly connects the result to
+predictive-state, spectral system-identification, and weighted-automata
+methods. Its positive-semidefinite stable–plastic operator acts on response
+residuals, while its callable relation “kernel” is not a Mercer function on
+prefix pairs in the inspected equations. GRC is a broad continual-learning
+framework, not a specified KSKBL sequence predictor. This source does not
+narrow the missing task/process/resource contract enough to open a candidate.
+See P212 and `GENERALIZED_RESIDUAL_CLOSURE_PRIOR_ART_SCREEN.md`.
+
 ## Established kernel causal-state mechanism
 
 Let h denote an observed history and let P_h be its conditional law over a

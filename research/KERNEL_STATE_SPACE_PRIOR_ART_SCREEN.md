@@ -9,9 +9,17 @@
 - **Disposition:** Direct model-family prior art for keyless kernelized
   sequence modeling. No KSKBL candidate is shown to be completely equivalent
   because no candidate has passed the Phase 3 gate.
-- **Candidate status:** K0–K13 are unchanged; no K14 was opened.
+- **Candidate status:** K0–K18 remain rejected; Phase 3 has no admitted
+  candidate. This source screen does not assert complete-model equivalence
+  to any candidate.
 - **Human review:** Pending. This source screen is not an originality
   certification.
+
+Tang (2023) provides a more specific neighboring construction in which an
+online KKL observer state is mapped through online kernel PCA; that screen
+is recorded in `KERNEL_KKL_KPCA_ONLINE_PRIOR_ART_SCREEN.md` and P196. The
+two model families share causal kernelized state processing but have
+different state maps, readouts, and learning tasks.
 
 ## Sources inspected
 

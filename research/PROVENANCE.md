@@ -1,5 +1,606 @@
 # Research provenance
 
+## 2026-12-06 — E4 fixed-one-hot compositional recall
+
+- Protocol: E4_FIXED_ONEHOT_COMPOSITIONAL_RECALL.md.
+- Implementation: experiments/synthetic/e4_fixed_onehot_compositional_recall.py.
+- Tests: tests/test_e4_fixed_onehot_compositional_recall.py.
+- Raw record: results/e4_fixed_onehot_compositional_recall.json, including
+  per-seed metrics, environment, Git revision, and source SHA-256 values.
+- Dataset: existing compositional associative-recall generator, with three
+  fresh seeds (20261223–20261225); no external data.
+- Work performed: used a fixed orthogonal one-hot lift with path dimension
+  21; extracted exact depth-three and recurrent E4 final-prefix features in
+  batches; trained the same full-batch linear readout protocol for every
+  feature condition.
+- Results: dense depth three reached 0.4733 mean test accuracy after 1.0
+  mean training accuracy. E4 means were 0.2894, 0.3177, 0.3717, and 0.4225
+  at R=128,256,512,1024. At R=1024, feature/readout width was 84.7% lower
+  and mean test accuracy 5.08 percentage points lower than dense depth
+  three. This is a task-specific frozen-feature tradeoff, not a general
+  capability or efficiency claim.
+- Verification: three focused tests passed for the one-hot lift, task-group
+  count invariance, feature shapes, finite values, and readout backprop.
+  Source hashes in the raw JSON were checked against the working files.
+- Interpretation: this task uses a fresh seed set and fixed embeddings. It
+  does not isolate a causal embedding effect relative to the separate
+  trainable-embedding experiment. No originality claim is made.
+
+## 2026-12-06 — E4 trainable-embedding task follow-up
+
+- Protocol: E4_TRAINABLE_ASSOCIATIVE_RECALL.md.
+- Implementation: experiments/synthetic/e4_trainable_associative_recall.py.
+- Tests: tests/test_e4_trainable_associative_recall.py.
+- Raw record: results/e4_trainable_associative_recall.json, including
+  per-seed metrics, environment, Git revision, and source SHA-256 values.
+- Dataset: existing compositional key-value recall generator, with three
+  fresh seeds (20261220–20261222); no external data.
+- Conditions: exact depth-three signature and recursively maintained E4
+  TensorSketch at R=8, 16, and 32. All used trainable 4-dimensional token
+  embeddings and the same 301-epoch full-batch Adam protocol. E4 models
+  started from the exact model's embedding matrix; sketch maps were fixed.
+- Results: mean test accuracy was 0.336 for exact depth three and 0.275,
+  0.295, and 0.318 for E4 R=8, 16, and 32. The exact model scored higher
+  on all three paired seeds. R=32 used 29.6% fewer trainable parameters and
+  had 1.79 percentage points lower mean test accuracy. Training accuracy
+  remained low across conditions. This is a weak-fit result, not strong
+  associative recall.
+- Verification: three focused tests passed for finite gradient flow,
+  state-dictionary restoration of the sketch map, and paired initial
+  embeddings. The E4 map is an attributed TensorSketch adaptation; no
+  originality claim is made. The fixed-one-hot diagnostic is a different
+  dataset and its metrics are not directly compared here.
+- Attribution: the implementation and data generation used repository code
+  and cited prior-art equations. No third-party code, data, figures, weights,
+  or experimental results were copied or reproduced.
+
+## 2026-12-06 — E4 recursive third-level TensorSketch state
+
+- Derivation and scope: candidates/E4_RECURSIVE_TENSORSKETCH_STATE.md.
+- Prior-art screen: RECURSIVE_SIGNATURE3_TENSORSKETCH_PRIOR_ART_SCREEN.md.
+- Implementation: experiments/synthetic/recursive_signature3_tensorsketch.py.
+- Experiment: experiments/synthetic/recursive_signature3_tensorsketch_benchmark.py.
+- Tests: tests/test_recursive_signature3_tensorsketch.py.
+- Raw record: results/recursive_signature3_tensorsketch.json, with
+  environment, Git revision, dirty-tree status, and source SHA-256 values.
+- Source checked: Tóth, Dela Cruz, and Oberhauser, A User's Guide to KSig,
+  arXiv:2501.07145 (2025), official full text, Section 3.5, equations 31–36.
+  The recursive TensorSketch signature-feature mechanism is attributed prior
+  art. No originality claim is made for it.
+- Work performed: derived the fixed-projection third-level recurrence from
+  Chen's update and the TensorSketch convolution identity; implemented an
+  experimental PyTorch state; compared all prefixes and input gradients
+  against the dense signature reference; checked chunk continuation, masks,
+  PSD, and state width; ran three fixed-one-hot task splits and a CPU
+  reference-core timing pilot.
+- Verification: the focused suite reported 9 passed and 1 CUDA-dependent
+  skip; the full repository suite reported 134 passed and 1 skip. Pyink,
+  Pylint (10.00/10), and Mypy passed for the changed Python files.
+- Results: mean test accuracy was 0.872 for dense depth three and 0.788 for
+  R=512. At path dimension ten, R=512 reduced the per-sequence state
+  coordinate count from 1,111 to 623. In the tested CPU pilot, the compressed
+  core's median was 1.3%–48.5% below the repository dense reference, across
+  the selected batches, lengths, and path dimensions. These measurements do
+  not establish general speed, training-memory savings, or accelerator
+  performance.
+- Execution: Python 3.14.7, PyTorch 2.15.0+cpu, Windows 11, Intel Core Ultra
+  7 270K Plus, CPU, one PyTorch thread. CUDA was unavailable.
+- Attribution: the implementation was independently written from the cited
+  equations. No third-party code, dataset, figure, model weights, or
+  reported result was copied or reproduced. E4 remains an attributed
+  adaptation with Potential Overlap and pending human review.
+
+## Variable-length order-learning experiment — 2026-12-06
+
+- Protocol: `research/VARIABLE_LENGTH_ORDER_EXPERIMENT.md`.
+- Implementation: `experiments/synthetic/variable_length_order.py`.
+- Tests: `tests/test_variable_length_order.py`.
+- Raw record: `results/variable_length_order.json`, including environment,
+  Git revision and dirty-tree flag, per-seed metrics, and SHA-256 source hashes.
+- Dataset: generated locally from the documented seeded procedure; no
+  external dataset was used.
+- Execution: Python 3.14.7, PyTorch 2.15.0+cpu, Windows 11, Intel Core Ultra
+  7 270K Plus, CPU, one PyTorch thread.
+- Attribution: the compared truncated-signature, log-signature, and
+  TensorSketch mechanisms are established prior work. E2 is an attributed
+  adaptation; this experiment does not establish originality.
+- Initial invocation by direct file path failed before running and generated
+  no data. The successful package-module invocation and the failure are
+  recorded in the research log and P223.
+
+## 2026-12-06 — E2 path-signature prior-art follow-up
+
+- Source: Mohamed Ghanem and Bernd Finkbeiner, *The Shape of a Program:
+  Path Signatures for Trace-to-Program Induction*, arXiv:2611.13005v1,
+  https://arxiv.org/abs/2611.13005. The official arXiv HTML full text was
+  inspected, including the depth-two signature definition, the log-signature
+  encoder discussion, and Appendix A.2.
+- Evidence: the paper states the standard shuffle decomposition at depth two
+  and compares signature against log-signature features on Karel, List, and
+  RASP. The reported accuracy difference is small in those experiments; the
+  project did not reproduce the reported result.
+- Similarity conclusion: direct prior art for E2's symmetric / antisymmetric
+  component split. The inspected paper does not describe TensorSketch or the
+  exact-area / sketched-endpoint hybrid, so complete equation-level
+  equivalence is not established. E2 remains an attributed adaptation with
+  Potential Overlap and no originality claim. See P220 and
+  `SELECTIVE_TENSORSKETCH_PRIOR_ART_SCREEN.md`.
+- Artifacts changed: E2 prior-art screen and candidate record, `PRIOR_ART.md`,
+  `ORIGINALITY.md`, `SIMILARITY_AUDIT.md`, `RESEARCH_LOG.md`,
+  `PHASE_STATUS.md`, and `PITFALLS.md`.
+- No implementation or experimental result changed in this follow-up.
+
+## 2026-12-06 — E2 randomized-signature projection screen
+
+- Sources inspected: Cuchiero et al., *Discrete-time Signatures and
+  Randomness in Reservoir Computing*, arXiv:2010.14615v1 and IEEE TNNLS DOI
+  10.1109/TNNLS.2021.3076777; Cuchiero et al., *Expressive Power of
+  Randomized Signature*, OpenReview ID KWWFPULvmVw, NeurIPS 2021 DLDE
+  workshop; the anonymized OpenReview PDF for *Randomized Signature Layers
+  for Signal Extraction in Time Series Data*, ICLR 2022 submission; and
+  Compagnoni et al., *On the Effectiveness of Randomized Signatures as
+  Reservoir for Learning Rough Dynamics*, arXiv:2201.00384v3.
+- Equation-level comparison: E2 is a block-linear projection of standard
+  depth-two signature features, with identity maps on the constant, endpoint,
+  and area blocks and TensorSketch on the symmetric rank-one block. The
+  cited works establish randomized signature projection families but do not
+  specify this exact TensorSketch block map. This is family overlap, not
+  complete equation-level equivalence to the cited reservoir systems.
+- Conclusion: no contribution is claimed for randomized signature
+  projection or TensorSketch. E2 remains an attributed adaptation with
+  Potential Overlap; its exact allocation is a project-specific hypothesis.
+  The anonymized ICLR submission is direct prior art for low-dimensional
+  random signature reservoirs, but its state update is not E2's block map.
+  Its author/version relation to arXiv:2201.00384 is not asserted.
+  No source code, data, figures, weights, or reported results were copied or
+  reproduced. See P222 and
+  `SELECTIVE_TENSORSKETCH_PRIOR_ART_SCREEN.md`.
+- Documentation updated: `PRIOR_ART.md`, `ORIGINALITY.md`,
+  `SIMILARITY_AUDIT.md`, `RESEARCH_LOG.md`, `PHASE_STATUS.md`, and
+  `PITFALLS.md`.
+
+## 2026-12-06 — E2 endpoint/area allocation learning probe
+
+- Artifacts: `experiments/synthetic/area_endpoint_allocation.py`,
+  `tests/test_area_endpoint_allocation.py`,
+  `research/E2_AREA_ENDPOINT_ALLOCATION.md`,
+  `research/candidates/E2_SELECTIVE_TENSORSKETCH.md`,
+  `results/area_endpoint_allocation.json`, and the preserved
+  `results/area_endpoint_allocation_pilot_10_seed.json`.
+- Protocol: fixed Gaussian path increments, length 6; path dimensions 2, 4,
+  and 8; 30 paired teacher/data/sketch seeds per dimension; 512 training and
+  2,048 test paths per seed; standardized linear ridge readout with alpha 1.
+  E2 and whole-level CountSketch feature widths were matched. The label
+  teacher contains normalized endpoint-quadratic and path-area terms.
+- Result: E2 had higher mean held-out accuracy at all tested widths for
+  dimensions 4 and 8. At dimension 2, the nominal paired interval included
+  zero at widths 16 and 32. Exact full signature remained strongest. These
+  results are task-aligned and exploratory, not a general learning or
+  originality claim. Intervals are unadjusted across 12 comparisons.
+- Verification: 113 full-suite tests passed; six focused tests passed; the
+  changed probe, comparator, and tests passed targeted Pyink, Pylint (10/10),
+  and Mypy checks. Final source hashes in the result JSON were verified.
+- Implementation provenance: the probe uses the repository's attributed
+  native PyTorch signature and TensorSketch implementations. No third-party
+  code, data, or reported results were copied or reproduced.
+- A first summary attempt failed with a `KeyError` because whole-level
+  condition names depend on path dimension. No artifact was written by that
+  failed run. The summary was changed to group by dimension and covered by a
+  regression test. Details are in the research log and P221.
+
+## 2026-12-06 — E2 selective TensorSketch adaptation and scoped experiment
+
+- Artifacts: `kskbl/logsignature.py`, `kskbl/model.py`,
+  `tests/test_selective_tensorsketch.py`,
+  `tests/test_selective_tensorsketch_model.py`,
+  `experiments/synthetic/selective_tensorsketch.py`,
+  `research/candidates/E2_SELECTIVE_TENSORSKETCH.md`,
+  `research/SELECTIVE_TENSORSKETCH_PRIOR_ART_SCREEN.md`, and
+  `results/selective_tensorsketch.json`,
+  `results/selective_tensorsketch_seed_2027.json`, and
+  `results/selective_tensorsketch_seed_31415.json`, plus
+  `experiments/synthetic/selective_tensorsketch_sequence_order.py` and
+  `results/selective_tensorsketch_sequence_order.json`.
+- Git reference: the result records the repository HEAD and a dirty worktree.
+  No commit was created. The JSON contains SHA-256 hashes for the exact
+  implementation and experiment sources; all recorded hashes were checked
+  against the working files after the run.
+- Mathematical provenance: step-two signature/log-signature decomposition
+  and TensorSketch are established methods. KSig directly applies
+  TensorSketch to signature features. Pham and Pagh provide a degree-two
+  TensorSketch variance bound, specialized here for E2's one-half feature
+  scaling. Exhaustive enumeration shows that the exact generic CountSketch
+  variance formula does not transfer to TensorSketch's structured map. See
+  P219, the E2 candidate, and the scoped overlap analysis.
+- Implementation provenance: AI-assisted native PyTorch code was written
+  from the documented equations. No third-party source code, data, figures,
+  weights, or reported results were copied.
+- Verification: all 13 focused E2 tests passed. Three fixed path samples
+  covered dimensions 2, 4, and 8, with 32 paths and 40 maps per sample and
+  budget. The relative Gram-error crossover depended on both dimension and
+  feature width; see the per-budget table and raw map errors in the result
+  JSON files. A frozen-feature one-token probe averaged 0.9875 test accuracy for
+  both sketches. An end-to-end event-order task reached 1.0 test accuracy
+  for K13, E1, and both E2 widths on each of five splits, with four test
+  examples per split. These finite-task checks do not establish broad
+  generalization or a speed advantage.
+  The full suite reported 107 passed; Pyink left 25 files unchanged, Pylint
+  rated the scoped targets 10.00/10, and Mypy found no issues in 8 source
+  files. The runs used Python 3.14.7, PyTorch 2.15.0+cpu, and one CPU thread
+  on an Intel Core Ultra 7 270K Plus. No latency was measured.
+- Status: attributed engineering adaptation; no originality or speed
+  advantage is claimed. Human review remains pending.
+
+## 2026-12-06 — E1 log-signature adaptation and paired synthetic check
+
+- Artifacts: kskbl/logsignature.py, the LogSignatureState in
+  kskbl/state.py, the LogSignatureSequenceClassifier in kskbl/model.py,
+  tests/test_logsignature_core.py, tests/test_logsignature_model.py,
+  experiments/synthetic/logsignature_ablation.py,
+  research/candidates/E1_LOGSIGNATURE_FEATURE_KERNEL.md, and
+  results/logsignature_ablation.json.
+- Git reference: the result records HEAD
+  0c43ab0065ece1371b09d53f22af24584c7ac22f and a dirty worktree. No commit
+  was created. The JSON stores source SHA-256 values for the implementation
+  and experiment files.
+- Mathematical provenance: the update is the standard step-two
+  Baker–Campbell–Hausdorff log-signature recurrence. Primary sources include
+  Király and Oberhauser (2019), Liao et al. (2021), Nygaard (2026), and Oury,
+  Calvo Peiro, and Tanaka (2026), cited in the candidate and prior-art screen.
+- Implementation provenance: AI-assisted code was written as a native
+  PyTorch reference from the documented equations. No third-party code,
+  dataset, figure, model weights, or reported result was copied.
+- Verification: the full suite reported 94 passed on Python 3.14.7 and
+  PyTorch 2.15.0+cpu; Pyink, Pylint, and Mypy checks passed. In a five-seed
+  paired split of the 20-sequence event-order task, K13 and E1 each reached
+  1.0 accuracy on four held-out examples per seed. E1 used 11 features and
+  33 classifier parameters, versus 21 and 53 for K13. This is a narrow
+  capability and size check, not a runtime, broad generalization, or
+  originality result.
+- Status: E1 is an attributed adaptation and is not a Distinct Candidate.
+  Phase 1 screening remains non-exhaustive and human review is pending.
+
+## 2026-12-06 — attributed signature baseline and synthetic check
+
+- Artifacts: kskbl/core.py, kskbl/state.py, kskbl/config.py,
+  kskbl/model.py, tests/test_signature_core.py,
+  tests/test_signature_model.py, experiments/synthetic/sequence_order.py,
+  docs/SIGNATURE_BASELINE.md, and results/signature_order.json.
+- Git reference: the result records HEAD 0c43ab0065ece1371b09d53f22af24584c7ac22f,
+  with a dirty worktree. The reference commit does not contain these
+  uncommitted artifacts; source SHA-256 values are stored in the result.
+- Mathematical source: standard truncated path-signature features and Chen
+  concatenation. Primary references are Király and Oberhauser (2019), Tóth
+  et al. (2025), and Bloch et al. (2026), linked in the baseline document.
+- Implementation provenance: code was independently written as a PyTorch
+  reference from the documented recurrence. No third-party code, dataset,
+  figure, model weights, or reported result was copied.
+- Verification: 83 repository tests passed on Python 3.14.7 and PyTorch
+  2.15.0+cpu. The task ran on an Intel Core Ultra 7 270K Plus CPU with
+  24 logical processors and 50,873,466,880 bytes of memory. One fixed-seed
+  synthetic task reached 1.0 train and test
+  accuracy on 16 training and 4 held-out examples. This is a narrow
+  capability check, not a performance or originality result.
+- Status: K13 remains rejected as a distinct core. The implementation is an
+  attributed baseline; any further contribution must be stated and tested
+  separately. Human review is pending.
+
+## 2026-12-06 — MaRK operator-conditioning screen and contribution-scope update
+
+- Artifact: MARK_PRIOR_ART_SCREEN.md, P215, and updates in PRIOR_ART.md,
+  SIMILARITY_AUDIT.md, ORIGINALITY.md, DESIGN_SPACE.md, FOUNDATIONS.md,
+  PHASE_STATUS.md, PITFALLS.md, RESEARCH_LOG.md, and AI_USAGE.md.
+- Git reference: HEAD 0c43ab0065ece1371b09d53f22af24584c7ac22f; no commit
+  was created, so this reference does not contain these documentation
+  changes.
+- Source: Omer, Wong, and Zhao, “MaRK: Markov-adapted Recurrent Kernels for
+  Dynamic Operator Conditioning in State Space Models,” arXiv:2610.09092v3.
+  The official arXiv record and full HTML were inspected.
+- Work performed: transcribed the LPV recurrence and Markov parameters;
+  distinguished the context adapters, control-system response sequence, and
+  training-loss geometric weighting; recorded the bidirectional backbone
+  and scoped limitations.
+- Result: adjacent prior art and a kernel-terminology boundary. No KSKBL
+  candidate, source code, test, or experiment was added. The research lead
+  clarified that attributed extensions are in scope; inherited mechanisms
+  and claimed contributions must be distinguished. Human review is pending.
+
+## 2026-12-06 — Kernel-attention capacity and MinMax RNC prior-art screens
+
+- Artifacts: `KERNEL_ATTENTION_CAPACITY_PRIOR_ART_SCREEN.md`,
+  `MINMAX_RNC_PRIOR_ART_SCREEN.md`, P213–P214, and updates in
+  `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`, `DESIGN_SPACE.md`,
+  `FOUNDATIONS.md`, `PHASE_STATUS.md`, `PITFALLS.md`, `RESEARCH_LOG.md`, and
+  `AI_USAGE.md`.
+- Git reference: HEAD `0c43ab0065ece1371b09d53f22af24584c7ac22f`; no commit
+  was created, so this reference does not contain these documentation
+  changes.
+- Sources: Opazo, arXiv:2608.11427v2; Ghriss and Chakraborty,
+  arXiv:2607.17419v1; Ronca, arXiv:2605.06384v4. Official arXiv records
+  and primary full texts were inspected.
+- Work performed: scoped the assumptions and conclusion of the nonnegative
+  kernel-attention rank theorem; transcribed KATA's feature/state/read
+  equations and checked its query-addressed read; inspected MinMax RNC's
+  max/min recurrence, associative scan, and stated adjacent scope.
+- Result: direct prior art for kernel-attention feature geometry/capacity
+  and adjacent prior art for address-free recurrence. None admits a KSKBL
+  candidate. Reported experiments were not reproduced; no code, candidate,
+  or test was added. Changes are uncommitted; human review is pending.
+
+## 2026-12-06 — Generalized Residual Closure scoped prior-art review
+
+- Artifacts: `GENERALIZED_RESIDUAL_CLOSURE_PRIOR_ART_SCREEN.md`, P212, and
+  updates in `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`,
+  `DESIGN_SPACE.md`, `FOUNDATIONS.md`, `KERNEL_CAUSAL_STATE_SCREEN.md`,
+  `PHASE_STATUS.md`, `PITFALLS.md`, `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Git reference: HEAD `0c43ab0065ece1371b09d53f22af24584c7ac22f`; no commit
+  was created, so the reference does not contain these documentation
+  changes.
+- Source: DongXu Li, *Generalized Residual Closure: A Unified Theory of
+  Continual Learning and Recursive Self-Improvement*, arXiv:2612.04596v1,
+  official arXiv HTML and abstract record.
+- Work performed: inspected the relation-kernel terminology, residual
+  update, finite Hankel–Schur rank statement, stable–plastic response-space
+  operator, algorithm outline, and related-work framing. Compared their
+  stated roles with the repository's operational kernel and sequence
+  definitions and existing predictive-state/realization audits. Locally
+  checked the finite rank identity under the invertible-block assumption and
+  the constrained least-squares solution under a positive-definite metric
+  and positive step size; did not verify every theorem or broader claims.
+- Result: adjacent theory and component-level overlap; no complete-prefix
+  Mercer kernel or KSKBL sequence operator is specified in the reviewed
+  equations. This is not an assessment of the paper's overall originality.
+  No candidate, code, test, or experiment was added. Changes are uncommitted;
+  human review is pending.
+
+## 2026-12-06 — Streaming Recurrent Memory source resolution and audit
+
+- Artifacts: `STREAMING_RECURRENT_MEMORY_PRIOR_ART_SCREEN.md`, P209–P211,
+  and updates in `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`,
+  `DESIGN_SPACE.md`, `PHASE_STATUS.md`, `PITFALLS.md`, `RESEARCH_LOG.md`, and
+  `AI_USAGE.md`.
+- Git reference: HEAD `0c43ab0065ece1371b09d53f22af24584c7ac22f`; no commit
+  was created, so this reference does not contain the documentation changes.
+- Sources: Elsayed, Pham, and Mahmood, *Streaming Recurrent Memory*,
+  arXiv:2610.34833v1, official full HTML and abstract record; Bose,
+  arXiv:2605.00662, official abstract record.
+- Work performed: resolved the search-index source mismatch; transcribed
+  SRM's memory and tracking-state equations; expanded its memory recurrence
+  to identify the query-to-decayed-key read; compared its learning constraint
+  and operators with KSKBL's Keyless and sequence-kernel requirements.
+- Result: SRM is adjacent prior art for fixed content-time key-value writes
+  and a separate order-tracking state, but its associative query read fails
+  the strict Keyless gate. It specifies no complete-prefix Mercer kernel.
+  No KSKBL candidate, source code, test, or experiment was added or
+  reproduced. Changes remain uncommitted; human review is pending.
+
+## 2026-12-06 — Q-Delta prior-art audit and source identity check
+
+- Artifacts: `Q_DELTA_PRIOR_ART_SCREEN.md`, P209–P210, and updates in
+  `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`, `DESIGN_SPACE.md`,
+  `FOUNDATIONS.md`, `PHASE_STATUS.md`, `PITFALLS.md`, `RESEARCH_LOG.md`, and
+  `AI_USAGE.md`.
+- Git reference: HEAD `0c43ab0065ece1371b09d53f22af24584c7ac22f`; no commit
+  was created, so this reference does not contain the documentation changes.
+- Sources: Park, Kim, and Park, arXiv:2606.08804v1, official full HTML and
+  ICML 2026 PMLR record; Bose, arXiv:2605.00662, official abstract record.
+- Work performed: transcribed Q-Delta's gated recurrence, factored its mixed
+  key/query residual, expanded the query read using the source's state
+  unrolling, and independently checked the one-step mixed-error identity.
+  Verified that the stated contraction needs the displayed scalar alignment
+  condition and that global tracking additionally assumes bounded residual
+  drift. Checked the official arXiv ID after a third-party search-index
+  snippet returned a mismatched description.
+- Result: Q-Delta is direct prior art for query-conditioned key-directed
+  delta writes, but fails the strict Keyless gate and defines no complete-
+  prefix Mercer kernel. The unrelated snippet was excluded. No candidate,
+  source code, test, or experiment was added or reproduced. Changes remain
+  uncommitted; human review is pending.
+
+## 2026-12-06 — HLA v1 version-level follow-up
+
+- Artifacts: updated `HADAMARD_HIGHER_ORDER_ATTENTION_PRIOR_ART_SCREEN.md`,
+  P208, and related entries in `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`,
+  `ORIGINALITY.md`, `DESIGN_SPACE.md`, `FOUNDATIONS.md`, `PHASE_STATUS.md`,
+  `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Git reference: HEAD `0c43ab0065ece1371b09d53f22af24584c7ac22f`; no commit
+  was created, so this reference does not contain the documentation changes.
+- Source: Ackermann et al., “HLA: Hadamard Linear Attention,”
+  arXiv:2602.12128v1 (2026-02-12), official full HTML at
+  `https://arxiv.org/html/2602.12128v1`; the v2 HOLA HTML and arXiv version
+  history were used for the version comparison. TLA's dated v1 equations were
+  cross-checked against the existing source screen.
+- Work performed: inspected HLA v1 equations (5), (11)–(17), established the
+  shared-query F-factor score and additive lifted-state form, and compared
+  its F=2 tied-query subfamily to TLA's two-query operator under the stated
+  feature and normalization conditions.
+- Result: HLA v1 predates TLA v1 for the tied-query F-factor score/read and
+  additive state; HOLA v2's factor-untied query formulation is later. This is
+  scoped prior art, not a copying finding or complete-model equivalence.
+  Neither operator passes the strict Keyless gate or supplies the required
+  complete-prefix sequence kernel. No candidate, code, test, or experiment
+  was added. Working-tree documentation changes are uncommitted.
+
+## 2026-12-06 — Hadamard higher-order attention follow-up
+
+- Artifacts: `HADAMARD_HIGHER_ORDER_ATTENTION_PRIOR_ART_SCREEN.md`,
+  P206–P208, and related updates in `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`,
+  `ORIGINALITY.md`, `DESIGN_SPACE.md`, `FOUNDATIONS.md`, `PHASE_STATUS.md`,
+  `PITFALLS.md`, `RESEARCH_LOG.md`, `AI_USAGE.md`, and
+  `diagnostics/test_factorized_attention_identity.py`.
+- Git reference: HEAD `0c43ab0065ece1371b09d53f22af24584c7ac22f` was the
+  repository baseline before this working-tree update. No commit was created;
+  this hash does not contain the artifacts listed above.
+- Sources: current arXiv HTML and version history for HOLA/HLA
+  (arXiv:2602.12128v2); official arXiv HTML for Based
+  (arXiv:2402.18668v2), TaylorShift (arXiv:2403.02920v2), and PolySketchFormer
+  (arXiv:2310.01655v3); PMLR proceedings metadata for PolySketchFormer; and
+  TLA (arXiv:2609.36529v1) for chronology and the earlier two-factor state.
+- Work performed: derived the F=2 Kronecker feature identity and causal
+  lifted-state recurrence; compared it with HOLA's state, TLA's order-three
+  state, and the earlier polynomial-attention equations; separated the
+  quadratic Taylor component from the complete polynomial; checked the
+  Keyless and complete-prefix kernel criteria; and recorded source-version
+  chronology and title metadata inconsistency. Added and ran an isolated
+  NumPy unittest for the direct, lifted-state, and tensor-state identities
+  with `py -m unittest research.diagnostics.test_factorized_attention_identity`.
+- Result: the aligned F=2 score/read is exactly the same lifted linear
+  operator, including its tensor reshape form, but this does not imply
+  complete-model equivalence. Based/TaylorShift provide prior art for the
+  tied quadratic component, while their full degree-two score contains
+  additional terms. HOLA v2 postdates TLA v1. The diagnostic passed at
+  1e-12 tolerance with maximum absolute errors of 3.552713678800501e-15;
+  it checks algebra only. No KSKBL candidate is admitted; Phases 4–6 remain
+  gated.
+- Scope: no source code, data, figures, experiment results, or model
+  checkpoints were copied or reproduced. Source-reported results were not
+  reproduced. Pyink was unavailable; source line length was checked manually.
+  Human review remains pending.
+
+## 2026-12-06 — Triadic Linear Attention prior-art follow-up
+
+- Artifacts: `TRIADIC_LINEAR_ATTENTION_PRIOR_ART_SCREEN.md`, P205, and
+  cross-references in `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`,
+  `ORIGINALITY.md`, `DESIGN_SPACE.md`, `FOUNDATIONS.md`, `PHASE_STATUS.md`,
+  `PITFALLS.md`, `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Sources: Sieberling et al., arXiv:2609.36529v1 and Herranz-Celotti et al.,
+  arXiv:2609.12814v1; official arXiv PDFs and full HTML inspected. The
+  official NeurIPS page and PDF for Schlag and Schmidhuber (2018) were also
+  inspected. Smolensky (1990) was noted as cited by TLA; its original full
+  text was not inspected.
+- Work performed: expanded both base read equations, constructed an
+  explicit invertible tensor-mode permutation, compared the delta/decay
+  restrictions, checked Keyless and sequence-kernel criteria, and compared
+  TLA's cited third-order recurrent tensor-product predecessor at the
+  component/task level.
+- Result: the additive triadic state/read operators are exactly equivalent
+  under the permutation. Scalar-decay delta updates also coincide under
+  matched features/gates; TLA's per-slice decay and complete model designs
+  differ. Both fail the strict Keyless gate. No KSKBL candidate was opened.
+- Scope: no source code, data, figures, experiments, or reported results
+  were copied or reproduced. Human review remains pending.
+
+## 2026-12-06 — RunningTensor prior-art screen
+
+- Artifacts: `RUNNINGTENSOR_PRIOR_ART_SCREEN.md`, P203–P204, and related
+  entries in `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`,
+  `DESIGN_SPACE.md`, `FOUNDATIONS.md`, `PHASE_STATUS.md`, `PITFALLS.md`,
+  `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Source: Herranz-Celotti, Rrapaj, and Guigue, arXiv:2609.12814v1; official
+  arXiv PDF and HTML. The PDF title page was checked because the abstract
+  metadata omits one of its three listed authors.
+- Work performed: transcribed the rank-one third-order recurrence, two-axis
+  query read, linear-attention special case, query-skip and Delta updates;
+  expanded the read over historical tokens; checked the conditional
+  tensor-product feature interpretation, Keyless status, and width-dependent
+  resource cost.
+- Result: direct prior art for higher-order recurrent address memory, not a
+  Keyless KSKBL core or a complete-model equivalent to K0–K18. No candidate
+  was opened.
+- Scope: no source code, data, figures, reported results, tests, or
+  experiments were copied, reproduced, or run. Human review remains pending.
+
+## 2026-12-05 — innovation-driven Kalman-gain selectivity audit
+
+- Artifact: `KALMAN_GAIN_SELECTIVITY_PRIOR_ART_SCREEN.md`, P202, and
+  cross-references in `FOUNDATIONS.md`, `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`,
+  `ORIGINALITY.md`, `DESIGN_SPACE.md`, `PHASE_STATUS.md`, `PITFALLS.md`,
+  `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Sources: Tan et al., *Applied Sciences* 15(23), 12684 (2025), DOI
+  `10.3390/app152312684`, publisher full text; Wang et al., arXiv:2512.16723v1
+  (2025), later *Information Sciences* 745, 123421 (2026), DOI
+  `10.1016/j.ins.2026.123421`, full arXiv HTML and publisher preview.
+- Work performed: transcribed the innovation/gain recurrences, KOSS's
+  continuous-time update, derivative term, and segment-wise scan; compared
+  them with the project's kernel, Keyless, and causal-streaming criteria.
+  Independently derived a scalar multi-regime counterexample to exact gain
+  identification from a single innovation value.
+- Result: direct prior art for innovation-conditioned state selection, not
+  an operative Mercer sequence kernel or a complete KSKBL model. No candidate
+  was opened. The counterexample limits a general sufficiency claim but does
+  not rule out learned approximation under restricted regimes.
+- Scope: no source code, data, figures, or reported results were copied or
+  reproduced. No tests or experiments were run. Human review remains pending.
+
+## 2026-12-05 — Kernel Bayes filter audit
+
+- Artifact: `KERNEL_BAYES_FILTER_PRIOR_ART_SCREEN.md`, P198, and
+  cross-references in `FOUNDATIONS.md`, `PRIOR_ART.md`,
+  `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`, `DESIGN_SPACE.md`,
+  `PHASE_STATUS.md`, `PITFALLS.md`, `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Sources: Fukumizu, Song, and Gretton (2013), JMLR 14(82), 3753–3783;
+  Xu, Chen, Doucet, and Gretton (2022), ICML, PMLR 162, 24524–24538. Both
+  primary papers and official JMLR/PMLR records were inspected.
+- Work performed: transcribed the RKHS posterior embedding, conditional
+  kernel Bayes update, and latent transition propagation; derived the PSD
+  prefix-kernel pullback; separated training-support lookup and Gram storage
+  from active-stream state; compared the update semantics with K1's
+  finite-horizon closure counterexample and the HSE-PSR record.
+- Result: direct family-level prior art for recursive kernel belief-state
+  updates under latent-Markov filtering assumptions. This is not a generic
+  next-token learner and is not complete-model equivalence to K0–K18. No
+  KSKBL candidate was opened.
+- Scope: no source code, data, figures, or reported experiments were copied
+  or reproduced. No tests or experiments were run. Human review remains
+  pending.
+
+## 2026-12-05 — Online KKL-KPCA observer audit
+
+- Artifact: `KERNEL_KKL_KPCA_ONLINE_PRIOR_ART_SCREEN.md`, P196, and
+  cross-references in `FOUNDATIONS.md`, `PRIOR_ART.md`,
+  `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`, `DESIGN_SPACE.md`,
+  `PHASE_STATUS.md`, `PITFALLS.md`, `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Sources: Wentao Tang, *AIChE Journal* 69(12), e18224 (2023), DOI
+  `10.1002/aic.18224`, including the publisher abstract and accessible 2023
+  preprint; Paul Honeine (2012), DOI `10.1109/TPAMI.2011.270`, online KPCA;
+  Tang and Weeks (2024), DOI `10.1016/j.ifacol.2024.08.433`; Woelk and Tang
+  (2024), DOI `10.1002/cjce.25403`; the repository's primary-source screen
+  of Siyahjani et al. (2014) and Motiian et al. (2017) KSS models.
+- Work performed: inspected Tang's causal KKL state, Gaussian Mercer-kernel
+  KPCA read, novelty residual, inverse-Gram insertion update, coefficient
+  adaptation, and conditional dictionary bound. Independently derived the
+  kernel pullback to observed prefixes, the support-separation expression,
+  and a dimension-dependent Euclidean packing bound. Audited the query's
+  access to stream-derived support states and separated this mechanism from
+  the offline KRR observer screen in P195.
+- Result: direct mechanism-family prior art for an online causal kernelized
+  state map. The project's Keyless classification is Potential Overlap
+  because the current state queries stream-derived supports while the read
+  returns KPCA coefficients rather than past observation values. No
+  equivalence to a K0–K18 complete model or generic sequence predictor was
+  established. No KSKBL candidate was opened.
+- Scope: source code and reported simulations were not reproduced; no code,
+  data, figures, or experiment results were copied. No tests or experiments
+  were run. Human review remains pending.
+
+## 2026-12-05 — KKL observer with kernel readout
+
+- Artifact: `KERNEL_KKL_OBSERVER_PRIOR_ART_SCREEN.md`, P195, and
+  cross-references in `FOUNDATIONS.md`, `PRIOR_ART.md`,
+  `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`, `DESIGN_SPACE.md`,
+  `PHASE_STATUS.md`, `PITFALLS.md`, `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Sources: Wentao Tang, “Data-Driven State Observers for Measure-Preserving
+  Systems,” arXiv:2509.20596v2; Kazantzis and Kravaris (1998), publisher
+  record and abstract for the earlier KKL observer lineage.
+- Work performed: inspected the arXiv HTML for the KKL recurrence, the
+  injectivity theorem, Koopman/RKHS connection, KRR objective and inference
+  readout, support-state use, three data regimes, error bounds, and stated
+  Lorenz experiments. Independently wrote the causal finite-prefix lift and
+  proved that composition with the source's state-space Mercer kernel is PSD.
+  Also derived the exact order-one recurrence match with K0 under the
+  invertible state scaling \(s=z/(1-\beta)\); this is not full-model
+  equivalence because the readouts and tasks differ.
+- Result: this is broad mechanism-family prior art for causal fixed-size
+  observer state plus an operative kernel readout. The kernel read uses
+  dataset-level support states; it does not retrieve current-stream
+  token-indexed values. The paper is not a generic sequence learner. This
+  screen does not decide equivalence to any individual K0–K18 candidate. No
+  candidate was opened.
+- Scope: focused prior-art screen. Tang's reported results were not
+  reproduced and the linked implementation was not audited. No source code,
+  data, or figures were copied. No tests or experiments were run. Human
+  review remains pending.
+
 ## 2026-12-05 — NvoFDE variable-order operator check
 
 - Artifact: `NVOFDE_VARIABLE_ORDER_OPERATOR_AUDIT.md`, P193, diagnostic
@@ -2196,3 +2797,139 @@ used. No candidate, implementation, or test was created. See
   calculation, not a KSKBL candidate or new theorem claim. No code or
   experiment was reproduced. Reported source results are not presented as
   Isvik-Team measurements. Human review remains pending.
+
+## Contracting recurrent observer screen: 2026-12-05
+
+- Artifact: `CONTRACTING_RNN_OBSERVER_PRIOR_ART_SCREEN.md`, P194, and
+  cross-references in `PRIOR_ART.md`, `DESIGN_SPACE.md`,
+  `SIMILARITY_AUDIT.md`, `ORIGINALITY.md`, `PHASE_STATUS.md`, `AI_USAGE.md`,
+  and `PITFALLS.md`.
+- Source: Vincent Andrieu, Pauline Bernard, Lucas Brivadis, Laurent Praly,
+  and Christian Wolf, “Provable State Estimation with Recurrent Models,”
+  arXiv:2611.09217v1, full 52-page PDF.
+- Work performed: reviewed Theorems 3.4, 3.7, and 5.3, the stated
+  observability and filter-rank assumptions, the residual-RNN discretization,
+  and the limitations. Independently compared the source's
+  same-observation-path contraction with the shared-input contraction bound
+  in P125.
+- Result: this is adjacent deterministic observer and recurrent-stability
+  prior art. It does not define an operative PSD sequence kernel, and it does
+  not contradict arbitrary-suffix recall bounds under their stated
+  assumptions. No KSKBL candidate or equivalence claim was added.
+- Scope: targeted prior-art review. No source code, data, figures, or
+  reported results were copied or reproduced. No tests or experiments were
+  run. Human review remains pending.
+
+## 2026-12-05 — causal embedding prior-art screen
+
+- Artifact: `CAUSAL_EMBEDDING_PRIOR_ART_SCREEN.md`, P199, and cross-references
+  in `FOUNDATIONS.md`, `PRIOR_ART.md`, `SIMILARITY_AUDIT.md`,
+  `ORIGINALITY.md`, `DESIGN_SPACE.md`, `PHASE_STATUS.md`, `PITFALLS.md`,
+  `RESEARCH_LOG.md`, and `AI_USAGE.md`.
+- Source: G. Manjunath, A. de Clercq, and M. J. Steynberg, “Universal Set of
+  Observables for Forecasting Physical Systems Through Causal Embedding,”
+  *IEEE Transactions on Neural Networks and Learning Systems* 37(5),
+  2391–2399 (2026), DOI `10.1109/TNNLS.2025.3632965`; arXiv:2105.10759v4.
+  Inspected the accepted article hosted by the University of Pretoria and
+  the arXiv HTML. IEEE Xplore's page required JavaScript in this review.
+- Work performed: checked the driven-system recurrence, unique solution
+  property and state-input invertibility conditions, the history functional,
+  the state-pair embedding theorem, and the RNN forecasting construction;
+  compared the exact scope with the project's kernel and Keyless admission
+  definitions.
+- Result: adjacent representation-level prior art for causal recurrent
+  encoding of deterministic infinite histories and state-pair forecasting.
+  No Mercer sequence kernel or generic stochastic autoregressive learner is
+  defined; no equation-level equivalence to K0–K18 is asserted. No candidate
+  was opened.
+- Scope: no source code, data, figures, or reported results were copied or
+  reproduced. No tests or experiments were run. Human review remains
+  pending.
+
+## 2026-12-06 — fixed-feature associative-recall diagnostic
+
+- Artifacts: the associative-recall capacity diagnostic, its PyTorch
+  experiment and tests, P224–P226, and the JSON result artifact.
+- Data provenance: all token sequences and labels were generated
+  deterministically from the stated four-key/four-value bijection protocol.
+  No external dataset or third-party code was used.
+- Inherited methods: truncated signatures, log-signatures, and TensorSketch
+  are established methods. Their sources and attributed status are recorded
+  in the candidate and prior-art files; this task experiment does not claim
+  those mechanisms as Isvik-Team inventions.
+- Work performed: implemented a fixed one-hot feature comparison and
+  trainable linear readouts; tested a proposed depth-three witness, rejected
+  it after a label-changing counterexample, added train-fitted and oracle
+  count-only baselines, then ran the corrected protocol on CPU for three
+  mapping-split/initialization seeds.
+- Result: depth-three signature test accuracy was 0.927, 0.880, and 0.807;
+  the other tested feature conditions were at or below 0.09. The train-fitted
+  count-only baseline scored 0.083, 0.083, and 0; the test-label count-only
+  oracle scored 0.417, 0.417, and 0.500. The experiment had only 24 possible
+  mappings, three splits, and unmatched feature and parameter budgets. It
+  provides narrow synthetic evidence only.
+- Reproduction: environment, Git revision, and SHA-256 source hashes are
+  stored in results/associative_recall_one_hot.json. Tests passed for the
+  counterexample and readout autograd path. No runtime comparison or
+  originality claim was made; human review remains pending.
+
+## 2026-12-06 — third-level signature CountSketch experiment
+
+- Artifacts: E3 candidate note, focused prior-art screen, PyTorch experiment,
+  tests, P227, and results/signature_level3_countsketch.json.
+- Inherited methods: the truncated signature recurrence and CountSketch are
+  established methods. The implementation applies the documented sparse
+  linear map to the dense third-level feature block; no third-party code,
+  dataset, figure, or result was used.
+- Work performed: specified the projected feature map and PSD argument,
+  implemented a readout-only prototype, tested the sparse map against a
+  direct reference, exhaustively enumerated tiny maps for the expected
+  inner-product identity, and ran four widths on three paired mapping
+  splits.
+- Result: R=512 used 2,496 readout parameters versus 4,448 for the exact
+  readout and achieved mean test accuracy 0.802 versus 0.872. The experiment
+  still computed the dense core; it provides no runtime, core-state, or total
+  activation-memory measurement.
+- Reproduction: software, CPU metadata, Git revision, and source hashes are
+  stored in the JSON artifact. The result is an attributed task-specific
+  compression study, not an originality claim. Human review remains pending.
+
+## 2026-12-06 — paired embedding-trainability ablation
+
+- Artifacts: `E4_PAIRED_EMBEDDING_TRAINABILITY.md`, the experiment and test
+  source, and `results/e4_paired_embedding_trainability.json`.
+- Inherited methods: exact truncated signatures and the recursive
+  TensorSketch signature adaptation are attributed to the sources recorded
+  in the E4 candidate and prior-art screen. No third-party implementation,
+  data, figure, or result was used.
+- Project contribution: a paired evaluation protocol that copies model
+  initialization and shares each sampled split while changing only whether
+  the embedding table is trainable. This is an experimental-control
+  contribution, not a new sequence-learning mechanism.
+- Results: mean trainable-minus-frozen test-accuracy changes were -0.23
+  percentage points for exact depth three and +0.88 points for E4 R=32,
+  with mixed per-seed signs. No broad learning or originality claim follows.
+- Reproduction: the JSON records hardware, software, Git revision, and
+  SHA-256 hashes for all eight source files used. All hashes matched the
+  current files after execution. Human review remains pending.
+
+## 2026-12-06 — Phase 8 compact baseline comparison
+
+- Artifacts: `PHASE8_FAIR_COMPARISON.md`, the PyTorch comparison and tests,
+  and `results/phase8_comparative_evaluation.json`.
+- Inherited methods: KSKBL-side signature, log-signature, and TensorSketch
+  implementations are attributed to their recorded prior work. The external
+  controls use PyTorch's GRU and Transformer modules, following Cho et al.
+  (2014) and Vaswani et al. (2017). No third-party source code, dataset,
+  figure, or result was copied.
+- Protocol: three fresh paired data seeds, identical splits, six compact
+  models, similar parameter counts, 201 full-batch Adam epochs, and CPU
+  eager inference measurements at batches 1 and 128.
+- Result: signature variants and GRU learned the simple order task; the
+  44-parameter Transformer remained near chance. On this machine, signature
+  variants were slower than GRU. No KSKBL advantage or broad architecture
+  conclusion is claimed.
+- Reproduction: the result JSON contains seven source hashes, environment,
+  commit, per-seed accuracy, training time, persistent buffers, and latency.
+  All hashes matched the files used by the completed run. Human review
+  remains pending.
