@@ -2,8 +2,8 @@
 
 [English](README.md) · 简体中文
 
-**项目英文名称：** Keyless Sequence Kernel-Based Learning（KSKBL）  
-**研发组织：** Isvik-Team
+- **项目英文名称：** Keyless Sequence Kernel-Based Learning（KSKBL）
+- **研发组织：** Isvik-Team
 
 KSKBL 是一个序列建模科研项目，研究如何使用紧凑的历史表示进行因果序列学习。
 
