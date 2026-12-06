@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 320" role="img" aria-labelledby="title description">
+  <title id="title">KSKBL attributed research prototype data path</title>
+  <desc id="description">A sequence classifier maps token IDs to path increments, updates causal signature features, and applies a linear readout to the final valid prefix. The diagram describes an attributed research baseline, not an originality-approved KSKBL core.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#526174" />
+    </marker>
+    <style>
+      .heading { font: 600 17px Arial, sans-serif; fill: #172b4d; }
+      .body { font: 14px Arial, sans-serif; fill: #34445a; }
+      .note { font: 13px Arial, sans-serif; fill: #5b6878; }
+      .box { stroke: #53677f; stroke-width: 1.5; rx: 10; }
+      .arrow { stroke: #526174; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1120" height="320" fill="#ffffff" />
+  <text x="40" y="38" class="heading">Attributed sequence-feature classifier</text>
+  <text x="40" y="62" class="note">Research prototype only; no core mechanism has passed originality review.</text>
+
+  <rect x="40" y="112" width="190" height="104" fill="#f3f6fa" class="box" />
+  <text x="135" y="151" text-anchor="middle" class="heading">Token sequence</text>
+  <text x="135" y="179" text-anchor="middle" class="body">IDs and valid lengths</text>
+
+  <line x1="232" y1="164" x2="276" y2="164" class="arrow" />
+
+  <rect x="282" y="112" width="220" height="104" fill="#eef5f7" class="box" />
+  <text x="392" y="151" text-anchor="middle" class="heading">Path increments</text>
+  <text x="392" y="179" text-anchor="middle" class="body">Learned embedding; optional clock</text>
+
+  <line x1="504" y1="164" x2="548" y2="164" class="arrow" />
+
+  <rect x="554" y="102" width="286" height="124" fill="#eaf3f0" class="box" />
+  <text x="697" y="141" text-anchor="middle" class="heading">Causal prefix features</text>
+  <text x="697" y="169" text-anchor="middle" class="body">Signature or attributed variants</text>
+  <text x="697" y="194" text-anchor="middle" class="note">State can continue across chunks</text>
+
+  <line x1="842" y1="164" x2="886" y2="164" class="arrow" />
+
+  <rect x="892" y="112" width="188" height="104" fill="#f3f6fa" class="box" />
+  <text x="986" y="151" text-anchor="middle" class="heading">Linear readout</text>
+  <text x="986" y="179" text-anchor="middle" class="body">Final valid prefix → logits</text>
+
+  <text x="40" y="270" class="note">The explicit feature inner product defines a positive-semidefinite kernel on embedded prefixes.</text>
+  <text x="40" y="293" class="note">This established signature construction is an attributed baseline, not an originality claim.</text>
+</svg>

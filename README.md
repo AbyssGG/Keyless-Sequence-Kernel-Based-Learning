@@ -1,10 +1,11 @@
 # Keyless Sequence Kernel-Based Learning
 
 KSKBL is an experimental sequence-modeling research project developed by
-Isvik-Team. Phase 0 has established the research audit and environment
-records. Phases 1–3 remain in progress. No KSKBL core mechanism has passed
-originality review, so reference implementation and learning verification for
-an accepted core have not started.
+Isvik-Team. Phases 0–8 have been exercised at prototype scope, but no candidate
+has passed review as a distinct KSKBL core. The runnable models are attributed
+signature-feature baselines and experimental variants. Read the
+[research whitepaper](docs/WHITEPAPER.md) for the current mathematical scope,
+evidence, and limitations.
 
 The first mathematical diagnostic, K0 (constant-decay accumulation), is
 recorded as a rejected candidate. Its recurrence is a diagonal linear

@@ -1,558 +1,576 @@
-# KSKBL Phase 0 research note
+# KSKBL: Research status and evaluated prototypes
 
-Developed by Isvik-Team  
-Date: 2026-12-04  
-Status: Working research note; not a publication submission
+**Public research whitepaper**
+
+| Field | Value |
+| --- | --- |
+| Developed by | Isvik-Team |
+| Version | 1.0 research draft |
+| Date | 2026-12-06 |
+| Status | Research report; not peer reviewed; no digital object identifier (DOI) assigned |
+
+This document uses concise, evidence-led research writing. It does not imply
+an affiliation with Google or any other research organization.
+
+## Abstract
+
+Keyless Sequence Kernel-Based Learning (KSKBL) is a research project studying
+causal sequence computation under two project-defined constraints: a
+positive-definite kernel on ordered histories must affect inference-time
+state formation, updating, or prediction; and the model must not retrieve
+stored historical token values through query-addressed lookup. This report
+summarizes the mathematical audit, attributed PyTorch prototypes, synthetic
+experiments, hardware checks, and open limits recorded through 2026-12-06.
+The current evidence includes full suites on a central processing unit (CPU),
+one NVIDIA graphics processing unit (GPU) using Compute Unified Device
+Architecture (CUDA), and scoped testing on Intel XPU.
+
+The review rejected K0–K18 as distinct KSKBL core contributions. The
+repository nevertheless contains runnable sequence-classification prototypes
+based on established truncated-signature features and attributed
+log-signature and TensorSketch variants. These implementations demonstrate
+specific mathematical and software properties, not a new accepted
+architecture. Synthetic tasks show that some feature maps can learn narrow
+order-dependent rules. The measured comparisons do not show a general quality
+or speed advantage; on the variable-length order task, the compact gated
+recurrent unit (GRU) was faster than the signature-feature classifiers. CPU
+and one NVIDIA CUDA device have broad test coverage, while Intel XPU
+verification covers only the truncated-signature core. The prior-art search
+is targeted rather than exhaustive, and human originality review remains
+pending.
 
 ## Executive summary
 
-This note records the first KSKBL research and verification work. The project
-seeks a causal sequence model with fixed-size recurrent state and low sequence
-interaction cost. These are objectives, not established properties of a KSKBL
-architecture.
-
-The first minimal candidate, K0, applies a learned element-wise decay to a
-running state and adds the current input. The recurrence is exactly a
-first-order diagonal linear time-invariant state-space model. Its normalized,
-uniform-decay boundary is the cumulative average used by the Average Attention
-Network. K0 was therefore rejected as a KSKBL core. It remains as a small
-PyTorch diagnostic for checking causality, state passing, gradients, and
-experiment recording.
-
-No candidate has passed originality review. A one-seed synthetic task shows
-that this diagnostic can learn a simple one-step memory relation. It does not
-establish broad learning ability, efficiency, or advantage over other models.
-
-A subsequent mathematical review examined predictive-kernel states,
-information-constrained predictive compression, and exact predictive
-equivalence classes. These directions overlap established HSE-PSR/PSRNN,
-predictive rate-distortion, and causal-state work. The finite-horizon marginal
-kernel embedding also lacks a closed update for general processes. The
-hypotheses were rejected as KSKBL core candidates; an exact finite-distribution
-counterexample and source comparisons are recorded in
-research/candidates/K1/DERIVATION.md and research/PRIOR_ART.md.
-
-## Problem and design constraints
-
-Given an input sequence x₁, ..., xₙ, compute a causal output yₜ that depends
-only on inputs through position t. The intended research constraints include
-fixed-size history state, streaming and chunked execution, automatic
-differentiation, and linear sequence-interaction work.
-
-The project also seeks parallel training, low memory traffic, and useful
-learning capacity. Those goals require separate mathematical and empirical
-evidence. A recurrence with linear arithmetic work does not by itself imply
-fast execution or effective memory.
-
-## Prior-art context
-
-The initial search focused on mechanisms closest to fixed-state aggregation.
-The Average Attention Network defines a causal cumulative average over prior
-representations and adds a gating layer. Linear Transformers show how
-kernelized attention can be represented by recurrent sufficient statistics.
-Structured State Space Models establish a broad recurrence/convolution
-framework. RetNet, RWKV, Mamba, Gated Linear Attention, Mamba-2, DeltaNet, and
-Gated Delta Networks add other forms of retention, selection, or memory
-updates. These families make variable naming or a simple parameter reduction
-insufficient evidence of a distinct contribution.
-
-The targeted source review and candidate-by-candidate comparisons are in
-research/PRIOR_ART.md. The review includes sequence-kernel-derived recurrence,
-Recurrent Kernel Networks, and the November 2026 Kernel Ridge Attention
-preprint, in addition to established attention and state-space families. The
-search remains incomplete and does not establish global novelty. The KRA
-preprint's experimental claims have not been independently reproduced.
-
-Other recent results narrow nearby claims. Liu et al. (2026) give a
-constant-memory linear-attention state whose exact read expands to
-query-to-historical-key retrieval; it therefore does not meet KSKBL's strict
-Keyless definition. Mandal and Gottwald (2025) fit data-informed random
-features and ridge readouts for complete-state Markov dynamics, equivalent
-to finite-feature kernel ridge regression over those states. Their repeated
-one-step predictor does not define a separate history-state update
-for arbitrary input sequences; it is close prior art for that restricted
-Markov-state task. This scope distinction does not reject its forecasting
-method. Neither source's reported experiments were reproduced here. See
-`research/CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md` and
-`research/HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md`.
-
-Kernel Kalman filtering, RKHS dynamical models, and kernel analog forecasting
-also predate KSKBL. They establish kernel-feature state filtering, kernelized
-causal dynamics, and delay-window kernel prediction, respectively. Streaming
-KAF further shows how random Fourier features and finite covariance
-statistics can produce a forecast model whose inference cost is independent
-of training-set size when its approximation dimensions are fixed. These
-methods differ from a general learned recurrent sequence architecture in
-their objectives, kernel domains, and state contracts. Compare the full
-update, readout, learning rule, and inference-time memory. See the screens in
-`research/KERNEL_KALMAN_FILTER_2003_SCREEN.md`,
-`research/KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md`,
-`research/KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md`, and
-`research/STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md`.
-SPARE (Wan et al., 2026) provides adjacent prior art for low-rank compression
-of recurrent states, including Mamba-2 states that do not use token-addressed
-retrieval. It is a post-training state-compression method, not a
-sequence-kernel learner. Its reported experiments have not been reproduced;
-see `research/SPARE_PRIOR_ART_SCREEN.md`.
-
-Inui et al. (2026) apply a kernel mean embedding to the empirical occupation
-measure of oscillatory recurrent hidden states and classify complete
-sequences with a linear readout. Gaussian random Fourier features provide a
-finite representation. This is prior art for kernelized recurrent-trajectory
-readouts and phase-shift robustness; it does not specify a causal next-token
-state transition. The occupation embedding is invariant to reordering the
-hidden-state list, even though the recurrent dynamics may encode input order.
-The official short conference paper was inspected, but its experiments were
-not reproduced.
-
-Yun et al. (2026) use order-specific homogeneous polynomial-kernel sections
-at learnable centers to parameterize truncated Volterra filters in
-convolutional image and video models. This is direct prior art for compact
-learned-center higher-order kernel atoms. The paper does not define a causal
-prefix-state update or sequence kernel over histories; it is component-level
-overlap, not complete-model equivalence to KSKBL. The arXiv equations were
-inspected, but results were not reproduced.
-
-Other prior work approaches sequence learning through recurrent kernel
-machines. Liang et al. derive a fixed-decay memory update in the linear-kernel
-case and obtain an LSTM-like model with input-dependent gates. Under tied
-decay and a restricted input map, K0 falls within the linear update's
-subfamily. Recurrent kernel networks derive sequence features from substring
-kernels, while GP-LSTM kernels encode recurrent-network inductive biases.
-These results do not make the complete models identical to K0, but they rule
-out treating kernel-derived recurrent memory as a new general principle.
-([Liang et al., 2019](https://papers.nips.cc/paper_files/paper/2019/file/7e9e346dc5fd268b49bf418523af8679-Paper.pdf),
-[Chen et al., 2019](https://proceedings.neurips.cc/paper_files/paper/2019/hash/d60743aab4b625940d39b3b51c3c6a78-Abstract.html),
-[Al-Shedivat et al., 2017](https://www.jmlr.org/papers/v18/16-498.html))
-
-Adjacent work derives recurrent memory from kernel interpolation and studies
-temporal latent dynamics in restricted kernel machines. Parallel diagonal to
-dense recurrence has also been studied through fixed-point RNNs. These papers
-do not establish an equivalence with K0, but they constrain future claims
-about kernel-based memory or parallel recurrent computation.
-([Iatropoulos et al., 2022](https://proceedings.neurips.cc/paper_files/paper/2022/hash/e55d081280e79e714debf2902e18eb69-Abstract-Conference.html),
-[Pandey et al., 2022](https://www.esann.org/sites/default/files/proceedings/2022/ES2022-120.pdf),
-[Movahedi et al., 2025](https://openreview.net/forum?id=KT8y9pFgJE))
-
-Recent adjacent work further narrows the design space. Lattice derives
-orthogonal, state-dependent memory-slot writes from online cache compression.
-OHSVGP updates kernel matrices through HiPPO-based recurrent inducing memory.
-SelectLTI places input-dependent modulators around a fixed LTI state-space
-operator, and MaRK conditions state-space operator parameters from context.
-These methods address different objectives and are not claimed to be
-equivalent to K0. They do mean that orthogonal writes, recurrent kernel
-statistics, simple gates around LTI recurrences, or context-conditioned SSM
-operators need direct mathematical comparison before any novelty claim.
-([Karami et al., 2025](https://arxiv.org/abs/2504.05646),
-[Chen et al., 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c402501846f9fe03e2cac015b3f0e6b1-Abstract-Conference.html),
-[Gwak et al., 2026](https://openreview.net/pdf?id=sUzfGWAzOy),
-[Omer et al., 2026](https://arxiv.org/abs/2610.09092))
-
-In its temporal online setting, OHSVGP also meets the project's broad
-operational Keyless, Sequence, Kernel-Based, and Learning predicates by
-equation-level inference. It is direct prior art for that broad category,
-although its model is an online variational Gaussian process rather than
-the target deterministic neural architecture. This model-class distinction
-does not erase the shared recurrent kernel-functional mechanism. The GP
-kernel acts on process inputs; explicit causal HiPPO functionals of latent
-history and their kernel covariances drive posterior updates and prediction.
-The paper does not define a pairwise kernel over observed complete histories
-or an arbitrary observed-prefix feature lift. This scopes the formalization
-without erasing the broad prior-art overlap. Its dense
-variational covariance requires \(O(M^2)\) retained storage for \(M\)
-inducing variables. In the [arXiv v4 full text](https://arxiv.org/abs/2502.08736),
-Appendix E Algorithm 2 also appears to omit inverse factors required by the
-main-text Gaussian transport definition; the released implementation has
-not been checked, so this is recorded as a printed-equation inconsistency.
-
-The term keyless also has direct prior art. Keyless Attention replaces the key
-projection with a learned value-space routing map but retains query-conditioned
-pairwise softmax attention. Interdomain Attention combines kernel query/key
-features with SSM-compressed memory and query-conditioned retrieval. Neither is
-the K0 recurrence, but both constrain future claims about key removal or
-kernel-feature recurrent memory. MemSizer uses compact sequence projections
-and parametric memory keys; Contextual Priority Attention uses global-context
-token scoring followed by sparse aggregation. These models solve different
-problems, and their reported results have not been independently reproduced
-here. ([Gao and Xu, 2026](https://arxiv.org/abs/2606.21848),
-[Kiyohara et al., 2026](https://arxiv.org/abs/2605.24330),
-[Zhang and Cai, 2022](https://aclanthology.org/2022.emnlp-main.24/),
-[Ben Khaled and Monticolo, 2026](https://doi.org/10.1038/s41598-025-32639-x))
-
-HiPPO Functional Memory (2026 preprint) adds adjacent prior art for
-kernel-smoothed Legendre functionals, a Gram-corrected finite-rank history
-representation, and coordinate-based RKHS reads. Its complete encoder still
-uses query-key self-attention before the functional write. The published
-operator processes a supplied observation support; the inspected equations
-do not give an exact append recurrence for its support-dependent
-normalization. The functional-memory operator itself uses coordinate-based
-reads rather than token-address retrieval and is direct mechanism-level prior
-art for a kernel-dependent Keyless history operator. The full encoder also
-uses query-key self-attention; this is not complete-model equivalence to
-KSKBL. ([Guo and Feng, 2026](https://arxiv.org/abs/2611.28465))
-
-Memory-weighted path signatures are an especially close boundary for the
-intended KSKBL core. The exponentially weighted signature (EWS) defines a
-learnable causal tensor feature with a matrix generator, causal clock,
-ordered higher levels, a PSD kernel-equivalent feature readout, and an
-associative scan. The Volterra signature defines kernel-weighted ordered
-path interactions and a positive-semidefinite path kernel. They are not
-asserted equivalent to an unspecified complete KSKBL learner, but a new
-candidate cannot claim novelty from those mechanisms alone. The two feature
-families coincide at depth one for matching exponential weighting and differ
-at higher levels. See the equation-level screens in
-research/EWS_PRIOR_ART_SCREEN.md and
-research/VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md.
-
-Kernel state-space (KSS) models provide another direct family-level
-precedent ([Siyahjani et al., 2014](https://doi.org/10.1109/ICME.2014.6890330);
-[Motiian et al., 2017](https://doi.org/10.1109/TCSVT.2016.2606998)). They
-combine a finite-dimensional latent linear recurrence with
-an RKHS-valued observation model, use kernel PCA and recursive updates for
-online estimation, and apply a Binet–Cauchy construction to compare modeled
-trajectories. The 2017 formulation also derives kernel parity-space residuals
-for online segmentation. This is not a Transformer with its Key projection
-removed. It rules out broad novelty claims based only on a fixed causal state,
-an RKHS observation map, and no token-addressed history retrieval. The
-published human-interaction recognition system is not claimed to be
-equivalent to an unspecified KSKBL learner. The observation kernel and the
-separate kernel over KSS models have different domains. See
-research/KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md.
-
-Kernel Dynamical Modeling (Ralaivola and d'Alché-Buc, NIPS 2003) is earlier
-prior art for nonlinear time-series prediction through affine dynamics in an
-RKHS observation feature space, followed by a learned preimage regressor.
-This blocks broad novelty claims for causal prediction from a kernel feature
-state. Its finite-sample basis and fixed-delay/vector domain do not establish
-complete-model equivalence to a general KSKBL architecture. See
-research/KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md.
-
-Exact realization of linear discrete history analyses is another relevant
-boundary. Zhou et al. characterize when a prescribed history projection is
-closed under transport, derive minimum linear state augmentations on finite
-horizons, and give a Meixner specialization with an \(O(N)\) per-input
-update. The result does not define a positive-definite kernel or a learning
-objective, so it is prior art for state realization rather than a complete
-KSKBL learner. Its order-one update is a rescaled exponential smoother; its
-coordinate condition number increases with state order. See
-research/DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md.
-
-Automata-based string sequence kernels are also established. Bellaouar et
-al. (2017, 2021) report subsequence features represented with weighted
-automata and pairwise string-kernel evaluation through automata intersections.
-The 2021 article formalizes and generalizes the earlier conference framework.
-The publisher abstracts do not establish a fixed-width causal prediction
-state, and the full equations were unavailable for this review. See
-research/WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md.
-
-## K0 mathematical diagnostic
-
-Let B be batch size, N sequence length, D input and output width, H state
-width, and L the number of stacked diagnostic layers. The implemented
-candidate has no input or output projections, so H = D. For each batch item,
-the state sₜ is in Rᴴ and the input xₜ is in Rᴰ. A learned vector ρ defines
-λ = sigmoid(ρ), with λ in (0, 1)ᴴ.
-
-For each position t:
-
-    sₜ = λ ⊙ sₜ₋₁ + xₜ
-    yₜ = sₜ
-
-The initial state is zero for a new sequence. A caller may pass the final
-state of a preceding chunk. With a zero initial state, unrolling gives:
-
-    yₜ = Σⱼ₌₁ᵗ diag(λ)ᵗ⁻ʲ xⱼ
-
-This is the impulse response of a diagonal linear time-invariant state-space
-model. In the conventional notation
-
-    sₜ = A sₜ₋₁ + B xₜ
-    yₜ = C sₜ + D xₜ
-
-choose A = diag(λ), B = I, C = I, and D = 0. The resulting equations are
-identical to K0. This exact relation is the primary reason K0 was rejected.
-
-K0 is also a per-channel rescaling of simple exponential smoothing. Let
-α = 1 − λ and mₜ = α ⊙ sₜ. Then mₜ = α ⊙ xₜ + λ ⊙ mₜ₋₁, the classical
-first-order exponential smoothing update. Because α is nonzero for the
-implemented λ range, the state and output rescaling is invertible. Diagonal
-linear recurrent models and state-space filters provide additional direct
-prior art for this mechanism.
-
-Lei et al. (2017) also derive a String Kernel NN with first-order state
-c₁[t] = λ c₁[t−1] + W⁽¹⁾xₜ. For n = 1, W⁽¹⁾ = I, identity activation, and
-a learned constant-decay vector, this matches K0 exactly. The
-full String Kernel NN includes higher-order n-gram states and is not identical
-to K0.
-
-If the decay is set to one and the cumulative sum is divided by t, the
-aggregation becomes a causal uniform average. This is a boundary variant:
-the implemented sigmoid parameterization keeps λ strictly below one in real
-arithmetic. The Average Attention Network uses a cumulative average and a
-separate gating layer; K0 does not reproduce that full architecture.
-
-### Causality and chunking
-
-The recurrence is causal because yₜ depends only on sₜ₋₁ and xₜ. Splitting a
-sequence into chunks preserves the result when the final state of one chunk
-initializes the next. Resetting the state to zero starts an independent
-sequence.
-
-Each step is an affine map fₜ(s) = aₜ ⊙ s + bₜ. Composition is associative:
-
-    (a₂, b₂) after (a₁, b₁)
-      = (a₂ ⊙ a₁, a₂ ⊙ b₁ + b₂)
-
-This permits an associative scan in principle. The checked implementation is
-a serial PyTorch reference and does not implement or benchmark a parallel
-scan.
-
-### Complexity
-
-The following costs cover the recurrence without projections. For this
-candidate H = D.
-
-| Quantity | Cost |
+| Question | Current finding |
 | --- | --- |
-| Forward sequence interaction | O(LBNH) |
-| Backward sequence interaction | O(LBNH) |
-| Training forward and backward | O(LBNH) |
-| Full-sequence prefill | O(LBNH) |
-| One-token inference | O(LBH) |
-| Recurrent state across layers | O(BLH) |
-| Decay parameters | O(LH) |
-| Final sequence output | O(BND) |
-| Eager training activations | O(LBN(H + D)) |
+| Is there an accepted KSKBL core? | No. No candidate has passed review as a distinct core mechanism. |
+| What can be run? | Native PyTorch sequence classifiers using truncated path-signature features and attributed variants. |
+| What do the experiments show? | Narrow synthetic-task results only. They do not establish general learning ability or superiority. |
+| What do the hardware checks show? | CPU and one NVIDIA CUDA device have broad suite results. XPU validation is limited to one core path. |
+| What remains unresolved? | Broader prior-art coverage, stronger tasks, optimized and compute-matched baselines, cross-device evaluation, and human review. |
 
-These expressions separate sequence interactions from projections. A dense
-D-to-H input projection and H-to-D output projection would add
-O(LBNDH + LBNHD) work and O(LDH + LHD) parameters. K0 has no such projections.
-The expressions describe arithmetic and tensor sizes, not measured latency.
+The repository preserves the derivations, failed candidates, raw results,
+test gaps, and source provenance. Use the [repository and research index](INDEX.md)
+for navigation and the [research log](../research/RESEARCH_LOG.md) for the
+chronological record.
 
-## Implementation and verification
+## 1. Introduction
 
-The implementation is in kskbl/candidates/constant_decay.py. It uses native
-PyTorch and provides full-sequence, one-token, and chunk interfaces with an
-explicit recurrent state. It is marked as a diagnostic candidate, not an
-accepted KSKBL core.
+KSKBL investigates whether causal sequence models can organize information
+from an ordered prefix in a compact state, use a sequence kernel as part of
+inference, and avoid query-addressed retrieval of stored token contents. The
+project also studies memory use, numerical behavior, streaming execution, and
+hardware portability.
 
-Forty-three CPU test cases passed. They check explicit recurrence results across
-dimensions and floating-point types, causality under future-input perturbation,
-equivalence of full, step, and chunk execution from zero and nonzero states,
-the simple-exponential-smoothing state rescaling identity, arbitrary chunk
-boundaries, matching full and chunked gradients, channel independence, empty
-chunks, state reset, batch independence, non-contiguous inputs, finite
-long-sequence accumulation, zero and single-token inputs, parameter save/load,
-input and parameter gradients, and invalid shapes, devices, dtypes, sizes, and
-decay values. CPU float16, bfloat16, float32, and float64 recurrence behavior
-was exercised. This does not establish mixed-precision training or
-performance. Pyink left eight Python files unchanged, Pylint reported 10.00/10,
-Mypy found no issues in eight source files, and pip check found no broken
-requirements. PyTorch emitted a warning because NumPy was not installed; the
-implementation does not use NumPy.
+These are research questions, not achieved properties of an accepted KSKBL
+architecture. The current code evaluates established feature constructions
+and project-specific adaptations. The project does not currently provide a
+language model or a general-purpose sequence-generation model.
 
-## Synthetic learning check
+This report has four purposes:
 
-A small probe used the recurrence to predict the preceding scalar in
-independent Gaussian sequences. The training set contained 128 sequences and
-the held-out set contained 32 sequences; each sequence had length 64. Adam
-trained three parameters for 160 steps using seed 20261204.
+1. Define the project’s working mathematical admission criteria.
+2. Explain the implemented feature-map baseline and its computational cost.
+3. Summarize reproducible evidence without extending claims beyond the
+   measured tasks and devices.
+4. Make rejected ideas, attribution boundaries, and open validation work
+   visible to public readers.
 
-The learned decay was 0.17546. Held-out mean squared error was 0.030084,
-compared with 0.997337 for a zero predictor. Training took approximately
-0.23 seconds on the tested CPU, but this timing is not a latency benchmark.
-This result only checks that gradients can tune a simple memory timescale on
-this task. It is not evidence of general sequence-learning ability or
-architectural advantage. The raw record is results/lag_one_cpu.json.
+## 2. Problem statement and working definitions
 
-## Environment and reproducibility
+Let \(X_t\) take values in an observation space \(\mathcal{X}\), and let
+\(H_t=(X_1,\ldots,X_t)\) be the ordered history through step \(t\). A causal
+output \(Y_t\) must be a function of \(H_t\) only. For stochastic prediction,
+this means \(Y_t\) is measurable with respect to
+\(\mathcal{F}_t=\sigma(X_1,\ldots,X_t)\). A task is sequence-sensitive when
+permuting the same observations can change the correct output.
 
-The run used Windows 11, build 26200, Python 3.14.7, and PyTorch 2.15.0+cpu.
-The CPU was an Intel Core Ultra 7 270K Plus with AVX2 and 24 logical
-processors. Windows reported 47.4 GiB of physical memory, Intel Graphics, and
-an NVIDIA GeForce RTX 5080. The experiment used CPU only. CUDA and XPU were
-unavailable in the installed CPU-only PyTorch build; accelerator execution
-was not tested.
+The terms below are project-specific audit definitions. They are not claims
+that the concepts or definitions are new.
 
-The repository was not initialized as a Git repository, so the experiment
-has no commit ID. No repository license was present or selected. No
-third-party source code, figures, datasets, weights, or benchmark results were
-copied into this work. Dependency versions and license metadata are recorded
-in THIRD_PARTY_NOTICES.md and research/third_party_inventory.json.
+### 2.1 Keyless
 
-## Limitations and research status
+For this project, a mechanism is operationally keyless when inference does not
+retrieve historical token values by scoring the current input against
+token-indexed addresses or keys. This definition is broader than “remove the
+Key projection” and does not, by itself, imply originality. Existing
+address-free recurrences and kernel sequence models remain relevant prior art.
 
-K0 is not an original KSKBL mechanism and must not be presented as one. Its
-state is a restricted linear recurrence; the reference loop is not a
-parallel-scan implementation. The learning check uses one seed and one
-univariate synthetic task. No architecture comparison, performance benchmark,
-long-range retrieval study, mixed-precision check, or accelerator run was
-performed.
+### 2.2 Sequence
 
-The prior-art audit is targeted, not exhaustive. Human review by the project
-owner is pending. The complete derivation, similarity assessment, source
-provenance, and AI-use record are maintained in research/candidates/K0/,
-research/SIMILARITY_AUDIT.md, research/PROVENANCE.md, and research/AI_USAGE.md.
+A sequence is an ordered history. The model must preserve order whenever the
+task depends on order. A permutation-invariant terminal summary is suitable
+only for tasks whose target is also permutation invariant.
 
-## Next research gate
+### 2.3 Kernel-based
 
-A new candidate should begin with a concrete causal sequence task and explicit
-state, compute, and learning requirements. Its mathematical mechanism must be
-derived from those requirements and compared with the recurrent, state-space,
-attention, and fixed-state aggregation families before it is treated as a
-KSKBL candidate. If that comparison finds no substantive distinction, the
-candidate should be rejected or retained only as a named baseline.
+A kernel \(k: \mathcal{U}\times\mathcal{U}\to\mathbb{R}\) must be symmetric
+and positive semidefinite on its stated domain. Equivalently, the model may
+use an explicit feature map \(\phi\) for which
+\(k(u,v)=\langle\phi(u),\phi(v)\rangle\). For a KSKBL core, this kernel or
+feature map must materially determine inference-time history-state
+formation, state updating, or prediction readout. A kernel used only in a
+training loss or post-hoc analysis does not meet this criterion.
 
-## Conclusion
+### 2.4 Learning
 
-Phase 0 established the research-integrity records, environment metadata,
-style configuration, and a reproducible CPU diagnostic. The first concrete
-candidate was rejected after its mathematical relationship to established
-state-space and average-aggregation mechanisms was made explicit. The project
-remains in research and development, with no accepted core algorithm and no
-claim of originality or performance advantage.
+The implemented learner fits task parameters from data through a specified
+objective. Merely assigning a kernel to an already-defined recurrent state
+after the fact does not make the inference mechanism kernel-based.
+
+The full audit contract, including domain, causality, and kernel-scope
+boundaries, is in [Working mathematical definition](../research/FOUNDATIONS.md).
+
+## 3. Research objectives and constraints
+
+The project studies causal sequence models with compact recurrent state,
+streaming and chunked execution, automatic differentiation, and low
+sequence-interaction cost. It also aims to support parallel training and
+common accelerators through native PyTorch operations.
+
+These objectives are evaluated separately. Linear arithmetic in sequence
+length does not establish low latency. A fixed-size state does not establish
+adequate information capacity. Removing an attention matrix does not establish
+useful learning ability. The research records therefore distinguish:
+
+- Mathematical properties proved from the update rule.
+- Correctness properties checked in code.
+- Learning results measured on specified datasets.
+- Performance measured under a stated device and protocol.
+- Originality conclusions limited to the reviewed sources.
+
+The project’s core implementation policy is native PyTorch, Intel-first
+validation, and hardware-agnostic mathematics. No CUDA-only extension is
+required by the current feature baseline.
+
+## 4. Candidate review and attribution
+
+The candidate ledger currently has no distinct KSKBL core proposal. The
+disposition is intentionally separate from whether a diagnostic or
+attributed method is useful to implement.
+
+| Work | Current status | Scope of the finding |
+| --- | --- | --- |
+| K0–K18 | Rejected as distinct KSKBL cores | Candidate-specific derivations and prior-art comparisons are preserved under [research](../research/ORIGINALITY.md). The finding does not mean every candidate is mathematically identical to every cited method. |
+| K0 | Rejected; retained as a diagnostic | Its constant-decay recurrence is exactly a diagonal linear time-invariant state-space recurrence and is related by state rescaling to simple exponential smoothing. |
+| K13 / truncated signature | Attributed baseline | The path-signature feature map and its update are established mathematics. It is implemented to study correctness and task behavior, not claimed as an original KSKBL mechanism. |
+| E1 / log-signature | Attributed adaptation | Uses established depth-two log-signature coordinates. Its compact coordinates change the explicit feature inner product and linear readout class; no originality claim is made. |
+| E2 / selective TensorSketch | Attributed adaptation; potential overlap | Allocates sketching to selected signature components. TensorSketch and projected signature features are prior art. The project result is a scoped implementation and task comparison. |
+| E3 / CountSketch readout | Experimental variant; potential overlap | Sketches the top-level readout features. It still computes the dense signature state, so it does not establish state-memory or core-compute reduction. |
+| E4 / recursive TensorSketch state | Experimental adaptation; potential overlap | Recursively maintains a sketched higher-order signature representation. Recursive TensorSketch signature features have prior art; E4 is not admitted as a distinct core. |
+
+The audit is targeted, not exhaustive. It searches for equation-level
+matches, special cases, parameter and state reparameterizations, and
+computation-graph equivalence. A “distinct candidate” would indicate a
+scoped finding in the reviewed material, not proof of global novelty. The
+[originality ledger](../research/ORIGINALITY.md), [similarity audit](../research/SIMILARITY_AUDIT.md),
+and [prior-art register](../research/PRIOR_ART.md) contain the detailed
+candidate records.
+
+## 5. Related work
+
+The project sits among several established lines of sequence research:
+
+- Self-attention models form query-conditioned interactions among sequence
+  positions [1].
+- Linear-attention and state-space approaches reorganize sequence
+  computation into recurrent or structured operators [2, 3, 4].
+- Average aggregation, recurrent gating, and selective state updates provide
+  established fixed-state or near-linear sequence mechanisms [5, 9, 11].
+- Path signatures and signature kernels provide order-sensitive feature
+  constructions for sequentially ordered data [6, 7].
+- Recurrent signature learning is direct prior art for learned recurrent
+  sequence-kernel models [8].
+- TensorSketch and related random-feature methods provide established
+  approximations to polynomial feature maps [10]. The recursive
+  TensorSketch-signature construction used by E4 has direct prior art in
+  KSig [12].
+
+These families are not interchangeable, and a family-level resemblance does
+not establish complete-model equivalence. Each candidate record states the
+compared equations and the limits of the comparison. The literature screen
+also covers kernel state estimation, predictive-state methods, weighted
+automata, higher-order attention, recurrent-state compression, and other
+adjacent work. See [Prior art](../research/PRIOR_ART.md) and its linked
+source-specific screens.
+
+## 6. Attributed mathematical baseline
+
+The principal reference implementation maps token sequences to paths and
+computes a truncated path signature for each valid prefix. Let
+\(\Delta x_t\in\mathbb{R}^{d}\) denote the path increment at step \(t\).
+For truncation depth \(M\), let \(S_t^{(k)}\) be the degree-\(k\) signature
+component after processing that increment. With an empty-path initial state,
+
+\[
+S_0^{(0)}=1,\qquad S_0^{(k)}=0\quad (k>0).
+\]
+
+The standard update is
+
+\[
+S_t^{(k)}
+=
+\sum_{j=0}^{k}
+S_{t-1}^{(k-j)}
+\otimes
+\frac{(\Delta x_t)^{\otimes j}}{j!},
+\qquad 0\leq k\leq M.
+\]
+
+The prefix feature map is
+
+\[
+\phi_M(x_{1:t}) =
+\left(S_t^{(0)},S_t^{(1)},\ldots,S_t^{(M)}\right).
+\]
+
+It induces the finite feature kernel
+
+\[
+K_{M,\theta}(u,v)
+=
+\left\langle
+\phi_M(E_\theta(u)),\phi_M(E_\theta(v))
+\right\rangle,
+\]
+
+where \(E_\theta\) maps tokens to path increments using learned embeddings
+and may append a clock coordinate when configured. For any finite histories
+\(u_1,\ldots,u_n\) and coefficients \(c_1,\ldots,c_n\),
+
+\[
+\sum_{i,j=1}^{n}c_i c_j K_{M,\theta}(u_i,u_j)
+=
+\left\|\sum_{i=1}^{n}c_i\phi_M(E_\theta(u_i))\right\|^2
+\geq 0.
+\]
+
+Thus the induced kernel is positive semidefinite by construction. The model
+uses the explicit feature vector and does not materialize a pairwise
+sequence-kernel matrix. The embedding and readout are learned end to end.
+
+This is an attributed implementation of established signature features. The
+positive-definiteness argument validates the feature inner product; it does
+not establish originality, characteristicness on unrestricted histories, or
+adequate task capacity. See [Signature-feature baseline](SIGNATURE_BASELINE.md)
+for input contracts, masking behavior, gradients, and detailed complexity.
+
+## 7. Prototype architecture
+
+The sequence classifier follows this data path:
+
+![KSKBL attributed research prototype data path](figures/sequence_feature_pipeline.svg)
+
+Token embeddings, the signature recurrence, optional clock increments,
+log-signature coordinates, TensorSketch maps, and linear readouts are
+implemented as PyTorch research prototypes. The exact signature core exposes
+causal prefix features and state-aware step and chunk operations. Classifier
+models currently perform final-prefix sequence classification; they are not
+autoregressive language models.
+
+The E1–E4 variants isolate changes to feature representation or computation.
+Their code and results are kept attributable and are not presented as an
+original KSKBL core. The E3 readout compression does not remove the dense
+signature state. E4’s recursive TensorSketch form reduces selected state
+coordinates in specified experiments, but its recurrence is established
+prior art and remains an experimental adaptation.
+
+## 8. Computational complexity
+
+Let \(B\) be batch size, \(N\) the padded sequence length, \(D\) embedding
+width, \(d\) path dimension, \(M\) truncation depth, \(H\) the signature
+feature width, \(L\) the number of stacked sequence cores, \(V\) vocabulary
+size, and \(C\) class count. The current classifier uses one core, so \(L=1\).
+For the exact truncated signature,
+
+\[
+H=\sum_{k=0}^{M}d^k.
+\]
+
+One core update computes \(k+1\) tensor-product terms at degree \(k\). Its
+per-token cost is
+
+\[
+O\!\left(B\sum_{k=0}^{M}(k+1)d^k\right).
+\]
+
+For \(L\) similar stacked cores, the full-sequence cost is
+
+\[
+O\!\left(LBN\sum_{k=0}^{M}(k+1)d^k\right)
+\]
+
+For fixed \(M\) and \(d>1\), this is commonly summarized as
+\(O(LBNMH)\); the explicit sum is more informative for concrete
+configurations. This repository currently uses \(L=1\). Token embedding
+adds \(O(BND)\) data movement, and the final linear classifier adds
+\(O(BCH)\) arithmetic.
+
+The exact recurrent state across a batch uses \(O(BLH)\) values. Returning
+all prefix features materializes \(O(BNH)\) output values for the current
+single-core classifier. Reverse-mode training retains intermediate tensors
+with a reference upper-order \(O(LBNMH)\) storage requirement, in addition
+to outputs and embeddings. The signature recurrence has no trainable
+parameters. For the current classifier, embedding and readout parameters
+scale as \(VD+C(H+1)\), apart from configuration-dependent buffers.
+
+The formulas describe arithmetic and tensor sizes, not latency. The current
+reference loops over tokens in PyTorch and does not implement an associative
+parallel scan or fused kernel. The state width grows exponentially with
+truncation depth when \(d>1\). A linear sequence-length bound therefore does
+not imply a practical long-context advantage.
+
+## 9. Validation and experimental method
+
+### 9.1 Correctness checks
+
+The repository maps project test requirements to executable evidence in
+[Test coverage](../research/TEST_COVERAGE.md). The recorded full-suite
+results are:
+
+| Environment | Result | Scope |
+| --- | --- | --- |
+| CPU, PyTorch 2.15.0+cpu | 148 passed, 31 skipped | Core correctness, state/chunk behavior, gradients, models, and synthetic utilities; accelerator-only checks are skipped. |
+| CUDA, PyTorch 2.15.0+cu132 | 181 passed, 1 skipped | One NVIDIA GeForce RTX 5080. Includes parity, gradients, chunking, edge cases, and finite 16-bit floating-point (FP16) and brain floating-point (BF16) execution for scoped paths. |
+| Intel XPU, PyTorch 2.15.0+xpu | 149 passed, 30 skipped | One Intel graphics device. The supported verification is limited to truncated-signature forward/state/gradient parity and chunking. |
+
+A finite FP16/BF16 forward pass is not a full mixed-precision training
+validation. The XPU E2/E4 and log-signature probes did not complete within
+bounded waits and remain unverified. AMD Radeon Open Compute (ROCm) and Apple
+Metal Performance Shaders (MPS) were not tested.
+These results are specific to the recorded software and devices.
+
+### 9.2 Synthetic sequence-order comparison
+
+The variable-length order task contains one A and one B token, with random
+distractors and lengths from 8 through 24. The label indicates whether A
+precedes B. Each example is paired with its reversal; reversal pairs are
+disjoint across training and test sets. The CPU comparison uses three seeds,
+1,024 training pairs, 512 held-out pairs per seed, full-batch Adam, 201
+updates, and near-matched parameter counts. The conditions are exact
+signature, log-signature, two E2 sketch widths, GRU, and a compact causal
+Transformer.
+
+| CPU condition | Trainable parameters | Mean test accuracy | Mean batch-one median (ms) | Mean batch-128 median (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Exact signature | 43 | 0.9893 | 2.885 | 3.555 |
+| Log-signature | 31 | 1.0000 | 1.438 | 1.635 |
+| E2, R=4 | 39 | 1.0000 | 2.806 | 3.162 |
+| E2, R=8 | 47 | 0.9997 | 2.824 | 3.199 |
+| GRU | 52 | 1.0000 | 0.385 | 0.766 |
+| Causal Transformer | 44 | 0.5065 | 0.206 | 0.947 |
+
+This task is simple and may saturate. The Transformer control did not fit it
+under the fixed small configuration. Parameter counts are similar, but
+floating-point operation counts are not matched. Signature, log-signature,
+and E2 classifiers were slower than the compact GRU at both measured batch
+sizes. The result supports no
+general quality or speed ranking. The CUDA repeat used the same task with
+three additional seeds; mean test accuracies were 0.9893, 1.0000, 1.0000,
+0.9997, 1.0000, and 0.5046 in the same row order. Its eager classifier
+comparison also found no speed advantage over the GRU. Raw CPU and CUDA
+records are available in
+[phase8_comparative_evaluation.json](../results/phase8_comparative_evaluation.json)
+and [phase8_cuda_evaluation.json](../results/phase8_cuda_evaluation.json).
+
+### 9.3 Fixed-feature associative-recall diagnostic
+
+A separate CPU experiment froze token embeddings to one-hot vectors and
+trained only a linear readout on a four-key, four-value associative-recall
+task. Eighteen of 24 key-value mappings were used for training and six were
+held out; each condition used three split/initialization seeds. Depth-three
+signature features reached mean held-out accuracy \(0.872\pm0.049\), above
+the test-split count-only oracle \(0.444\pm0.039\). Depth-two signature,
+depth-two log-signature, and the tested E2 variants remained near the
+train-fitted count-only baseline.
+
+This is evidence that the specified depth-three feature/readout pair uses
+sequence information beyond token counts on this finite task. The feature
+width and parameter budget differ substantially across conditions. Only 24
+mappings exist, and there are three runs. It is not an equal-budget result,
+a general associative-recall claim, an end-to-end embedding result, or
+evidence of an original mechanism. See the
+[diagnostic report](../research/ASSOCIATIVE_RECALL_CAPACITY_DIAGNOSTIC.md)
+and raw [result record](../results/associative_recall_one_hot.json).
+
+### 9.4 E4 state-sketch experiment
+
+E4 maintains a fixed TensorSketch representation of the degree-three
+signature state rather than materializing the corresponding dense level. In
+one three-split fixed-feature task, a sketch width of 512 reduced the
+reported state coordinates by 43.9% and reached mean held-out accuracy
+0.788, compared with 0.872 for the exact depth-three signature condition.
+A CPU pilot across path dimensions 10, 16, 24, and 32 measured 1.3%–48.5%
+lower median core-forward time than the repository’s dense reference for
+the tested shapes.
+
+These measurements are scoped to those experiments and a local reference
+implementation. They do not establish lower training memory, lower total
+network latency, a speed advantage over optimized alternatives, or a
+distinct algorithm. E4 is an attributed experimental adaptation with
+potential overlap. See the [E4 record](../research/candidates/E4_RECURSIVE_TENSORSKETCH_STATE.md)
+and [raw results](../results/recursive_signature3_tensorsketch.json).
+
+## 10. Performance and hardware interpretation
+
+The CUDA core benchmark measured 24 conditions across four feature cores,
+two batch sizes, and three sequence lengths. Each mode used three warmups and
+15 synchronized samples; the report stores median, nearest-rank p95, minimum,
+maximum, throughput, state bytes, and allocator peak memory. It measured
+feature-core forward and forward/backward paths only. It did not measure
+floating-point operations (FLOPs), energy, compilation, decode, prefill, or
+time to first token. See
+[sequence_core_device_performance.json](../results/sequence_core_device_performance.json).
+
+The complete-classifier comparison and core-only benchmark answer different
+questions. Neither establishes a performance advantage over tuned
+state-of-the-art systems. Mamba, Mamba-2, RWKV, RetNet, and other official
+large sequence baselines were not configured in the recorded environment.
+The compact GRU comparison is a small control, not a substitute for a
+carefully tuned external benchmark.
+
+## 11. Reproducibility and data
+
+The code, test records, and raw experiment outputs are in the public
+repository. For the CPU environment, the documented setup and suite command
+are:
+
+    python -m pip install -r requirements-cpu.lock
+    python -m pip install -e . --no-deps
+    python -m pytest
+
+The hardware-specific environment and experiment procedures are documented
+in [reproducibility](REPRODUCIBILITY.md),
+[CUDA validation](../research/CUDA_VALIDATION.md),
+[XPU validation](../research/XPU_VALIDATION.md), and the linked experiment
+reports. The [test and data index](TEST_DATA_INDEX.md) maps test modules,
+synthetic experiment scripts, raw JSON/CSV results, and open validation
+groups. The current open-test register contains 54 independent validation
+groups; this count is a work queue, not a fraction of tests passed.
+
+Experiment JSON records include seeds, configuration, software and hardware
+metadata, Git references, worktree state, and source hashes where available.
+Many records identify a dirty working tree, so a commit ID alone does not
+reproduce every run. The referenced source hashes and local experiment
+protocols must be checked alongside each record.
+
+## 12. Limitations and open work
+
+The current evidence does not support the following claims:
+
+- That KSKBL has an accepted or globally original core algorithm.
+- That the project outperforms attention, state-space, recurrent, or kernel
+  sequence models in general.
+- That synthetic-task accuracy predicts language, speech, time-series, or
+  multimodal performance.
+- That linear interaction cost produces lower end-to-end latency or memory.
+- That one tested CUDA device or one Intel graphics device establishes
+  hardware portability.
+
+Important open work includes broader literature review; independent human
+review of the candidate ledger; larger, diverse, and preregistered tasks;
+equal-compute and stronger baseline comparisons; additional Intel and
+non-Intel devices; mixed-precision training checks; compiler and kernel
+profiling; and evaluation on memory, latency, and numerical stability at
+larger sequence lengths.
+
+The repository has no selected license. The package is a research prototype
+and its validation on one installed CPU wheel does not establish a stable
+release. Release status and checks are tracked in
+[release readiness](../research/RELEASE_READINESS.md).
+
+## 13. Failed approaches and research controls
+
+The project retains failures because they change the next research decision.
+
+| Pitfall | What was learned | Record |
+| --- | --- | --- |
+| Rebranding K0’s decay accumulation | Its update is a known diagonal state-space recurrence; a new name or parameterization would not create a distinct mechanism. | [K0 derivation](../research/candidates/K0/DERIVATION.md) |
+| Treating tensor-signature coordinates as adjacent n-grams | Signature coordinates encode ordered multi-time interactions, not a general adjacency test. A proposed analytic witness was falsified before the main readout experiment. | [Associative-recall diagnostic](../research/ASSOCIATIVE_RECALL_CAPACITY_DIAGNOSTIC.md) |
+| Reusing generic CountSketch variance formulas for structured TensorSketch | The variance expression must be derived for the actual dependent sketch map; exhaustive tiny-map tests found that the generic formula did not transfer. | [Selective TensorSketch record](../research/candidates/E2_SELECTIVE_TENSORSKETCH.md) |
+| Calling a narrower readout a smaller state | E3 sketches the final readout features but still computes the full signature state. It cannot support a state-memory reduction claim. | [E3 record](../research/candidates/E3_LEVEL3_COUNTSKETCH_READOUT.md) |
+| Treating local timing as a speed claim | E4’s CPU pilot compares against this repository’s dense reference only. It is not an optimized external baseline or end-to-end result. | [Pitfalls log](../research/PITFALLS.md) |
+| Publishing an unchecked paper identifier | A valid-looking arXiv URL can resolve to an unrelated work; verify title, authors, year, and venue against the primary record. | [P236](../research/PITFALLS.md#L5) |
+
+The [pitfalls index](../research/PITFALLS_INDEX.md) links every numbered
+entry in the preserved research log. No failure record is removed to make
+the project appear more successful.
+
+## 14. Conclusion
+
+KSKBL is an active research project with a tested, attributed PyTorch
+sequence-feature baseline and several isolated adaptations. The current
+work establishes specified correctness properties and task-specific
+synthetic results. It does not establish an accepted KSKBL core, algorithmic
+originality, general sequence-learning capability, or a performance
+advantage.
+
+The next evidence-based step is to continue testing concrete, attributed
+extensions against the stated research question, retain negative outcomes,
+and compare each proposed contribution with its closest prior art before
+making a claim.
 
 ## References
 
-- Biao Zhang, Deyi Xiong, and Jinsong Su. 2018. [Accelerating Neural
-  Transformer via an Average Attention Network](https://arxiv.org/abs/1805.00631).
-- Robert G. Brown and Richard F. Meyer. 1961. [The Fundamental Theorem of
-  Exponential Smoothing](https://doi.org/10.1287/opre.9.5.673).
-- Tao Lei, Wengong Jin, Regina Barzilay, and Tommi Jaakkola. 2017. [Deriving
-  Neural Architectures from Sequence and Graph
-  Kernels](https://proceedings.mlr.press/v70/lei17a.html).
-- Dexiong Chen, Laurent Jacob, and Julien Mairal. 2019. [Recurrent Kernel
-  Networks](https://proceedings.neurips.cc/paper_files/paper/2019/hash/d60743aab4b625940d39b3b51c3c6a78-Abstract.html).
-- Kevin Liang, Guoyin Wang, Yitong Li, Ricardo Henao, and Lawrence Carin.
-  2019. [Kernel-Based Approaches for Sequence Modeling: Connections to Neural
-  Methods](https://papers.nips.cc/paper_files/paper/2019/hash/7e9e346dc5fd268b49bf418523af8679-Abstract.html).
-- Maruan Al-Shedivat et al. 2017. [Learning Scalable Deep Kernels with
-  Recurrent Structure](https://www.jmlr.org/papers/v18/16-498.html).
-- Franz J. Király and Harald Oberhauser. 2019. [Kernels for Sequentially
-  Ordered Data](https://www.jmlr.org/papers/v20/16-314.html).
-- Cristopher Salvi et al. 2021. [The Signature Kernel Is the Solution of a
-  Goursat PDE](https://doi.org/10.1137/20M1366794).
-- Farzad Siyahjani et al. 2014. [Online Geometric Human Interaction
-  Segmentation and Recognition](https://doi.org/10.1109/ICME.2014.6890330).
-- Saeid Motiian et al. 2017. [Online Human Interaction Detection and
-  Recognition With Multiple Cameras](https://doi.org/10.1109/TCSVT.2016.2606998).
-- Antoni B. Chan and Nuno Vasconcelos. 2005. [Probabilistic Kernels for the
-  Classification of Auto-Regressive Visual Processes](https://doi.org/10.1109/CVPR.2005.279).
-- Bin Zhou, Rong Gao, and Zhao-Yan Li. 2026. [Discrete History Operators:
-  Exact State-Space Realization for Sequence Memory](https://arxiv.org/abs/2611.07396).
-- Slimane Bellaouar, Hadda Cherroun, Attia Nehar, and Djelloul Ziadi. 2021.
-  [Weighted automata sequence kernel: Unification and
-  generalization](https://doi.org/10.1016/j.knosys.2020.106654).
-- Slimane Bellaouar, Hadda Cherroun, Attia Nehar, and Djelloul Ziadi. 2017.
-  [Weighted Automata Sequence Kernel](https://doi.org/10.1145/3055635.3056637).
-- Albert Gu, Karan Goel, and Christopher Ré. 2021. [Efficiently Modeling Long
-  Sequences with Structured State Spaces](https://arxiv.org/abs/2111.00396).
-- Ankit Gupta, Harsh Mehta, and Jonathan Berant. 2022. [Simplifying and
-  Understanding State Space Models with Diagonal Linear
-  RNNs](https://arxiv.org/abs/2212.00768).
-- Albert Gu, Ankit Gupta, Karan Goel, and Christopher Ré. 2022. [On the
-  Parameterization and Initialization of Diagonal State Space
-  Models](https://arxiv.org/abs/2206.11893).
-- Xuezhe Ma et al. 2023 (2022 preprint). [Mega: Moving Average Equipped Gated
-  Attention](https://openreview.net/pdf?id=qNLe3iq2El).
-- Angelos Katharopoulos et al. 2020. [Transformers are RNNs: Fast
-  Autoregressive Transformers with Linear Attention](https://proceedings.mlr.press/v119/katharopoulos20a.html).
-- Bo Peng et al. 2023. [RWKV: Reinventing RNNs for the Transformer
-  Era](https://aclanthology.org/2023.findings-emnlp.936/).
-- Yutao Sun et al. 2023. [Retentive Network: A Successor to Transformer for
-  Large Language Models](https://arxiv.org/abs/2307.08621).
-- Albert Gu and Tri Dao. 2023. [Mamba: Linear-Time Sequence Modeling with
-  Selective State Spaces](https://arxiv.org/abs/2312.00752).
-- Songlin Yang et al. 2023. [Gated Linear Attention Transformers with
-  Hardware-Efficient Training](https://arxiv.org/abs/2312.06635).
-- Tri Dao and Albert Gu. 2024. [Transformers are SSMs: Generalized Models and
-  Efficient Algorithms Through Structured State Space
-  Duality](https://arxiv.org/abs/2405.21060).
-- Songlin Yang et al. 2024. [Parallelizing Linear Transformers with the Delta
-  Rule over Sequence Length](https://arxiv.org/abs/2406.06484).
-- Songlin Yang, Jan Kautz, and Ali Hatamizadeh. 2025. [Gated Delta Networks:
-  Improving Mamba2 with Delta Rule](https://arxiv.org/abs/2412.06464).
-- Haowei Chen, Yichen Wang, and Congfu Xu. 2026. [Kernel Ridge Attention:
-  Nonlinear Memory with Selective
-  Forgetting](https://arxiv.org/abs/2611.23896). arXiv preprint, submitted
-  2026-11-18; not independently reproduced.
-- Zeyuan Liu, Haoxiang Du, and Jonas Eriksson. 2026. [Achieving Constant
-  Memory Complexity in Long Context Transformers Through Linear
-  Attention](https://doi.org/10.54097/drkv6s13). *Academic Journal of Applied
-  Sciences* 1(3); experiments not reproduced.
-- Pinak Mandal and Georg A. Gottwald. 2025. [Learning dynamical systems with
-  hit-and-run random feature maps](https://doi.org/10.1038/s41467-025-61195-1).
-  *Nature Communications* 16, 5961; experiments not reproduced.
-- Michiel Hermans and Benjamin Schrauwen. 2012. [Recurrent Kernel Machines:
-  Computing with Infinite Echo State
-  Networks](https://doi.org/10.1162/NECO_a_00200).
-- Georgios Iatropoulos, Johanni Brea, and Wulfram Gerstner. 2022. [Kernel
-  Memory Networks: A Unifying Framework for Memory
-  Modeling](https://proceedings.neurips.cc/paper_files/paper/2022/hash/e55d081280e79e714debf2902e18eb69-Abstract-Conference.html).
-- Arun Pandey et al. 2022. [Recurrent Restricted Kernel Machines for
-  Time-series Forecasting](https://www.esann.org/sites/default/files/proceedings/2022/ES2022-120.pdf).
-- Sajad Movahedi et al. 2025. [Fixed-Point RNNs: Interpolating from Diagonal
-  to Dense](https://openreview.net/forum?id=KT8y9pFgJE).
-- Mahdi Karami, Razvan Pascanu, and Vahab Mirrokni. 2025. [Lattice: Learning
-  to Efficiently Compress the Memory](https://arxiv.org/abs/2504.05646).
-- Wenlong Chen, Naoki Kiyohara, Harrison Zhu, Jacob Curran-Sebastian, Samir
-  Bhatt, and Yingzhen Li. 2025. [Recurrent Memory for Online Interdomain
-  Gaussian Processes](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c402501846f9fe03e2cac015b3f0e6b1-Abstract-Conference.html).
-- Minseon Gwak, N. Benjamin Erichson, and PooGyeon Park. 2026. [Recovering
-  Selectivity with LTI State Space Operators for Portable Long-Context
-  Inference](https://openreview.net/pdf?id=sUzfGWAzOy). AdaptFM at ICML 2026.
-- Syed Ibrahim Omer, Ginny Y. Wong, and Xiangyu Zhao. 2026. [MaRK:
-  Markov-adapted Recurrent Kernels for Dynamic Operator Conditioning in State
-  Space Models](https://arxiv.org/abs/2610.09092). arXiv v3; not independently
-  reproduced.
-- Yuto Inui, Masahiro Ikeda, Takuya Konishi, and Yoshinobu Kawahara. 2026.
-  [Kernel Occupation Readout for Oscillatory Recurrent Neural
-  Networks](https://doi.org/10.11517/pjsai.JSAI2026.0_4M4GS2e03). Proceedings
-  of the 40th Annual Conference of the Japanese Society for Artificial
-  Intelligence, session 4M4-GS-2e-03.
-- Haoyu Yun, Hamid Krim, and Yufang Bao. 2026. [KVNN: Learnable Multi-Kernel
-  Volterra Neural Networks](https://arxiv.org/abs/2604.15141). arXiv:2604.15141.
-- Alexandre Bloch, Benjamin Walker, Joël Mouterde, Sam Morley, Samuel N.
-  Cohen, and Terry Lyons. 2026. [Extending SSMs with the Exponentially
-  Weighted Signature](https://arxiv.org/abs/2603.19198). arXiv:2603.19198v3.
-- Paul P. Hager, Fabian N. Harang, Luca Pelizzari, and Samy Tindel. 2026.
-  [The Volterra Signature](https://arxiv.org/abs/2603.04525).
-  arXiv:2603.04525v2.
-- Xin Gao and Xingming Xu. 2026. [Keyless Attention: Value-Space Routing and
-  Value-Only Caching for Efficient Transformers](https://arxiv.org/abs/2606.21848).
-- Naoki Kiyohara, Harrison Bo Hua Zhu, Riccardo El Hassanin, Zhuo Sun, Wenlong
-  Chen, Samir Bhatt, and Yingzhen Li. 2026. [Interdomain Attention: Beyond
-  Token-Level Key-Value Memory](https://arxiv.org/abs/2605.24330).
-- Zhaodong Guo and Haoyun Feng. 2026. [HiPPO Functional Memory:
-  Coordinate-Queryable Attention for Irregular Time
-  Series](https://arxiv.org/abs/2611.28465).
-- Yizhe Zhang and Deng Cai. 2022. [Linearizing Transformer with Key-Value
-  Memory](https://aclanthology.org/2022.emnlp-main.24/).
-- Karim Ben Khaled and Davy Monticolo. 2025/2026. [Contextual Priority
-  Attention Enables Linear Time Sequence Modeling in
-  Transformers](https://doi.org/10.1038/s41598-025-32639-x).
-- Alan N. Amin, Debora S. Marks, and Eli N. Weinstein. 2025. [Biological
-  Sequence Kernels with Guaranteed
-  Flexibility](https://www.jmlr.org/papers/v26/23-0455.html).
+1. Vaswani, Ashish, et al. 2017. “Attention Is All You Need.”
+   [arXiv:1706.03762](https://arxiv.org/abs/1706.03762).
+2. Katharopoulos, Angelos, et al. 2020. “Transformers are RNNs: Fast
+   Autoregressive Transformers with Linear Attention.”
+   [PMLR](https://proceedings.mlr.press/v119/katharopoulos20a.html).
+3. Gu, Albert, Karan Goel, and Christopher Ré. 2021. “Efficiently Modeling
+   Long Sequences with Structured State Spaces.”
+   [arXiv:2111.00396](https://arxiv.org/abs/2111.00396).
+4. Gu, Albert, and Tri Dao. 2023. “Mamba: Linear-Time Sequence Modeling with
+   Selective State Spaces.”
+   [arXiv:2312.00752](https://arxiv.org/abs/2312.00752).
+5. Zhang, Biao, Deyi Xiong, and Jinsong Su. 2018. “Accelerating Neural
+   Transformer via an Average Attention Network.”
+   [arXiv:1805.00631](https://arxiv.org/abs/1805.00631).
+6. Király, Franz J., and Harald Oberhauser. 2019. “Kernels for Sequentially
+   Ordered Data.” *Journal of Machine Learning Research* 20(31): 1–45.
+   [Paper](https://www.jmlr.org/papers/v20/16-314.html).
+7. Salvi, Cristopher, et al. 2021. “The Signature Kernel Is the Solution of
+   a Goursat PDE.” *SIAM Journal on Mathematics of Data Science* 3(3).
+   [DOI:10.1137/20M1366794](https://doi.org/10.1137/20M1366794).
+8. Tóth, Csaba, et al. 2025. “Learning to Forget: Bayesian Time Series
+   Forecasting using Recurrent Sparse Spectrum Signature Gaussian
+   Processes.” AISTATS 2025.
+   [PMLR](https://proceedings.mlr.press/v258/toth25b.html).
+9. Cho, Kyunghyun, et al. 2014. “Learning Phrase Representations using RNN
+   Encoder–Decoder for Statistical Machine Translation.”
+   [arXiv:1406.1078](https://arxiv.org/abs/1406.1078).
+10. Pham, Ninh, and Rasmus Pagh. 2013. “Fast and Scalable Polynomial Kernels
+    via Explicit Feature Maps.” *Proceedings of the 19th ACM SIGKDD
+    International Conference on Knowledge Discovery and Data Mining*, 239–247.
+    [DOI:10.1145/2487575.2487591](https://doi.org/10.1145/2487575.2487591).
+11. Yang, Songlin, et al. 2025. “Gated Delta Networks: Improving Mamba2 with
+    Delta Rule.” International Conference on Learning Representations
+    (ICLR) 2025.
+    [OpenReview](https://openreview.net/forum?id=r8H7xhYPwz);
+    [arXiv:2412.06464](https://arxiv.org/abs/2412.06464).
+12. Tóth, Csaba, Danilo Jr Dela Cruz, and Harald Oberhauser. 2025. “A User's
+    Guide to KSig: GPU-Accelerated Computation of the Signature Kernel.”
+    [arXiv:2501.07145](https://arxiv.org/abs/2501.07145).
 
-## AI-use disclosure
+## Research records
 
-This note was drafted with AI assistance. The project owner remains responsible
-for verifying the mathematics, citations, experimental interpretation, and any
-future research claims. See research/AI_USAGE.md.
+- [Working mathematical definition](../research/FOUNDATIONS.md)
+- [Candidate originality ledger](../research/ORIGINALITY.md)
+- [Prior-art register](../research/PRIOR_ART.md)
+- [Similarity audit](../research/SIMILARITY_AUDIT.md)
+- [Research provenance](../research/PROVENANCE.md)
+- [Phase status](../research/PHASE_STATUS.md)
+- [Test coverage](../research/TEST_COVERAGE.md)
+- [Test and data index](TEST_DATA_INDEX.md)
+- [Pitfalls index](../research/PITFALLS_INDEX.md)
+- [Historical Phase 0 note](../research/PHASE0_RESEARCH_NOTE_ARCHIVE.md)
 
-## Additional recurrent-state compression prior art
+## AI-use statement
 
-Additional 2026 work studies linear-attention state rank, coordinate pruning,
-balanced write/read subspaces, layer-wise rank allocation, and adaptive
-low-rank serving. Other work applies balanced truncation to S4/DSS and
-regularizes Hankel singular values during neural state-space model training.
-This prior art narrows claims about recurrent-memory compression and
-train-time spectral shaping. A Hankel input/output operator is not a
-positive-definite sequence similarity kernel. The screened papers do not,
-by themselves, define KSKBL's required sequence kernel or learning objective.
-See
-research/RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md.
-
-The prior-art screen also includes a finite-horizon output-error bound for model-order reduction in cascades of stable LQO state-space layers with residual connections and LayerNorm. This result constrains layerwise compression claims in that model class. It is not a sequence kernel or a minimax prediction-risk guarantee, and its proof has not been fully audited here.
-The related 2025 work by Sakamoto and Sato applies finite-time H2 model-order reduction to diagonal state-space blocks in deep models. It is prior art for neural SSM compression, distinct in scope from the later layer-coupled output-error bound, and does not define a kernel over histories.
+Artificial intelligence (AI) assistance was used to organize and edit this
+report. The project records
+which research tasks used AI and requires human verification of mathematical
+claims, citations, data interpretation, and originality conclusions. This
+document is not an independent peer review or an academic originality
+certificate. See [AI use disclosure](../research/AI_USAGE.md).

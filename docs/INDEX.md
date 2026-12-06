@@ -26,7 +26,7 @@ art findings, raw results, and limitations.
 | Document | Use it to |
 | --- | --- |
 | [README.md](../README.md) | Project summary, current claims, and example. |
-| [docs/WHITEPAPER.md](WHITEPAPER.md) | Mathematical and experimental status. |
+| [docs/WHITEPAPER.md](WHITEPAPER.md) | Public research whitepaper, evaluated prototypes, and limitations. |
 | [research/PHASE_STATUS.md](../research/PHASE_STATUS.md) | Phase-by-phase work and acceptance status. |
 | [research/RESEARCH_LOG.md](../research/RESEARCH_LOG.md) | Chronological research and validation record. |
 | [research/SIMILARITY_AUDIT.md](../research/SIMILARITY_AUDIT.md) | Candidate overlap conclusions. |
@@ -62,7 +62,7 @@ including nested candidate derivations and prior-art screens.
 | [docs/SIGNATURE_BASELINE.md](SIGNATURE_BASELINE.md) | Signature-feature baseline |
 | [docs/STYLE_GUIDE.md](STYLE_GUIDE.md) | Project style guide |
 | [docs/TEST_DATA_INDEX.md](TEST_DATA_INDEX.md) | Test and data index |
-| [docs/WHITEPAPER.md](WHITEPAPER.md) | KSKBL Phase 0 research note |
+| [docs/WHITEPAPER.md](WHITEPAPER.md) | KSKBL research status and evaluated prototypes |
 | [research/AI_USAGE.md](../research/AI_USAGE.md) | AI use disclosure |
 | [research/ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md](../research/ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md) | Algebraically periodic RNN prior-art screen |
 | [research/ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md](../research/ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md) | Associative kernel-state composition boundary |
@@ -164,6 +164,7 @@ including nested candidate derivations and prior-art screens.
 | [research/ONLINE_RKHS_PREFIX_LEARNING_BOUNDARY.md](../research/ONLINE_RKHS_PREFIX_LEARNING_BOUNDARY.md) | Online RKHS learning on causal prefixes |
 | [research/ORIGINALITY.md](../research/ORIGINALITY.md) | Originality review |
 | [research/ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md](../research/ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md) | Orthogonal State Recurrence prior-art screen |
+| [research/PHASE0_RESEARCH_NOTE_ARCHIVE.md](../research/PHASE0_RESEARCH_NOTE_ARCHIVE.md) | Archived Phase 0 research note |
 | [research/PHASE8_FAIR_COMPARISON.md](../research/PHASE8_FAIR_COMPARISON.md) | Phase 8 variable-length order comparison |
 | [research/PHASE_STATUS.md](../research/PHASE_STATUS.md) | Phase 0–8 status |
 | [research/PITFALLS.md](../research/PITFALLS.md) | Research pitfalls and recurrence controls |

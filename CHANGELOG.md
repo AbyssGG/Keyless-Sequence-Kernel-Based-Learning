@@ -16,6 +16,9 @@ package metadata version, not a statement that a public release has occurred.
   a distinct KSKBL core.
 - Searchable indexes for research documents, test modules, experiment records,
   the 54-group open-test register, and all numbered pitfalls.
+- Public research whitepaper with the current mathematical scope, attributed
+  prototype architecture, measured results, hardware coverage, limitations,
+  and links to the underlying research records.
 - CPU, CUDA, and Intel XPU validation records, with the tested device and
   unresolved-path boundaries documented in
   [`research/RELEASE_READINESS.md`](research/RELEASE_READINESS.md).
@@ -37,5 +40,5 @@ for full conditions, artifact hashes, and limitations.
   release or an originality-approved KSKBL architecture.
 - Python 3.10, the minimum declared PyTorch version, MPS, and public package
   installation were not verified in the recorded release validation.
-- No software license, public release channel, release authorization, tag, or
-  DOI has been selected or issued.
+- No software license or package distribution channel has been selected. No
+  package release authorization, release tag, or research DOI has been issued.

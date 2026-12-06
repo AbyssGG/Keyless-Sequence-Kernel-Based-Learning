@@ -5,13 +5,14 @@ provides one searchable entry for each numbered heading and links to its
 source line. It does not replace, summarize away, or alter failed proofs,
 negative results, overlap findings, or the controls recorded in the source.
 
-The source contains 193 unique numbered entries.
+The source contains 194 unique numbered entries.
 The source order is preserved in `PITFALLS.md`; this index is sorted by ID.
 IDs absent from the source are not reconstructed. The numbering gaps are:
 P1–P34 (before first recorded ID), P38–P44, P197.
 
 | ID | Recorded pitfall | Source |
 | --- | --- | --- |
+| P236 | publishing an unverified bibliography identifier | [Line 5](PITFALLS.md#L5) |
 | P35 | treating recursive high-order sequence kernels as an open mechanism | [Line 498](PITFALLS.md#L498) |
 | P36 | claiming finite-rank kernel universality on an infinite history space | [Line 516](PITFALLS.md#L516) |
 | P37 | treating a recurrent-state inner product as a new sequence kernel | [Line 538](PITFALLS.md#L538) |
