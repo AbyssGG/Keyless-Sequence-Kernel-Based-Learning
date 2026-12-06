@@ -68,9 +68,21 @@ validation outputs, not release artifacts.
 | Check | Result |
 | --- | --- |
 | Citation metadata | `cffconvert` 2.0.0 validated `CITATION.cff` against Citation File Format schema 1.2.0. |
-| Source distribution contents | The archive contains the release files, `AGENTS.md`, project docs, research Markdown/JSON/CSV records, result JSON/CSV files, experiments, candidate sources, and the test package. |
+| Source distribution contents | The historical local archive contains release files, project docs, research Markdown/JSON/CSV records, result JSON/CSV files, experiments, candidate sources, and the test package. |
 | Full suite from rebuilt source distribution | 148 passed, 31 skipped on CPU. |
 | Rebuilt wheel installed outside the source tree | CPU forward/backward smoke passed; output shape `[2, 3]`, with finite logits and gradients. |
+
+That historical archive was built before internal instructions moved to a
+private repository and must not be distributed. The source manifest now
+excludes those instructions from future archives.
+
+## Privacy packaging check — 2026-12-06
+
+Rebuilt the source distribution after removing the explicit internal-file
+entry from `MANIFEST.in` and regenerating the ignored setuptools source list.
+The archive omits the internal instructions and includes `README.zh-CN.md`.
+This was a local packaging check from an uncommitted worktree, not a release
+artifact. The Python test suite was not run.
 
 The rebuilt wheel was smoke-tested on CPU only. The CUDA installed-wheel
 results above apply to the earlier wheel hash; the package Python source did
@@ -171,10 +183,10 @@ forward path remains unverified.
 | Automated release build | No `.github` workflow is present | Add a build/check workflow only after the release channel and credential model are selected. |
 | Research validation | Full available suites have recorded results; additional tests remain open | A clearly labeled experimental release can state the remaining backlog. Do not call it stable or publication-ready. |
 
-The repository governance in `AGENTS.md` prohibits a formal Release without
-project-lead authorization and prohibits selecting or changing the license
-without confirmation. The current request prioritizes release preparation;
-the missing license choice remains a decision for the project owner.
+Internal project controls require project-lead authorization for a formal
+release and for selecting or changing the license. The current request
+prioritizes release preparation; the missing license choice remains a
+decision for the project owner.
 
 ## Suggested release sequence
 

@@ -19,7 +19,7 @@ originality or a general performance advantage.
 | NVIDIA driver | 621.24; CUDA UMD 13.5 |
 | GPU | NVIDIA GeForce RTX 5080, 16 GB |
 | Compute capability | 12.0 (`sm_120`) |
-| CUDA environment | `D:\py\.venvs\kskbl-cuda` |
+| CUDA environment | Isolated CUDA environment; workstation path omitted. |
 | Captured Git revision | `e0676155dad0d4c92494f2c68973ccd6e6501235` |
 | Working tree at run time | Dirty; source hashes are in each JSON record |
 

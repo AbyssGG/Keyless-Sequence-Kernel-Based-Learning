@@ -757,7 +757,7 @@
 
 - Artifacts: `FOUNDATIONS.md`, `KERNEL_OPERATIONALITY_GATE.md`, P179,
   `PHASE_STATUS.md`, `RESEARCH_LOG.md`, and `AI_USAGE.md`.
-- Sources: the repository's `AGENTS.md` definition requirements and the
+- Sources: the private project specification's definition requirements and the
   existing KSKBL mathematical definitions and candidate-admission contract.
   No new external source was used in this clarification.
 - Work performed: reviewed the Keyless, Sequence, Kernel-Based, Learning,
@@ -821,17 +821,17 @@
 
 - Project: Keyless Sequence Kernel-Based Learning (KSKBL).
 - Research organization: Isvik-Team.
-- Local root: D:\py\Keyless-Sequence-Kernel-Based-Learning.
+- Local checkout path: omitted from the public record.
 - Initial inspection date: 2026-12-04 (Asia/Shanghai).
 - Archive checkpoint: 2026-12-05.
 - Git history: initialized for archival on 2026-12-05. The earlier candidate
   work predates Git history and has no per-candidate commits; the first commit
   is a source snapshot, not a reconstruction of the development timeline.
-- Remote archive: private personal repository
+- Remote archive: personal repository, public as verified on 2026-12-06
   https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning.
-- Initial inspection found only AGENTS.md. The archive snapshot contains 35
-  non-generated files; the virtual environment, caches, and build metadata
-  are excluded by .gitignore.
+- Initial inspection found only the local internal instruction file. The
+  archive snapshot contains 35 non-generated files; the virtual environment,
+  caches, and build metadata are excluded by .gitignore.
 - Existing license: none found. No license was selected or modified.
 - Third-party research code copied: none.
 - Third-party figures, datasets, or benchmark results copied: none.
@@ -2946,3 +2946,14 @@ used. No candidate, implementation, or test was created. See
   unrelated arXiv identifier in the TensorSketch citation; see P236.
 - Validation: local links in the edited Markdown files and the SVG XML were
   checked. No experiment or test suite was run for this documentation work.
+
+## Public metadata redaction — 2026-12-06
+
+The public checkout and future source archives exclude the internal instruction
+file. Workstation-specific absolute paths were removed from research records
+and two result JSON source-hash keys. The relative keys identify the same
+source files. Recorded SHA-256 values and measured experiment values were not
+changed. A historical local source archive created before this change included
+the internal instructions and must not be distributed. The experiment records
+mark their source trees dirty, so this privacy pass does not independently
+revalidate the digests against their run-time snapshots.

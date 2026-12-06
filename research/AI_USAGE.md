@@ -679,8 +679,8 @@ any submission.
 
 ### Phase 0–6 continuation: recurrent kernel prior-art recheck, 2026-12-05
 
-- Re-read the complete repository `AGENTS.md` and checked the candidate
-  register, phase gate, and existing audit records.
+- Re-read the complete internal project specification and checked the
+  candidate register, phase gate, and existing audit records.
 - Used web search to inspect the PubMed abstract record for Fan and Song
   (2014) and publisher-indexed abstract/introduction excerpts for Fan et al.
   (2015). Assessed these as mechanism-level prior art only because the full
@@ -793,9 +793,10 @@ any submission.
   without adopting the source mechanism or making claims about its experiments.
 - Screened generic adaptive forgetting, expert switching, and adaptive kernel
   structure as standalone novelty claims. No candidate or code was generated.
-- Reviewed Phase 7 and Phase 8 prerequisites in `AGENTS.md`. No performance or
-  comparative experiment was run because no candidate passed Phase 3 or Phases
-  4–6. Human review and a valid candidate remain outstanding.
+- Reviewed Phase 7 and Phase 8 prerequisites in the internal project
+  specification. No performance or comparative experiment was run because no
+  candidate passed Phase 3 or Phases 4–6. Human review and a valid candidate
+  remain outstanding.
 
 ### Phase 2–3 and Phase 7–8 gate review: K9 fractional-memory hypothesis, 2026-12-05
 

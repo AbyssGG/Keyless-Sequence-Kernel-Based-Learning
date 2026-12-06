@@ -98,7 +98,7 @@ CSV or JSON separate from summaries. Each experiment record must include:
 - Register ID and protocol path.
 - Git commit and dirty-tree state.
 - Source hashes for the implementation, generator, evaluator, and config.
-- Hardware and software metadata required by `AGENTS.md`.
+- Hardware and software metadata required by the project experiment protocol.
 - Seeds, shapes, dtype, masks, update counts, and compiler mode.
 - Warmups, synchronization method, repeats, raw samples, and statistics.
 - Actual output, errors, skipped paths, and resource limits.

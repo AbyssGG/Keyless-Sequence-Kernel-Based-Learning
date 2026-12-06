@@ -217,8 +217,8 @@ including nested candidate derivations and prior-art screens.
 
 | File | Purpose |
 | --- | --- |
-| [AGENTS.md](../AGENTS.md) | Research, engineering, publication, and governance requirements. |
 | [README.md](../README.md) | Public project summary and current limitations. |
+| [README.zh-CN.md](../README.zh-CN.md) | 简体中文项目说明。 |
 | [CHANGELOG.md](../CHANGELOG.md) | Unreleased package contents and validation snapshot. |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | Contribution and provenance requirements. |
 | [CITATION.cff](../CITATION.cff) | Draft software citation metadata; confirm authors before release. |

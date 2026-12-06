@@ -86,15 +86,16 @@ passed originality review, and it establishes no general learning or speed
 claim. Updated the README's stale accelerator/test status and added
 `RELEASE_READINESS.md`. No public release was made: the repository still has
 no selected software license, citation file, changelog, or explicit formal
-release action. The owner-controlled release and license gates in AGENTS.md
-remain in effect.
+release action. The owner-controlled release and license gates in the internal
+project specification remain in effect.
 
 ## Test backlog and execution workflow — 2026-12-06
 
 Added `TEST_GAP_REGISTER.csv` with 54 outstanding validation groups mapped
 from the test, benchmark, learning, ablation, hardware, generation, and
-deployment requirements in `AGENTS.md`. Each row records the input/config
-scope, acceptance criteria, status, priority, blocker, and intended artifact.
+deployment requirements in the internal project specification. Each row
+records the input/config scope, acceptance criteria, status, priority, blocker,
+and intended artifact.
 The count is by validation group, not by parameterized test case.
 
 Added `TEST_EXECUTION_WORKFLOW.md` to define protocol freezing, bounded
@@ -1141,7 +1142,7 @@ constraints without importing a distinctive mechanism from another model?
 - Device verification: CPU reference run completed; CUDA and XPU unavailable
   in the installed CPU-only PyTorch build; accelerators not tested.
 - Git: repository not initialized; commit ID unavailable.
-- Repository inputs: AGENTS.md only.
+- Repository inputs: internal project specification only.
 - License: none found.
 
 ### Derivation and prior art
@@ -2299,9 +2300,10 @@ Phase 3 open and Phases 4–6 incomplete.
 
 ### 2026-12-05 — Phase 7–8 execution gate
 
-Read the roadmap definitions in `AGENTS.md`: Phase 7 is performance
-engineering and Phase 8 is comparative evaluation. Neither can yield valid
-KSKBL evidence without a Phase 3-admitted mechanism that passes Phases 4–6.
+Read the roadmap definitions in the internal project specification: Phase 7
+is performance engineering and Phase 8 is comparative evaluation. Neither
+can yield valid KSKBL evidence without a Phase 3-admitted mechanism that
+passes Phases 4–6.
 Because all K0–K8 candidates remain rejected, no Intel/CPU/GPU profiling,
 baseline comparison, or ablation was run. Phase 7 and Phase 8 remain not
 started; diagnostic profiling would misrepresent rejected mechanisms as the
@@ -5431,9 +5433,9 @@ the completed raw record at `results/phase8_comparative_evaluation.json`.
 
 The system has an NVIDIA GeForce RTX 5080, but the project's primary
 environment uses a CPU-only PyTorch wheel. Installed the official
-`torch==2.15.0+cu132` build in the isolated `D:\py\.venvs\kskbl-cuda`
-environment and verified CUDA initialization, device capability 12.0,
-matrix multiplication, and autograd. Added CUDA regression coverage for
+`torch==2.15.0+cu132` build in an isolated CUDA environment and verified CUDA
+initialization, device capability 12.0, matrix multiplication, and autograd.
+Added CUDA regression coverage for
 signature, log-signature, selective TensorSketch, and recursive TensorSketch
 cores; the tests check CPU/CUDA parity, gradients, chunking, and finite
 FP16/BF16 execution. Three classifier variants are also checked for logits
