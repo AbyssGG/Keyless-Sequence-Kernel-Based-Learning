@@ -618,6 +618,7 @@ def run_experiment(
 ) -> dict[str, object]:
     """Execute all frozen conditions on paired dataset splits."""
     project_root = Path(__file__).resolve().parents[2]
+    working_tree_dirty_at_start = _working_tree_dirty()
     output_dir = output_dir.resolve()
     sys.path.insert(0, str(torchscale_path))
     revisions = {
@@ -640,7 +641,6 @@ def run_experiment(
     output_dir.mkdir(parents=True, exist_ok=True)
     raw_split_dir = output_dir / "paired-sequence-order-splits"
     raw_split_dir.mkdir(parents=True, exist_ok=True)
-    working_tree_dirty_at_start = _working_tree_dirty()
     run_records = []
     conditions = (
         "kskbl_signature",
