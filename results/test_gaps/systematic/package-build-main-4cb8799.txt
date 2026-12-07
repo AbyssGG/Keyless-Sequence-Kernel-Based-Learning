@@ -1,0 +1,650 @@
+$ D:\py\Keyless-Sequence-Kernel-Based-Learning\.venv\Scripts\python.exe -m build --sdist --wheel --outdir D:\py\Keyless-Sequence-Kernel-Based-Learning\build\package-check-20261207T005808
+exit=0
+running egg_info
+writing kskbl_research.egg-info\PKG-INFO
+writing dependency_links to kskbl_research.egg-info\dependency_links.txt
+writing requirements to kskbl_research.egg-info\requires.txt
+writing top-level names to kskbl_research.egg-info\top_level.txt
+reading manifest file 'kskbl_research.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE-APACHE'
+adding license file 'LICENSE-MIT'
+writing manifest file 'kskbl_research.egg-info\SOURCES.txt'
+running sdist
+running egg_info
+writing kskbl_research.egg-info\PKG-INFO
+writing dependency_links to kskbl_research.egg-info\dependency_links.txt
+writing requirements to kskbl_research.egg-info\requires.txt
+writing top-level names to kskbl_research.egg-info\top_level.txt
+reading manifest file 'kskbl_research.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE-APACHE'
+adding license file 'LICENSE-MIT'
+writing manifest file 'kskbl_research.egg-info\SOURCES.txt'
+running check
+creating kskbl_research-0.0.1
+creating kskbl_research-0.0.1\docs
+creating kskbl_research-0.0.1\docs\figures
+creating kskbl_research-0.0.1\experiments
+creating kskbl_research-0.0.1\experiments\synthetic
+creating kskbl_research-0.0.1\kskbl
+creating kskbl_research-0.0.1\kskbl\candidates
+creating kskbl_research-0.0.1\kskbl_research.egg-info
+creating kskbl_research-0.0.1\research
+creating kskbl_research-0.0.1\research\candidates
+creating kskbl_research-0.0.1\research\candidates\K0
+creating kskbl_research-0.0.1\research\candidates\K1
+creating kskbl_research-0.0.1\research\candidates\K10
+creating kskbl_research-0.0.1\research\candidates\K11
+creating kskbl_research-0.0.1\research\candidates\K12
+creating kskbl_research-0.0.1\research\candidates\K13
+creating kskbl_research-0.0.1\research\candidates\K14
+creating kskbl_research-0.0.1\research\candidates\K15
+creating kskbl_research-0.0.1\research\candidates\K16
+creating kskbl_research-0.0.1\research\candidates\K17
+creating kskbl_research-0.0.1\research\candidates\K18
+creating kskbl_research-0.0.1\research\candidates\K2
+creating kskbl_research-0.0.1\research\candidates\K3
+creating kskbl_research-0.0.1\research\candidates\K4
+creating kskbl_research-0.0.1\research\candidates\K5
+creating kskbl_research-0.0.1\research\candidates\K6
+creating kskbl_research-0.0.1\research\candidates\K7
+creating kskbl_research-0.0.1\research\candidates\K8
+creating kskbl_research-0.0.1\research\candidates\K9
+creating kskbl_research-0.0.1\research\protocols
+creating kskbl_research-0.0.1\research\sbom
+creating kskbl_research-0.0.1\results
+creating kskbl_research-0.0.1\results\test_gaps
+creating kskbl_research-0.0.1\results\test_gaps\ablations
+creating kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+creating kskbl_research-0.0.1\results\test_gaps\baselines
+creating kskbl_research-0.0.1\results\test_gaps\baselines\paired-sequence-order-splits
+creating kskbl_research-0.0.1\results\test_gaps\baselines\superseded-attempt-1
+creating kskbl_research-0.0.1\results\test_gaps\baselines\superseded-attempt-1\paired-sequence-order-splits
+creating kskbl_research-0.0.1\results\test_gaps\baselines\superseded-attempt-2
+creating kskbl_research-0.0.1\results\test_gaps\baselines\superseded-attempt-2\raw-output
+creating kskbl_research-0.0.1\results\test_gaps\equal-quality-splits
+creating kskbl_research-0.0.1\results\test_gaps\learning
+creating kskbl_research-0.0.1\results\test_gaps\learning\superseded-control-leak
+creating kskbl_research-0.0.1\results\test_gaps\learning\superseded-no-order-holdout
+creating kskbl_research-0.0.1\results\test_gaps\platforms
+creating kskbl_research-0.0.1\results\test_gaps\platforms\baselines
+creating kskbl_research-0.0.1\results\test_gaps\reproducibility
+creating kskbl_research-0.0.1\results\test_gaps\systematic
+creating kskbl_research-0.0.1\tests
+copying files to kskbl_research-0.0.1...
+copying CHANGELOG.md -> kskbl_research-0.0.1
+copying CITATION.cff -> kskbl_research-0.0.1
+copying CONTRIBUTING.md -> kskbl_research-0.0.1
+copying LICENSE-APACHE -> kskbl_research-0.0.1
+copying LICENSE-MIT -> kskbl_research-0.0.1
+copying MANIFEST.in -> kskbl_research-0.0.1
+copying README.md -> kskbl_research-0.0.1
+copying README.zh-CN.md -> kskbl_research-0.0.1
+copying THIRD_PARTY_NOTICES.md -> kskbl_research-0.0.1
+copying pyproject.toml -> kskbl_research-0.0.1
+copying docs\INDEX.md -> kskbl_research-0.0.1\docs
+copying docs\LICENSE.md -> kskbl_research-0.0.1\docs
+copying docs\REPRODUCIBILITY.md -> kskbl_research-0.0.1\docs
+copying docs\SIGNATURE_BASELINE.md -> kskbl_research-0.0.1\docs
+copying docs\STYLE_GUIDE.md -> kskbl_research-0.0.1\docs
+copying docs\TEST_DATA_INDEX.md -> kskbl_research-0.0.1\docs
+copying docs\WHITEPAPER.md -> kskbl_research-0.0.1\docs
+copying docs\figures\sequence_feature_pipeline.svg -> kskbl_research-0.0.1\docs\figures
+copying experiments\__init__.py -> kskbl_research-0.0.1\experiments
+copying experiments\synthetic\__init__.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\area_endpoint_allocation.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\associative_recall.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\associative_recall_one_hot.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\attributed_baseline_comparison.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\compositional_recall_utils.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\e4_fixed_onehot_compositional_recall.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\e4_paired_embedding_trainability.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\e4_trainable_associative_recall.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\equal_quality_comparison.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\lag_one.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\logsignature_ablation.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\phase8_accelerator_evaluation.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\phase8_comparative_evaluation.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\recursive_signature3_tensorsketch.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\recursive_signature3_tensorsketch_benchmark.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\registered_ablations.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\registered_learning_capabilities.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\registered_sequence_copy.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\run_artifacts.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\selective_tensorsketch.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\selective_tensorsketch_sequence_order.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\sequence_order.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\signature_level3_countsketch.py -> kskbl_research-0.0.1\experiments\synthetic
+copying experiments\synthetic\variable_length_order.py -> kskbl_research-0.0.1\experiments\synthetic
+copying kskbl\__init__.py -> kskbl_research-0.0.1\kskbl
+copying kskbl\config.py -> kskbl_research-0.0.1\kskbl
+copying kskbl\core.py -> kskbl_research-0.0.1\kskbl
+copying kskbl\logsignature.py -> kskbl_research-0.0.1\kskbl
+copying kskbl\model.py -> kskbl_research-0.0.1\kskbl
+copying kskbl\state.py -> kskbl_research-0.0.1\kskbl
+copying kskbl\candidates\__init__.py -> kskbl_research-0.0.1\kskbl\candidates
+copying kskbl\candidates\constant_decay.py -> kskbl_research-0.0.1\kskbl\candidates
+copying kskbl_research.egg-info\PKG-INFO -> kskbl_research-0.0.1\kskbl_research.egg-info
+copying kskbl_research.egg-info\SOURCES.txt -> kskbl_research-0.0.1\kskbl_research.egg-info
+copying kskbl_research.egg-info\dependency_links.txt -> kskbl_research-0.0.1\kskbl_research.egg-info
+copying kskbl_research.egg-info\requires.txt -> kskbl_research-0.0.1\kskbl_research.egg-info
+copying kskbl_research.egg-info\top_level.txt -> kskbl_research-0.0.1\kskbl_research.egg-info
+copying research\AI_USAGE.md -> kskbl_research-0.0.1\research
+copying research\ALGEBRAICALLY_PERIODIC_RNN_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\ALGORITHM_AND_MODEL_SYSTEM.md -> kskbl_research-0.0.1\research
+copying research\ASSOCIATIVE_KERNEL_STATE_BOUNDARY.md -> kskbl_research-0.0.1\research
+copying research\ASSOCIATIVE_RECALL_CAPACITY_DIAGNOSTIC.md -> kskbl_research-0.0.1\research
+copying research\ASSOCIATIVE_RECALL_EXPERIMENT.md -> kskbl_research-0.0.1\research
+copying research\BOUNDED_MEMORY_ONLINE_KERNEL_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\CANONICAL_RECURRENT_REALIZATION_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\CAUSAL_EMBEDDING_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\CONSTANT_MEMORY_LINEAR_ATTENTION_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\CONTRACTING_RNN_OBSERVER_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\CUDA_VALIDATION.md -> kskbl_research-0.0.1\research
+copying research\DELTAPRODUCT_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\DESIGN_SPACE.md -> kskbl_research-0.0.1\research
+copying research\DISCRETE_HISTORY_OPERATOR_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\DYNAMICAL_KERNEL_ATTENTION_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\DYNAMIC_COMPRESSION_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\E2_AREA_ENDPOINT_ALLOCATION.md -> kskbl_research-0.0.1\research
+copying research\E4_FIXED_ONEHOT_COMPOSITIONAL_RECALL.md -> kskbl_research-0.0.1\research
+copying research\E4_PAIRED_EMBEDDING_TRAINABILITY.md -> kskbl_research-0.0.1\research
+copying research\E4_TRAINABLE_ASSOCIATIVE_RECALL.md -> kskbl_research-0.0.1\research
+copying research\ECHO_PRIOR_ART_CAUSALITY_AUDIT.md -> kskbl_research-0.0.1\research
+copying research\EWS_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\FINITE_BIT_COPY_RISK.md -> kskbl_research-0.0.1\research
+copying research\FINITE_FEATURE_BAYES_CLOSURE.md -> kskbl_research-0.0.1\research
+copying research\FINITE_RANK_PREFIX_STATE_HANKEL_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\FINITE_STATE_KERNEL_PREDICTION_PROBLEM_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\FIXED_MATRIX_ASSOCIATIVE_RECALL_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\FIXED_STATE_CHARACTERISTICNESS.md -> kskbl_research-0.0.1\research
+copying research\FOUNDATIONS.md -> kskbl_research-0.0.1\research
+copying research\FRACTAL_PRIOR_ART_AUDIT.md -> kskbl_research-0.0.1\research
+copying research\FUNCTIONAL_WIENER_FILTER_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\FUNCTORIAL_PROCESS_SEQUENCE_AUDIT.md -> kskbl_research-0.0.1\research
+copying research\GENERALIZED_RESIDUAL_CLOSURE_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\HADAMARD_HIGHER_ORDER_ATTENTION_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\HIPPO_FUNCTIONAL_MEMORY_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\HISTORY_SPACE_SHIFT_APPEND_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\HIT_AND_RUN_RANDOM_FEATURE_MAP_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\INITIAL_STATE_SENSITIVITY_KERNEL_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\K16_GAUSSIAN_KERNEL_RANK_BOUNDARY.md -> kskbl_research-0.0.1\research
+copying research\K16_STREAMING_HAZARD_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KALMAN_GAIN_SELECTIVITY_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KAPS_TRANSFER_AUDIT.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_ANALOG_FORECAST_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_ATTENTION_CAPACITY_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_BAYES_FILTER_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_CAUSAL_STATE_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_DICTIONARY_ADAPTATION_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_DYNAMICAL_MODEL_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_FEATURE_CLOSURE_CONSTRAINT.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_GAMMA_FILTER_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_KALMAN_FILTER_2003_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_KKL_KPCA_ONLINE_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_KKL_OBSERVER_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_LPV_SUBSPACE_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_OCCUPATION_READOUT_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_OPERATIONALITY_GATE.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_RIDGE_ATTENTION_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_RTRL_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_STATE_SPACE_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNEL_TRANSITION_STATE_SPACE_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KERNL_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KOOPMAN_SPARSE_ONLINE_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\KVNN_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\LOFT_RNN_PRIOR_ART_AUDIT.md -> kskbl_research-0.0.1\research
+copying research\LOGSIGNATURE_FEATURE_KERNEL_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\LONG_CONTEXT_IMPOSSIBILITY_TRIANGLE_AUDIT.md -> kskbl_research-0.0.1\research
+copying research\MAMBA3_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\MARK_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\MINMAX_RNC_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\MOMENT_FILTER_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\NONLINEAR_PARALLEL_TRAINING_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\NONLINEAR_REALIZATION_HANKEL_BOUNDARY.md -> kskbl_research-0.0.1\research
+copying research\NONSTATIONARY_KERNEL_ADAPTATION_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\NVOFDE_VARIABLE_ORDER_OPERATOR_AUDIT.md -> kskbl_research-0.0.1\research
+copying research\ONLINE_KERNEL_SELECTION_MEMORY_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\ONLINE_RKHS_PREFIX_LEARNING_BOUNDARY.md -> kskbl_research-0.0.1\research
+copying research\ORIGINALITY.md -> kskbl_research-0.0.1\research
+copying research\ORTHOGONAL_STATE_RECURRENCE_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\PHASE0_RESEARCH_NOTE_ARCHIVE.md -> kskbl_research-0.0.1\research
+copying research\PHASE8_FAIR_COMPARISON.md -> kskbl_research-0.0.1\research
+copying research\PHASE_STATUS.md -> kskbl_research-0.0.1\research
+copying research\PITFALLS.md -> kskbl_research-0.0.1\research
+copying research\PITFALLS_INDEX.md -> kskbl_research-0.0.1\research
+copying research\PREDICTIVE_RELEVANCE_COMPRESSION_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\PREDICTIVE_STATE_AND_COMPRESSION_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\PREDICTIVE_SUFFICIENCY_BOUNDARY.md -> kskbl_research-0.0.1\research
+copying research\PREFIX_SCAN_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\PREQUENTIAL_KERNEL_SCORE_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\PRIMITIVE_RECURSIVE_SUPERPREDICTOR_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\PRIOR_ART.md -> kskbl_research-0.0.1\research
+copying research\PROVENANCE.md -> kskbl_research-0.0.1\research
+copying research\PRO_FILTERING_KMED_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\Q_DELTA_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\RATIONAL_LAG_FILTER_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\RECURRENT_STATE_COMPRESSION_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\RECURRENT_STATE_QUANTIZATION_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\RECURSIVE_SIGNATURE3_TENSORSKETCH_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\RELEASE_READINESS.md -> kskbl_research-0.0.1\research
+copying research\REPLAY_FREE_STATE_MIGRATION_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\RESEARCH_LOG.md -> kskbl_research-0.0.1\research
+copying research\RFSF_STREAMING_AUDIT.md -> kskbl_research-0.0.1\research
+copying research\RNN_NTK_ERGODIC_DATA_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\RNN_SIGNATURE_RKHS_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\ROLLING_FINGERPRINT_SEQUENCE_KERNEL_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\RUNNINGTENSOR_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\SECURITY_AUDIT.md -> kskbl_research-0.0.1\research
+copying research\SELECTIVE_SSM_ROUGH_PATH_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\SELECTIVE_TENSORSKETCH_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\SIGNATURE_LEVEL3_COUNTSKETCH_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\SIMILARITY_AUDIT.md -> kskbl_research-0.0.1\research
+copying research\SPARE_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\SPECTRAL_MEAN_FLOW_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\STABLE_KERNEL_SEQUENCE_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\STATE_FEATURE_CONJUGACY_BOUNDARY.md -> kskbl_research-0.0.1\research
+copying research\STREAMING_KERNEL_ANALOG_FORECAST_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\STREAMING_RECURRENT_MEMORY_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\SYSTEMATIC_BUILD_TASKS.md -> kskbl_research-0.0.1\research
+copying research\TEMPORAL_FILTER_KERNEL_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\TENSOR_POWER_RNN_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\TEST_COVERAGE.md -> kskbl_research-0.0.1\research
+copying research\TEST_EXECUTION_WORKFLOW.md -> kskbl_research-0.0.1\research
+copying research\TEST_GAP_REGISTER.csv -> kskbl_research-0.0.1\research
+copying research\TEST_SCOPE_DECISIONS.md -> kskbl_research-0.0.1\research
+copying research\TKRNN_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\TRIADIC_LINEAR_ATTENTION_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\VARIABLE_LENGTH_ORDER_EXPERIMENT.md -> kskbl_research-0.0.1\research
+copying research\VOLTERRA_SIGNATURE_PRIOR_ART_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\VORT_PRIOR_ART_AUDIT.md -> kskbl_research-0.0.1\research
+copying research\WEIGHTED_AUTOMATA_SEQUENCE_KERNEL_SCREEN.md -> kskbl_research-0.0.1\research
+copying research\XPU_VALIDATION.md -> kskbl_research-0.0.1\research
+copying research\third_party_inventory.json -> kskbl_research-0.0.1\research
+copying research\candidates\E1_LOGSIGNATURE_FEATURE_KERNEL.md -> kskbl_research-0.0.1\research\candidates
+copying research\candidates\E2_SELECTIVE_TENSORSKETCH.md -> kskbl_research-0.0.1\research\candidates
+copying research\candidates\E3_LEVEL3_COUNTSKETCH_READOUT.md -> kskbl_research-0.0.1\research\candidates
+copying research\candidates\E4_RECURSIVE_TENSORSKETCH_STATE.md -> kskbl_research-0.0.1\research\candidates
+copying research\candidates\K0\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K0
+copying research\candidates\K1\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K1
+copying research\candidates\K1\finite_horizon_counterexample.py -> kskbl_research-0.0.1\research\candidates\K1
+copying research\candidates\K10\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K10
+copying research\candidates\K10\verify_pooling_identity.py -> kskbl_research-0.0.1\research\candidates\K10
+copying research\candidates\K11\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K11
+copying research\candidates\K12\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K12
+copying research\candidates\K13\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K13
+copying research\candidates\K14\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K14
+copying research\candidates\K15\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K15
+copying research\candidates\K16\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K16
+copying research\candidates\K17\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K17
+copying research\candidates\K18\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K18
+copying research\candidates\K2\RESOURCE_BOUND.md -> kskbl_research-0.0.1\research\candidates\K2
+copying research\candidates\K2\finite_state_capacity_witness.py -> kskbl_research-0.0.1\research\candidates\K2
+copying research\candidates\K3\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K3
+copying research\candidates\K3\ordered_pair_witness.py -> kskbl_research-0.0.1\research\candidates\K3
+copying research\candidates\K4\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K4
+copying research\candidates\K5\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K5
+copying research\candidates\K6\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K6
+copying research\candidates\K7\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K7
+copying research\candidates\K8\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K8
+copying research\candidates\K8\projection_error_witness.py -> kskbl_research-0.0.1\research\candidates\K8
+copying research\candidates\K9\DERIVATION.md -> kskbl_research-0.0.1\research\candidates\K9
+copying research\candidates\K9\verify_fixed_bank_equivalence.py -> kskbl_research-0.0.1\research\candidates\K9
+copying research\protocols\TG-A01-A05_ABLATIONS.md -> kskbl_research-0.0.1\research\protocols
+copying research\protocols\TG-C01-C03_SHAPE_SWEEPS.md -> kskbl_research-0.0.1\research\protocols
+copying research\protocols\TG-C04_NUMERICAL_STRESS.md -> kskbl_research-0.0.1\research\protocols
+copying research\protocols\TG-C04_NUMERICAL_STRESS_DIAGNOSTIC.md -> kskbl_research-0.0.1\research\protocols
+copying research\protocols\TG-C05_MIXED_PRECISION.md -> kskbl_research-0.0.1\research\protocols
+copying research\protocols\TG-C06_CHUNK_GRADIENTS.md -> kskbl_research-0.0.1\research\protocols
+copying research\protocols\TG-C07_ACCELERATOR_INPUTS.md -> kskbl_research-0.0.1\research\protocols
+copying research\protocols\TG-H01-H06_XPU.md -> kskbl_research-0.0.1\research\protocols
+copying research\protocols\TG-L01-L02_SEQUENCE_COPY.md -> kskbl_research-0.0.1\research\protocols
+copying research\protocols\TG-L03-L06_LEARNING_TASKS.md -> kskbl_research-0.0.1\research\protocols
+copying research\protocols\TG-P01_PERFORMANCE.md -> kskbl_research-0.0.1\research\protocols
+copying research\protocols\TG-P02_PERFORMANCE.md -> kskbl_research-0.0.1\research\protocols
+copying research\protocols\TG-P04_SDPA_BASELINE.md -> kskbl_research-0.0.1\research\protocols
+copying research\protocols\TG-P07-P09_EXTERNAL_BASELINES.md -> kskbl_research-0.0.1\research\protocols
+copying research\protocols\TG-P12_EQUAL_QUALITY.md -> kskbl_research-0.0.1\research\protocols
+copying research\sbom\kskbl-python314-cpu-dev-test-checkpoint.cdx.json -> kskbl_research-0.0.1\research\sbom
+copying research\sbom\kskbl-python314-cpu-dev-test-final.cdx.json -> kskbl_research-0.0.1\research\sbom
+copying research\sbom\kskbl-python314-cpu-dev-test.cdx.json -> kskbl_research-0.0.1\research\sbom
+copying research\sbom\requirements-cpu.cdx.json -> kskbl_research-0.0.1\research\sbom
+copying results\area_endpoint_allocation.json -> kskbl_research-0.0.1\results
+copying results\area_endpoint_allocation_pilot_10_seed.json -> kskbl_research-0.0.1\results
+copying results\associative_recall.json -> kskbl_research-0.0.1\results
+copying results\associative_recall_one_hot.json -> kskbl_research-0.0.1\results
+copying results\e4_fixed_onehot_compositional_recall.json -> kskbl_research-0.0.1\results
+copying results\e4_paired_embedding_trainability.json -> kskbl_research-0.0.1\results
+copying results\e4_trainable_associative_recall.json -> kskbl_research-0.0.1\results
+copying results\lag_one_cpu.json -> kskbl_research-0.0.1\results
+copying results\logsignature_ablation.json -> kskbl_research-0.0.1\results
+copying results\phase8_comparative_evaluation.json -> kskbl_research-0.0.1\results
+copying results\phase8_cuda_evaluation.json -> kskbl_research-0.0.1\results
+copying results\recursive_signature3_tensorsketch.json -> kskbl_research-0.0.1\results
+copying results\selective_tensorsketch.json -> kskbl_research-0.0.1\results
+copying results\selective_tensorsketch_seed_2027.json -> kskbl_research-0.0.1\results
+copying results\selective_tensorsketch_seed_31415.json -> kskbl_research-0.0.1\results
+copying results\selective_tensorsketch_sequence_order.json -> kskbl_research-0.0.1\results
+copying results\sequence_core_device_performance.json -> kskbl_research-0.0.1\results
+copying results\signature_level3_countsketch.json -> kskbl_research-0.0.1\results
+copying results\signature_order.json -> kskbl_research-0.0.1\results
+copying results\variable_length_order.json -> kskbl_research-0.0.1\results
+copying results\test_gaps\ARTIFACT_MANIFEST.csv -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C01-cpu.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C01-cuda.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C01-xpu-e2-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C01-xpu-e4.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C01-xpu-log-signature-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C01-xpu-signature.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C02-cpu.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C02-cuda.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C03-cpu-e2.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C03-cpu-e4.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C03-cpu-log-signature.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C03-cpu-signature-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C03-cpu-signature.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C03-cpu-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C03-cuda-e2.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C03-cuda-e4.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C03-cuda-log-signature.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C03-cuda-signature.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C04-cpu-rerun.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C04-cpu.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C04-error-growth-diagnostic.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C05-cuda-bf16-fixed.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C05-cuda-bf16-rerun-main.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C05-cuda-bf16.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C05-cuda-fp16-fixed.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C05-cuda-fp16.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C05-xpu-bf16-fixed-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C05-xpu-bf16-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C05-xpu-fp16-fixed-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C05-xpu-fp16-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C06-cpu-forward-chunk-api.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C06-cpu-rerun.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C06-cpu.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C06-cuda-forward-chunk-api.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C06-cuda.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C06-xpu-e2-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C06-xpu-e4-forward-chunk-api.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C06-xpu-e4.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C06-xpu-log-signature-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C06-xpu-signature.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C06-xpu-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C07-cpu-final.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C07-cpu.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C07-cuda-final.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C07-cuda.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C07-xpu-e2-invalid-final.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C07-xpu-e2-invalid.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C07-xpu-e4-invalid-final.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C07-xpu-e4-invalid.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C07-xpu-log-signature-invalid-final.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C07-xpu-log-signature-invalid.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C07-xpu-signature-invalid-final.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C07-xpu-signature-invalid.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C07-xpu-signature-reduced-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-C07-xpu-signature-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-H03-xpu-e4-forward-chunk-api.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-H03-xpu-e4-rerun.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-H03-xpu-e4.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-H04-xpu-e2-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-H04-xpu-log-signature-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-H04-xpu-signature-timeout.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-H06-xpu-e4-1024.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-H06-xpu-e4-8192.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-H06-xpu-signature-8192.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-H06-xpu-signature.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-P04-phase8-current.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\TG-P13-P15-phase8-cuda-current.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\compiled-performance-cuda.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\e4-forward-chunk-cpu.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\equal_quality.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\final-full-suite-cpu-py310-torch2.2.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\final-full-suite-cpu-py314.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\final-full-suite-cuda.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\final-full-suite-xpu.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\flops-cpu.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\flops-cuda.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\full-suite-cpu-py310-torch2.2.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\full-suite-cpu-py314-20261207.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\full-suite-cuda-20261207.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\full-suite-xpu-20261207.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\package-build-review-checkpoint.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\package-build-review-fixed.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\package-build-review.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\review-full-suite-cpu-py310-torch2.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\review-full-suite-cpu-py314.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\review-full-suite-cuda.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\review-full-suite-xpu.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\sdpa-baseline-cpu.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\sdpa-baseline-cuda.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\security-inventory-final-review.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\security-inventory-local.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\security-inventory-remediation.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\security-inventory-review-checkpoint.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\static-quality-review.json -> kskbl_research-0.0.1\results\test_gaps
+copying results\test_gaps\ablations\TG-A01.json -> kskbl_research-0.0.1\results\test_gaps\ablations
+copying results\test_gaps\ablations\TG-A02-fixed-readout.json -> kskbl_research-0.0.1\results\test_gaps\ablations
+copying results\test_gaps\ablations\TG-A02-revised.json -> kskbl_research-0.0.1\results\test_gaps\ablations
+copying results\test_gaps\ablations\TG-A02.json -> kskbl_research-0.0.1\results\test_gaps\ablations
+copying results\test_gaps\ablations\TG-A03.json -> kskbl_research-0.0.1\results\test_gaps\ablations
+copying results\test_gaps\ablations\TG-A04.json -> kskbl_research-0.0.1\results\test_gaps\ablations
+copying results\test_gaps\ablations\TG-A05-invalid-attempt-1.json -> kskbl_research-0.0.1\results\test_gaps\ablations
+copying results\test_gaps\ablations\TG-A05.json -> kskbl_research-0.0.1\results\test_gaps\ablations
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261271-length-16-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261271-length-16-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261271-length-32-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261271-length-32-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261271-length-64-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261271-length-64-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261271-length-8-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261271-length-8-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261272-length-16-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261272-length-16-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261272-length-32-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261272-length-32-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261272-length-64-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261272-length-64-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261272-length-8-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261272-length-8-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261273-length-16-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261273-length-16-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261273-length-32-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261273-length-32-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261273-length-64-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261273-length-64-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261273-length-8-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\fixed-length-seed-20261273-length-8-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261261-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261261-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261262-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261262-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261263-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261263-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261281-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261281-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261282-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261282-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261283-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261283-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261291-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261291-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261292-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261292-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261293-test.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\ablations\raw-splits\variable-seed-20261293-train.json -> kskbl_research-0.0.1\results\test_gaps\ablations\raw-splits
+copying results\test_gaps\baselines\average_attention.json -> kskbl_research-0.0.1\results\test_gaps\baselines
+copying results\test_gaps\baselines\retnet.json -> kskbl_research-0.0.1\results\test_gaps\baselines
+copying results\test_gaps\baselines\rwkv.json -> kskbl_research-0.0.1\results\test_gaps\baselines
+copying results\test_gaps\baselines\paired-sequence-order-splits\seed-20261211.json -> kskbl_research-0.0.1\results\test_gaps\baselines\paired-sequence-order-splits
+copying results\test_gaps\baselines\paired-sequence-order-splits\seed-20261212.json -> kskbl_research-0.0.1\results\test_gaps\baselines\paired-sequence-order-splits
+copying results\test_gaps\baselines\paired-sequence-order-splits\seed-20261213.json -> kskbl_research-0.0.1\results\test_gaps\baselines\paired-sequence-order-splits
+copying results\test_gaps\baselines\superseded-attempt-1\INVALID_ATTEMPT.json -> kskbl_research-0.0.1\results\test_gaps\baselines\superseded-attempt-1
+copying results\test_gaps\baselines\superseded-attempt-1\paired-sequence-order-splits\seed-20261211.json -> kskbl_research-0.0.1\results\test_gaps\baselines\superseded-attempt-1\paired-sequence-order-splits
+copying results\test_gaps\baselines\superseded-attempt-1\paired-sequence-order-splits\seed-20261212.json -> kskbl_research-0.0.1\results\test_gaps\baselines\superseded-attempt-1\paired-sequence-order-splits
+copying results\test_gaps\baselines\superseded-attempt-1\paired-sequence-order-splits\seed-20261213.json -> kskbl_research-0.0.1\results\test_gaps\baselines\superseded-attempt-1\paired-sequence-order-splits
+copying results\test_gaps\baselines\superseded-attempt-2\INVALID_ATTEMPT.json -> kskbl_research-0.0.1\results\test_gaps\baselines\superseded-attempt-2
+copying results\test_gaps\baselines\superseded-attempt-2\raw-output\average_attention.json -> kskbl_research-0.0.1\results\test_gaps\baselines\superseded-attempt-2\raw-output
+copying results\test_gaps\baselines\superseded-attempt-2\raw-output\retnet.json -> kskbl_research-0.0.1\results\test_gaps\baselines\superseded-attempt-2\raw-output
+copying results\test_gaps\baselines\superseded-attempt-2\raw-output\rwkv.json -> kskbl_research-0.0.1\results\test_gaps\baselines\superseded-attempt-2\raw-output
+copying results\test_gaps\equal-quality-splits\seed-20261251.json -> kskbl_research-0.0.1\results\test_gaps\equal-quality-splits
+copying results\test_gaps\equal-quality-splits\seed-20261252.json -> kskbl_research-0.0.1\results\test_gaps\equal-quality-splits
+copying results\test_gaps\equal-quality-splits\seed-20261253.json -> kskbl_research-0.0.1\results\test_gaps\equal-quality-splits
+copying results\test_gaps\learning\registered-copy-raw-seed-20261241.json -> kskbl_research-0.0.1\results\test_gaps\learning
+copying results\test_gaps\learning\registered-copy-raw-seed-20261242.json -> kskbl_research-0.0.1\results\test_gaps\learning
+copying results\test_gaps\learning\registered-copy-raw-seed-20261243.json -> kskbl_research-0.0.1\results\test_gaps\learning
+copying results\test_gaps\learning\registered-copy.json -> kskbl_research-0.0.1\results\test_gaps\learning
+copying results\test_gaps\learning\registered-learning-raw-seed-20261231.json -> kskbl_research-0.0.1\results\test_gaps\learning
+copying results\test_gaps\learning\registered-learning-raw-seed-20261232.json -> kskbl_research-0.0.1\results\test_gaps\learning
+copying results\test_gaps\learning\registered-learning-raw-seed-20261233.json -> kskbl_research-0.0.1\results\test_gaps\learning
+copying results\test_gaps\learning\registered-learning.json -> kskbl_research-0.0.1\results\test_gaps\learning
+copying results\test_gaps\learning\superseded-control-leak\registered-learning-raw-seed-20261231.json -> kskbl_research-0.0.1\results\test_gaps\learning\superseded-control-leak
+copying results\test_gaps\learning\superseded-control-leak\registered-learning-raw-seed-20261232.json -> kskbl_research-0.0.1\results\test_gaps\learning\superseded-control-leak
+copying results\test_gaps\learning\superseded-control-leak\registered-learning-raw-seed-20261233.json -> kskbl_research-0.0.1\results\test_gaps\learning\superseded-control-leak
+copying results\test_gaps\learning\superseded-control-leak\registered-learning.json -> kskbl_research-0.0.1\results\test_gaps\learning\superseded-control-leak
+copying results\test_gaps\learning\superseded-no-order-holdout\registered-learning-raw-seed-20261231.json -> kskbl_research-0.0.1\results\test_gaps\learning\superseded-no-order-holdout
+copying results\test_gaps\learning\superseded-no-order-holdout\registered-learning-raw-seed-20261232.json -> kskbl_research-0.0.1\results\test_gaps\learning\superseded-no-order-holdout
+copying results\test_gaps\learning\superseded-no-order-holdout\registered-learning-raw-seed-20261233.json -> kskbl_research-0.0.1\results\test_gaps\learning\superseded-no-order-holdout
+copying results\test_gaps\learning\superseded-no-order-holdout\registered-learning.json -> kskbl_research-0.0.1\results\test_gaps\learning\superseded-no-order-holdout
+copying results\test_gaps\platforms\energy.json -> kskbl_research-0.0.1\results\test_gaps\platforms
+copying results\test_gaps\platforms\intel_discrete_gpu.json -> kskbl_research-0.0.1\results\test_gaps\platforms
+copying results\test_gaps\platforms\intel_npu.json -> kskbl_research-0.0.1\results\test_gaps\platforms
+copying results\test_gaps\platforms\linux.json -> kskbl_research-0.0.1\results\test_gaps\platforms
+copying results\test_gaps\platforms\macos.json -> kskbl_research-0.0.1\results\test_gaps\platforms
+copying results\test_gaps\platforms\mps.json -> kskbl_research-0.0.1\results\test_gaps\platforms
+copying results\test_gaps\platforms\rocm.json -> kskbl_research-0.0.1\results\test_gaps\platforms
+copying results\test_gaps\platforms\second_nvidia.json -> kskbl_research-0.0.1\results\test_gaps\platforms
+copying results\test_gaps\platforms\baselines\mamba.json -> kskbl_research-0.0.1\results\test_gaps\platforms\baselines
+copying results\test_gaps\platforms\baselines\mamba2.json -> kskbl_research-0.0.1\results\test_gaps\platforms\baselines
+copying results\test_gaps\reproducibility\clean-main-cpu-py314.json -> kskbl_research-0.0.1\results\test_gaps\reproducibility
+copying results\test_gaps\reproducibility\clean-replay-python310-torch22.json -> kskbl_research-0.0.1\results\test_gaps\reproducibility
+copying results\test_gaps\reproducibility\package-build-clean-commit.json -> kskbl_research-0.0.1\results\test_gaps\reproducibility
+copying results\test_gaps\systematic\full-suite-main-275ca29-xpu-py314.json -> kskbl_research-0.0.1\results\test_gaps\systematic
+copying results\test_gaps\systematic\full-suite-main-390c7d3-cuda-py314.json -> kskbl_research-0.0.1\results\test_gaps\systematic
+copying results\test_gaps\systematic\full-suite-main-52b13cc-cpu-py314.json -> kskbl_research-0.0.1\results\test_gaps\systematic
+copying results\test_gaps\systematic\full-suite-main-80ed5d3-xpu-py314.json -> kskbl_research-0.0.1\results\test_gaps\systematic
+copying results\test_gaps\systematic\full-suite-main-969855b-cuda-py314.json -> kskbl_research-0.0.1\results\test_gaps\systematic
+copying results\test_gaps\systematic\full-suite-main-c464f12-cpu-py314.json -> kskbl_research-0.0.1\results\test_gaps\systematic
+copying tests\__init__.py -> kskbl_research-0.0.1\tests
+copying tests\model_helpers.py -> kskbl_research-0.0.1\tests
+copying tests\test_area_endpoint_allocation.py -> kskbl_research-0.0.1\tests
+copying tests\test_associative_recall.py -> kskbl_research-0.0.1\tests
+copying tests\test_associative_recall_one_hot.py -> kskbl_research-0.0.1\tests
+copying tests\test_constant_decay.py -> kskbl_research-0.0.1\tests
+copying tests\test_cuda_execution.py -> kskbl_research-0.0.1\tests
+copying tests\test_e4_fixed_onehot_compositional_recall.py -> kskbl_research-0.0.1\tests
+copying tests\test_e4_paired_embedding_trainability.py -> kskbl_research-0.0.1\tests
+copying tests\test_e4_trainable_associative_recall.py -> kskbl_research-0.0.1\tests
+copying tests\test_k1_finite_horizon_counterexample.py -> kskbl_research-0.0.1\tests
+copying tests\test_k2_state_capacity.py -> kskbl_research-0.0.1\tests
+copying tests\test_k3_ordered_pair_witness.py -> kskbl_research-0.0.1\tests
+copying tests\test_logsignature_core.py -> kskbl_research-0.0.1\tests
+copying tests\test_logsignature_model.py -> kskbl_research-0.0.1\tests
+copying tests\test_model_serialization.py -> kskbl_research-0.0.1\tests
+copying tests\test_phase8_comparative_evaluation.py -> kskbl_research-0.0.1\tests
+copying tests\test_prior_art_equivalence.py -> kskbl_research-0.0.1\tests
+copying tests\test_recursive_signature3_tensorsketch.py -> kskbl_research-0.0.1\tests
+copying tests\test_selective_tensorsketch.py -> kskbl_research-0.0.1\tests
+copying tests\test_selective_tensorsketch_model.py -> kskbl_research-0.0.1\tests
+copying tests\test_signature_core.py -> kskbl_research-0.0.1\tests
+copying tests\test_signature_level3_countsketch.py -> kskbl_research-0.0.1\tests
+copying tests\test_signature_model.py -> kskbl_research-0.0.1\tests
+copying tests\test_variable_length_order.py -> kskbl_research-0.0.1\tests
+copying tests\test_xpu_execution.py -> kskbl_research-0.0.1\tests
+Writing kskbl_research-0.0.1\setup.cfg
+Creating tar archive
+removing 'kskbl_research-0.0.1' (and everything under it)
+running egg_info
+writing kskbl_research.egg-info\PKG-INFO
+writing dependency_links to kskbl_research.egg-info\dependency_links.txt
+writing requirements to kskbl_research.egg-info\requires.txt
+writing top-level names to kskbl_research.egg-info\top_level.txt
+reading manifest file 'kskbl_research.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE-APACHE'
+adding license file 'LICENSE-MIT'
+writing manifest file 'kskbl_research.egg-info\SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+copying kskbl\model.py -> build\lib\kskbl
+running egg_info
+writing kskbl_research.egg-info\PKG-INFO
+writing dependency_links to kskbl_research.egg-info\dependency_links.txt
+writing requirements to kskbl_research.egg-info\requires.txt
+writing top-level names to kskbl_research.egg-info\top_level.txt
+reading manifest file 'kskbl_research.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE-APACHE'
+adding license file 'LICENSE-MIT'
+writing manifest file 'kskbl_research.egg-info\SOURCES.txt'
+installing to build\bdist.win-amd64\wheel
+running install
+running install_lib
+creating build\bdist.win-amd64\wheel
+creating build\bdist.win-amd64\wheel\kskbl
+creating build\bdist.win-amd64\wheel\kskbl\candidates
+copying build\lib\kskbl\candidates\constant_decay.py -> build\bdist.win-amd64\wheel\.\kskbl\candidates
+copying build\lib\kskbl\candidates\__init__.py -> build\bdist.win-amd64\wheel\.\kskbl\candidates
+copying build\lib\kskbl\config.py -> build\bdist.win-amd64\wheel\.\kskbl
+copying build\lib\kskbl\core.py -> build\bdist.win-amd64\wheel\.\kskbl
+copying build\lib\kskbl\logsignature.py -> build\bdist.win-amd64\wheel\.\kskbl
+copying build\lib\kskbl\model.py -> build\bdist.win-amd64\wheel\.\kskbl
+copying build\lib\kskbl\state.py -> build\bdist.win-amd64\wheel\.\kskbl
+copying build\lib\kskbl\__init__.py -> build\bdist.win-amd64\wheel\.\kskbl
+running install_egg_info
+Copying kskbl_research.egg-info to build\bdist.win-amd64\wheel\.\kskbl_research-0.0.1-py3.14.egg-info
+running install_scripts
+creating build\bdist.win-amd64\wheel\kskbl_research-0.0.1.dist-info\WHEEL
+creating 'D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\build\\package-check-20261207T005808\\.tmp-wlfrkjy2\\kskbl_research-0.0.1-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+adding 'kskbl/__init__.py'
+adding 'kskbl/config.py'
+adding 'kskbl/core.py'
+adding 'kskbl/logsignature.py'
+adding 'kskbl/model.py'
+adding 'kskbl/state.py'
+adding 'kskbl/candidates/__init__.py'
+adding 'kskbl/candidates/constant_decay.py'
+adding 'kskbl_research-0.0.1.dist-info/licenses/LICENSE-APACHE'
+adding 'kskbl_research-0.0.1.dist-info/licenses/LICENSE-MIT'
+adding 'kskbl_research-0.0.1.dist-info/METADATA'
+adding 'kskbl_research-0.0.1.dist-info/WHEEL'
+adding 'kskbl_research-0.0.1.dist-info/top_level.txt'
+adding 'kskbl_research-0.0.1.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+Successfully built kskbl_research-0.0.1.tar.gz and kskbl_research-0.0.1-py3-none-any.whl
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77.0.3
+* Getting build dependencies for sdist...
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building sdist...
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77.0.3
+* Getting build dependencies for wheel...
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building wheel...
+
+
+$ D:\py\Keyless-Sequence-Kernel-Based-Learning\.venv\Scripts\python.exe -m pip install --no-deps --target D:\py\Keyless-Sequence-Kernel-Based-Learning\build\kskbl-wheel-smoke-jpoqlato\installed D:\py\Keyless-Sequence-Kernel-Based-Learning\build\package-check-20261207T005808\kskbl_research-0.0.1-py3-none-any.whl
+exit=0
+Processing D:\py\Keyless-Sequence-Kernel-Based-Learning\build\package-check-20261207T005808\kskbl_research-0.0.1-py3-none-any.whl
+Installing collected packages: kskbl-research
+Successfully installed kskbl-research-0.0.1
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: D:\py\Keyless-Sequence-Kernel-Based-Learning\.venv\Scripts\python.exe -m pip install --upgrade pip
+
+
+$ D:\py\Keyless-Sequence-Kernel-Based-Learning\.venv\Scripts\python.exe -c import torch; import sys; import kskbl; from pathlib import Path; from kskbl import KSKBLConfig, KSKBLSequenceClassifier; model=KSKBLSequenceClassifier(KSKBLConfig(16,8,2,3,padding_idx=0)); tokens=torch.tensor([[1,2,3,0],[4,5,0,0]]); lengths=torch.tensor([3,2]); logits=model(tokens,lengths); logits.square().mean().backward(); assert logits.shape==(2,3) and torch.isfinite(logits).all(); assert next(model.parameters()).grad is not None; assert Path(kskbl.__file__).resolve().is_relative_to(Path(sys.argv[1]).resolve()); print({'logits_shape':list(logits.shape),'finite':bool(torch.isfinite(logits).all()),'torch':torch.__version__}) D:\py\Keyless-Sequence-Kernel-Based-Learning\build\kskbl-wheel-smoke-jpoqlato\installed
+exit=0
+{'logits_shape': [2, 3], 'finite': True, 'torch': '2.15.0+cpu'}
+
+
+STATUS=PASS
+
