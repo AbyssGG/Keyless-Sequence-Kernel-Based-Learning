@@ -6,6 +6,7 @@ from typing import cast
 
 import torch
 from torch import nn
+from torch.nn import functional as F
 
 from kskbl.config import KSKBLConfig
 from kskbl.core import TruncatedSignatureCore
@@ -58,6 +59,8 @@ class _SequenceClassifierBase(nn.Module):
             raise ValueError("token_ids must use an integer dtype.")
 
         increments = self.embedding(token_ids)
+        if increments.dtype in (torch.float16, torch.bfloat16):
+            increments = increments.to(dtype=torch.float32)
         if self.config.append_clock:
             clock = torch.ones_like(increments[..., :1])
             increments = torch.cat((increments, clock), dim=-1)
@@ -86,6 +89,14 @@ class _SequenceClassifierBase(nn.Module):
             )
             final_features = prefix_features[batch_indices, lengths - 1]
 
+        if final_features.dtype != self.classifier.weight.dtype:
+            weight = self.classifier.weight.to(dtype=final_features.dtype)
+            bias = (
+                None
+                if self.classifier.bias is None
+                else self.classifier.bias.to(dtype=final_features.dtype)
+            )
+            return F.linear(final_features, weight, bias)
         return cast(torch.Tensor, self.classifier(final_features))
 
 

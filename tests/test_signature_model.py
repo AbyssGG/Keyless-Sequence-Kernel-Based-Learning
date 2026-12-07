@@ -41,6 +41,24 @@ def test_clock_augments_each_valid_token_increment() -> None:
     assert unclocked.core.path_dim == 2
 
 
+def test_low_precision_classifier_uses_float32_core_and_logits() -> None:
+    """Half-precision weights use FP32 signature recurrence and readout."""
+    config = KSKBLConfig(5, 4, 2, 2, append_clock=False)
+    token_ids = torch.tensor([[1, 2, 3], [3, 2, 1]])
+
+    for dtype in (torch.float16, torch.bfloat16):
+        model = KSKBLSequenceClassifier(config).to(dtype=dtype)
+        logits = model(token_ids)
+        assert logits.dtype == torch.float32
+        logits.square().mean().backward()
+        assert model.embedding.weight.grad is not None
+        assert model.classifier.weight.grad is not None
+        assert model.embedding.weight.grad.dtype == dtype
+        assert model.classifier.weight.grad.dtype == dtype
+        assert torch.isfinite(model.embedding.weight.grad).all()
+        assert torch.isfinite(model.classifier.weight.grad).all()
+
+
 def test_state_dict_round_trip_preserves_predictions() -> None:
     """Standard PyTorch parameter serialization preserves model outputs."""
     config = KSKBLConfig(5, 3, 2, 2)
