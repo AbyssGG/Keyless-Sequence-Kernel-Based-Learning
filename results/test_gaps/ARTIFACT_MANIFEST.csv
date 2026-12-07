@@ -279,3 +279,5 @@ results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.json,json,0edf9cb
 results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.txt,raw_output,eddd196da85a86904e3bef7a4cd0f1ad6f84e99f2f4ef4f0ab05b3b93046e9c7,966,,,,,,
 results/test_gaps/systematic/full-suite-main-390c7d3-cuda-py314.json,json,4297910ad319aebb4db8e83c677dc87fcf5e1b1b9f7833494a3b9e7991671121,6093,TEST-01-final-main-cuda,,PASS,390c7d3f30ced55ea565481d764fe7859cb2669e,false,results/test_gaps/systematic/full-suite-main-390c7d3-cuda-py314.json
 results/test_gaps/systematic/full-suite-main-390c7d3-cuda-py314.txt,raw_output,7fa5889ecda8f378778ee06666a32bc8f6328b009ec77821a7a205d6604265d4,457,,,,,,
+results/test_gaps/systematic/full-suite-main-275ca29-xpu-py314.json,json,d6996ef43a3f1d989ab83e67a235cfb49791b7bd56fec60a4a14e0269102d798,6636,TEST-01-final-main-xpu,,PASS,275ca2994bfa387cd6929b1a6b3a21edd2f56f8c,false,results/test_gaps/systematic/full-suite-main-275ca29-xpu-py314.json
+results/test_gaps/systematic/full-suite-main-275ca29-xpu-py314.txt,raw_output,3524078b5e6e2cf77536de123e75ff47a53b396fa0a91afab6654111c21523aa,865,,,,,,
