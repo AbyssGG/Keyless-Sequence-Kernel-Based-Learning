@@ -56,18 +56,17 @@ The measured latency and parameter-count differences are documented in the
 [test index](../docs/TEST_DATA_INDEX.md); interpretation is limited to the
 single synthetic task and CPU setup.
 
-## Experiments not yet executed
+## Experiments requiring further execution
 
-The following groups have no result data. Their current `NOT_RUN` states are
-intentional and must not be upgraded by analogy to another experiment.
+The following groups do not yet have results that satisfy their full registered
+acceptance criteria. Their earlier invalid or out-of-scope attempts are
+preserved and are not upgraded to PASS by analogy.
 
 | IDs | Missing work | Next concrete step |
 | --- | --- | --- |
-| TG-A01 | No one-mechanism-at-a-time ablation has run for a scoped attributed candidate. Lack of an originality-approved core is not an exclusion criterion. | Freeze an E2/E4 mechanism and task, define its removal without changing other components, then record quality and resources over paired seeds. |
-| TG-A02 | Existing E4 sketch-width results are exploratory and lack the full registered latency, activation-memory, and held-fixed-readout measurements. | Preregister state widths and a task-specific readout, then measure accuracy, state bytes, activation memory, latency, and parameters. |
-| TG-A03 | Phase 8 has approximate nearby model sizes, not a controlled parameter-budget ablation. | Define parameter-count targets and train/evaluation budgets before selecting configurations; report achieved counts and resource outcomes. |
-| TG-A04–A05 | Initialization alternatives and controlled token/update-budget length sweep were not preregistered. | Freeze paired seeds and initialization schemes, or equal-token/equal-update sequence-length conditions, before inspecting outcomes. |
 | TG-P11 | Profiler FLOPs omit or incompletely count FFT, scatter, reductions, and Python-loop operations; the external baselines are also incomplete. | Add a reviewed operation-count method or compiler trace and matched baselines before equal-compute comparison. |
+| TG-A05 | Initial length-8 data request exceeded the 1,792 unique-pair capacity; no model ran. | Retry only after the documented v1.1 capacity check and finite sampler bound are committed; retain the failed attempt. |
+| TG-A02 | Initial width sweep also changed the trainable readout width, so it did not isolate state dimension under the register criteria. | Run the revised post-result exploratory protocol with fixed 13-dimensional projection, fresh seeds, and per-condition resource measurements; retain the initial run as exploratory. |
 
 ## Interpretation boundary
 

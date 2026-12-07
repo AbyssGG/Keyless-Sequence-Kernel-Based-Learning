@@ -1,0 +1,53 @@
+{
+  "test_id": "TG-A05",
+  "attempt_id": "initial-protocol-attempt-1",
+  "status": "FAIL",
+  "attempt_state": "INCOMPLETE_DURING_DATA_GENERATION",
+  "timestamp_utc": "2026-12-06T23:59:33.075760+00:00",
+  "git_commit": "766c136a95fa4b429e965798079cf5d09c77d791",
+  "branch": "main",
+  "working_tree_dirty_at_start": false,
+  "command": [
+    ".\\.venv\\Scripts\\python.exe",
+    "-m",
+    "experiments.synthetic.registered_ablations",
+    "--test-id",
+    "TG-A05"
+  ],
+  "python_version": "3.14.7",
+  "pytorch_version": "2.15.0+cpu",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 270K Plus",
+    "logical_cpu_count": 24,
+    "total_memory_bytes": 50873466880,
+    "gpu_model": null
+  },
+  "device": "cpu",
+  "seed_attempted": 20261271,
+  "failure": {
+    "sequence_length": 8,
+    "requested_train_reversal_pairs": 2048,
+    "requested_test_reversal_pairs": 512,
+    "maximum_unique_reversal_pairs": 1792,
+    "derivation": "L*(L-1)*2^(L-3) unique reversal classes when every sequence has one token 1, one token 2, and two choices for every other position; at L=8 this is 1792.",
+    "effect": "The data generator could not complete its first length-8 training split and remained in rejection sampling. Model construction/training did not begin; no split or measurement JSON was written."
+  },
+  "process_observation": {
+    "cpu_seconds_at_detection": 228.58,
+    "termination": "Process stopped after infeasible sample capacity was identified.",
+    "stdout_capture": "results/test_gaps/ablations/TG-A05-invalid-attempt-1.stdout.txt",
+    "stdout_bytes": 0
+  },
+  "validity": "This attempt is retained as a failed protocol/run attempt and contributes no model metrics. The later preregistered correction must keep this record.",
+  "source_sha256": {
+    "experiments/synthetic/registered_ablations.py": "71612d631f74e9fba52082562b06ec5436e9b33831b23e87b34f33452783cf12",
+    "experiments/synthetic/attributed_baseline_comparison.py": "ead18d07999a27a59391dc01f10c5db6f68190cdf22ab5afa9b5b757cc8d6b71",
+    "experiments/synthetic/sequence_order.py": "5fa47a18494a7dad4b36a6bb713404024ba44bd929bef1caec10e3859fb41d13",
+    "experiments/synthetic/variable_length_order.py": "e24f3c55f3ba9abce2be183eeeb3b3d525e0960cb743307372c8cf8fed5976cc",
+    "kskbl/config.py": "c98024c9d077842829d3e9ff97a60910fda6fad75cde3dbc879d635def9d3442",
+    "kskbl/core.py": "06f28be71f1a61654d20c9bbe5760867c8f3575ff069456bb27d937862473b0d",
+    "kskbl/model.py": "2311fca2a842c3c1fab85dc2be1f3a47b20ba4dc5083d2bc5725aaaaa200ea90",
+    "research/protocols/TG-A01-A05_ABLATIONS.md": "9ef465d7b16a2e0b3beec339c6a3bbc831d84d509c15c306d28e98c9d7698ea2"
+  }
+}

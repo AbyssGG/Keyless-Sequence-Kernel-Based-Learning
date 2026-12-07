@@ -1,6 +1,6 @@
 {
   "test_id": "TG-A02",
-  "status": "PASS",
+  "status": "FAIL",
   "timestamp_utc": "2026-12-06T23:49:16.209538+00:00",
   "git_commit": "befde16e349f5bd2ee4657d6496a4fb224931c4c",
   "branch": "main",
@@ -3506,5 +3506,13 @@
     }
   },
   "failures": [],
-  "interpretation": "PASS means the registered measurement completed with finite values and full evidence. It is not a minimum-quality or model superiority claim. CPU process RSS and saved-tensor accounting have the limited scopes stated per condition."
+  "interpretation": "PASS means the registered measurement completed with finite values and full evidence. It is not a minimum-quality or model superiority claim. CPU process RSS and saved-tensor accounting have the limited scopes stated per condition.",
+  "runner_original_status": "PASS",
+  "acceptance_review": {
+    "review_commit": "c8b818bd40aedcfa207b34b34b7013d9567a3d91",
+    "reason": "The embedding-width sweep changed both core feature width and trainable linear-readout input width. TG-A02 acceptance requires readout capacity to remain fixed, so this completed measurement is retained as exploratory evidence but fails registered acceptance.",
+    "metrics_preserved": true,
+    "revised_protocol": "research/protocols/TG-A01-A05_ABLATIONS.md revision 1.2",
+    "revised_output": "results/test_gaps/ablations/TG-A02-revised.json"
+  }
 }
