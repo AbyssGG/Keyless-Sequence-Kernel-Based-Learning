@@ -5675,3 +5675,7 @@ setuptools source list was stale. After regenerating that file, the rebuilt
 archive excluded the internal instructions and included the Chinese README.
 This local packaging check is not a release artifact. No Python test suite or
 experiment was run. See P237 in `PITFALLS.md`.
+
+## TG-A02 fixed-readout audit and rerun plan — 2026-12-07
+
+The first post-result fixed-readout repetition (seeds 20261281–20261283) completed with finite metrics, but review found that its 13-dimensional projection was a plain tensor attribute. It was not included in module buffers or `state_dict`, and the result recorded zero buffer bytes. The result is now explicitly classified `FAIL` for registered acceptance while retaining its metrics and clean-start commit/source provenance. Protocol revision 1.3 and the runner require persistent buffer registration, state-dict inclusion, projected shape/hash/bytes, fixed readout width, and invariant trainable readout parameter counts. A new fresh-seed exploratory repetition is pending; it is not confirmatory.
