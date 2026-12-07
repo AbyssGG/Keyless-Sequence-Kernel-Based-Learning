@@ -65,7 +65,6 @@ preserved and are not upgraded to PASS by analogy.
 | IDs | Missing work | Next concrete step |
 | --- | --- | --- |
 | TG-P11 | Profiler FLOPs omit or incompletely count FFT, scatter, reductions, and Python-loop operations; the external baselines are also incomplete. | Add a reviewed operation-count method or compiler trace and matched baselines before equal-compute comparison. |
-| TG-A05 | Initial length-8 data request exceeded the 1,792 unique-pair capacity; no model ran. | Retry after the documented v1.1 capacity check and finite sampler bound; retain the failed attempt. |
 
 ## Interpretation boundary
 
