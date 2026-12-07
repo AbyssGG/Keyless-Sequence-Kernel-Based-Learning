@@ -75,7 +75,8 @@ The CUDA study recorded six small models on one RTX 5080. It found the tiny GRU 
 - **TG-H04 classifiers — BLOCKED:** independent Signature, LogSignature and E2 model probes exceeded 90 seconds; core support is not generalized to classifiers.
 - **TG-H05 XPU mixed precision — BLOCKED:** FP16 and BF16 quality/gradient probes exceeded 90 seconds.
 - **TG-H06 XPU long sequences — SKIP/partial:** Signature and E4 have exploratory B=1 measurements from N=1024 to N=8192 with finite forward/backward values, RSS and device allocator peaks. The preregistered warmups/repeats and long-sequence batch sweep are incomplete; other XPU cores remain unverified.
-- **TG-H07–H12 — BLOCKED:** current host has no ROCm, MPS, Linux, macOS, Intel Arc discrete GPU or second NVIDIA GPU. Individual inventory artifacts are under `results/test_gaps/platforms/`.
+- **TG-H07 ROCm/PyTorch — BLOCKED; native HIP API — PASS, narrow scope:** `tests/test_hip_runtime.py` passed device enumeration, 4 MiB allocation, host/device copies, and device memset through the Windows driver's `amdhip64.dll`. The separate AMD ROCm 7.2.1 `hipInfo` probe reported no ROCm-capable device, and PyTorch `2.9.1+rocm7.2.1` reported `torch.cuda.is_available() == False` with zero devices. `offload-arch` identified the Radeon 610M as `gfx1036`, which is absent from the installed SDK target list and AMD's Windows ROCm support matrix. This is not a compiled-kernel, ROCm PyTorch, or training pass. See the [HIP record](../results/test_gaps/platforms/hip-runtime.json) and [full-suite output](../results/test_gaps/platforms/hip-runtime-full-suite.txt).
+- **TG-H08–H12 — BLOCKED:** this host has no Apple MPS, WSL Linux distribution, macOS, Intel Arc discrete GPU, or second NVIDIA GPU. Individual inventory artifacts are under `results/test_gaps/platforms/`.
 
 ## Learning, ablation, generation, deployment, reproducibility
 
