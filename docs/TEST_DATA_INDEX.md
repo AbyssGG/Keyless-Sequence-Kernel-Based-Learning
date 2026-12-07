@@ -15,11 +15,10 @@ environment, command, summary, and raw output.
 
 | Environment | Full suite | Scope boundary |
 | --- | --- | --- |
-| CPU, Python 3.14.7 / PyTorch 2.15.0+cpu, clean `main` commit `52b13cc` | 149 passed, 31 skipped | Replayed after the registered ablation runner and evidence changes; 30 CUDA and 1 XPU cases skipped because those backends are unavailable in this environment. [JSON](../results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.json), [raw](../results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.txt) |
-| CPU, Python 3.14.7 / PyTorch 2.15.0+cpu | 149 passed, 31 skipped | Accelerator-only cases skipped. [JSON](../results/test_gaps/review-full-suite-cpu-py314.json), [raw](../results/test_gaps/review-full-suite-cpu-py314.txt) |
+| CPU, Python 3.14.7 / PyTorch 2.15.0+cpu, clean `main` commit `c464f12` | 150 passed, 31 skipped | Post-precision-fix regression; 30 CUDA and 1 XPU cases skipped because those backends are unavailable in this environment. [JSON](../results/test_gaps/systematic/full-suite-main-c464f12-cpu-py314.json), [raw](../results/test_gaps/systematic/full-suite-main-c464f12-cpu-py314.txt) |
 | CPU, Python 3.10.11 / PyTorch 2.2.2+cpu | 149 passed, 31 skipped | Declared Python floor and PyTorch 2.2.2 minimum tested together; accelerator-only cases skipped. [JSON](../results/test_gaps/review-full-suite-cpu-py310-torch2.json), [raw](../results/test_gaps/review-full-suite-cpu-py310-torch2.txt) |
-| CUDA, Python 3.14.7 / PyTorch 2.15.0+cu132 / RTX 5080 | 182 passed, 1 skipped | Skipped case requires Intel XPU. [JSON](../results/test_gaps/review-full-suite-cuda.json), [raw](../results/test_gaps/review-full-suite-cuda.txt) |
-| Intel XPU, Python 3.14.7 / PyTorch 2.15.0+xpu / Intel Graphics | 150 passed, 30 skipped | CUDA-only cases skipped. [JSON](../results/test_gaps/review-full-suite-xpu.json), [raw](../results/test_gaps/review-full-suite-xpu.txt) |
+| CUDA, Python 3.14.7 / PyTorch 2.15.0+cu132 / RTX 5080, clean `main` commit `969855b` | 183 passed, 1 skipped | Post-precision-fix regression; the XPU-only test skipped. [JSON](../results/test_gaps/systematic/full-suite-main-969855b-cuda-py314.json), [raw](../results/test_gaps/systematic/full-suite-main-969855b-cuda-py314.txt) |
+| Intel XPU, Python 3.14.7 / PyTorch 2.15.0+xpu / Intel Graphics, clean `main` commit `80ed5d3` | 151 passed, 30 skipped | Post-precision-fix regression; CUDA-only cases skipped. [JSON](../results/test_gaps/systematic/full-suite-main-80ed5d3-xpu-py314.json), [raw](../results/test_gaps/systematic/full-suite-main-80ed5d3-xpu-py314.txt) |
 
 The installed-wheel XPU forward path timed out and remains unverified.
 Details: [`CUDA_VALIDATION.md`](../research/CUDA_VALIDATION.md),
@@ -190,9 +189,9 @@ external benchmark dataset is required by the test suite.
 | Status | Groups |
 | --- | ---: |
 | PASS | 19 |
-| FAIL | 2 |
+| FAIL | 1 |
 | SKIP | 13 |
-| BLOCKED | 20 |
+| BLOCKED | 21 |
 | NOT_RUN | 0 |
 
 `PASS` means the complete registered acceptance criteria passed. `FAIL` retains an executed counterexample. `SKIP` retains an explicit resource/scope boundary. `BLOCKED` includes missing platform/dependency conditions and bounded timeouts. `NOT_RUN` means no execution was recorded. None is silently converted to a pass. See [`TEST_EXECUTION_WORKFLOW.md`](../research/TEST_EXECUTION_WORKFLOW.md) for the run-record contract and [`ARTIFACT_MANIFEST.csv`](../results/test_gaps/ARTIFACT_MANIFEST.csv) for SHA-256 hashes and metadata of every JSON/raw text artifact in `results/test_gaps/`.
@@ -203,7 +202,7 @@ external benchmark dataset is required by the test suite.
 | TG-C02 | Correctness | Hidden-width sweep | P0 | SKIP | [results/test_gaps/TG-C02-cpu.json](../results/test_gaps/TG-C02-cpu.json) |
 | TG-C03 | Correctness | Long-sequence sweep | P0 | BLOCKED | [results/test_gaps/TG-C03-cpu-signature.json](../results/test_gaps/TG-C03-cpu-signature.json) |
 | TG-C04 | Correctness | Magnitude and numerical-stress suite | P0 | FAIL | [results/test_gaps/TG-C04-cpu-rerun.json](../results/test_gaps/TG-C04-cpu-rerun.json) |
-| TG-C05 | Correctness | Mixed-precision quality and gradient parity | P1 | FAIL | [results/test_gaps/TG-C05-cuda-bf16.json](../results/test_gaps/TG-C05-cuda-bf16.json) |
+| TG-C05 | Correctness | Mixed-precision quality and gradient parity | P1 | BLOCKED | CUDA FP16/BF16 both pass 3 seeds after FP32 feature/readout accumulation ([FP16](../results/test_gaps/TG-C05-cuda-fp16-fixed.json), [BF16](../results/test_gaps/TG-C05-cuda-bf16-fixed.json)); XPU FP16/BF16 each timed out at 90 seconds ([FP16](../results/test_gaps/TG-C05-xpu-fp16-fixed-timeout.json), [BF16](../results/test_gaps/TG-C05-xpu-bf16-fixed-timeout.json)). Earlier CUDA BF16 failure remains archived. |
 | TG-C06 | Correctness | Full-versus-chunk gradient equivalence | P0 | BLOCKED | [results/test_gaps/TG-C06-cpu-rerun.json](../results/test_gaps/TG-C06-cpu-rerun.json) |
 | TG-C07 | Correctness | Accelerator invalid-input and mask behavior | P1 | BLOCKED | [results/test_gaps/TG-C07-cpu-final.json](../results/test_gaps/TG-C07-cpu-final.json) |
 | TG-P01 | Performance | Compiled execution and compile-time measurement | P1 | BLOCKED | [results/test_gaps/compiled-performance-cuda.json](../results/test_gaps/compiled-performance-cuda.json) |
@@ -254,7 +253,7 @@ external benchmark dataset is required by the test suite.
 | TG-D03 | Deployment | Intel NPU validation | P3 | BLOCKED | Next: `results/test_gaps/deployment/intel_npu.json` |
 | TG-R01 | Reproducibility | Clean-commit benchmark replay | P1 | PASS | [results/test_gaps/reproducibility/clean-replay-python310-torch22.json](../results/test_gaps/reproducibility/clean-replay-python310-torch22.json) |
 
-The current overall result is mixed: CPU, CUDA, and XPU full pytest suites passed; registered numeric-stability and CUDA BF16 parity cases failed their frozen tolerances; XPU LogSignature/E2/masked/classifier/mixed-precision paths remain blocked by bounded timeouts. Each is retained as its own artifact.
+The current overall result is mixed: the latest CPU, CUDA, and XPU full pytest suites passed with environment-specific skips; TG-C04 remains a frozen numerical-stress `FAIL`; TG-C05's CUDA FP16/BF16 parity passes after FP32 feature/readout accumulation, while XPU FP16/BF16 remain `BLOCKED` by 90-second timeouts. Earlier CUDA BF16 tolerance failures are retained and are not presented as current passes. Each result is linked to its own artifact.
 
 ## Synthetic experiment scripts
 

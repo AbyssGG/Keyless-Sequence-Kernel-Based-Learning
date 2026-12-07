@@ -32,14 +32,14 @@ branch updates the supporting publication records after that snapshot; the
 
 ## Systematic validation checkpoint — 2026-12-07
 
-Four full suites were rerun at commit `402949da3cd1552812035939f8277b6157f8d644`
-with a dirty worktree: Python 3.14/PyTorch 2.15 CPU (149 passed, 31
-skipped), Python 3.10/PyTorch 2.2.2 CPU (149/31), CUDA on one RTX 5080
-(182/1), and Intel XPU on one Intel Graphics device (150/30). Each run has
-source hashes and hardware/software metadata in
-[`TEST_DATA_INDEX.md`](../docs/TEST_DATA_INDEX.md). The numerical-stress and
-CUDA BF16 tolerance failures remain open; XPU LogSignature/E2 and several
-accelerator paths remain blocked by bounded timeouts.
+Four earlier suites were rerun at commit `402949da3cd1552812035939f8277b6157f8d644`
+with a dirty worktree. After the FP32 mixed-precision accumulation fix, clean
+main CPU/CUDA/XPU suites passed (150/31, 183/1, and 151/30 respectively); see
+the per-commit records in [`TEST_DATA_INDEX.md`](../docs/TEST_DATA_INDEX.md).
+TG-C04's 13/20 numerical-stress tolerance misses remain a failure. CUDA C05
+FP16/BF16 now passes its three-seed parity criteria, while both XPU precision
+attempts timed out at 90 seconds and remain blocked. XPU LogSignature/E2 and
+several accelerator paths also remain blocked by bounded timeouts.
 
 The latest local wheel/sdist build and installed-wheel forward/backward smoke
 passed from clean commit `0ad1256e995bc4a3a3c77c55053486efabaf73f9`, with
