@@ -63,7 +63,7 @@
   "parameter_count": null,
   "peak_memory_bytes": null,
   "projection_seed": 20311222,
-  "pushed_sha": "f04be1b88e947de265a69b200f4bb307a78c36b5",
+  "pushed_sha": "4dfcb29d00e0e7d1e524fccb7f1998c6a1099590",
   "raw_feature_dim": 111,
   "reason": "queued confirmatory run; ETA uses median runtime from 3 matched completed pilot run(s)",
   "run_id": "M2-H256-N4-ts-seed5",
