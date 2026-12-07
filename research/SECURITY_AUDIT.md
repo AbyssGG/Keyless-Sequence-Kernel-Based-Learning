@@ -44,11 +44,11 @@ the full test environment and records license metadata for every component.
 
 ## Package and workflow checks
 
-The clean-commit package check built a wheel and source archive, inspected
+The latest clean-commit package check built a wheel and source archive, inspected
 archive names, installed the wheel into a target directory outside the
 checkout, and ran a finite forward/backward classifier smoke test. The record
-is [`package-build-clean-commit.json`](../results/test_gaps/reproducibility/package-build-clean-commit.json);
-it identifies clean commit `0ad1256e995bc4a3a3c77c55053486efabaf73f9` and
+is [`package-build-main-4cb8799.json`](../results/test_gaps/systematic/package-build-main-4cb8799.json);
+it identifies clean commit `4cb87998061b1db91dd555a6ad1ec5fda9db3d4e` and
 includes both artifact hashes. Earlier dirty builds and the first checker
 failure are retained at
 [`package-build-review.json`](../results/test_gaps/package-build-review.json).

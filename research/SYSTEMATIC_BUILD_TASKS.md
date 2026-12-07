@@ -41,7 +41,7 @@ blocked; no remote security settings or published package were changed.
 
 - Project: Isvik-Team, Keyless Sequence Kernel-Based Learning.
 - Baseline commit: `156ab7d` (`docs: add runtime and backend badges`).
-- Work branch: `codex/kskbl-systematic-build`.
+- Active branch: `main`, per the user's direct-main instruction.
 - Inventory date: 2026-12-07 (Asia/Shanghai).
 - Local environment found: Python 3.14.7, PyTorch 2.15.0+cpu, pytest,
   Pyink, Mypy, and Pylint installed in `.venv`; CUDA and XPU are unavailable
@@ -199,3 +199,39 @@ registered correctness FAIL.
 ### Ablation evidence correction — 2026-12-07
 
 TG-A02's first fixed-readout attempt is `FAIL`: its projection was not a registered persistent buffer, so buffer accounting was zero and serialization omitted the projection. Protocol revision 1.3 added explicit invariants; the fresh post-result exploratory run passed with fixed readout width and persistent buffer evidence. TG-A05's infeasible initial attempt remains `FAIL`; the revision 1.1 capacity-bounded run passed all registered execution checks. Both historical attempts remain in the manifest.
+
+## Current acceptance checkpoint — 2026-12-07
+
+All 54 registered test groups now have an evidence-backed disposition:
+19 PASS, 1 FAIL, 13 SKIP and 21 BLOCKED; none is marked NOT_RUN. The four
+latest full-suite records cover Python 3.10.11/PyTorch 2.2.2 CPU, Python
+3.14.7/PyTorch 2.15.0 CPU, CUDA on RTX 5080 and Intel XPU. The Python 3.10
+suite after the precision fix passed 150 tests and skipped 31 device-only
+tests. PASS/SKIP/BLOCKED counts are scoped to each registered acceptance
+criterion; this is not an all-green validation claim. See the
+[`test index`](../docs/TEST_DATA_INDEX.md) and
+[`coverage report`](TEST_COVERAGE.md).
+
+| System | Current status | Evidence completed in this checkpoint | Remaining acceptance gate |
+| --- | --- | --- | --- |
+| Algorithm and model | Partially complete | Mathematical admission and attribution map; mechanism-specific interfaces, serialization and chunk tests; CUDA FP16/BF16 correction with regression; declared Python floor exercised. | TG-C04 remains FAIL (13/20 numerical-stress cases miss frozen tolerances). No candidate is approved as a distinct KSKBL core; XPU LogSignature/E2 and mixed-precision paths remain blocked. |
+| Testing and validation | Partially complete | 54/54 groups reconciled; full suites recorded on CPU/Python 3.10, CPU/Python 3.14, CUDA and XPU; artifact manifest, evidence checker and docs checker maintained. | Resolve the correctness failure and hardware/timeouts; remote CI and untested platform/version combinations remain unverified. |
+| Research and experimentation | Partially complete | Registered synthetic learning tasks, attributed baselines and A01–A05 ablations have protocols and scoped records; failed attempts and negative outcomes retained. | No public-dataset confirmation, broad generalization claim, or confirmatory KSKBL-core comparison is established. |
+| Software engineering | Partially complete | Python 3.10 floor suite; static quality; clean wheel/sdist build, isolated install smoke; CI and package/docs checks are present. | GitHub Actions has not run remotely; Linux/macOS and other version/backend matrix points are unverified; no published wheel or signed build provenance. |
+| Security and governance | Partially complete | Security/governance policies, notices, dependency and secret review, workflow permission/action pin review, and a local development-environment SBOM are documented. | SBOM is not for a release artifact; no signed provenance/attestation; remote branch-protection settings were not inspected or changed. |
+
+The most important open P0 issue is TG-C04. The 13 failing stress cases
+remain visible; no tolerance was relaxed. TG-C05's CUDA FP16/BF16 criteria
+pass after the FP32 accumulation correction, but aggregate status stays
+BLOCKED because each XPU precision attempt exceeded the 90-second bound
+without metrics. TG-C01, C03, C06 and C07 also remain blocked for specific
+XPU paths; their CPU/CUDA passes do not clear those gaps. The remaining
+registered blocked, skipped and deferred scope is detailed row by row in the
+test register.
+
+The package check passed from clean commit
+`4cb87998061b1db91dd555a6ad1ec5fda9db3d4e`; the Python 3.10.11 CPU suite
+passed from clean commit `66d0c06a25777f574d15af892325becf99a32bd4`. The
+latest static-quality run passed from the same source commit and records that
+test evidence files made the worktree dirty at its start. These results do
+not imply a remote CI run or a release build/signature.

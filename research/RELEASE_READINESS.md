@@ -42,17 +42,18 @@ attempts timed out at 90 seconds and remain blocked. XPU LogSignature/E2 and
 several accelerator paths also remain blocked by bounded timeouts.
 
 The latest local wheel/sdist build and installed-wheel forward/backward smoke
-passed from clean commit `0ad1256e995bc4a3a3c77c55053486efabaf73f9`, with
+passed from clean commit `4cb87998061b1db91dd555a6ad1ec5fda9db3d4e`, with
 hashes in
-[`package-build-clean-commit.json`](../results/test_gaps/reproducibility/package-build-clean-commit.json).
+[`package-build-main-4cb8799.json`](../results/test_gaps/systematic/package-build-main-4cb8799.json).
 Pyink, Mypy, Pylint, compileall, and `pip check` passed in the local static
 quality record. The dependency/secret audit and development-environment SBOM
 are detailed in [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md).
 
-This is a review checkpoint, not a clean release candidate. TG-R01 clean
-replay and clean-source package build passed; remote CI execution and several
-registered learning/ablation experiments remain open. No release was
-published from this worktree.
+This is a review checkpoint, not a clean release candidate. TG-C04 remains a
+correctness failure, XPU acceptance paths remain blocked, and remote CI has
+not run. Registered learning tasks and ablations completed with scoped
+results, while public-dataset confirmation and release-grade provenance remain
+open. No release was published from this worktree.
 
 ## Decision
 

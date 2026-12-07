@@ -1,5 +1,35 @@
 # Research log
 
+## Post-fix validation and Python support floor — 2026-12-07
+
+After the explicit FP32 feature-recurrence/readout correction, the current
+clean `main` suite passed on the declared Python floor: commit
+`66d0c06a25777f574d15af892325becf99a32bd4`, Python 3.10.11, PyTorch 2.2.2
+CPU, 150 passed and 31 accelerator-only skips. The [run record](../results/test_gaps/systematic/full-suite-main-66d0c06-cpu-py310-torch222.json)
+stores the command, dirty-tree state, source hashes, environment and summary;
+the [raw pytest output](../results/test_gaps/systematic/full-suite-main-66d0c06-cpu-py310-torch222.txt)
+retains the individual skip reasons. It validates this Windows CPU
+combination only, not Python 3.10 on other operating systems or accelerator
+backends.
+
+Pyink, Mypy, Pylint, compileall and `pip check` also passed against commit
+`66d0c06`; the [record](../results/test_gaps/systematic/static-quality-main-66d0c06.json)
+captures source hashes and reports that the result tree was already dirty at
+start. Wheel and sdist build plus isolated installed-wheel forward/backward
+smoke passed earlier from clean commit `4cb87998061b1db91dd555a6ad1ec5fda9db3d4e`;
+see [package evidence](../results/test_gaps/systematic/package-build-main-4cb8799.json).
+The environment SBOM and dependency/secret scan are not release-artifact
+provenance, and the workflow has not yet been exercised by GitHub Actions.
+
+At this checkpoint the 54 registered test groups are dispositioned as 19
+PASS, 1 FAIL, 13 SKIP and 21 BLOCKED, with no NOT_RUN rows. This means each
+registered item has an evidence-backed state, not that every acceptance gate
+passed. TG-C04 remains a numerical-stress failure (13/20 tolerance misses);
+TG-C05 passes its CUDA protocol but is blocked overall by bounded XPU
+timeouts. See the [index](../docs/TEST_DATA_INDEX.md),
+[coverage report](TEST_COVERAGE.md) and
+[system build task ledger](SYSTEMATIC_BUILD_TASKS.md).
+
 ## TG-A02 acceptance reassessment — 2026-12-07
 
 The completed width sweep from clean commit
