@@ -52,12 +52,12 @@ query key that depends on `U`.
 If each value has error probability at most $\varepsilon$, conditional
 Fano gives
 
-$
+$$
 I(V_i;\widehat V_i\mid U)\geq
 c_A(\varepsilon)
 =\log_2 A-h_2(\varepsilon)
 -\varepsilon\log_2(A-1),
-$
+$$
 
 where $h_2$ is binary entropy. Since $V_i$ is uniform and independent
 of $U$, and $\widehat V_i$ is obtained from $(S,U)$, conditional data
@@ -65,20 +65,20 @@ processing gives
 $I(V_i;S\mid U)\geq I(V_i;\widehat V_i\mid U)$. Conditional entropy
 subadditivity then gives
 
-$
+$$
 I(V;S\mid U)
 \geq \sum_{i=1}^n I(V_i;S\mid U)
 \geq n c_A(\varepsilon).
-$
+$$
 
 For a state described by at most $q$ bits,
 $I(V;S\mid U)\leq H(S\mid U)\leq q$. Therefore
 
-$
+$$
 n\leq \frac{q}{c_A(\varepsilon)}
 \quad\text{whenever}\quad
 0\leq\varepsilon<1-1/A.
-$
+$$
 
 The denominator is positive exactly above chance accuracy because the
 Fano-error expression is positive for $\varepsilon<1-1/A$. This standard
