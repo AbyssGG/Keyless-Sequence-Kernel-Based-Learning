@@ -185,6 +185,11 @@ has a passing capacity-bounded exploratory run. Both corrected ablations have
 complete split/result provenance; broader host-only, blocked-device, and
 non-test portions of the five systems remain under review.
 
+TEST-01 was rerun after the registered-ablation code changes from clean
+`main` commit `52b13cc5aa25ef13e863a15357189dd7ab74cd3f`: 149 passed, 31
+accelerator-only skips. Its raw output and per-source/environment record are
+in `results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.*`.
+
 ### Ablation evidence correction — 2026-12-07
 
 TG-A02's first fixed-readout attempt is `FAIL`: its projection was not a registered persistent buffer, so buffer accounting was zero and serialization omitted the projection. Protocol revision 1.3 added explicit invariants; the fresh post-result exploratory run passed with fixed readout width and persistent buffer evidence. TG-A05's infeasible initial attempt remains `FAIL`; the revision 1.1 capacity-bounded run passed all registered execution checks. Both historical attempts remain in the manifest.

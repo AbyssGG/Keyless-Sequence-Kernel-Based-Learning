@@ -6,6 +6,7 @@ The following latest full pytest suites ran on 2026-12-07 after the PSD diagnost
 
 | Environment | Result | Evidence |
 | --- | --- | --- |
+| Python 3.14.7, PyTorch 2.15.0+cpu, clean `main` commit `52b13cc` | 149 passed, 31 skipped | Replayed after registered ablation runner changes; 30 CUDA and 1 XPU cases skipped because backends are absent. [record](../results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.json), [raw output](../results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.txt) |
 | Python 3.14.7, PyTorch 2.15.0+cpu | 149 passed, 31 skipped | [record](../results/test_gaps/review-full-suite-cpu-py314.json), [raw output](../results/test_gaps/review-full-suite-cpu-py314.txt) |
 | Python 3.10.11, PyTorch 2.2.2+cpu | 149 passed, 31 skipped | [record](../results/test_gaps/review-full-suite-cpu-py310-torch2.json), [raw output](../results/test_gaps/review-full-suite-cpu-py310-torch2.txt) |
 | Python 3.14.7, PyTorch 2.15.0+cu132, RTX 5080 | 182 passed, 1 skipped | [record](../results/test_gaps/review-full-suite-cuda.json), [raw output](../results/test_gaps/review-full-suite-cuda.txt) |
@@ -18,6 +19,12 @@ clean `main` commit `f8c123fa47f881eb76b4e65241f38d7bfedbdcc6` using Python
 3.14.7/PyTorch 2.15.0+cpu: 149 passed, 31 skipped. See the [clean-main
 record](../results/test_gaps/reproducibility/clean-main-cpu-py314.json) and
 [raw output](../results/test_gaps/reproducibility/clean-main-cpu-py314.txt).
+
+After the A02/A05 runner changes, the complete CPU suite was rerun from clean
+`main` commit `52b13cc5aa25ef13e863a15357189dd7ab74cd3f`: 149 passed and 31
+accelerator cases skipped (30 CUDA, 1 XPU). See the per-source-hashed
+[execution record](../results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.json)
+and [raw output](../results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.txt).
 
 ## Correctness gaps TG-C01–TG-C07
 
