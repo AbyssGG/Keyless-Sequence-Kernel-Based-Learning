@@ -90,6 +90,10 @@ def audit(matrix: dict[str, Any] | None = None, matrix_sha: str | None = None) -
                 filenames[run_id] = path.name
     invalid: list[str] = []
     missing: list[str] = []
+    # Each data_seed defines the same source split across methods, orders,
+    # widths, and phases. Cache the regenerated split hashes to avoid doing
+    # identical dataset reconstruction once per run during full audits.
+    mapping_hashes_by_seed: dict[int, tuple[str, str]] = {}
     counts = {status: 0 for status in STATUSES}
     for run_id, item in expected.items():
         record = records.get(run_id)
@@ -181,10 +185,17 @@ def audit(matrix: dict[str, Any] | None = None, matrix_sha: str | None = None) -
                 issues.append(f"{run_id} train/test mapping isolation failed")
             if record.get("dataset_config", {}).get("train_mapping_hash") == record.get("dataset_config", {}).get("test_mapping_hash"):
                 issues.append(f"{run_id} train/test mapping hashes are identical")
-            regenerated_train, regenerated_test = make_dataset(int(record["data_seed"]))
-            if mapping_digest(regenerated_train.mappings) != record.get("dataset_config", {}).get("train_mapping_hash"):
+            data_seed = int(record["data_seed"])
+            if data_seed not in mapping_hashes_by_seed:
+                regenerated_train, regenerated_test = make_dataset(data_seed)
+                mapping_hashes_by_seed[data_seed] = (
+                    mapping_digest(regenerated_train.mappings),
+                    mapping_digest(regenerated_test.mappings),
+                )
+            regenerated_train_hash, regenerated_test_hash = mapping_hashes_by_seed[data_seed]
+            if regenerated_train_hash != record.get("dataset_config", {}).get("train_mapping_hash"):
                 issues.append(f"{run_id} train split hash is not reproducible")
-            if mapping_digest(regenerated_test.mappings) != record.get("dataset_config", {}).get("test_mapping_hash"):
+            if regenerated_test_hash != record.get("dataset_config", {}).get("test_mapping_hash"):
                 issues.append(f"{run_id} test split hash is not reproducible")
             if record.get("parameter_count") != int(task["vocabulary_size"]) * int(task["input_dim"]) + 4 * (expected_width + 1):
                 issues.append(f"{run_id} parameter_count mismatch")
