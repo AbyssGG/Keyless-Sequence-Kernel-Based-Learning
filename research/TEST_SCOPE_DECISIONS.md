@@ -66,7 +66,6 @@ preserved and are not upgraded to PASS by analogy.
 | --- | --- | --- |
 | TG-P11 | Profiler FLOPs omit or incompletely count FFT, scatter, reductions, and Python-loop operations; the external baselines are also incomplete. | Add a reviewed operation-count method or compiler trace and matched baselines before equal-compute comparison. |
 | TG-A05 | Initial length-8 data request exceeded the 1,792 unique-pair capacity; no model ran. | Retry after the documented v1.1 capacity check and finite sampler bound; retain the failed attempt. |
-| TG-A02 | Initial width sweep changed readout width; the v1.2 fixed-width attempt stored the projection as a plain tensor, with zero buffer bytes and no state-dict entry. | Run the v1.3 post-result exploratory protocol with a persistent 13-dimensional projection buffer, fresh seeds, and invariant checks; retain both failed attempts. |
 
 ## Interpretation boundary
 
