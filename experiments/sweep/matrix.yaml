@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "experiment_id": "order_width_001",
+  "order": [1, 2, 3, 4],
+  "width": [16, 32, 64, 128, 256, 512, 1024],
+  "binding_count": [4, 8, 16, 32],
+  "methods": {
+    "compressed": ["gaussian", "ts", "recursive_ts"],
+    "uncompressed": ["exact"]
+  },
+  "seeds": {
+    "pilot": [0, 1, 2],
+    "confirmatory": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  },
+  "controls": {
+    "embedding": "fixed_one_hot",
+    "readout": "linear",
+    "evaluation": "held_out_key_value_mappings",
+    "paired_data_splits": true,
+    "separate_random_seeds": true,
+    "test_label_access_for_training": false
+  },
+  "execution": {
+    "resume": true,
+    "atomic_write": true,
+    "verify_duplicates": true,
+    "preserve_failed_runs": true,
+    "preserve_negative_results": true,
+    "require_pushed_sha": true,
+    "allow_matrix_reduction": false
+  },
+  "audited_existing_task": {
+    "source": "experiments/synthetic/associative_recall_one_hot.py",
+    "binding_count_supported": 4,
+    "key_ids": [1, 2, 3, 4],
+    "value_ids": [5, 6, 7, 8],
+    "query_marker_id": 9,
+    "vocabulary_size": 10,
+    "input_dim": 10,
+    "sequence_length": 10,
+    "all_mapping_count": 24,
+    "train_mapping_count": 18,
+    "validation_mapping_count": null,
+    "test_mapping_count": 6,
+    "queries_per_mapping": 4,
+    "key_orderings_per_query": 24,
+    "train_sample_count": 1728,
+    "validation_sample_count": null,
+    "test_sample_count": 576,
+    "validation_policy": "The audited source task defines train/test only; validation metrics are null because no validation split exists.",
+    "one_hot_embedding": {
+      "padding_id": 0,
+      "dimension": 10,
+      "mapping": "rows 1..9 map to basis coordinates 1..9; row 0 is zero; coordinate 0 is unused"
+    },
+    "mapping_split": "Python random.Random(data_seed) shuffles the 24 permutations of value IDs; first 18 are train and remaining 6 are held out for test.",
+    "evaluation": "For each mapping, evaluate all 4 query keys and all 24 key-binding orders; label is the queried key's bound value index.",
+    "training": {
+      "epochs": 301,
+      "optimizer": "Adam",
+      "learning_rate": 0.01,
+      "batching": "full_batch",
+      "trainable_parameters": "linear readout only",
+      "readout_initialization": "Xavier uniform weights and zero bias",
+      "device": "cpu",
+      "torch_num_threads": 1,
+      "feature_extraction_batch_size": 16
+    },
+    "chance_accuracy": 0.25
+  },
+  "audited_implementations": {
+    "raw_feature_dimension": "sum(input_dim^level for level in 0..order), matching TruncatedSignatureCore.feature_size",
+    "exact": "kskbl.core.TruncatedSignatureCore returns the full flattened signature through order M.",
+    "gaussian": {
+      "source_pattern": "experiments/synthetic/registered_ablations.py fixed_readout_dim projection",
+      "implementation": "torch.randn(raw_feature_dim, H) / sqrt(raw_feature_dim), with a CPU generator; source rejects H > raw_feature_dim.",
+      "seed_offset": 100000,
+      "seed_suffix": "H"
+    },
+    "ts": {
+      "source": "kskbl.logsignature.SelectiveTensorSketchCore",
+      "supported_order": 2,
+      "implementation": "Exact constant and first level, exact Lie second level, and TensorSketch of the symmetric degree-two endpoint component.",
+      "base_feature_width": "1 + input_dim + input_dim*(input_dim-1)/2",
+      "seed_offset": 50000,
+      "seed_suffix": "none"
+    },
+    "recursive_ts": {
+      "source": "experiments/synthetic/recursive_signature3_tensorsketch.py RecursiveSignature3TensorSketch",
+      "supported_order": 3,
+      "implementation": "Exact levels zero through two and recursively maintained TensorSketch of the third tensor level.",
+      "base_feature_width": "1 + input_dim + input_dim^2",
+      "seed_offset": 400000,
+      "seed_suffix": "internal sketch dimension"
+    },
+    "seed_derivation": {
+      "data_seed_base": 20261217,
+      "initialization_offset": 1000000,
+      "projection_seed_offsets": {"gaussian": 100000, "ts": 50000, "recursive_ts": 400000},
+      "data_seed": "20261217 + seed_id; 20261217..20261219 are the source task's existing seeds.",
+      "initialization_seed": "data_seed + 1000000; sweep-specific independent namespace.",
+      "projection_seed": "data_seed + method seed_offset + method suffix, with offsets from existing repository experiments.",
+      "exact_projection_seed": null
+    },
+    "ts_recursive_ts_equivalence": "The inspected implementations operate at different fixed orders (TS order 2, recursive TS order 3); there is no same-order configuration in which this matrix can compare them for equivalence. No equivalence is claimed."
+  },
+  "support_audit": {
+    "unsupported_binding_count_reason": "The existing associative-recall generators define exactly four bindings. N=8,16,32 would require a new task definition and new dataset parameters, which are outside this collection's authorization.",
+    "gaussian_width_constraint": "The audited repository Gaussian projection implementation rejects output width H greater than the raw signature feature dimension.",
+    "ts_width_constraint": "TS retains 1 + input_dim + input_dim*(input_dim-1)/2 exact features; only H greater than this base can fit a positive TensorSketch width without padding.",
+    "recursive_ts_width_constraint": "Recursive TS retains 1 + input_dim + input_dim^2 exact features; only H greater than this base can fit a positive third-level TensorSketch width without padding."
+  },
+  "plan_counts": {
+    "exact": 208,
+    "gaussian": 1456,
+    "ts": 1456,
+    "recursive_ts": 1456,
+    "pilot": 1056,
+    "confirmatory": 3520,
+    "total": 4576
+  },
+  "resource_measurement": {
+    "device": "cpu",
+    "peak_memory": "Sample process working set every 50 ms during each run using Windows GetProcessMemoryInfo; null with a reason if unavailable.",
+    "state_size": "Measure actual final core state tensor bytes and divide by the batch size for bytes per sequence.",
+    "disk_output": "One compact JSON per planned candidate, written atomically under runs/."
+  }
+}
+
