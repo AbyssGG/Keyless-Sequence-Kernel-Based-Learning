@@ -1,0 +1,132 @@
+{
+  "actual_width": 128,
+  "attempts": [
+    {
+      "attempt": 1,
+      "finished_at": "2026-12-07T21:59:20Z",
+      "runtime_seconds": 0.29369799999767565,
+      "started_at": "2026-12-07T21:59:20Z",
+      "status": "COMPLETED"
+    }
+  ],
+  "binding_count": 4,
+  "chance_accuracy": 0.25,
+  "data_seed": 20261218,
+  "dataset_config": {
+    "key_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "mapping_count_observed": {
+      "test": 6,
+      "train": 18
+    },
+    "mapping_split": "Python random.Random(data_seed) shuffles the 24 permutations of value IDs; first 18 are train and remaining 6 are held out for test.",
+    "query_marker_id": 9,
+    "source": "experiments/synthetic/associative_recall_one_hot.py",
+    "test_label_access_for_training": false,
+    "test_mapping_count": 6,
+    "test_mapping_hash": "b6c0b0176caebf5f3a177728045839d7aa5097d517abf6cc859ee31ab8b6f2d5",
+    "test_sample_count": 576,
+    "train_mapping_count": 18,
+    "train_mapping_hash": "917115720ca8673034bce2f5fcff6a7aaa7cb8103ac6c78d08a622fa0d5d6620",
+    "train_sample_count": 1728,
+    "train_test_mapping_disjoint": true,
+    "validation_mapping_count": null,
+    "validation_policy": "The audited source task defines train/test only; validation metrics are null because no validation split exists.",
+    "validation_sample_count": null,
+    "value_ids": [
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "device": "cpu",
+  "environment": {
+    "byteorder": "little",
+    "dtype": "torch.float32",
+    "hardware": {
+      "cpu_model": "AMD Ryzen 9 8945HX with Radeon Graphics        ",
+      "gpu_model": null,
+      "logical_cpu_count": 32,
+      "total_memory_bytes": 16162594816
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.13.14",
+    "pytorch_version": "2.15.0+cu132",
+    "torch_num_threads": 1
+  },
+  "error_details": null,
+  "eta": null,
+  "evaluation_seconds": 0.000234800001635449,
+  "experiment_phase": "pilot",
+  "feature_extraction_seconds": 0.16001880000112578,
+  "finished_at": "2026-12-07T21:59:20Z",
+  "initialization_seed": 21261218,
+  "input_dim": 10,
+  "matrix_sha": "d9be0b66643823f354c7e7d116ec23fbf6c8a4dbbc959d14c91e4b8ed3b1fabc",
+  "method": "ts",
+  "method_details": {
+    "fixed_buffers_sha256": "9ea207ccf9d3c81a1974a5c8227e35f27af3bb8012037637e4b642318bdc731d",
+    "implementation": "kskbl.logsignature.SelectiveTensorSketchCore",
+    "implementation_difference": "exact Lie second level and TensorSketch of the symmetric endpoint term",
+    "sketch_dim": 72
+  },
+  "missing_metric_reasons": {
+    "peak_memory_bytes": "OSError: [WinError 6] \u53e5\u67c4\u65e0\u6548\u3002",
+    "validation_accuracy": "The audited source task defines train/test only; validation metrics are null because no validation split exists.",
+    "validation_sample_count": "The audited source task defines train/test only; validation metrics are null because no validation split exists."
+  },
+  "order": 2,
+  "parameter_count": 616,
+  "peak_memory_bytes": null,
+  "projection_seed": 20311218,
+  "pushed_sha": "ada453045b5a83b252d112242f5041a1326f14e3",
+  "raw_feature_dim": 111,
+  "reason": null,
+  "run_id": "M2-H128-N4-ts-seed1",
+  "runtime_seconds": 0.29369799999767565,
+  "schema_version": 1,
+  "seed_id": 1,
+  "sequence_length": 10,
+  "skip_code": null,
+  "skip_detail": null,
+  "started_at": "2026-12-07T21:59:20Z",
+  "state_size_bytes": 220,
+  "status": "COMPLETED",
+  "support_audit": {
+    "detail": null,
+    "expected_actual_width": 128,
+    "method_sketch_width": 72,
+    "skip_code": null,
+    "supported": true
+  },
+  "test_accuracy": 0.08333333333333333,
+  "test_correct_count": 48,
+  "test_sample_count": 576,
+  "train_accuracy": 0.2835648148148148,
+  "train_sample_count": 1728,
+  "training_config": {
+    "actual_readout_width": 128,
+    "batching": "full_batch",
+    "device": "cpu",
+    "epochs": 301,
+    "feature_extraction_batch_size": 16,
+    "learning_rate": 0.01,
+    "only_linear_readout_trainable": true,
+    "optimizer": "Adam",
+    "readout_initialization": "Xavier uniform weights and zero bias",
+    "readout_initialization_seed": 21261218,
+    "test_data_used_for_training": false,
+    "torch_num_threads": 1,
+    "trainable_parameters": "linear readout only"
+  },
+  "training_seconds": 0.12719909999941592,
+  "validation_accuracy": null,
+  "validation_sample_count": null,
+  "vocabulary_size": 10,
+  "width": 128
+}

@@ -265,7 +265,12 @@ def audit(matrix: dict[str, Any] | None = None, matrix_sha: str | None = None) -
     except Exception as exc:
         origin_url, branch, head, remote_sha, remote_branch = None, None, None, None, None
         issues.append(f"remote Git audit failed: {type(exc).__name__}: {exc}")
-    status_text = command(["git", "status", "--porcelain=v1", "--untracked-files=all"])
+    # Preserve the leading XY status columns on the first line; command()
+    # strips surrounding whitespace and would otherwise shift its path slice.
+    status_text = subprocess.check_output(
+        ["git", "status", "--porcelain=v1", "--untracked-files=all"],
+        cwd=ROOT, text=True,
+    ).rstrip("\r\n")
     changed_status_paths = []
     for line in status_text.splitlines():
         if len(line) > 3:
