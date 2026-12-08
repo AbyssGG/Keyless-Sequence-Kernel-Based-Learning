@@ -188,6 +188,8 @@ def rebuild() -> dict[str, Any]:
         and report["remote_verification_status"] == "PASS"
     )
     final_status = "COMPLETE" if complete else "INCOMPLETE"
+    repository = report["repository"]
+    remote_state = "MATCH" if report["remote_verification_status"] == "PASS" else "MISMATCH"
     lines = [
         "# Order–Width Dataset Collection v1.0 — Audit Summary", "",
         f"- Final status: **{final_status}**",
@@ -205,16 +207,36 @@ def rebuild() -> dict[str, Any]:
         f"- Repository URL: {report['repository']['origin_url']}",
         f"- Research branch: {report['repository']['branch']} (remote default: {report['repository']['remote_default_branch']})",
         f"- Initial SHA: {report['repository']['initial_sha']}",
-        "- Remote verification: live origin default-branch SHA matched local HEAD during audit.",
+        f"- Local HEAD SHA: {repository['head_sha']}",
+        f"- Remote default-branch SHA: {repository['remote_sha']}",
+        f"- Remote verification: {remote_state} (local HEAD compared with live origin default branch).",
         f"- Added files since initial SHA: {len(report['repository']['added_files'])}",
         f"- Modified files since initial SHA: {len(report['repository']['modified_files'])}",
         f"- Deleted files since initial SHA: {len(report['repository']['deleted_files'])}",
         f"- Unauthorized changes: {len(report['repository']['unauthorized_changes'])}",
         f"- Unauthorized deleted files: {len(report['repository']['unauthorized_deleted_files'])}",
+        f"- Other researcher commits since initial SHA: {len(repository['other_researcher_commits'])}",
+        f"- Commits on remote after local HEAD: {len(repository['remote_ahead_commits'])}",
         "- Experiment execution SHAs: " + (", ".join(report["verified_pushed_shas"]) or "none"),
         "- Verified pushed SHAs: " + (", ".join(report["verified_pushed_shas"]) or "none"),
         "", "## Skip reason distribution", "", "| Reason | Count |", "|---|---:|",
     ]
+    for label, audit_issues in (("Data audit findings", report["data_issues"]),
+                                ("Repository audit findings", report["repository_issues"])):
+        lines.extend(["", f"## {label}", ""])
+        if audit_issues:
+            lines.extend(f"- {issue}" for issue in audit_issues)
+        else:
+            lines.append("- None")
+    for label, commits in (("Other researcher commits", repository["other_researcher_commits"]),
+                           ("Remote commits after local HEAD", repository["remote_ahead_commits"])):
+        lines.extend(["", f"## {label}", ""])
+        if commits:
+            for commit in commits:
+                changed = ", ".join(f"{item['status']} {item['path']}" for item in commit["changes"]) or "no file paths"
+                lines.append(f"- `{commit['sha']}` — {commit['author']} — {commit['subject']} ({changed})")
+        else:
+            lines.append("- None")
     if skip_reasons:
         lines.extend(f"| {reason} | {count} |" for reason, count in sorted(skip_reasons.items()))
     else:
@@ -265,6 +287,10 @@ def rebuild() -> dict[str, Any]:
         blockers.append(f"{counts['PENDING']} pending candidate(s); see progress.log for reason and ETA.")
     if counts["FAILED"]:
         blockers.append(f"{counts['FAILED']} failed candidate(s); full attempts and errors are retained in runs/.")
+    if report["data_issues"]:
+        blockers.append("Data audit findings remain; see the Data audit findings section.")
+    if report["repository_issues"]:
+        blockers.append("Repository audit findings remain; see the Repository audit findings section.")
     if skip_reasons:
         blockers.append("Skipped candidates remain in the matrix ledger with explicit reasons; see the skip distribution and run JSON files.")
         support = matrix["support_audit"]

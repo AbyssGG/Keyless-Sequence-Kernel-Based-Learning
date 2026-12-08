@@ -63,6 +63,23 @@ def _reachable(sha: str, remote_sha: str) -> bool:
         return False
 
 
+def _commit_details(sha: str) -> dict[str, Any]:
+    metadata = command(["git", "show", "-s", "--format=%H%x09%an%x09%ae%x09%s", sha]).split("\t", 3)
+    name_status = command(["git", "diff-tree", "--no-commit-id", "--name-status", "-r", sha])
+    changes = []
+    for line in name_status.splitlines():
+        state, _, path = line.partition("\t")
+        if state and path:
+            changes.append({"status": state, "path": path.replace("\\", "/")})
+    return {
+        "sha": metadata[0] if metadata else sha,
+        "author": metadata[1] if len(metadata) > 1 else "unknown",
+        "author_email": metadata[2] if len(metadata) > 2 else "unknown",
+        "subject": metadata[3] if len(metadata) > 3 else "",
+        "changes": changes,
+    }
+
+
 def audit(matrix: dict[str, Any] | None = None, matrix_sha: str | None = None) -> dict[str, Any]:
     """Return a deterministic audit report; never mutate or repair raw runs."""
     if matrix is None or matrix_sha is None:
@@ -146,13 +163,13 @@ def audit(matrix: dict[str, Any] | None = None, matrix_sha: str | None = None) -
                 issues.append(f"{run_id} actual_width does not match method output")
             if not record.get("started_at") or not record.get("finished_at"):
                 issues.append(f"{run_id} completion timestamps missing")
+            saved_details = record.get("method_details") or {}
             core, projection, details = build_core(item, matrix, seeds["projection_seed"], sketch_width)
             core_width = int(getattr(core, "feature_size"))
             if item["method"] in {"exact", "gaussian"} and core_width != raw:
                 issues.append(f"{run_id} raw core dimension differs from raw_feature_dim")
             if item["method"] in {"ts", "recursive_ts"} and core_width != expected_width:
                 issues.append(f"{run_id} compressed core output dimension differs from H")
-            saved_details = record.get("method_details") or {}
             if item["method"] == "gaussian" and saved_details.get("projection_shape") != [raw, int(item["width"])]:
                 issues.append(f"{run_id} Gaussian projection shape differs from raw dimension and H")
             hash_field = "projection_sha256" if item["method"] == "gaussian" else "fixed_buffers_sha256"
@@ -261,6 +278,7 @@ def audit(matrix: dict[str, Any] | None = None, matrix_sha: str | None = None) -
             not r.get("eta") or str(r.get("eta")).startswith("unavailable")
         )
     )
+    record_issue_count = len(issues)
 
     initial_match = next((re.search(r"initial_checkout .*local_sha=([0-9a-f]{40})", line) for line in lines if "initial_checkout" in line), None)
     initial_sha = initial_match.group(1) if initial_match else None
@@ -283,12 +301,15 @@ def audit(matrix: dict[str, Any] | None = None, matrix_sha: str | None = None) -
         cwd=ROOT, text=True,
     ).rstrip("\r\n")
     changed_status_paths = []
+    unauthorized_deleted = []
     for line in status_text.splitlines():
         if len(line) > 3:
             path = line[3:].replace("\\", "/")
             if " -> " in path:
                 path = path.split(" -> ", 1)[1]
             changed_status_paths.append(path)
+            if "D" in line[:2] and not path.startswith("experiments/sweep/"):
+                unauthorized_deleted.append(path)
     unauthorized = [path for path in changed_status_paths if not path.startswith("experiments/sweep/")]
     name_status = ""
     if initial_sha:
@@ -297,13 +318,10 @@ def audit(matrix: dict[str, Any] | None = None, matrix_sha: str | None = None) -
         except Exception as exc:
             issues.append(f"could not compare initial SHA: {exc}")
     committed_changes = []
-    deleted = []
     if name_status:
         for line in name_status.splitlines():
             state, _, path = line.partition("\t")
             committed_changes.append((state, path.replace("\\", "/")))
-            if state.startswith("D"):
-                deleted.append(path.replace("\\", "/"))
     added_files: list[str] = []
     modified_files: list[str] = []
     deleted_files: list[str] = []
@@ -316,8 +334,31 @@ def audit(matrix: dict[str, Any] | None = None, matrix_sha: str | None = None) -
         working_diff = command(["git", "diff", "--name-only", "HEAD"])
         cached_diff = command(["git", "diff", "--cached", "--name-only"])
         modified_files = sorted(set(modified_files) | set(working_diff.splitlines()) | set(cached_diff.splitlines()))
-    unauthorized.extend(path for state, path in committed_changes if not path.startswith("experiments/sweep/"))
-    unauthorized_deleted = [path for path in deleted if not path.startswith("experiments/sweep/")]
+    checkpoint_shas = set(re.findall(r"\bGIT_CHECKPOINT .*?pushed_sha=([0-9a-f]{40})", "\n".join(lines)))
+    other_researcher_commits = []
+    if initial_sha:
+        try:
+            commit_shas = command(["git", "rev-list", "--reverse", f"{initial_sha}..HEAD"]).splitlines()
+            for sha in commit_shas:
+                details = _commit_details(sha)
+                if sha not in checkpoint_shas:
+                    other_researcher_commits.append(details)
+                    continue
+                for change in details["changes"]:
+                    path = change["path"]
+                    if not path.startswith("experiments/sweep/"):
+                        unauthorized.append(path)
+                        if change["status"].startswith("D"):
+                            unauthorized_deleted.append(path)
+        except Exception as exc:
+            issues.append(f"could not classify commits since initial SHA: {type(exc).__name__}: {exc}")
+    remote_ahead_commits = []
+    if head and remote_sha and head != remote_sha:
+        try:
+            ahead_shas = command(["git", "rev-list", "--reverse", f"{head}..{remote_sha}"]).splitlines()
+            remote_ahead_commits = [_commit_details(sha) for sha in ahead_shas]
+        except Exception as exc:
+            issues.append(f"could not inspect commits after local HEAD on remote: {type(exc).__name__}: {exc}")
     remote_ok = bool(remote_sha and head == remote_sha and branch == "main" and remote_branch == "main")
     repo_ok = bool(origin_url == "https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning.git"
                     and remote_ok and not unauthorized and not unauthorized_deleted)
@@ -328,17 +369,22 @@ def audit(matrix: dict[str, Any] | None = None, matrix_sha: str | None = None) -
     if not remote_ok:
         issues.append("remote verification is not equal to local HEAD on default branch main")
 
-    checkpoint_shas = set(re.findall(r"\bGIT_CHECKPOINT .*?pushed_sha=([0-9a-f]{40})", "\n".join(lines)))
     run_shas = sorted({str(r.get("pushed_sha")) for r in records.values() if r.get("pushed_sha")})
     provenance_bad = [sha for sha in run_shas if sha not in checkpoint_shas or not remote_sha or not _reachable(sha, remote_sha)]
+    provenance_issues = []
     if provenance_bad:
-        issues.append("run pushed SHA(s) are not verified ancestors of the current remote: " + ",".join(provenance_bad))
-    data_ok = not invalid and not missing and not issues and unaccounted == 0 and duplicate_ids == 0
+        message = "run pushed SHA(s) are not verified ancestors of the current remote: " + ",".join(provenance_bad)
+        issues.append(message)
+        provenance_issues.append(message)
+    data_issues = sorted(set(issues[:record_issue_count] + provenance_issues))
+    repository_issues = sorted(set(issues[record_issue_count:]))
+    data_ok = not data_issues and not invalid and not missing and unaccounted == 0 and duplicate_ids == 0
     return {
         "planned": expected_count, "counts": counts, "unaccounted": max(0, unaccounted),
         "invalid_runs": len(set(invalid)), "duplicate_current_run_ids": duplicate_ids,
         "missing_run_files": len(missing), "pending_without_reason": pending_without_reason,
         "pending_without_eta": pending_without_eta, "issues": sorted(set(issues)),
+        "data_issues": data_issues, "repository_issues": repository_issues,
         "data_integrity_status": "PASS" if data_ok else "FAIL",
         "repository_integrity_status": "PASS" if repo_ok else "FAIL",
         "remote_verification_status": "PASS" if remote_ok else "FAIL",
@@ -347,6 +393,8 @@ def audit(matrix: dict[str, Any] | None = None, matrix_sha: str | None = None) -
             "head_sha": head, "remote_default_branch": remote_branch, "remote_sha": remote_sha,
             "unauthorized_changes": sorted(set(unauthorized)),
             "unauthorized_deleted_files": sorted(set(unauthorized_deleted)),
+            "other_researcher_commits": other_researcher_commits,
+            "remote_ahead_commits": remote_ahead_commits,
             "committed_changes": committed_changes,
             "added_files": added_files, "modified_files": modified_files,
             "deleted_files": deleted_files,
