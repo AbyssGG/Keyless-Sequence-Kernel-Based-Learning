@@ -5,6 +5,7 @@ import csv
 import json
 import math
 import os
+import re
 import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -154,6 +155,15 @@ def rebuild() -> dict[str, Any]:
     _atomic_text(CSV_PATH, buffer.getvalue())
 
     report = audit(matrix, matrix_sha)
+    checkpoint_shas = sorted(set(re.findall(
+        r"\bGIT_CHECKPOINT .*?pushed_sha=([0-9a-f]{40})",
+        (SWEEP / "progress.log").read_text(encoding="utf-8"),
+    )))
+    final_data_delivery_sha = None
+    for line in (SWEEP / "progress.log").read_text(encoding="utf-8").splitlines():
+        match = re.search(r"\bGIT_CHECKPOINT .*?pushed_sha=([0-9a-f]{40})", line)
+        if match:
+            final_data_delivery_sha = match.group(1)
     counts = report["counts"]
     eligible = sum(1 for item in candidates if method_support(item, matrix)[0] is None)
     skip_reasons = Counter()
@@ -207,6 +217,8 @@ def rebuild() -> dict[str, Any]:
         f"- Repository URL: {report['repository']['origin_url']}",
         f"- Research branch: {report['repository']['branch']} (remote default: {report['repository']['remote_default_branch']})",
         f"- Initial SHA: {report['repository']['initial_sha']}",
+        f"- Final data delivery SHA: {final_data_delivery_sha or 'none'}",
+        f"- Final verified repository SHA at audit: {repository['head_sha']}",
         f"- Local HEAD SHA: {repository['head_sha']}",
         f"- Remote default-branch SHA: {repository['remote_sha']}",
         f"- Remote verification: {remote_state} (local HEAD compared with live origin default branch).",
@@ -218,9 +230,13 @@ def rebuild() -> dict[str, Any]:
         f"- Other researcher commits since initial SHA: {len(repository['other_researcher_commits'])}",
         f"- Commits on remote after local HEAD: {len(repository['remote_ahead_commits'])}",
         "- Experiment execution SHAs: " + (", ".join(report["verified_pushed_shas"]) or "none"),
-        "- Verified pushed SHAs: " + (", ".join(report["verified_pushed_shas"]) or "none"),
+        "- Verified pushed SHAs: " + (", ".join(sorted(set(report["verified_pushed_shas"]) | set(checkpoint_shas))) or "none"),
         "", "## Skip reason distribution", "", "| Reason | Count |", "|---|---:|",
     ]
+    if skip_reasons:
+        lines.extend(f"| {reason} | {count} |" for reason, count in sorted(skip_reasons.items()))
+    else:
+        lines.append("| none | 0 |")
     for label, audit_issues in (("Data audit findings", report["data_issues"]),
                                 ("Repository audit findings", report["repository_issues"])):
         lines.extend(["", f"## {label}", ""])
@@ -237,10 +253,6 @@ def rebuild() -> dict[str, Any]:
                 lines.append(f"- `{commit['sha']}` — {commit['author']} — {commit['subject']} ({changed})")
         else:
             lines.append("- None")
-    if skip_reasons:
-        lines.extend(f"| {reason} | {count} |" for reason, count in sorted(skip_reasons.items()))
-    else:
-        lines.append("| none | 0 |")
     lines += ["", "## Failure reason distribution", "", "| Reason | Count |", "|---|---:|"]
     if failure_reasons:
         lines.extend(f"| {reason} | {count} |" for reason, count in sorted(failure_reasons.items()))
