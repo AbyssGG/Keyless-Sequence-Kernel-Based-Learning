@@ -74,14 +74,16 @@ def render_manifest() -> str:
     for path in paths:
         relative_path = path.relative_to(ROOT).as_posix()
         metadata = _metadata(path)
+        # Hash the Git-normalized form so Windows CRLF checkouts match CI's LF.
+        content = path.read_bytes().replace(b"\r\n", b"\n")
         writer.writerow(
             {
                 "path": relative_path,
                 "kind": "json"
                 if path.suffix.lower() == ".json"
                 else "raw_output",
-                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                "size_bytes": path.stat().st_size,
+                "sha256": hashlib.sha256(content).hexdigest(),
+                "size_bytes": len(content),
                 **metadata,
             }
         )
