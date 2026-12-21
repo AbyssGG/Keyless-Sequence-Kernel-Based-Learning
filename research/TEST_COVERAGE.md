@@ -6,11 +6,10 @@ The following latest full pytest suites ran on 2026-12-07 after the PSD diagnost
 
 | Environment | Result | Evidence |
 | --- | --- | --- |
-| Python 3.14.7, PyTorch 2.15.0+cpu, clean `main` commit `52b13cc` | 149 passed, 31 skipped | Replayed after registered ablation runner changes; 30 CUDA and 1 XPU cases skipped because backends are absent. [record](../results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.json), [raw output](../results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.txt) |
-| Python 3.14.7, PyTorch 2.15.0+cpu | 149 passed, 31 skipped | [record](../results/test_gaps/review-full-suite-cpu-py314.json), [raw output](../results/test_gaps/review-full-suite-cpu-py314.txt) |
+| Python 3.14.7, PyTorch 2.15.0+cpu, clean `main` commit `c464f12` | 150 passed, 31 skipped | Post-precision-fix regression; 30 CUDA and 1 XPU cases skipped. [record](../results/test_gaps/systematic/full-suite-main-c464f12-cpu-py314.json), [raw output](../results/test_gaps/systematic/full-suite-main-c464f12-cpu-py314.txt) |
 | Python 3.10.11, PyTorch 2.2.2+cpu | 149 passed, 31 skipped | [record](../results/test_gaps/review-full-suite-cpu-py310-torch2.json), [raw output](../results/test_gaps/review-full-suite-cpu-py310-torch2.txt) |
-| Python 3.14.7, PyTorch 2.15.0+cu132, RTX 5080 | 182 passed, 1 skipped | [record](../results/test_gaps/review-full-suite-cuda.json), [raw output](../results/test_gaps/review-full-suite-cuda.txt) |
-| Python 3.14.7, PyTorch 2.15.0+xpu, Intel Graphics | 150 passed, 30 skipped | [record](../results/test_gaps/review-full-suite-xpu.json), [raw output](../results/test_gaps/review-full-suite-xpu.txt) |
+| Python 3.14.7, PyTorch 2.15.0+cu132, RTX 5080, clean `main` commit `969855b` | 183 passed, 1 skipped | Post-precision-fix regression; the XPU-only test skipped. [record](../results/test_gaps/systematic/full-suite-main-969855b-cuda-py314.json), [raw output](../results/test_gaps/systematic/full-suite-main-969855b-cuda-py314.txt) |
+| Python 3.14.7, PyTorch 2.15.0+xpu, Intel Graphics, clean `main` commit `80ed5d3` | 151 passed, 30 skipped | Post-precision-fix regression; CUDA-only cases skipped. [record](../results/test_gaps/systematic/full-suite-main-80ed5d3-xpu-py314.json), [raw output](../results/test_gaps/systematic/full-suite-main-80ed5d3-xpu-py314.txt) |
 
 The Python 3.10 run verifies the declared Python floor with PyTorch 2.2.2. Accelerator skips in CPU environments and CUDA-only skips in XPU are not passes for those devices. These four reruns used commit `402949da3cd1552812035939f8277b6157f8d644` with the worktree dirty; each JSON record includes source hashes and exact runtime metadata. TG-R01 subsequently passed in a clean worktree at commit `85e033f021ac696178cd2cb8d757e0143d2b8cb1` (149 passed, 31 skipped); see the [clean replay](../results/test_gaps/reproducibility/clean-replay-python310-torch22.json). The new GitHub Actions workflow has not run remotely.
 
@@ -20,11 +19,10 @@ clean `main` commit `f8c123fa47f881eb76b4e65241f38d7bfedbdcc6` using Python
 record](../results/test_gaps/reproducibility/clean-main-cpu-py314.json) and
 [raw output](../results/test_gaps/reproducibility/clean-main-cpu-py314.txt).
 
-After the A02/A05 runner changes, the complete CPU suite was rerun from clean
-`main` commit `52b13cc5aa25ef13e863a15357189dd7ab74cd3f`: 149 passed and 31
-accelerator cases skipped (30 CUDA, 1 XPU). See the per-source-hashed
-[execution record](../results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.json)
-and [raw output](../results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.txt).
+After the A02/A05 and FP32 mixed-precision accumulation changes, the full
+suite passed on CPU, CUDA, and XPU. Each record identifies its own clean main
+commit and stores source hashes, environment, raw output, and skips; skipped
+backend cases are not counted as passes.
 
 ## Correctness gaps TG-C01–TG-C07
 
@@ -34,7 +32,7 @@ and [raw output](../results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py3
 | TG-C02 width sweep | SKIP | CPU/CUDA widths 64–1024 were measured; dense signature depth-3 widths 512 and 1024 were skipped by the preregistered allocation guard. XPU width coverage is absent. See [CPU](../results/test_gaps/TG-C02-cpu.json) and [CUDA](../results/test_gaps/TG-C02-cuda.json). |
 | TG-C03 long sequences | BLOCKED | CPU/CUDA records include finite outputs, state, gradients, time, and memory through resource-limited lengths. XPU Signature and E4 were measured through N=8192; XPU LogSignature/E2 did not finish their bounded probes. See [CPU Signature](../results/test_gaps/TG-C03-cpu-signature.json), [CUDA Signature](../results/test_gaps/TG-C03-cuda-signature.json), and [XPU Signature](../results/test_gaps/TG-H06-xpu-signature-8192.json). |
 | TG-C04 numerical stress | FAIL | The frozen 20-case FP32-vs-FP64 suite had 7 PASS and 13 FAIL at its stated output/state/gradient tolerances; all recorded tensors were finite. The failure is retained in [the rerun](../results/test_gaps/TG-C04-cpu-rerun.json). An 80-case growth diagnostic finds errors increasing with sequence magnitude/horizon while E4 double precision agrees with its dense reference; it does not convert the frozen suite to PASS. See [diagnostic](../results/test_gaps/TG-C04-error-growth-diagnostic.json). |
-| TG-C05 mixed precision | FAIL | CUDA FP16 passed 3/3 seeds. CUDA BF16 exceeded the preregistered maximum logit error in 2/3 seeds, although gradients and the small task's final accuracy remained usable. XPU FP16/BF16 attempts each timed out at 90 seconds. See [FP16](../results/test_gaps/TG-C05-cuda-fp16.json), [BF16](../results/test_gaps/TG-C05-cuda-bf16.json), and XPU timeout records. |
+| TG-C05 mixed precision | BLOCKED, partial pass | Explicit FP32 feature recurrence/readout reduced CUDA logit parity errors; FP16 and BF16 each passed all three seeds with their frozen output/gradient tolerances, and all trained models reached 1.000 held-out accuracy. XPU FP16/BF16 reruns each timed out at 90 seconds with no metrics, so cross-device acceptance remains blocked. The original CUDA BF16 failure is preserved. See [current CUDA FP16](../results/test_gaps/TG-C05-cuda-fp16-fixed.json), [current CUDA BF16](../results/test_gaps/TG-C05-cuda-bf16-fixed.json), [original failure](../results/test_gaps/TG-C05-cuda-bf16.json), and [XPU timeouts](../results/test_gaps/TG-C05-xpu-fp16-fixed-timeout.json) / [BF16](../results/test_gaps/TG-C05-xpu-bf16-fixed-timeout.json). |
 | TG-C06 chunk gradients | BLOCKED | CPU/CUDA and XPU Signature/E4 full-versus-chunk output, state, input-gradient and readout-gradient checks passed. XPU LogSignature/E2 timed out. The feature cores expose no trainable parameters; readout parameter gradients are tested. See [CPU](../results/test_gaps/TG-C06-cpu-rerun.json), [CUDA](../results/test_gaps/TG-C06-cuda.json), and XPU records. |
 | TG-C07 accelerator contracts | BLOCKED | CPU/CUDA invalid-input, mask, state, empty-batch/chunk checks passed across four cores and three classifiers. XPU invalid-input checks passed; valid masked-prefix paths did not finish within 90 seconds, even at batch 2/length 2. See [CPU](../results/test_gaps/TG-C07-cpu-final.json), [CUDA](../results/test_gaps/TG-C07-cuda-final.json), and XPU records. |
 

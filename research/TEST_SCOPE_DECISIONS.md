@@ -65,6 +65,7 @@ preserved and are not upgraded to PASS by analogy.
 | IDs | Missing work | Next concrete step |
 | --- | --- | --- |
 | TG-P11 | Profiler FLOPs omit or incompletely count FFT, scatter, reductions, and Python-loop operations; the external baselines are also incomplete. | Add a reviewed operation-count method or compiler trace and matched baselines before equal-compute comparison. |
+| TG-C05 | CUDA FP16/BF16 parity passed all three seeds after explicit FP32 feature/readout accumulation; both XPU dtypes timed out at 90 seconds. | Keep the overall group `BLOCKED`; retry on a validated XPU runtime with a bounded profiler/forward probe before the full quality protocol. Preserve both post-fix timeouts and pre-fix CUDA BF16 misses. |
 
 ## Interpretation boundary
 

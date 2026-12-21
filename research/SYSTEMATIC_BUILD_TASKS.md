@@ -190,6 +190,12 @@ TEST-01 was rerun after the registered-ablation code changes from clean
 accelerator-only skips. Its raw output and per-source/environment record are
 in `results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.*`.
 
+After the FP32 low-precision accumulation fix, full suites passed on the
+current CPU/CUDA/XPU environments (150/31, 183/1, and 151/30). CUDA FP16 and
+BF16 parity each passed 3/3 seeds. TG-C05 remains BLOCKED overall because both
+XPU precision runs timed out at 90 seconds; TG-C04 remains the single
+registered correctness FAIL.
+
 ### Ablation evidence correction — 2026-12-07
 
 TG-A02's first fixed-readout attempt is `FAIL`: its projection was not a registered persistent buffer, so buffer accounting was zero and serialization omitted the projection. Protocol revision 1.3 added explicit invariants; the fresh post-result exploratory run passed with fixed readout width and persistent buffer evidence. TG-A05's infeasible initial attempt remains `FAIL`; the revision 1.1 capacity-bounded run passed all registered execution checks. Both historical attempts remain in the manifest.

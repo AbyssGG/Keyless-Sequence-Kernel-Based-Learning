@@ -59,17 +59,19 @@ embedding output is promoted to FP32 before feature-state recurrence and the
 linear readout is evaluated in FP32. The classifier therefore returns FP32
 logits while parameter gradients retain the stored parameter dtype. This is a
 specific accumulation policy, not a claim that all operations or devices have
-mixed-precision parity; the registered parity checks cover the tested CUDA
-RTX 5080 environment and CPU forward/backward behavior.
+mixed-precision parity. The registered CUDA RTX 5080 task passed FP16 and BF16
+logit/gradient tolerances for all three seeds, and a CPU regression test covers
+forward/backward with both parameter dtypes. Matching XPU quality/gradient
+checks timed out at 90 seconds and remain unverified.
 
 All inputs, masks, and explicit states must have compatible shapes, devices,
 and dtypes. Modules can be moved with PyTorch's `.to(...)`; a caller-provided
 state must be moved or recreated to match. Floating-point dtypes are accepted
 at the API boundary, but C04 numerical stress has 13/20 failures against its
-frozen FP64 parity tolerance and C05 CUDA BF16 exceeded its output tolerance
-in 2/3 seeds. These are substantive limitations, not waived by finite-value
-checks. CUDA FP16 passed its scoped three-seed task only. Do not infer
-general mixed-precision support.
+frozen FP64 parity tolerance. C05 initially found CUDA BF16 output-tolerance
+misses in 2/3 seeds; the FP32 accumulation policy fixed the registered CUDA
+FP16/BF16 task, but XPU parity remains blocked by timeouts. Do not infer
+general mixed-precision support beyond the exact tested CPU and CUDA paths.
 
 Use `state_dict` for learned weights and persistent sketch buffers. Runtime
 stream states are explicit values, not registered model state; callers must

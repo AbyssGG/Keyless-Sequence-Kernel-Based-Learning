@@ -341,27 +341,28 @@ results are:
 
 | Environment | Result | Scope |
 | --- | --- | --- |
-| CPU, Python 3.14.7 / PyTorch 2.15.0+cpu | 149 passed, 31 skipped | Core correctness, state/chunk behavior, gradients, models, and synthetic utilities; accelerator-only checks are skipped. |
+| CPU, Python 3.14.7 / PyTorch 2.15.0+cpu | 150 passed, 31 skipped | Clean main replay after FP32 low-precision accumulation change; CUDA/XPU-only checks are skipped. |
 | CPU, Python 3.10.11 / PyTorch 2.2.2+cpu | 149 passed, 31 skipped | Declared Python floor and PyTorch 2.2.2 tested together; accelerator-only checks are skipped. |
-| CUDA, Python 3.14.7 / PyTorch 2.15.0+cu132 | 182 passed, 1 skipped | One NVIDIA GeForce RTX 5080. Includes parity, gradients, chunking, edge cases, and scoped FP16/BF16 execution; C05 still records a CUDA BF16 tolerance failure. |
-| Intel XPU, Python 3.14.7 / PyTorch 2.15.0+xpu | 150 passed, 30 skipped | One Intel Graphics device; scoped Signature/E4 paths pass, while LogSignature/E2, classifier, and mixed-precision probes remain blocked. |
+| CUDA, Python 3.14.7 / PyTorch 2.15.0+cu132 | 183 passed, 1 skipped | Clean main replay on one NVIDIA GeForce RTX 5080. FP16 and BF16 C05 parity each pass all three seeds after explicit FP32 feature/readout accumulation. |
+| Intel XPU, Python 3.14.7 / PyTorch 2.15.0+xpu | 151 passed, 30 skipped | Clean main replay on one Intel Graphics device; CUDA-only tests are skipped. Separate XPU mixed-precision checks remain blocked by 90-second timeouts. |
 
-These latest full-suite records were captured at commit
-`402949da3cd1552812035939f8277b6157f8d644` with a dirty worktree; per-run
-source hashes and raw output are indexed in [`TEST_DATA_INDEX.md`](TEST_DATA_INDEX.md).
-After the registered learning scripts were added, the full suite was rerun from
-clean `main` commit `f8c123fa47f881eb76b4e65241f38d7bfedbdcc6` on Python
-3.14.7/PyTorch 2.15.0+cpu (149 passed, 31 skipped); see the clean-main record
-and raw output linked in the [test/data index](TEST_DATA_INDEX.md).
+The latest CPU, CUDA, and XPU suite records were captured from separate clean
+main commits after the precision change; source hashes, exact commit IDs, and
+raw output are linked in the [test/data index](TEST_DATA_INDEX.md). The Python
+3.10.11/PyTorch 2.2.2 run validates that declared floor pair. These results do
+not establish cross-version compatibility or approve a distinct KSKBL core.
 The Python 3.10.11/PyTorch 2.2.2 run validates that declared floor pair. The
 suite records do not establish cross-version compatibility or approve a
 distinct KSKBL core.
 
-A finite FP16/BF16 forward pass is not a full mixed-precision training
-validation. The XPU E2 and log-signature probes did not complete within
-bounded waits; focused E4 checks passed. AMD Radeon Open Compute (ROCm) and Apple
-Metal Performance Shaders (MPS) were not tested.
-These results are specific to the recorded software and devices.
+CUDA FP16 and BF16 completed the registered three-seed output/gradient parity
+and training-quality protocol after the model began promoting half-precision
+embedding outputs to FP32 for feature recurrence and the readout. This policy
+passed the frozen CUDA tolerances on one RTX 5080; it does not imply parity on
+other accelerators. Both corresponding XPU mixed-precision attempts exceeded
+the 90-second bound without producing metrics. The XPU E2 and log-signature
+probes also remain blocked; focused E4 checks passed. AMD ROCm and Apple MPS
+were not tested.
 
 ### 9.2 Synthetic sequence-order comparison
 
