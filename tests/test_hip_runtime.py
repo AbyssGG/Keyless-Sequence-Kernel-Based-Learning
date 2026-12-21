@@ -30,7 +30,7 @@ def _load_runtime() -> Any:
         except OSError as error:
             failures.append(f"{library_name}: {error}")
 
-    pytest.skip("HIP runtime is unavailable: " + "; ".join(failures))
+    return pytest.skip("HIP runtime is unavailable: " + "; ".join(failures))
 
 
 def _bind(
@@ -98,23 +98,25 @@ def test_hip_runtime_enumerates_and_operates_on_device_memory() -> None:
     )
     assert device_name.value
 
-    hip_malloc = _bind(
-        runtime,
-        "hipMalloc",
-        [ctypes.POINTER(ctypes.c_void_p), ctypes.c_size_t],
-    )
-    hip_free = _bind(runtime, "hipFree", [ctypes.c_void_p])
-    hip_memcpy = _bind(
-        runtime,
-        "hipMemcpy",
-        [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int],
-    )
-    hip_memset = _bind(
-        runtime,
-        "hipMemset",
-        [ctypes.c_void_p, ctypes.c_int, ctypes.c_size_t],
-    )
-    hip_synchronize = _bind(runtime, "hipDeviceSynchronize", [])
+    hip_api = {
+        "malloc": _bind(
+            runtime,
+            "hipMalloc",
+            [ctypes.POINTER(ctypes.c_void_p), ctypes.c_size_t],
+        ),
+        "free": _bind(runtime, "hipFree", [ctypes.c_void_p]),
+        "memcpy": _bind(
+            runtime,
+            "hipMemcpy",
+            [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int],
+        ),
+        "memset": _bind(
+            runtime,
+            "hipMemset",
+            [ctypes.c_void_p, ctypes.c_int, ctypes.c_size_t],
+        ),
+        "synchronize": _bind(runtime, "hipDeviceSynchronize", []),
+    }
 
     size = 4 * 1024 * 1024
     payload = bytes((index * 37 + 11) & 0xFF for index in range(size))
@@ -124,14 +126,14 @@ def test_hip_runtime_enumerates_and_operates_on_device_memory() -> None:
     _assert_success(
         runtime,
         "hipMalloc",
-        hip_malloc(ctypes.byref(device_pointer), size),
+        hip_api["malloc"](ctypes.byref(device_pointer), size),
     )
 
     try:
         _assert_success(
             runtime,
             "hipMemcpy host to device",
-            hip_memcpy(
+            hip_api["memcpy"](
                 device_pointer,
                 ctypes.cast(host_source, ctypes.c_void_p),
                 size,
@@ -141,7 +143,7 @@ def test_hip_runtime_enumerates_and_operates_on_device_memory() -> None:
         _assert_success(
             runtime,
             "hipMemcpy device to host",
-            hip_memcpy(
+            hip_api["memcpy"](
                 ctypes.cast(host_result, ctypes.c_void_p),
                 device_pointer,
                 size,
@@ -153,12 +155,12 @@ def test_hip_runtime_enumerates_and_operates_on_device_memory() -> None:
         _assert_success(
             runtime,
             "hipMemset",
-            hip_memset(device_pointer, 0xA5, size),
+            hip_api["memset"](device_pointer, 0xA5, size),
         )
         _assert_success(
             runtime,
             "hipMemcpy memset result to host",
-            hip_memcpy(
+            hip_api["memcpy"](
                 ctypes.cast(host_result, ctypes.c_void_p),
                 device_pointer,
                 size,
@@ -168,8 +170,8 @@ def test_hip_runtime_enumerates_and_operates_on_device_memory() -> None:
         _assert_success(
             runtime,
             "hipDeviceSynchronize",
-            hip_synchronize(),
+            hip_api["synchronize"](),
         )
         assert host_result.raw == bytes([0xA5]) * size
     finally:
-        _assert_success(runtime, "hipFree", hip_free(device_pointer))
+        _assert_success(runtime, "hipFree", hip_api["free"](device_pointer))
