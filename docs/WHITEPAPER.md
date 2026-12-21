@@ -498,12 +498,14 @@ time to first token. See
 
 The complete-classifier comparison and core-only benchmark answer different
 questions. Neither establishes a performance advantage over tuned
-state-of-the-art systems. Compact CPU diagnostics now cover pinned RetNet, a
-local RWKV-4 equation/reference port, and a local AAN equation port on one
-synthetic task; their parameter counts are not matched and they do not support
-a general performance ranking. Mamba and Mamba-2 remain blocked on this
-Windows host. The compact GRU and attributed baselines are small controls, not
-substitutes for carefully tuned external benchmarks.
+state-of-the-art systems. Compact CPU diagnostics cover pinned RetNet, a local
+RWKV-4 reference port, a local AAN equation port, and a fixed-quality
+Signature/GRU comparison on one synthetic task. Signature and GRU each reached
+1.000 held-out accuracy in the equal-quality run; the GRU had lower measured
+CPU latency in that configuration. Their parameter counts differ and these
+results do not support a general performance ranking. Mamba and Mamba-2 remain
+blocked on this Windows host. These are small controls, not substitutes for
+carefully tuned external benchmarks.
 
 ## 11. Reproducibility and data
 

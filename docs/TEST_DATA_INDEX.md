@@ -103,6 +103,30 @@ RetNet emitted a Python 3.14 TorchScript support warning while completing
 forward/backward. Superseded failed evidence-capture attempts remain under
 `results/test_gaps/baselines/superseded-attempt-*`; their scores are excluded.
 
+## Registered equal-quality comparison TG-P12
+
+TG-P12 completed under its preregistered [protocol](../research/protocols/TG-P12_EQUAL_QUALITY.md)
+from clean commit `26737353756ff367b3a953abac6dd9c40e1fa29f` on Windows 11,
+Python 3.14.7, PyTorch 2.15.0+cpu, one CPU thread. Three new seeds used
+pair-disjoint train/validation/test splits (2,048 / 1,024 / 1,024 sequences,
+lengths 8–24). The fixed 201-update configurations had no tuning or early
+stopping; validation alone gated the 0.95 target. Both models reached 1.000
+validation and held-out accuracy on all three seeds, so the predeclared
+held-out mean-difference threshold of 0.025 was met. The [run record](../results/test_gaps/equal_quality.json)
+contains per-seed raw metrics, confidence intervals, parameter bytes, timing,
+process-wide RSS samples, environment and source hashes; the [raw splits](../results/test_gaps/equal-quality-splits/)
+are archived with hashes.
+
+| Condition | Held-out accuracy, mean ± population SD | Parameters | Training time, mean ± population SD | Inference median latency, mean ± population SD |
+| --- | ---: | ---: | ---: | ---: |
+| Depth-two signature | 1.000 ± 0.000 | 43 | 6.056 ± 0.063 s | 1.979 ± 0.046 ms |
+| GRU | 1.000 ± 0.000 | 52 | 1.880 ± 0.048 s | 0.452 ± 0.009 ms |
+
+This is an equal-quality match only for this fixed synthetic task, three seeds,
+CPU environment and model configurations. Parameter counts are not equal; the
+process RSS metric is process-wide, not an isolated peak. The result does not
+establish a general speed or efficiency ranking.
+
 ## Test modules
 
 The current tests use small generated tensors and synthetic tasks. No
@@ -141,11 +165,11 @@ external benchmark dataset is required by the test suite.
 
 | Status | Groups |
 | --- | ---: |
-| PASS | 13 |
+| PASS | 14 |
 | FAIL | 2 |
 | SKIP | 13 |
 | BLOCKED | 20 |
-| NOT_RUN | 6 |
+| NOT_RUN | 5 |
 
 `PASS` means the complete registered acceptance criteria passed. `FAIL` retains an executed counterexample. `SKIP` retains an explicit resource/scope boundary. `BLOCKED` includes missing platform/dependency conditions and bounded timeouts. `NOT_RUN` means no execution was recorded. None is silently converted to a pass. See [`TEST_EXECUTION_WORKFLOW.md`](../research/TEST_EXECUTION_WORKFLOW.md) for the run-record contract and [`ARTIFACT_MANIFEST.csv`](../results/test_gaps/ARTIFACT_MANIFEST.csv) for SHA-256 hashes and metadata of every JSON/raw text artifact in `results/test_gaps/`.
 
@@ -169,7 +193,7 @@ external benchmark dataset is required by the test suite.
 | TG-P09 | Performance | Average Attention Network baseline | P1 | PASS | [results/test_gaps/baselines/average_attention.json](../results/test_gaps/baselines/average_attention.json) |
 | TG-P10 | Performance | Equal-parameter comparison | P1 | SKIP | [results/test_gaps/TG-P04-phase8-current.json](../results/test_gaps/TG-P04-phase8-current.json) |
 | TG-P11 | Performance | Equal-compute comparison | P1 | BLOCKED | [results/test_gaps/flops-cuda.json](../results/test_gaps/flops-cuda.json) |
-| TG-P12 | Performance | Equal-quality comparison | P1 | NOT_RUN | Next: `results/test_gaps/equal_quality.json` |
+| TG-P12 | Performance | Equal-quality comparison | P1 | PASS | [results/test_gaps/equal_quality.json](../results/test_gaps/equal_quality.json) |
 | TG-P13 | Performance | Training-throughput shape sweep | P1 | SKIP | [results/test_gaps/TG-P13-P15-phase8-cuda-current.json](../results/test_gaps/TG-P13-P15-phase8-cuda-current.json) |
 | TG-P14 | Performance | Inference-throughput shape sweep | P1 | SKIP | [results/test_gaps/TG-P13-P15-phase8-cuda-current.json](../results/test_gaps/TG-P13-P15-phase8-cuda-current.json) |
 | TG-P15 | Performance | Training and activation-memory sweep | P1 | SKIP | [results/test_gaps/TG-P13-P15-phase8-cuda-current.json](../results/test_gaps/TG-P13-P15-phase8-cuda-current.json) |

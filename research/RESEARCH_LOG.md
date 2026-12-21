@@ -1,5 +1,30 @@
 # Research log
 
+## Equal-quality diagnostic TG-P12 — 2026-12-07
+
+Executed the preregistered [protocol](protocols/TG-P12_EQUAL_QUALITY.md)
+from clean commit `26737353756ff367b3a953abac6dd9c40e1fa29f` on CPU with
+Python 3.14.7/PyTorch 2.15.0+cpu, one thread, and seeds 20261251–20261253.
+Each seed used 2,048 train, 1,024 validation, and 1,024 test sequences from
+disjoint reversal-pair sets. Under 201 full-batch Adam updates, both the
+43-parameter depth-two signature classifier and the 52-parameter GRU reached
+1.000 validation and test accuracy on all seeds; the preregistered target and
+0.025 mean-difference tolerance passed. Median inference latency averaged
+1.979 ± 0.046 ms for signature and 0.452 ± 0.009 ms for GRU. Training time
+averaged 6.056 ± 0.063 s and 1.880 ± 0.048 s, respectively. These results are
+limited to this task, fixed configurations and CPU; process RSS is process-wide.
+The [JSON record](../results/test_gaps/equal_quality.json) includes exact
+confidence intervals, per-update memory samples, commands and source hashes;
+raw split JSON is under `../results/test_gaps/equal-quality-splits/`.
+
+A first independent post-run split assertion incorrectly required a reversal
+pair to appear only once, while the dataset intentionally stores both
+orientations. That checker attempt failed; it did not change model outputs or
+select results. The corrected audit verified canonical split hashes, unique
+sequences, exactly two reversed members with opposite labels per pair, label
+rules, and disjoint pair sets across train/validation/test for all three seeds.
+All nine split-level audits passed.
+
 ## Attributed baseline diagnostics TG-P07–P09 — 2026-12-07
 
 Executed the frozen [protocol](protocols/TG-P07-P09_EXTERNAL_BASELINES.md)
