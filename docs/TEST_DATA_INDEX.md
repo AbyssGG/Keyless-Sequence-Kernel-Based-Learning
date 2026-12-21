@@ -127,6 +127,27 @@ CPU environment and model configurations. Parameter counts are not equal; the
 process RSS metric is process-wide, not an isolated peak. The result does not
 establish a general speed or efficiency ranking.
 
+## Registered ablation diagnostics TG-A01–A05
+
+TG-A01–A04 completed under the initial version of the frozen
+[ablation protocol](../research/protocols/TG-A01-A05_ABLATIONS.md) from
+individual clean commits. The [records](../results/test_gaps/ablations/)
+include per-seed quality, timing, parameter/state/activation measurements,
+process RSS samples, saved-tensor byte estimates, source hashes and shared raw
+splits. These small CPU diagnostics have no minimum-accuracy criterion.
+
+| Gap | Completed measurement | Scope |
+| --- | --- | --- |
+| TG-A01 | Clock-on and zeroed-clock groups both reached 1.000 test accuracy; both used 59 parameters. | One task and update budget; clock utility outside this task is unknown. |
+| TG-A02 | The initial embedding-width sweep retained 1.000 mean accuracy but also changed readout width, so it fails fixed-readout acceptance. | Original metrics remain exploratory; revised fixed 13-dimension readout and fresh seeds are preregistered in protocol revision 1.2. |
+| TG-A03 | Readout parameter counts 43/81/273/1,041; mean test accuracy 0.999/1.000/0.983/0.976. | A wider readout did not improve this fixed-budget task. |
+| TG-A04 | Default and Xavier initialization reached mean test accuracy 0.999 and 1.000. | Three paired seeds and fixed 201-update schedules. |
+| TG-A05 | Initial attempt failed before training: length 8 requested 2,560 unique reversal pairs, while the sample space contains at most 1,792. | No model metrics or splits were produced; see the preserved [failed attempt](../results/test_gaps/ablations/TG-A05-invalid-attempt-1.json) and protocol revision note. |
+
+`PASS` for A01, A03, and A04 denotes complete measurement execution with finite
+outputs and gradients, not a quality or superiority claim. A02 and A05 remain
+`FAIL` pending their corrected, capacity-bounded and readout-controlled runs.
+
 ## Test modules
 
 The current tests use small generated tensors and synthetic tasks. No
@@ -165,11 +186,11 @@ external benchmark dataset is required by the test suite.
 
 | Status | Groups |
 | --- | ---: |
-| PASS | 14 |
-| FAIL | 2 |
+| PASS | 17 |
+| FAIL | 4 |
 | SKIP | 13 |
 | BLOCKED | 20 |
-| NOT_RUN | 5 |
+| NOT_RUN | 0 |
 
 `PASS` means the complete registered acceptance criteria passed. `FAIL` retains an executed counterexample. `SKIP` retains an explicit resource/scope boundary. `BLOCKED` includes missing platform/dependency conditions and bounded timeouts. `NOT_RUN` means no execution was recorded. None is silently converted to a pass. See [`TEST_EXECUTION_WORKFLOW.md`](../research/TEST_EXECUTION_WORKFLOW.md) for the run-record contract and [`ARTIFACT_MANIFEST.csv`](../results/test_gaps/ARTIFACT_MANIFEST.csv) for SHA-256 hashes and metadata of every JSON/raw text artifact in `results/test_gaps/`.
 
@@ -204,11 +225,11 @@ external benchmark dataset is required by the test suite.
 | TG-L05 | Learning | State tracking | P1 | PASS | [registered run](../results/test_gaps/learning/registered-learning.json); [held-out order protocol](../research/protocols/TG-L03-L06_LEARNING_TASKS.md) |
 | TG-L06 | Learning | Information retrieval | P1 | PASS | [registered run](../results/test_gaps/learning/registered-learning.json); [protocol](../research/protocols/TG-L03-L06_LEARNING_TASKS.md) |
 | TG-L07 | Learning | Synthetic language modeling | P2 | SKIP | Next: `results/test_gaps/synthetic_language_modeling.json` |
-| TG-A01 | Ablation | Mechanism-removal ablations | P1 | NOT_RUN | Next: `results/test_gaps/ablations/mechanism_removal.json` |
-| TG-A02 | Ablation | State-dimension ablation | P1 | NOT_RUN | Next: `results/test_gaps/ablations/state_dimension.json` |
-| TG-A03 | Ablation | Parameter-count ablation | P1 | NOT_RUN | Next: `results/test_gaps/ablations/parameter_count.json` |
-| TG-A04 | Ablation | Initialization ablation | P2 | NOT_RUN | Next: `results/test_gaps/ablations/initialization.json` |
-| TG-A05 | Ablation | Sequence-length ablation | P1 | NOT_RUN | Next: `results/test_gaps/ablations/sequence_length.json` |
+| TG-A01 | Ablation | Mechanism-removal ablations | P1 | PASS | [results/test_gaps/ablations/TG-A01.json](../results/test_gaps/ablations/TG-A01.json) |
+| TG-A02 | Ablation | State-dimension ablation | P1 | FAIL | [initial run; readout not held fixed](../results/test_gaps/ablations/TG-A02.json); revised run pending |
+| TG-A03 | Ablation | Parameter-count ablation | P1 | PASS | [results/test_gaps/ablations/TG-A03.json](../results/test_gaps/ablations/TG-A03.json) |
+| TG-A04 | Ablation | Initialization ablation | P2 | PASS | [results/test_gaps/ablations/TG-A04.json](../results/test_gaps/ablations/TG-A04.json) |
+| TG-A05 | Ablation | Sequence-length ablation | P1 | FAIL | [infeasible initial attempt](../results/test_gaps/ablations/TG-A05-invalid-attempt-1.json); corrected protocol pending |
 | TG-H01 | Hardware | Intel XPU log-signature core | P1 | BLOCKED | [results/test_gaps/TG-C01-xpu-log-signature-timeout.json](../results/test_gaps/TG-C01-xpu-log-signature-timeout.json) |
 | TG-H02 | Hardware | Intel XPU E2 selective TensorSketch | P1 | BLOCKED | [results/test_gaps/TG-C01-xpu-e2-timeout.json](../results/test_gaps/TG-C01-xpu-e2-timeout.json) |
 | TG-H03 | Hardware | Intel XPU E4 recursive TensorSketch | P1 | PASS | [results/test_gaps/TG-H03-xpu-e4-rerun.json](../results/test_gaps/TG-H03-xpu-e4-rerun.json) |

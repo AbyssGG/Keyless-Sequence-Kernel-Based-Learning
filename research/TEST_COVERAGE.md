@@ -52,6 +52,16 @@ The PSD regression test originally failed on Python 3.10/PyTorch 2.2.2 because t
 
 The CUDA study recorded six small models on one RTX 5080. It found the tiny GRU and Transformer controls faster on this task than the feature-recursive candidates. This does not establish general speed superiority or inferiority outside the exact task/configuration.
 
+## Ablation groups TG-A01 to TG-A05
+
+| Gap | Current result | Evidence and limitation |
+| --- | --- | --- |
+| TG-A01 clock removal | PASS | Clock-on and zeroed-clock models used equal 59-parameter shapes; both reached 1.000 test accuracy over three seeds. [Record](../results/test_gaps/ablations/TG-A01.json). |
+| TG-A02 state dimension | FAIL, revised run pending | Initial widths 2/3/4/6 reached 1.000 mean accuracy, but feature width and trainable readout width changed together. The record is retained as exploratory; revision 1.2 fixes the readout to 13 projected dimensions and uses fresh seeds. [Initial record](../results/test_gaps/ablations/TG-A02.json), [protocol](protocols/TG-A01-A05_ABLATIONS.md). |
+| TG-A03 parameter count | PASS | Fixed feature map with readout counts 43/81/273/1,041; larger readouts had lower mean accuracy at widths 16 and 64. No accuracy threshold is imposed. [Record](../results/test_gaps/ablations/TG-A03.json). |
+| TG-A04 initialization | PASS | Default and Xavier-uniform conditions completed with finite gradients; mean held-out accuracy was 0.999 and 1.000. [Record](../results/test_gaps/ablations/TG-A04.json). |
+| TG-A05 sequence length | FAIL attempt; retry pending | Initial run did not reach model training because length 8 requested more reversal pairs than its finite data space permits. The invalid attempt is retained; protocol v1.1 sets feasible token budgets and bounded generation before retry. [Attempt](../results/test_gaps/ablations/TG-A05-invalid-attempt-1.json). |
+
 ## Device gaps TG-H01–TG-H12
 
 - **TG-H01 LogSignature — BLOCKED:** bounded XPU core probe timed out.

@@ -38,6 +38,7 @@ from kskbl import TruncatedSignatureCore
 TEST_IDS = ("TG-A01", "TG-A02", "TG-A03", "TG-A04", "TG-A05")
 VARIABLE_LENGTH_SEEDS = (20261261, 20261262, 20261263)
 FIXED_LENGTH_SEEDS = (20261271, 20261272, 20261273)
+REVISED_STATE_DIMENSION_SEEDS = (20261281, 20261282, 20261283)
 TRAIN_PAIRS = 1024
 TEST_PAIRS = 512
 UPDATES = 201
@@ -46,8 +47,8 @@ LATENCY_BATCH_SIZE = 128
 LATENCY_WARMUPS = 5
 LATENCY_REPEATS = 31
 FIXED_LENGTHS = (8, 16, 32, 64)
-FIXED_TRAIN_TOKEN_BUDGET = 32768
-FIXED_TEST_TOKEN_BUDGET = 8192
+FIXED_TRAIN_TOKEN_BUDGET = 21504
+FIXED_TEST_TOKEN_BUDGET = 6144
 PAD_TOKEN_ID = 0
 NUM_CLASSES = 2
 
@@ -62,6 +63,7 @@ class AblationClassifier(nn.Module):
         append_clock: bool = False,
         clock_enabled: bool = True,
         readout_hidden_dim: int = 0,
+        fixed_readout_dim: int = 0,
         initialization: str = "default",
     ) -> None:
         super().__init__()
@@ -79,13 +81,28 @@ class AblationClassifier(nn.Module):
         )
         path_dim = embedding_dim + int(append_clock)
         self.core = TruncatedSignatureCore(path_dim=path_dim, depth=2)
+        if fixed_readout_dim:
+            if fixed_readout_dim > self.core.feature_size:
+                raise ValueError("fixed_readout_dim cannot exceed core width")
+            if fixed_readout_dim == self.core.feature_size:
+                projection = torch.eye(fixed_readout_dim)
+            else:
+                projection = torch.randn(
+                    self.core.feature_size,
+                    fixed_readout_dim,
+                ) / math.sqrt(self.core.feature_size)
+            self.readout_projection = projection
+            readout_input_dim = fixed_readout_dim
+        else:
+            self.readout_projection = torch.empty(self.core.feature_size, 0)
+            readout_input_dim = self.core.feature_size
         self.hidden: nn.Linear | None
         if readout_hidden_dim:
-            self.hidden = nn.Linear(self.core.feature_size, readout_hidden_dim)
+            self.hidden = nn.Linear(readout_input_dim, readout_hidden_dim)
             self.classifier = nn.Linear(readout_hidden_dim, NUM_CLASSES)
         else:
             self.hidden = None
-            self.classifier = nn.Linear(self.core.feature_size, NUM_CLASSES)
+            self.classifier = nn.Linear(readout_input_dim, NUM_CLASSES)
         if initialization == "xavier_uniform":
             self._initialize_xavier()
 
@@ -120,6 +137,8 @@ class AblationClassifier(nn.Module):
         prefix_features, _ = self.core(increments, mask=valid)
         rows = torch.arange(token_ids.shape[0], device=token_ids.device)
         final = prefix_features[rows, lengths.to(token_ids.device) - 1]
+        if self.readout_projection.shape[1] > 0:
+            final = final @ self.readout_projection
         if self.hidden is not None:
             final = torch.relu(self.hidden(final))
         return cast(torch.Tensor, self.classifier(final))
@@ -204,9 +223,17 @@ def _fixed_length_split(
     seen_pairs: set[tuple[tuple[int, ...], tuple[int, ...]]],
 ) -> SequenceSplit:
     """Generate balanced, unique reversal pairs at one exact length."""
+    pair_capacity = length * (length - 1) * (2 ** (length - 3))
+    maximum_attempts = max(10000, pair_capacity * 100)
     sequences: list[tuple[int, ...]] = []
     labels: list[int] = []
+    attempts = 0
     while len(sequences) < 2 * pair_count:
+        attempts += 1
+        if attempts > maximum_attempts:
+            raise RuntimeError(
+                f"length {length} sampler exceeded its finite proposal bound"
+            )
         sequence = [rng.choice((3, 4)) for _ in range(length)]
         first, second = rng.sample(range(length), 2)
         sequence[first] = 1
@@ -237,6 +264,12 @@ def _make_fixed_length_data(seed: int) -> dict[int, dict[str, SequenceSplit]]:
     for length in FIXED_LENGTHS:
         train_pair_count = FIXED_TRAIN_TOKEN_BUDGET // (2 * length)
         test_pair_count = FIXED_TEST_TOKEN_BUDGET // (2 * length)
+        pair_capacity = length * (length - 1) * (2 ** (length - 3))
+        if train_pair_count + test_pair_count > pair_capacity:
+            raise ValueError(
+                f"length {length} requests {train_pair_count + test_pair_count} "
+                f"unique reversal pairs, exceeding capacity {pair_capacity}"
+            )
         data[length] = {
             "train": _fixed_length_split(
                 rng,
@@ -278,6 +311,7 @@ def _conditions(test_id: str) -> list[dict[str, object]]:
                 "embedding_dim": width,
                 "append_clock": True,
                 "clock_enabled": True,
+                "fixed_readout_dim": 13,
             }
             for width in (2, 3, 4, 6)
         ]
@@ -325,6 +359,7 @@ def _new_model(spec: dict[str, object], seed: int) -> AblationClassifier:
         append_clock=bool(spec["append_clock"]),
         clock_enabled=bool(spec["clock_enabled"]),
         readout_hidden_dim=cast(int, spec.get("readout_hidden_dim", 0)),
+        fixed_readout_dim=cast(int, spec.get("fixed_readout_dim", 0)),
         initialization=str(spec.get("initialization", "default")),
     )
 
@@ -460,6 +495,12 @@ def _measure_condition(
             batch_size * sequence_length * feature_size * 4
         ),
         "autograd_saved_tensor_bytes_peak_update": saved_tensor_peak,
+        "readout_projection_sha256": hashlib.sha256(
+            json.dumps(
+                model.readout_projection.tolist(),
+                separators=(",", ":"),
+            ).encode("utf-8")
+        ).hexdigest(),
         "autograd_memory_scope": (
             "Sum of tensors reported to saved_tensors_hooks at one update; "
             "includes tensors retained by autograd, not a total live peak."
@@ -517,7 +558,11 @@ def _summarize(
     return summary
 
 
-def run_test(test_id: str, output_path: Path) -> dict[str, object]:
+def run_test(
+    test_id: str,
+    output_path: Path,
+    seed_override: tuple[int, ...] | None = None,
+) -> dict[str, object]:
     """Execute one ablation group and return its complete run record."""
     if test_id not in TEST_IDS:
         raise ValueError(f"unknown registered test: {test_id}")
@@ -525,7 +570,12 @@ def run_test(test_id: str, output_path: Path) -> dict[str, object]:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     specs = _conditions(test_id)
     names = [str(spec["name"]) for spec in specs]
-    seeds = FIXED_LENGTH_SEEDS if test_id == "TG-A05" else VARIABLE_LENGTH_SEEDS
+    if seed_override is not None:
+        seeds = seed_override
+    elif test_id == "TG-A05":
+        seeds = FIXED_LENGTH_SEEDS
+    else:
+        seeds = VARIABLE_LENGTH_SEEDS
     split_root = output_path.parent / "raw-splits"
     previous_threads = torch.get_num_threads()
     torch.set_num_threads(1)
@@ -714,10 +764,7 @@ def run_test(test_id: str, output_path: Path) -> dict[str, object]:
             ".\\.venv\\Scripts\\python.exe",
             "-m",
             "experiments.synthetic.registered_ablations",
-            "--test-id",
-            test_id,
-            "--output",
-            output_path.as_posix(),
+            *sys.argv[1:],
         ],
         "source_sha256": _source_hashes(),
         "python_version": sys.version.split()[0],
@@ -741,6 +788,12 @@ def run_test(test_id: str, output_path: Path) -> dict[str, object]:
             "fixed_test_valid_token_budget": FIXED_TEST_TOKEN_BUDGET
             if test_id == "TG-A05"
             else None,
+            "unique_reversal_pair_capacity_by_length": {
+                str(length): length * (length - 1) * (2 ** (length - 3))
+                for length in FIXED_LENGTHS
+            }
+            if test_id == "TG-A05"
+            else None,
             "padding_token_id": PAD_TOKEN_ID,
             "distractor_token_ids": [3, 4],
             "split_policy": (
@@ -755,6 +808,11 @@ def run_test(test_id: str, output_path: Path) -> dict[str, object]:
             "test_results_used_for_tuning": False,
         },
         "conditions": specs,
+        "seed_protocol": (
+            "post-result exploratory TG-A02 fixed-readout revision"
+            if test_id == "TG-A02" and seed_override is not None
+            else "initial preregistered seeds"
+        ),
         "runs": runs,
         "summary": _summarize(runs, names),
         "failures": failures,
@@ -772,12 +830,14 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--test-id", choices=TEST_IDS, required=True)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--seeds", type=int, nargs="+")
     args = parser.parse_args()
     output = (
         args.output
         or Path("results/test_gaps/ablations") / f"{args.test_id}.json"
     )
-    result = run_test(args.test_id, output)
+    seed_override = tuple(args.seeds) if args.seeds is not None else None
+    result = run_test(args.test_id, output, seed_override)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))

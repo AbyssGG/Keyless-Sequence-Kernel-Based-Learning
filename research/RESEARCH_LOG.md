@@ -1,5 +1,37 @@
 # Research log
 
+## TG-A02 acceptance reassessment — 2026-12-07
+
+The completed width sweep from clean commit
+`befde16e349f5bd2ee4657d6496a4fb224931c4c` reached 1.000 mean test accuracy
+for widths 2/3/4/6, but its core feature width and trainable readout input
+width changed together. That does not satisfy TG-A02's registered fixed-readout
+condition. The raw metrics and split files remain in
+`../results/test_gaps/ablations/TG-A02.json` and `../results/test_gaps/ablations/raw-splits/`;
+the register status is corrected to FAIL for acceptance. Protocol revision 1.2
+predeclares a fixed 13-dimensional non-trainable projection, records its hash
+and buffer size, and uses fresh seeds 20261281–20261283 for a revised
+exploratory run. The correction is explicitly post-result and is not described
+as a preregistered confirmation.
+
+## TG-A05 invalid initial attempt and protocol correction — 2026-12-07
+
+The first fixed-token length sweep ran from clean commit
+`766c136a95fa4b429e965798079cf5d09c77d791` but did not complete data generation.
+At length 8 the initial request was 2,048 train plus 512 test unique reversal
+pairs. The exact sample space contains at most
+`L*(L-1)*2^(L-3) = 1,792` pairs, so rejection sampling could not terminate.
+The CPU-bound process was stopped after a recorded 228.58 CPU seconds. It had
+not constructed a model and produced no split or metric outputs; the empty
+captured stdout and failure metadata are retained in
+`../results/test_gaps/ablations/TG-A05-invalid-attempt-1.*`.
+
+Before retry, protocol revision 1.1 reduces the valid-token budgets to 21,504
+train and 6,144 test tokens. At length 8 this requests 1,344 plus 384 pairs,
+within the 1,792-pair capacity, and the generator now rejects impossible
+requests and has a finite proposal bound. No valid A05 outcome was inspected
+when choosing this correction.
+
 ## Equal-quality diagnostic TG-P12 — 2026-12-07
 
 Executed the preregistered [protocol](protocols/TG-P12_EQUAL_QUALITY.md)

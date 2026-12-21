@@ -15,7 +15,7 @@ Results must state the commit, working-tree state, software/hardware, seeds,
 configuration, command, measured output, and scope limits. No novelty,
 performance, compatibility, or learning claim may exceed its evidence.
 
-## Current acceptance snapshot — 2026-12-07
+## Initial acceptance snapshot — 2026-12-07
 
 This is a staged review checkpoint. The five systems are **partially
 complete**, not accepted as finished. The test register has 54 groups:
@@ -28,7 +28,7 @@ and next actions are authoritative in
 | --- | --- | --- |
 | Algorithm and model | Partially complete | [`ALGORITHM_AND_MODEL_SYSTEM.md`](ALGORITHM_AND_MODEL_SYSTEM.md) defines admission, API, attribution, and evidence boundaries. No distinct KSKBL core is approved; TG-C04 numerical-stress and TG-C05 CUDA BF16 tolerance failures remain unresolved. |
 | Testing and validation | Partially complete | Four environment suites, a clean Python 3.10 replay, and a clean current-main Python 3.14 suite (149 passed, 31 skipped) are recorded. XPU timeouts and the two correctness FAIL groups remain visible. |
-| Research and experimentation | Partially complete | TG-L01–L06 have clean-commit, three-seed exploratory runs with frozen generators, token-derived references, and raw splits. TG-A01–A05 remain open; copy accuracy is low at longer lengths, and results do not claim broad learning ability or model superiority. |
+| Research and experimentation | Partially complete | TG-L01–L06 and TG-A01/A03/A04 have scoped results. Initial A02 lacks a fixed readout and initial A05 exceeded finite sample capacity; both failures are retained with revised protocols pending. |
 | Software engineering | Partially complete | CI, package validation, support-floor CPU suite, static checks, and docs/evidence tools exist. Wheel/sdist build and installed smoke passed from clean commit `0ad1256`; the remote workflow has not run. |
 | Security and governance | Partially complete | Project policies, current-tree pattern scan, dependency audit, and an environment SBOM exist. The Black Action advisory remains disclosed with a narrow contextual exception; the SBOM is not for a release artifact and no signed provenance exists. |
 
@@ -177,8 +177,7 @@ model or deployment interface.
 The registered baseline run TG-P07–P09 is complete with scoped CPU evidence;
 its three JSON records, protocol, failed-attempt retention, coverage and
 provenance are linked in `docs/TEST_DATA_INDEX.md`. The register currently has
-13 PASS, 2 FAIL, 13 SKIP, 20 BLOCKED, and 6 NOT_RUN groups. The initial status
+17 PASS, 4 FAIL, 13 SKIP, 20 BLOCKED, and 0 NOT_RUN groups. The initial status
 tables above remain the inventory-time snapshot; current statuses are governed
-by the test register and the dated research log. TG-P12 is complete under a validation-gated protocol; TG-A01–A05 remain
-unrun and require preregistered conditions before measurement. Full host-only,
+by the test register and the dated research log. TG-P12, TG-A01, TG-A03, and TG-A04 completed under frozen protocols. A02 is reclassified FAIL for its changing readout width, and A05 has a preserved capacity failure; both revised runs are pending. Full host-only,
 blocked-device, and non-test portions of the five systems remain under review.

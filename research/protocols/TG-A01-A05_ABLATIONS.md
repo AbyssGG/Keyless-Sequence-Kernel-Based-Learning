@@ -4,6 +4,22 @@ Status: preregistered before executing these ablations. The selected methods
 are attributed PyTorch implementations already present in the repository;
 formal originality approval is not required for a scoped diagnostic.
 
+Revision 1.1 (2026-12-07), before any valid TG-A05 measurements: the initial
+length-8 budget requested more unique reversal pairs than exist in the sample
+space. That failed attempt is retained in
+`results/test_gaps/ablations/TG-A05-invalid-attempt-1.json`; no model training
+or outcome inspection occurred. The A05 token budgets below are reduced to a
+feasible count, with the derivation and next-run bounds frozen before retry.
+
+Revision 1.2 (2026-12-07): the first TG-A02 run changed the signature feature
+width and trainable linear readout width together, so it did not satisfy the
+register's fixed-readout-capacity condition. Its measurements remain in
+`results/test_gaps/ablations/TG-A02.json` but are reclassified as `FAIL` for
+TG-A02 acceptance. A revised exploratory repetition uses a fixed 13-dimensional
+non-trainable projection into the same linear readout for every state width and
+fresh seeds `20261281`, `20261282`, and `20261283`. This is a post-result
+protocol correction, not a preregistered confirmation.
+
 ## Shared task, data, and run rules
 
 - TG-A01–A04 use the registered variable-length order generator in
@@ -13,9 +29,13 @@ formal originality approval is not required for a scoped diagnostic.
   `20261261`, `20261262`, `20261263`; each seed has 2,048 train and 1,024 test
   examples sampled as unique, balanced reversal pairs.
 - TG-A05 uses fixed lengths 8, 16, 32, and 64 from the same token rule. For
-  every seed and length, use exactly 32,768 training tokens and 8,192 test
+  every seed and length, use exactly 21,504 training tokens and 6,144 test
   tokens by choosing the corresponding even sequence counts; all pairs are
   unique across train and test. Use seeds `20261271`, `20261272`, `20261273`.
+  At length 8 this is 1,344 train and 384 test reversal pairs. The maximum is
+  `L*(L-1)*2^(L-3)` distinct pairs, or 1,792 at L=8; the protocol requests
+  1,728 total. The generator must reject any request exceeding that bound and
+  stop after a finite proposal limit.
 - Every condition uses full-batch Adam, learning rate 0.03, and 201 updates.
   There is no hyperparameter search or early stopping. One CPU thread is used.
   Conditions share the seed's data. Condition order alternates by seed.
@@ -38,11 +58,16 @@ memory measures below.
 ### TG-A02: state dimension
 
 Use depth-two signature models with embedding dimensions 2, 3, 4, and 6,
-with the constant clock channel enabled. This changes the mathematical state
-dimension and downstream feature width; parameter count is recorded rather
-than falsely held constant. Report state elements/bytes per sequence and batch,
-feature width, autograd-saved tensor bytes, activation-output bytes, quality,
-latency, and process working set.
+with the constant clock channel enabled. Map each core feature vector through
+a seed-fixed, non-trainable projection to 13 dimensions before the same
+trainable linear readout. The projection is identity at 13 core features and a
+seeded Gaussian matrix scaled by `1/sqrt(feature_width)` for larger states.
+Record its hash and buffer bytes. This holds trainable readout capacity
+constant while changing the mathematical state dimension; embedding parameter
+count still changes and is reported. Use the fresh seeds above for the revised
+run. Report state elements/bytes per sequence and batch, feature width,
+autograd-saved tensor bytes, activation-output bytes, quality, latency, and
+process working set.
 
 ### TG-A03: parameter count
 
@@ -63,7 +88,7 @@ finiteness, held-out quality, and resources.
 
 Train the fixed depth-two signature classifier (embedding dimension 3, no
 clock) at lengths 8, 16, 32, and 64. Keep the train and test valid-token
-budgets fixed at 32,768 and 8,192 tokens respectively, use 201 updates per
+budgets fixed at 21,504 and 6,144 tokens respectively, use 201 updates per
 condition, and record the resulting sequence counts, accuracy, latency, state
 bytes, autograd-saved tensor bytes, activation-output bytes, and working set.
 This controls token budget and target rule; lengths change the number of
@@ -96,5 +121,12 @@ record a clean worktree at start. Example:
 .\.venv\Scripts\python.exe -m experiments.synthetic.registered_ablations --test-id TG-A01
 ```
 
-Repeat the command with `TG-A02` through `TG-A05` after committing the prior
-run's output and manifest update.
+For the revised A02 exploratory run, use its fresh seed set and separate
+output path:
+
+```powershell
+.\.venv\Scripts\python.exe -m experiments.synthetic.registered_ablations --test-id TG-A02 --seeds 20261281 20261282 20261283 --output results/test_gaps/ablations/TG-A02-revised.json
+```
+
+Run A03, A04, and A05 separately with their default preregistered seeds,
+committing each result and manifest update before the next invocation.
