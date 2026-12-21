@@ -149,9 +149,9 @@ external benchmark dataset is required by the test suite.
 | TG-L05 | Learning | State tracking | P1 | PASS | [registered run](../results/test_gaps/learning/registered-learning.json); [held-out order protocol](../research/protocols/TG-L03-L06_LEARNING_TASKS.md) |
 | TG-L06 | Learning | Information retrieval | P1 | PASS | [registered run](../results/test_gaps/learning/registered-learning.json); [protocol](../research/protocols/TG-L03-L06_LEARNING_TASKS.md) |
 | TG-L07 | Learning | Synthetic language modeling | P2 | SKIP | Next: `results/test_gaps/synthetic_language_modeling.json` |
-| TG-A01 | Ablation | Mechanism-removal ablations | P1 | SKIP | Next: `results/test_gaps/ablations/mechanism_removal.json` |
-| TG-A02 | Ablation | State-dimension ablation | P1 | SKIP | Next: `results/test_gaps/ablations/state_dimension.json` |
-| TG-A03 | Ablation | Parameter-count ablation | P1 | SKIP | Next: `results/test_gaps/ablations/parameter_count.json` |
+| TG-A01 | Ablation | Mechanism-removal ablations | P1 | NOT_RUN | Next: `results/test_gaps/ablations/mechanism_removal.json` |
+| TG-A02 | Ablation | State-dimension ablation | P1 | NOT_RUN | Next: `results/test_gaps/ablations/state_dimension.json` |
+| TG-A03 | Ablation | Parameter-count ablation | P1 | NOT_RUN | Next: `results/test_gaps/ablations/parameter_count.json` |
 | TG-A04 | Ablation | Initialization ablation | P2 | NOT_RUN | Next: `results/test_gaps/ablations/initialization.json` |
 | TG-A05 | Ablation | Sequence-length ablation | P1 | NOT_RUN | Next: `results/test_gaps/ablations/sequence_length.json` |
 | TG-H01 | Hardware | Intel XPU log-signature core | P1 | BLOCKED | [results/test_gaps/TG-C01-xpu-log-signature-timeout.json](../results/test_gaps/TG-C01-xpu-log-signature-timeout.json) |
