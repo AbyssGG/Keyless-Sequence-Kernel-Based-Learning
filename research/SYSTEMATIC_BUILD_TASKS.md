@@ -29,12 +29,12 @@ and next actions are authoritative in
 | Algorithm and model | Partially complete | [`ALGORITHM_AND_MODEL_SYSTEM.md`](ALGORITHM_AND_MODEL_SYSTEM.md) defines admission, API, attribution, and evidence boundaries. No distinct KSKBL core is approved; TG-C04 numerical-stress and TG-C05 CUDA BF16 tolerance failures remain unresolved. |
 | Testing and validation | Partially complete | Four environment suites and a clean Python 3.10 replay are recorded. XPU timeouts and the two correctness FAIL groups remain visible. |
 | Research and experimentation | Partially complete | Prior synthetic studies remain scoped to their exact tasks. TG-L01–L06 and TG-A01–A05 remain NOT_RUN; no learning or ablation result is inferred from unrelated prior experiments. |
-| Software engineering | Partially complete | CI, package validation, support-floor CPU suite, static checks, and docs/evidence tools exist. The local package build used a dirty tree and the remote workflow has not run. |
+| Software engineering | Partially complete | CI, package validation, support-floor CPU suite, static checks, and docs/evidence tools exist. Wheel/sdist build and installed smoke passed from clean commit `0ad1256`; the remote workflow has not run. |
 | Security and governance | Partially complete | Project policies, current-tree pattern scan, dependency audit, and an environment SBOM exist. The Black Action advisory remains disclosed with a narrow contextual exception; the SBOM is not for a release artifact and no signed provenance exists. |
 
-The clean replay, correctness-failure disposition, registered learning and
-ablation protocols, remote CI, and release-grade build/provenance are the
-next review gates. Hardware that is absent from this host remains explicitly
+Correctness-failure disposition, registered learning and ablation protocols,
+remote CI, and release-grade provenance are the next review gates. Hardware
+that is absent from this host remains explicitly
 blocked; no remote security settings or published package were changed.
 
 ## Baseline snapshot
