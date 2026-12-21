@@ -61,6 +61,7 @@ def _metadata(path: Path) -> dict[str, Any]:
 
 
 def render_manifest() -> str:
+    """Render the deterministic index of available test evidence."""
     output = io.StringIO(newline="")
     writer = csv.DictWriter(output, fieldnames=FIELDS, lineterminator="\n")
     writer.writeheader()
@@ -91,6 +92,7 @@ def render_manifest() -> str:
 
 
 def main() -> None:
+    """Create the evidence index or check it against the current tree."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--output", type=Path, default=MANIFEST)
@@ -102,6 +104,27 @@ def main() -> None:
         except OSError as error:
             raise SystemExit(f"Manifest unavailable: {error}") from error
         if existing != rendered:
+            existing_lines = existing.splitlines()
+            rendered_lines = rendered.splitlines()
+            for index in range(max(len(existing_lines), len(rendered_lines))):
+                recorded = (
+                    existing_lines[index]
+                    if index < len(existing_lines)
+                    else "<missing>"
+                )
+                current = (
+                    rendered_lines[index]
+                    if index < len(rendered_lines)
+                    else "<missing>"
+                )
+                if recorded != current:
+                    print(
+                        f"First manifest mismatch at line {index + 1}:\n"
+                        f"  recorded: {recorded}\n"
+                        f"  current:  {current}",
+                        file=sys.stderr,
+                    )
+                    break
             raise SystemExit(
                 "Artifact manifest is stale; run python -m "
                 "benchmarks.index_test_artifacts to refresh it."
