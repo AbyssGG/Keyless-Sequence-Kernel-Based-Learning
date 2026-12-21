@@ -81,6 +81,7 @@ class AblationClassifier(nn.Module):
         )
         path_dim = embedding_dim + int(append_clock)
         self.core = TruncatedSignatureCore(path_dim=path_dim, depth=2)
+        self.readout_projection: torch.Tensor
         if fixed_readout_dim:
             if fixed_readout_dim > self.core.feature_size:
                 raise ValueError("fixed_readout_dim cannot exceed core width")
@@ -91,10 +92,13 @@ class AblationClassifier(nn.Module):
                     self.core.feature_size,
                     fixed_readout_dim,
                 ) / math.sqrt(self.core.feature_size)
-            self.readout_projection = projection
+            self.register_buffer("readout_projection", projection)
             readout_input_dim = fixed_readout_dim
         else:
-            self.readout_projection = torch.empty(self.core.feature_size, 0)
+            self.register_buffer(
+                "readout_projection",
+                torch.empty(self.core.feature_size, 0),
+            )
             readout_input_dim = self.core.feature_size
         self.hidden: nn.Linear | None
         if readout_hidden_dim:
@@ -457,6 +461,14 @@ def _measure_condition(
     ordered_latency = sorted(latency_samples)
     p95_index = math.ceil(0.95 * len(ordered_latency)) - 1
     parameter_count = sum(parameter.numel() for parameter in model.parameters())
+    classifier_parameter_count = sum(
+        parameter.numel()
+        for parameter in list(model.classifier.parameters())
+        + ([] if model.hidden is None else list(model.hidden.parameters()))
+    )
+    embedding_parameter_count = sum(
+        parameter.numel() for parameter in model.embedding.parameters()
+    )
     parameter_bytes = sum(
         parameter.numel() * parameter.element_size()
         for parameter in model.parameters()
@@ -481,6 +493,8 @@ def _measure_condition(
         "optimizer_updates": UPDATES,
         "gradient_values_finite": gradients_finite,
         "parameter_count": parameter_count,
+        "classifier_parameter_count": classifier_parameter_count,
+        "embedding_parameter_count": embedding_parameter_count,
         "parameter_bytes": parameter_bytes,
         "buffer_bytes": buffer_bytes,
         "training_seconds": training_seconds,
@@ -489,6 +503,14 @@ def _measure_condition(
             int(train_split.lengths.sum()) * UPDATES / training_seconds
         ),
         "core_feature_size": feature_size,
+        "readout_input_dim": model.classifier.in_features,
+        "readout_projection_shape": list(model.readout_projection.shape),
+        "readout_projection_registered_buffer": any(
+            name == "readout_projection" for name, _ in model.named_buffers()
+        ),
+        "readout_projection_in_state_dict": (
+            "readout_projection" in model.state_dict()
+        ),
         "state_bytes_per_sequence_fp32": state_bytes_per_sequence,
         "state_bytes_per_batch_fp32": state_bytes_per_sequence * batch_size,
         "activation_output_bytes_full_sequence_fp32": (
@@ -752,6 +774,39 @@ def run_test(
                         "error_type": "AssertionError",
                     }
                 )
+                break
+    if test_id == "TG-A02" and complete_conditions:
+        expected_readout_parameters: int | None = None
+        for run in runs:
+            conditions = cast(dict[str, dict[str, object]], run["conditions"])
+            for name in names:
+                item = conditions[name]
+                expected_buffer_bytes = (
+                    cast(int, item["core_feature_size"]) * 13 * 4
+                )
+                classifier_parameters = cast(
+                    int, item["classifier_parameter_count"]
+                )
+                if expected_readout_parameters is None:
+                    expected_readout_parameters = classifier_parameters
+                if (
+                    not item["readout_projection_registered_buffer"]
+                    or not item["readout_projection_in_state_dict"]
+                    or item["buffer_bytes"] != expected_buffer_bytes
+                    or item["readout_input_dim"] != 13
+                    or classifier_parameters != expected_readout_parameters
+                ):
+                    status = "FAIL"
+                    failures.append(
+                        {
+                            "seed": run["seed"],
+                            "condition": name,
+                            "error_type": "ReadoutCapacityInvariantError",
+                            "expected_projection_buffer_bytes": expected_buffer_bytes,
+                        }
+                    )
+                    break
+            if failures:
                 break
     return {
         "test_id": test_id,

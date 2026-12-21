@@ -20,6 +20,17 @@ non-trainable projection into the same linear readout for every state width and
 fresh seeds `20261281`, `20261282`, and `20261283`. This is a post-result
 protocol correction, not a preregistered confirmation.
 
+Revision 1.3 (2026-12-07): review of the revision 1.2 result found that its
+fixed projection was a plain tensor attribute rather than a registered module
+buffer. The record therefore reports zero buffer bytes and the projection is
+absent from `state_dict`; retain this complete run as `FAIL` for protocol
+acceptance in `results/test_gaps/ablations/TG-A02-revised.json`. The runner now
+requires the projection to be a registered buffer present in `state_dict`,
+records its shape/hash/bytes, and checks the fixed readout width and trainable
+readout parameter count. A fresh post-result exploratory rerun uses seeds
+`20261291`, `20261292`, and `20261293`; it remains exploratory rather than a
+confirmatory test.
+
 ## Shared task, data, and run rules
 
 - TG-A01–A04 use the registered variable-length order generator in
@@ -126,6 +137,13 @@ output path:
 
 ```powershell
 .\.venv\Scripts\python.exe -m experiments.synthetic.registered_ablations --test-id TG-A02 --seeds 20261281 20261282 20261283 --output results/test_gaps/ablations/TG-A02-revised.json
+```
+
+For the corrected A02 buffer-persistence rerun, use a new fresh seed set and
+separate output path:
+
+```powershell
+.\.venv\Scripts\python.exe -m experiments.synthetic.registered_ablations --test-id TG-A02 --seeds 20261291 20261292 20261293 --output results/test_gaps/ablations/TG-A02-fixed-readout.json
 ```
 
 Run A03, A04, and A05 separately with their default preregistered seeds,

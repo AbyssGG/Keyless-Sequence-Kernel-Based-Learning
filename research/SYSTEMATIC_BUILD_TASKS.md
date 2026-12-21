@@ -181,3 +181,7 @@ provenance are linked in `docs/TEST_DATA_INDEX.md`. The register currently has
 tables above remain the inventory-time snapshot; current statuses are governed
 by the test register and the dated research log. TG-P12, TG-A01, TG-A03, and TG-A04 completed under frozen protocols. A02 is reclassified FAIL for its changing readout width, and A05 has a preserved capacity failure; both revised runs are pending. Full host-only,
 blocked-device, and non-test portions of the five systems remain under review.
+
+### Ablation evidence correction — 2026-12-07
+
+TG-A02's first fixed-readout attempt is reclassified `FAIL`: its projection was not a registered persistent buffer, so buffer accounting was zero and serialization omitted the projection. Protocol revision 1.3 adds an explicit invariant and schedules a fresh post-result exploratory run. TG-A05's infeasible initial attempt remains `FAIL`; its corrected capacity-bounded protocol remains pending execution. Preserve both historical attempts in the manifest and do not upgrade either until the corrected run itself meets the recorded checks.
