@@ -485,11 +485,12 @@ non-Intel devices; mixed-precision training checks; compiler and kernel
 profiling; and evaluation on memory, latency, and numerical stability at
 larger sequence lengths.
 
-First-party material in the current public source tree is dual-licensed under
-Apache-2.0 OR MIT, unless a file states otherwise. Third-party materials
-retain their own terms. The package is a research prototype
-and its validation on one installed CPU wheel does not establish a stable
-release. Release status and checks are tracked in
+First-party software source is licensed under Apache-2.0 OR MIT. First-party
+documentation is additionally offered under CC BY 4.0. See
+[the documentation license](LICENSE.md) for scope and exclusions.
+Third-party materials retain their own terms. The package is a research
+prototype, and validation on one installed CPU wheel does not establish a
+stable release. Release status and checks are tracked in
 [release readiness](../research/RELEASE_READINESS.md).
 
 ## 13. Failed approaches and research controls

@@ -6,9 +6,11 @@ The public GitHub pre-release `v0.0.1` points to commit
 `7ea3c5dafeeaf6cf90a141b269dec8e5baeabfab`. Its source archive is recorded at
 [Zenodo DOI 10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866).
 The record was created manually because GitHub-to-Zenodo automatic archival
-could not load the citation metadata. The Zenodo record uses MIT; the public
-repository source tree is dual-licensed under Apache-2.0 OR MIT. The archive
-does not include a wheel or model weights.
+could not load the citation metadata. The Zenodo record uses MIT. At the time
+of this release, first-party source files used Apache-2.0 OR MIT. Current
+first-party source code remains under those terms; first-party documentation
+is additionally offered under CC BY 4.0. See [`LICENSE.md`](LICENSE.md).
+These documentation terms do not change the archived snapshot. The archive does not include a wheel or model weights.
 
 The historical K0 diagnostic information below is retained as a record of
 that earlier experiment. Use [`RELEASE_READINESS.md`](../research/RELEASE_READINESS.md)
