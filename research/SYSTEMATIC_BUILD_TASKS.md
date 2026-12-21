@@ -180,10 +180,11 @@ provenance are linked in `docs/TEST_DATA_INDEX.md`. The initial status tables
 above remain the inventory-time snapshot; current statuses are governed by
 the test register and dated research log. TG-P12 and TG-A01–A04 have completed
 with scoped records; TG-A02 retains two failed attempts and one passing,
-post-result exploratory rerun. TG-A05's infeasible first attempt is preserved;
-its corrected capacity-bounded run is next. Full host-only, blocked-device,
-and non-test portions of the five systems remain under review.
+post-result exploratory rerun. TG-A05 retains its infeasible first attempt and
+has a passing capacity-bounded exploratory run. Both corrected ablations have
+complete split/result provenance; broader host-only, blocked-device, and
+non-test portions of the five systems remain under review.
 
 ### Ablation evidence correction — 2026-12-07
 
-TG-A02's first fixed-readout attempt is `FAIL`: its projection was not a registered persistent buffer, so buffer accounting was zero and serialization omitted the projection. Protocol revision 1.3 adds explicit invariants; the fresh post-result exploratory run passed with fixed readout width and persistent buffer evidence. TG-A05's infeasible initial attempt remains `FAIL`; its corrected capacity-bounded protocol remains pending execution. Historical attempts stay in the manifest.
+TG-A02's first fixed-readout attempt is `FAIL`: its projection was not a registered persistent buffer, so buffer accounting was zero and serialization omitted the projection. Protocol revision 1.3 added explicit invariants; the fresh post-result exploratory run passed with fixed readout width and persistent buffer evidence. TG-A05's infeasible initial attempt remains `FAIL`; the revision 1.1 capacity-bounded run passed all registered execution checks. Both historical attempts remain in the manifest.

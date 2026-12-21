@@ -142,12 +142,13 @@ splits. These small CPU diagnostics have no minimum-accuracy criterion.
 | TG-A02 | The initial sweep changed trainable readout width; the first fixed-width rerun stored its projection as an unregistered tensor (`buffer_bytes=0`) absent from `state_dict`. The protocol-v1.3 rerun passed all fixed-readout, persistent-buffer, finite-value, and complete-record checks. | Three-seed post-result exploratory CPU run: mean accuracy 0.9935/1.0000/0.9997/0.9993 at embedding widths 2/3/4/6; readout input is fixed at 13 and its trainable parameter count is 28. Prior failed runs remain retained; this does not establish confirmation or generalization. |
 | TG-A03 | Readout parameter counts 43/81/273/1,041; mean test accuracy 0.999/1.000/0.983/0.976. | A wider readout did not improve this fixed-budget task. |
 | TG-A04 | Default and Xavier initialization reached mean test accuracy 0.999 and 1.000. | Three paired seeds and fixed 201-update schedules. |
-| TG-A05 | Initial attempt failed before training: length 8 requested 2,560 unique reversal pairs, while the sample space contains at most 1,792. | No model metrics or splits were produced; see the preserved [failed attempt](../results/test_gaps/ablations/TG-A05-invalid-attempt-1.json) and protocol revision note. |
+| TG-A05 | The initial attempt exceeded the length-8 pair capacity and stopped before training. Protocol v1.1 reduced the token budget to feasible counts; the clean rerun completed all 12 conditions with finite outputs/gradients and all split evidence. | Three-seed CPU mean accuracy at lengths 8/16/32/64: 1.000/0.918/0.911/0.948. Fixed token budgets are 21,504 train and 6,144 test per length; see the [corrected run](../results/test_gaps/ablations/TG-A05.json), 24 raw splits, and the preserved [failed attempt](../results/test_gaps/ablations/TG-A05-invalid-attempt-1.json). |
 
 `PASS` for A01–A04 denotes complete registered measurement execution with
 finite outputs and gradients, not a quality or superiority claim. A02's two
 failed attempts remain preserved alongside its successful exploratory rerun.
-A05 remains `FAIL` pending its capacity-bounded run.
+A05's capacity failure remains preserved alongside its successful bounded
+exploratory rerun. Neither ablation is a general performance claim.
 
 ## Test modules
 
@@ -187,8 +188,8 @@ external benchmark dataset is required by the test suite.
 
 | Status | Groups |
 | --- | ---: |
-| PASS | 18 |
-| FAIL | 3 |
+| PASS | 19 |
+| FAIL | 2 |
 | SKIP | 13 |
 | BLOCKED | 20 |
 | NOT_RUN | 0 |
@@ -230,7 +231,7 @@ external benchmark dataset is required by the test suite.
 | TG-A02 | Ablation | State-dimension ablation | P1 | PASS | [initial run; readout not held fixed](../results/test_gaps/ablations/TG-A02.json); [fixed-width attempt; projection not serialized](../results/test_gaps/ablations/TG-A02-revised.json); [v1.3 exploratory run](../results/test_gaps/ablations/TG-A02-fixed-readout.json) |
 | TG-A03 | Ablation | Parameter-count ablation | P1 | PASS | [results/test_gaps/ablations/TG-A03.json](../results/test_gaps/ablations/TG-A03.json) |
 | TG-A04 | Ablation | Initialization ablation | P2 | PASS | [results/test_gaps/ablations/TG-A04.json](../results/test_gaps/ablations/TG-A04.json) |
-| TG-A05 | Ablation | Sequence-length ablation | P1 | FAIL | [infeasible initial attempt](../results/test_gaps/ablations/TG-A05-invalid-attempt-1.json); corrected protocol pending |
+| TG-A05 | Ablation | Sequence-length ablation | P1 | PASS | [infeasible initial attempt](../results/test_gaps/ablations/TG-A05-invalid-attempt-1.json); [capacity-bounded three-seed run](../results/test_gaps/ablations/TG-A05.json) |
 | TG-H01 | Hardware | Intel XPU log-signature core | P1 | BLOCKED | [results/test_gaps/TG-C01-xpu-log-signature-timeout.json](../results/test_gaps/TG-C01-xpu-log-signature-timeout.json) |
 | TG-H02 | Hardware | Intel XPU E2 selective TensorSketch | P1 | BLOCKED | [results/test_gaps/TG-C01-xpu-e2-timeout.json](../results/test_gaps/TG-C01-xpu-e2-timeout.json) |
 | TG-H03 | Hardware | Intel XPU E4 recursive TensorSketch | P1 | PASS | [results/test_gaps/TG-H03-xpu-e4-rerun.json](../results/test_gaps/TG-H03-xpu-e4-rerun.json) |
