@@ -45,43 +45,43 @@ Let `V=(V_1,...,V_n)` be independent uniform values in an alphabet of
 size `A >= 2`. Let `U` collect all random task information independent of
 the values, including keys, filler tokens, markers, and the sampled query
 index. Let `S=f(U,V)` be the processor state after the input, and let
-\(\widehat V_i\) be a possibly randomized decoder output computed from
-\((S,U)\). This conditioning is essential because the decoder receives a
+$\widehat V_i$ be a possibly randomized decoder output computed from
+$(S,U)$. This conditioning is essential because the decoder receives a
 query key that depends on `U`.
 
-If each value has error probability at most \(\varepsilon\), conditional
+If each value has error probability at most $\varepsilon$, conditional
 Fano gives
 
-\[
+$
 I(V_i;\widehat V_i\mid U)\geq
 c_A(\varepsilon)
 =\log_2 A-h_2(\varepsilon)
 -\varepsilon\log_2(A-1),
-\]
+$
 
-where \(h_2\) is binary entropy. Since \(V_i\) is uniform and independent
-of \(U\), and \(\widehat V_i\) is obtained from \((S,U)\), conditional data
+where $h_2$ is binary entropy. Since $V_i$ is uniform and independent
+of $U$, and $\widehat V_i$ is obtained from $(S,U)$, conditional data
 processing gives
-\(I(V_i;S\mid U)\geq I(V_i;\widehat V_i\mid U)\). Conditional entropy
+$I(V_i;S\mid U)\geq I(V_i;\widehat V_i\mid U)$. Conditional entropy
 subadditivity then gives
 
-\[
+$
 I(V;S\mid U)
 \geq \sum_{i=1}^n I(V_i;S\mid U)
 \geq n c_A(\varepsilon).
-\]
+$
 
-For a state described by at most \(q\) bits,
-\(I(V;S\mid U)\leq H(S\mid U)\leq q\). Therefore
+For a state described by at most $q$ bits,
+$I(V;S\mid U)\leq H(S\mid U)\leq q$. Therefore
 
-\[
+$
 n\leq \frac{q}{c_A(\varepsilon)}
 \quad\text{whenever}\quad
 0\leq\varepsilon<1-1/A.
-\]
+$
 
 The denominator is positive exactly above chance accuracy because the
-Fano-error expression is positive for \(\varepsilon<1-1/A\). This standard
+Fano-error expression is positive for $\varepsilon<1-1/A$. This standard
 argument needs no per-token efficiency assumption: finite-state information
 capacity alone bounds this task. It supports a scoped task limitation, not a
 general impossibility for sequence learning.
@@ -89,18 +89,18 @@ general impossibility for sequence learning.
 ### Identified proof issues in the withdrawn v1
 
 1. **The query key is omitted in Equation 11.** The output
-   \(\widehat V_i=\rho(S,K_i)\) depends on both state and query key. In
-   general, \(I(V_i;S)\geq I(V_i;\widehat V_i)\) does not follow from data
-   processing when \(K_i\) is external side information. Condition on a
-   complete value-independent task variable \(U\) containing the query key,
+   $\widehat V_i=\rho(S,K_i)$ depends on both state and query key. In
+   general, $I(V_i;S)\geq I(V_i;\widehat V_i)$ does not follow from data
+   processing when $K_i$ is external side information. Condition on a
+   complete value-independent task variable $U$ containing the query key,
    then use conditional mutual information as above. This matches the
    withdrawal comment in the official arXiv record.
 2. **The displayed coarse denominator is not positive under the stated
    accuracy range.** The v1 uses
-   \((1-\varepsilon)\log_2 A-1\), but \(\varepsilon<1-1/A\) does not imply
-   this quantity is positive. For example, with \(A=2\), it is negative for
-   every \(\varepsilon>0\). The exact conditional-Fano constant
-   \(c_A(\varepsilon)\) above is positive throughout the stated above-chance
+   $(1-\varepsilon)\log_2 A-1$, but $\varepsilon<1-1/A$ does not imply
+   this quantity is positive. For example, with $A=2$, it is negative for
+   every $\varepsilon>0$. The exact conditional-Fano constant
+   $c_A(\varepsilon)$ above is positive throughout the stated above-chance
    range and yields a valid bound. The coarse constant remains a valid but
    potentially nonpositive lower bound on information; it cannot be divided
    through when nonpositive. This matches the second error stated in the
