@@ -54,6 +54,14 @@ are neutral zero increments. Core `step` and `forward_chunk` let callers
 retain and pass state explicitly; the sequence-classifier wrapper currently
 has no generation/decode API and does not own a persistent stream session.
 
+When a sequence classifier's parameters are stored in FP16 or BF16, the token
+embedding output is promoted to FP32 before feature-state recurrence and the
+linear readout is evaluated in FP32. The classifier therefore returns FP32
+logits while parameter gradients retain the stored parameter dtype. This is a
+specific accumulation policy, not a claim that all operations or devices have
+mixed-precision parity; the registered parity checks cover the tested CUDA
+RTX 5080 environment and CPU forward/backward behavior.
+
 All inputs, masks, and explicit states must have compatible shapes, devices,
 and dtypes. Modules can be moved with PyTorch's `.to(...)`; a caller-provided
 state must be moved or recreated to match. Floating-point dtypes are accepted
