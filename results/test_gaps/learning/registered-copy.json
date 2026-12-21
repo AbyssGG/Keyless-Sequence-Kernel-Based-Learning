@@ -1,0 +1,1382 @@
+{
+  "test_ids": [
+    "TG-L01",
+    "TG-L02"
+  ],
+  "scope": "exploratory-synthetic-sequence-output-diagnostics",
+  "status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "SKIP",
+    "BLOCKED",
+    "NOT_RUN"
+  ],
+  "status": "PASS",
+  "git_commit": "e237bb698fadbec9036cf97c07e3c1f5706c12f1",
+  "working_tree_dirty_at_start": false,
+  "environment": {
+    "platform": "win32",
+    "system": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "logical_cpu_count": 24,
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "device": "cpu",
+    "torch_num_threads": 1,
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 270K Plus",
+      "physical_cores": 24,
+      "logical_processors": 24,
+      "accelerator_used": null
+    },
+    "hardware_inventory_source": "Windows CIM Win32_Processor, queried after run completion"
+  },
+  "command_argv": [
+    "D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\.venv\\Scripts\\python.exe",
+    "D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\experiments\\synthetic\\registered_sequence_copy.py",
+    "--output-prefix",
+    "results/test_gaps/learning/registered-copy"
+  ],
+  "configuration": {
+    "seeds": [
+      20261241,
+      20261242,
+      20261243
+    ],
+    "item_counts": [
+      4,
+      8,
+      16
+    ],
+    "train_examples_per_condition": 96,
+    "validation_examples_per_condition": 48,
+    "test_examples_per_condition": 96,
+    "epochs": 40,
+    "batch_size": 64,
+    "signature_learning_rate": 0.03,
+    "gru_learning_rate": 0.01,
+    "hyperparameter_search": "none",
+    "output_slots": 17,
+    "output_vocabulary": {
+      "0": "PAD",
+      "1-4": "data tokens",
+      "5": "EOS"
+    }
+  },
+  "results": [
+    {
+      "task_id": "TG-L01",
+      "model": "signature_d2_parallel_readout",
+      "seed": 20261241,
+      "status": "PASS",
+      "parameter_count": 3296,
+      "epochs": 40,
+      "updates": 200,
+      "max_gradient_norm": 56.7397596197182,
+      "training_seconds": 1.1692119000072125,
+      "metrics": {
+        "train": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 1632,
+            "loss": 1.359065016110738,
+            "token_accuracy": 0.5091911764705882,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 480,
+            "loss": 0.8220498164494833,
+            "token_accuracy": 0.6479166666666667,
+            "exact_sequence_accuracy": 0.0625,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 864,
+            "loss": 1.015711784362793,
+            "token_accuracy": 0.5474537037037037,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "validation": {
+          "items_16": {
+            "examples": 48,
+            "active_target_tokens": 816,
+            "loss": 2.1231720447540283,
+            "token_accuracy": 0.37745098039215685,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 48,
+            "active_target_tokens": 240,
+            "loss": 0.9052711725234985,
+            "token_accuracy": 0.6291666666666667,
+            "exact_sequence_accuracy": 0.020833333333333332,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 48,
+            "active_target_tokens": 432,
+            "loss": 1.1326655149459839,
+            "token_accuracy": 0.4930555555555556,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "test": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 1632,
+            "loss": 1.9197734196980794,
+            "token_accuracy": 0.41421568627450983,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 480,
+            "loss": 0.8836870392163595,
+            "token_accuracy": 0.6125,
+            "exact_sequence_accuracy": 0.041666666666666664,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 864,
+            "loss": 1.06718913714091,
+            "token_accuracy": 0.5127314814814815,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "TG-L01",
+      "model": "gru_parallel_readout",
+      "seed": 20261241,
+      "status": "PASS",
+      "parameter_count": 2822,
+      "epochs": 40,
+      "updates": 200,
+      "max_gradient_norm": 0.28481248222668437,
+      "training_seconds": 0.5946876000089105,
+      "metrics": {
+        "train": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 1632,
+            "loss": 1.0999733606974285,
+            "token_accuracy": 0.5049019607843137,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 480,
+            "loss": 0.6301254034042358,
+            "token_accuracy": 0.79375,
+            "exact_sequence_accuracy": 0.28125,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 864,
+            "loss": 0.9300708373387655,
+            "token_accuracy": 0.6076388888888888,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "validation": {
+          "items_16": {
+            "examples": 48,
+            "active_target_tokens": 816,
+            "loss": 1.2351932525634766,
+            "token_accuracy": 0.39828431372549017,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 48,
+            "active_target_tokens": 240,
+            "loss": 0.7228146195411682,
+            "token_accuracy": 0.7041666666666667,
+            "exact_sequence_accuracy": 0.08333333333333333,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 48,
+            "active_target_tokens": 432,
+            "loss": 1.0562653541564941,
+            "token_accuracy": 0.5185185185185185,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "test": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 1632,
+            "loss": 1.2226720253626506,
+            "token_accuracy": 0.4019607843137255,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 480,
+            "loss": 0.7222119371096293,
+            "token_accuracy": 0.69375,
+            "exact_sequence_accuracy": 0.09375,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 864,
+            "loss": 1.0436025063196819,
+            "token_accuracy": 0.5266203703703703,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "TG-L02",
+      "model": "signature_d2_parallel_readout",
+      "seed": 20261241,
+      "status": "PASS",
+      "parameter_count": 3296,
+      "epochs": 40,
+      "updates": 200,
+      "max_gradient_norm": 175.3378222922189,
+      "training_seconds": 2.0507226000190713,
+      "metrics": {
+        "train": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 857,
+            "loss": 2.353561385509709,
+            "token_accuracy": 0.4807467911318553,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 293,
+            "loss": 0.8242024490450837,
+            "token_accuracy": 0.6757679180887372,
+            "exact_sequence_accuracy": 0.3541666666666667,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 475,
+            "loss": 1.250977120901409,
+            "token_accuracy": 0.49894736842105264,
+            "exact_sequence_accuracy": 0.052083333333333336,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "validation": {
+          "items_16": {
+            "examples": 48,
+            "active_target_tokens": 399,
+            "loss": 3.9314146041870117,
+            "token_accuracy": 0.3659147869674185,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 48,
+            "active_target_tokens": 136,
+            "loss": 0.8541903495788574,
+            "token_accuracy": 0.6544117647058824,
+            "exact_sequence_accuracy": 0.3333333333333333,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 48,
+            "active_target_tokens": 236,
+            "loss": 1.6887983083724976,
+            "token_accuracy": 0.4194915254237288,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "test": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 839,
+            "loss": 5.031661396231214,
+            "token_accuracy": 0.36233611442193087,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 264,
+            "loss": 0.8189408478863311,
+            "token_accuracy": 0.6818181818181818,
+            "exact_sequence_accuracy": 0.34375,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 478,
+            "loss": 1.745354277818273,
+            "token_accuracy": 0.42887029288702927,
+            "exact_sequence_accuracy": 0.010416666666666666,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "TG-L02",
+      "model": "gru_parallel_readout",
+      "seed": 20261241,
+      "status": "PASS",
+      "parameter_count": 2822,
+      "epochs": 40,
+      "updates": 200,
+      "max_gradient_norm": 0.6529415603306212,
+      "training_seconds": 0.8320493999926839,
+      "metrics": {
+        "train": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 857,
+            "loss": 1.2070750201179656,
+            "token_accuracy": 0.4690781796966161,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 293,
+            "loss": 0.6869610761619672,
+            "token_accuracy": 0.7679180887372014,
+            "exact_sequence_accuracy": 0.5104166666666666,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 475,
+            "loss": 0.9797172044452868,
+            "token_accuracy": 0.5936842105263158,
+            "exact_sequence_accuracy": 0.09375,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "validation": {
+          "items_16": {
+            "examples": 48,
+            "active_target_tokens": 399,
+            "loss": 1.3207175731658936,
+            "token_accuracy": 0.39598997493734334,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 48,
+            "active_target_tokens": 136,
+            "loss": 0.702785074710846,
+            "token_accuracy": 0.7573529411764706,
+            "exact_sequence_accuracy": 0.5208333333333334,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 48,
+            "active_target_tokens": 236,
+            "loss": 1.1080173254013062,
+            "token_accuracy": 0.5211864406779662,
+            "exact_sequence_accuracy": 0.041666666666666664,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "test": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 839,
+            "loss": 1.3549964334171918,
+            "token_accuracy": 0.40405244338498214,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 264,
+            "loss": 0.7142160880294713,
+            "token_accuracy": 0.7462121212121212,
+            "exact_sequence_accuracy": 0.4895833333333333,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 478,
+            "loss": 1.0576149015745857,
+            "token_accuracy": 0.5774058577405857,
+            "exact_sequence_accuracy": 0.08333333333333333,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "TG-L01",
+      "model": "signature_d2_parallel_readout",
+      "seed": 20261242,
+      "status": "PASS",
+      "parameter_count": 3296,
+      "epochs": 40,
+      "updates": 200,
+      "max_gradient_norm": 32.90586332799163,
+      "training_seconds": 1.14467350000632,
+      "metrics": {
+        "train": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 1632,
+            "loss": 1.3946001529693604,
+            "token_accuracy": 0.5116421568627451,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 480,
+            "loss": 0.7979680299758911,
+            "token_accuracy": 0.65,
+            "exact_sequence_accuracy": 0.07291666666666667,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 864,
+            "loss": 1.0396583080291748,
+            "token_accuracy": 0.5358796296296297,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "validation": {
+          "items_16": {
+            "examples": 48,
+            "active_target_tokens": 816,
+            "loss": 2.1956300735473633,
+            "token_accuracy": 0.4117647058823529,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 48,
+            "active_target_tokens": 240,
+            "loss": 0.9007852077484131,
+            "token_accuracy": 0.6,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 48,
+            "active_target_tokens": 432,
+            "loss": 1.1562880277633667,
+            "token_accuracy": 0.4976851851851852,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "test": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 1632,
+            "loss": 2.110182603200277,
+            "token_accuracy": 0.4105392156862745,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 480,
+            "loss": 0.8679361343383789,
+            "token_accuracy": 0.6479166666666667,
+            "exact_sequence_accuracy": 0.041666666666666664,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 864,
+            "loss": 1.191539724667867,
+            "token_accuracy": 0.4722222222222222,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "TG-L01",
+      "model": "gru_parallel_readout",
+      "seed": 20261242,
+      "status": "PASS",
+      "parameter_count": 2822,
+      "epochs": 40,
+      "updates": 200,
+      "max_gradient_norm": 0.2755953941828076,
+      "training_seconds": 0.5715177000092808,
+      "metrics": {
+        "train": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 1632,
+            "loss": 1.0948292016983032,
+            "token_accuracy": 0.5042892156862745,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 480,
+            "loss": 0.7464364171028137,
+            "token_accuracy": 0.7208333333333333,
+            "exact_sequence_accuracy": 0.13541666666666666,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 864,
+            "loss": 0.9534944693247477,
+            "token_accuracy": 0.5925925925925926,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "validation": {
+          "items_16": {
+            "examples": 48,
+            "active_target_tokens": 816,
+            "loss": 1.2385566234588623,
+            "token_accuracy": 0.4215686274509804,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 48,
+            "active_target_tokens": 240,
+            "loss": 0.8360092043876648,
+            "token_accuracy": 0.6416666666666667,
+            "exact_sequence_accuracy": 0.0625,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 48,
+            "active_target_tokens": 432,
+            "loss": 1.0472570657730103,
+            "token_accuracy": 0.5069444444444444,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "test": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 1632,
+            "loss": 1.2474090258280437,
+            "token_accuracy": 0.39828431372549017,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 480,
+            "loss": 0.821648101011912,
+            "token_accuracy": 0.68125,
+            "exact_sequence_accuracy": 0.07291666666666667,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 864,
+            "loss": 1.079974095026652,
+            "token_accuracy": 0.5115740740740741,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "TG-L02",
+      "model": "signature_d2_parallel_readout",
+      "seed": 20261242,
+      "status": "PASS",
+      "parameter_count": 3296,
+      "epochs": 40,
+      "updates": 200,
+      "max_gradient_norm": 135.65335071837367,
+      "training_seconds": 2.1063050999946427,
+      "metrics": {
+        "train": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 893,
+            "loss": 3.62184528006952,
+            "token_accuracy": 0.49832026875699886,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 296,
+            "loss": 0.715220141048367,
+            "token_accuracy": 0.722972972972973,
+            "exact_sequence_accuracy": 0.3958333333333333,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 467,
+            "loss": 1.4770523294391673,
+            "token_accuracy": 0.5203426124197003,
+            "exact_sequence_accuracy": 0.07291666666666667,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "validation": {
+          "items_16": {
+            "examples": 48,
+            "active_target_tokens": 459,
+            "loss": 8.743027687072754,
+            "token_accuracy": 0.3660130718954248,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 48,
+            "active_target_tokens": 148,
+            "loss": 0.7882232666015625,
+            "token_accuracy": 0.6418918918918919,
+            "exact_sequence_accuracy": 0.25,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 48,
+            "active_target_tokens": 236,
+            "loss": 1.9467716217041016,
+            "token_accuracy": 0.4576271186440678,
+            "exact_sequence_accuracy": 0.020833333333333332,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "test": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 894,
+            "loss": 6.666599132870668,
+            "token_accuracy": 0.3769574944071588,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 302,
+            "loss": 0.9262730956867041,
+            "token_accuracy": 0.6258278145695364,
+            "exact_sequence_accuracy": 0.25,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 472,
+            "loss": 1.9674409319788724,
+            "token_accuracy": 0.4364406779661017,
+            "exact_sequence_accuracy": 0.0625,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "TG-L02",
+      "model": "gru_parallel_readout",
+      "seed": 20261242,
+      "status": "PASS",
+      "parameter_count": 2822,
+      "epochs": 40,
+      "updates": 200,
+      "max_gradient_norm": 0.8860887696608936,
+      "training_seconds": 0.8358615000033751,
+      "metrics": {
+        "train": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 893,
+            "loss": 1.0840868042137428,
+            "token_accuracy": 0.5543113101903695,
+            "exact_sequence_accuracy": 0.020833333333333332,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 296,
+            "loss": 0.5836385492537473,
+            "token_accuracy": 0.8074324324324325,
+            "exact_sequence_accuracy": 0.4895833333333333,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 467,
+            "loss": 0.8328272189777464,
+            "token_accuracy": 0.6809421841541756,
+            "exact_sequence_accuracy": 0.15625,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "validation": {
+          "items_16": {
+            "examples": 48,
+            "active_target_tokens": 459,
+            "loss": 1.3417668342590332,
+            "token_accuracy": 0.42483660130718953,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 48,
+            "active_target_tokens": 148,
+            "loss": 0.6417432427406311,
+            "token_accuracy": 0.7635135135135135,
+            "exact_sequence_accuracy": 0.4375,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 48,
+            "active_target_tokens": 236,
+            "loss": 0.9630097150802612,
+            "token_accuracy": 0.5932203389830508,
+            "exact_sequence_accuracy": 0.0625,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "test": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 894,
+            "loss": 1.3067985774419986,
+            "token_accuracy": 0.4161073825503356,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 302,
+            "loss": 0.6593893036147617,
+            "token_accuracy": 0.7384105960264901,
+            "exact_sequence_accuracy": 0.3958333333333333,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 472,
+            "loss": 0.9656789939282304,
+            "token_accuracy": 0.6038135593220338,
+            "exact_sequence_accuracy": 0.15625,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "TG-L01",
+      "model": "signature_d2_parallel_readout",
+      "seed": 20261243,
+      "status": "PASS",
+      "parameter_count": 3296,
+      "epochs": 40,
+      "updates": 200,
+      "max_gradient_norm": 77.08031802085122,
+      "training_seconds": 1.2090714999940246,
+      "metrics": {
+        "train": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 1632,
+            "loss": 1.3634506861368816,
+            "token_accuracy": 0.5263480392156863,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 480,
+            "loss": 0.7987668514251709,
+            "token_accuracy": 0.64375,
+            "exact_sequence_accuracy": 0.041666666666666664,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 864,
+            "loss": 1.0088304281234741,
+            "token_accuracy": 0.5532407407407407,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "validation": {
+          "items_16": {
+            "examples": 48,
+            "active_target_tokens": 816,
+            "loss": 2.203979253768921,
+            "token_accuracy": 0.38357843137254904,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 48,
+            "active_target_tokens": 240,
+            "loss": 0.856357216835022,
+            "token_accuracy": 0.6375,
+            "exact_sequence_accuracy": 0.0625,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 48,
+            "active_target_tokens": 432,
+            "loss": 1.1926445960998535,
+            "token_accuracy": 0.5,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "test": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 1632,
+            "loss": 2.0513621171315513,
+            "token_accuracy": 0.4099264705882353,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 480,
+            "loss": 0.8788979649543762,
+            "token_accuracy": 0.6083333333333333,
+            "exact_sequence_accuracy": 0.020833333333333332,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 864,
+            "loss": 1.165290077527364,
+            "token_accuracy": 0.5,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "TG-L01",
+      "model": "gru_parallel_readout",
+      "seed": 20261243,
+      "status": "PASS",
+      "parameter_count": 2822,
+      "epochs": 40,
+      "updates": 200,
+      "max_gradient_norm": 0.2309357964026342,
+      "training_seconds": 0.5742248999886215,
+      "metrics": {
+        "train": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 1632,
+            "loss": 1.098944067955017,
+            "token_accuracy": 0.5024509803921569,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 480,
+            "loss": 0.7266713380813599,
+            "token_accuracy": 0.7520833333333333,
+            "exact_sequence_accuracy": 0.16666666666666666,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 864,
+            "loss": 0.9597296714782715,
+            "token_accuracy": 0.6030092592592593,
+            "exact_sequence_accuracy": 0.010416666666666666,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "validation": {
+          "items_16": {
+            "examples": 48,
+            "active_target_tokens": 816,
+            "loss": 1.2337465286254883,
+            "token_accuracy": 0.40931372549019607,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 48,
+            "active_target_tokens": 240,
+            "loss": 0.7994658350944519,
+            "token_accuracy": 0.6666666666666666,
+            "exact_sequence_accuracy": 0.10416666666666667,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 48,
+            "active_target_tokens": 432,
+            "loss": 1.0390985012054443,
+            "token_accuracy": 0.5717592592592593,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "test": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 1632,
+            "loss": 1.2350180943806965,
+            "token_accuracy": 0.43014705882352944,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 480,
+            "loss": 0.8072871565818787,
+            "token_accuracy": 0.6729166666666667,
+            "exact_sequence_accuracy": 0.0625,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 864,
+            "loss": 1.0635204712549846,
+            "token_accuracy": 0.5671296296296297,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "TG-L02",
+      "model": "signature_d2_parallel_readout",
+      "seed": 20261243,
+      "status": "PASS",
+      "parameter_count": 3296,
+      "epochs": 40,
+      "updates": 200,
+      "max_gradient_norm": 243.24852913966694,
+      "training_seconds": 2.101836599991657,
+      "metrics": {
+        "train": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 845,
+            "loss": 3.1074406110323394,
+            "token_accuracy": 0.4710059171597633,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 272,
+            "loss": 1.0006022153093534,
+            "token_accuracy": 0.6286764705882353,
+            "exact_sequence_accuracy": 0.3125,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 470,
+            "loss": 1.4740312018293016,
+            "token_accuracy": 0.4595744680851064,
+            "exact_sequence_accuracy": 0.020833333333333332,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "validation": {
+          "items_16": {
+            "examples": 48,
+            "active_target_tokens": 435,
+            "loss": 7.168437957763672,
+            "token_accuracy": 0.31264367816091954,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 48,
+            "active_target_tokens": 141,
+            "loss": 1.3770543336868286,
+            "token_accuracy": 0.5531914893617021,
+            "exact_sequence_accuracy": 0.14583333333333334,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 48,
+            "active_target_tokens": 234,
+            "loss": 1.9288606643676758,
+            "token_accuracy": 0.4017094017094017,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "test": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 860,
+            "loss": 7.023963236808777,
+            "token_accuracy": 0.32790697674418606,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 290,
+            "loss": 1.1667990602295975,
+            "token_accuracy": 0.5689655172413793,
+            "exact_sequence_accuracy": 0.19791666666666666,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 478,
+            "loss": 1.9367865598351386,
+            "token_accuracy": 0.37447698744769875,
+            "exact_sequence_accuracy": 0.041666666666666664,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "TG-L02",
+      "model": "gru_parallel_readout",
+      "seed": 20261243,
+      "status": "PASS",
+      "parameter_count": 2822,
+      "epochs": 40,
+      "updates": 200,
+      "max_gradient_norm": 0.9882262031063214,
+      "training_seconds": 0.8337865000066813,
+      "metrics": {
+        "train": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 845,
+            "loss": 1.2073964710066305,
+            "token_accuracy": 0.45680473372781066,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 272,
+            "loss": 0.7050652637639466,
+            "token_accuracy": 0.6985294117647058,
+            "exact_sequence_accuracy": 0.3541666666666667,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 470,
+            "loss": 0.9921366189388519,
+            "token_accuracy": 0.574468085106383,
+            "exact_sequence_accuracy": 0.13541666666666666,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "validation": {
+          "items_16": {
+            "examples": 48,
+            "active_target_tokens": 435,
+            "loss": 1.3812543153762817,
+            "token_accuracy": 0.34942528735632183,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 48,
+            "active_target_tokens": 141,
+            "loss": 0.8116892576217651,
+            "token_accuracy": 0.6028368794326241,
+            "exact_sequence_accuracy": 0.3333333333333333,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 48,
+            "active_target_tokens": 234,
+            "loss": 1.1204382181167603,
+            "token_accuracy": 0.46153846153846156,
+            "exact_sequence_accuracy": 0.0625,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        },
+        "test": {
+          "items_16": {
+            "examples": 96,
+            "active_target_tokens": 860,
+            "loss": 1.3742013631865035,
+            "token_accuracy": 0.3558139534883721,
+            "exact_sequence_accuracy": 0.0,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_4": {
+            "examples": 96,
+            "active_target_tokens": 290,
+            "loss": 0.7899244777087507,
+            "token_accuracy": 0.6137931034482759,
+            "exact_sequence_accuracy": 0.2604166666666667,
+            "reference_exact_sequence_accuracy": 1.0
+          },
+          "items_8": {
+            "examples": 96,
+            "active_target_tokens": 478,
+            "loss": 1.1299466792509645,
+            "token_accuracy": 0.45397489539748953,
+            "exact_sequence_accuracy": 0.041666666666666664,
+            "reference_exact_sequence_accuracy": 1.0
+          }
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "summary": {
+    "TG-L01": {
+      "signature_d2_parallel_readout": {
+        "items_16": {
+          "loss": {
+            "mean": 2.0271060466766357,
+            "sample_std": 0.0974945229534908
+          },
+          "token_accuracy": {
+            "mean": 0.41156045751633985,
+            "sample_std": 0.0023198155007354295
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.0,
+            "sample_std": 0.0
+          }
+        },
+        "items_4": {
+          "loss": {
+            "mean": 0.8768403795030382,
+            "sample_std": 0.00807452751162361
+          },
+          "token_accuracy": {
+            "mean": 0.6229166666666667,
+            "sample_std": 0.021750638560230337
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.034722222222222224,
+            "sample_std": 0.012028130608117202
+          }
+        },
+        "items_8": {
+          "loss": {
+            "mean": 1.1413396464453802,
+            "sample_std": 0.06554376031579581
+          },
+          "token_accuracy": {
+            "mean": 0.4949845679012346,
+            "sample_std": 0.02071511382509076
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.0,
+            "sample_std": 0.0
+          }
+        }
+      },
+      "gru_parallel_readout": {
+        "items_16": {
+          "loss": {
+            "mean": 1.235033048523797,
+            "sample_std": 0.012368507012813272
+          },
+          "token_accuracy": {
+            "mean": 0.41013071895424835,
+            "sample_std": 0.01743185318084305
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.0,
+            "sample_std": 0.0
+          }
+        },
+        "items_4": {
+          "loss": {
+            "mean": 0.7837157315678066,
+            "sample_std": 0.0537456670885749
+          },
+          "token_accuracy": {
+            "mean": 0.6826388888888889,
+            "sample_std": 0.010485881160098227
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.0763888888888889,
+            "sample_std": 0.015911721163041112
+          }
+        },
+        "items_8": {
+          "loss": {
+            "mean": 1.0623656908671062,
+            "sample_std": 0.01821327138587196
+          },
+          "token_accuracy": {
+            "mean": 0.535108024691358,
+            "sample_std": 0.028733867563835558
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.0,
+            "sample_std": 0.0
+          }
+        }
+      }
+    },
+    "TG-L02": {
+      "signature_d2_parallel_readout": {
+        "items_16": {
+          "loss": {
+            "mean": 6.240741255303553,
+            "sample_std": 1.0622301327427417
+          },
+          "token_accuracy": {
+            "mean": 0.35573352852442525,
+            "sample_std": 0.02518300867950165
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.0,
+            "sample_std": 0.0
+          }
+        },
+        "items_4": {
+          "loss": {
+            "mean": 0.9706710012675442,
+            "sample_std": 0.17812836519947386
+          },
+          "token_accuracy": {
+            "mean": 0.6255371712096992,
+            "sample_std": 0.056426893682826745
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.2638888888888889,
+            "sample_std": 0.0739020717145582
+          }
+        },
+        "items_8": {
+          "loss": {
+            "mean": 1.8831939232107613,
+            "sample_std": 0.12035260077923883
+          },
+          "token_accuracy": {
+            "mean": 0.41326265276694324,
+            "sample_std": 0.033801975656072146
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.03819444444444444,
+            "sample_std": 0.02621470290024566
+          }
+        }
+      },
+      "gru_parallel_readout": {
+        "items_16": {
+          "loss": {
+            "mean": 1.345332124681898,
+            "sample_std": 0.03472510660931393
+          },
+          "token_accuracy": {
+            "mean": 0.3919912598078966,
+            "sample_std": 0.031904991913063147
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.0,
+            "sample_std": 0.0
+          }
+        },
+        "items_4": {
+          "loss": {
+            "mean": 0.7211766231176613,
+            "sample_std": 0.0655453637221768
+          },
+          "token_accuracy": {
+            "mean": 0.6994719402289624,
+            "sample_std": 0.07430251175346732
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.3819444444444444,
+            "sample_std": 0.11521291682664622
+          }
+        },
+        "items_8": {
+          "loss": {
+            "mean": 1.0510801915845935,
+            "sample_std": 0.08232857909810039
+          },
+          "token_accuracy": {
+            "mean": 0.5450647708200363,
+            "sample_std": 0.07998353411218481
+          },
+          "exact_sequence_accuracy": {
+            "mean": 0.09375,
+            "sample_std": 0.05799754544614606
+          }
+        }
+      }
+    }
+  },
+  "split_sha256": {
+    "20261241/TG-L01/train": "7cd6d353d73ec7548ef2db8df89ac25b2d65033a09e7be34ca47e2b57298578e",
+    "20261241/TG-L01/validation": "1030b071cb288850f72ea2f092966cacdebe80d75053762bcb9de4c4c565ff04",
+    "20261241/TG-L01/test": "6bc22d29cab91552ad33b5e140141d872249587bdec84c4d0bf0737b101aa142",
+    "20261241/TG-L02/train": "1ce87ab49e77df272305ee692f2ff0a0bccea56b3b9b1d7fb06070b6e7762403",
+    "20261241/TG-L02/validation": "ed5cea2c4daa9e8940a2f2b64839608bd78eaf724f946f408cac3ffb56fc038b",
+    "20261241/TG-L02/test": "f943c01c25211166b6c490f1fd9595a1b1be548f509bb9a989aaee50ffe576e8",
+    "20261242/TG-L01/train": "0db646a1e3b8a84aeff8d20b7cfdde38ecb1bb3c7867bcb1b70578bdf2651a19",
+    "20261242/TG-L01/validation": "ac08ca9b10490674934be030386726b3e2aaab45eaf54a66f5170a732f6bfc86",
+    "20261242/TG-L01/test": "4416328b07318269a69d1d5510ad4899cc3aa84b1eab7964292f04c9bfc44901",
+    "20261242/TG-L02/train": "99bd96a28b81e6536b69e1e137b2a7f1e2b36e9eb72111484af104abe446aaf7",
+    "20261242/TG-L02/validation": "7a4640e33efe42a32d6f0cc1d1f9e3d819693046013996a972e92f30e642dc1c",
+    "20261242/TG-L02/test": "bd8320b99e8910d9e4b2d71d7a724f935a67145a2acc29a098fe5f6090697045",
+    "20261243/TG-L01/train": "8d272a29d547181b841b785dab7b7012678d23b302ef671e41b76a88ab4c245c",
+    "20261243/TG-L01/validation": "5331c9bc81bc1246237aa606e091c3da87f0f4a40f5598e1c1f8d4b56687c3e7",
+    "20261243/TG-L01/test": "9e753c2b05ee761f7659417f8bcab01814f60a14277bc4d0317b3443b569d6c5",
+    "20261243/TG-L02/train": "b0b1797e01297fcc5fccbcbccb87d4459c080769fbb2fbeca29e5b5d639baf2b",
+    "20261243/TG-L02/validation": "baa17448dc6edc3e64a61953f8c21058be458a0087f2693e3289f0cceeb04f26",
+    "20261243/TG-L02/test": "16add01f60d5c168ffad5d71cd97f4ec449d63446bdaf4c7b3448e56739a15b6"
+  },
+  "raw_data_files": [
+    "results/test_gaps/learning/registered-copy-raw-seed-20261241.json",
+    "results/test_gaps/learning/registered-copy-raw-seed-20261242.json",
+    "results/test_gaps/learning/registered-copy-raw-seed-20261243.json"
+  ],
+  "source_hashes": {
+    "kskbl\\core.py": "06f28be71f1a61654d20c9bbe5760867c8f3575ff069456bb27d937862473b0d",
+    "experiments\\synthetic\\registered_sequence_copy.py": "aaccbe16da1a537f18e5d8c8095f3e3fc475bb62ef44058c1fdb16798d337385",
+    "research\\protocols\\TG-L01-L02_SEQUENCE_COPY.md": "864446589fc1bce57efd84692b364cf6e96d94115be8868c0cddfb2b586adb3a"
+  },
+  "limitations": [
+    "The parallel sequence-output head is a research adapter, not a public package API.",
+    "This does not test autoregressive decoding or stateful token generation.",
+    "The signature and GRU models have different parameter counts.",
+    "Synthetic sequence-copy results do not establish general sequence learning."
+  ],
+  "started_utc": "2026-12-06T22:36:23.750861+00:00",
+  "finished_utc": "2026-12-06T22:36:38.965757+00:00"
+}
