@@ -65,13 +65,14 @@ def render_manifest() -> str:
     output = io.StringIO(newline="")
     writer = csv.DictWriter(output, fieldnames=FIELDS, lineterminator="\n")
     writer.writeheader()
-    paths = sorted(
+    paths = [
         path
         for path in ARTIFACT_ROOT.rglob("*")
         if path.is_file()
         and path != MANIFEST
         and path.suffix.lower() in {".json", ".txt"}
-    )
+    ]
+    paths.sort(key=lambda path: path.relative_to(ROOT).as_posix())
     for path in paths:
         relative_path = path.relative_to(ROOT).as_posix()
         metadata = _metadata(path)
