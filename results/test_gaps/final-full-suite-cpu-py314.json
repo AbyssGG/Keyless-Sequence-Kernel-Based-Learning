@@ -1,0 +1,46 @@
+{
+  "test_id": "FULL-PYTEST",
+  "scope": "final-cpu-py3.14",
+  "status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "SKIP",
+    "BLOCKED",
+    "NOT_RUN"
+  ],
+  "status": "PASS",
+  "started_utc": "2026-12-06T20:57:12.747708+00:00",
+  "finished_utc": "2026-12-06T20:57:15.471054+00:00",
+  "duration_seconds": 2.723346,
+  "command": [
+    "D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "exit_code": 0,
+  "summary": "149 passed, 31 skipped in 2.03s",
+  "git_commit": "2ba1d8c24877e0fe05fb283ec7608ab29dcdd294",
+  "working_tree_dirty_at_start": true,
+  "hardware_software": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "logical_cpu_count": 24,
+    "system_memory_bytes": 50873466880,
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "cuda_available": false,
+    "cuda_runtime": null,
+    "xpu_available": false,
+    "psutil": "7.2.2"
+  },
+  "seed_policy": "Test modules use explicit fixed seeds where declared; no process-wide seed was imposed.",
+  "configuration": {
+    "pytest_args": [
+      "-q"
+    ],
+    "working_directory": "D:\\py\\Keyless-Sequence-Kernel-Based-Learning"
+  },
+  "raw_output": "results\\test_gaps\\final-full-suite-cpu-py314.txt"
+}

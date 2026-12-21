@@ -1,0 +1,226 @@
+{
+  "experiment": "test_gap_validation_tg-c01",
+  "timestamp_utc": "2026-12-06T19:39:54.949904+00:00",
+  "test_id": "TG-C01",
+  "status": "PASS",
+  "git_commit": "156ab7d360aeb1770c11b3c4345fdab1cb3c93c4",
+  "working_tree_dirty": true,
+  "command": "\"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\build\\test-envs\\xpu\\Scripts\\python.exe\" -m benchmarks.validate_test_gaps --gap TG-C01 --device xpu --core signature --output results/test_gaps/TG-C01-xpu-signature.json",
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "logical_cpu_count": 24,
+    "system_memory_bytes": 50873466880,
+    "device": "xpu",
+    "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch_version": "2.15.0+xpu",
+    "numpy_version": "2.5.5",
+    "psutil_version": "7.2.2",
+    "cuda_runtime": null,
+    "cuda_available": false,
+    "xpu_available": true,
+    "device_name": "Intel(R) Graphics",
+    "device_total_memory_bytes": 26786144256
+  },
+  "protocol": {
+    "path": "research/protocols/TG-C01-C03_SHAPE_SWEEPS.md",
+    "compiler": "eager",
+    "dtype": "float32 unless the protocol specifies otherwise",
+    "seed_base": 20261207,
+    "accelerator_synchronization": true
+  },
+  "source_sha256": {
+    "benchmarks\\validate_test_gaps.py": "f65dacbf518af9fc812269a647dd648314d889564fcdb936e6592821359a5e98",
+    "kskbl\\core.py": "06f28be71f1a61654d20c9bbe5760867c8f3575ff069456bb27d937862473b0d",
+    "kskbl\\logsignature.py": "c57849c9376aad2c7137331e08d09ba478d71bee4a63ea4d71aa293806ef40be",
+    "kskbl\\model.py": "2311fca2a842c3c1fab85dc2be1f3a47b20ba4dc5083d2bc5725aaaaa200ea90",
+    "experiments\\synthetic\\recursive_signature3_tensorsketch.py": "bf035d7ead92ed48060c0a81ddb2d43bf01724d00197d38651c900ee30806782"
+  },
+  "records": [
+    {
+      "output_shape": [
+        1,
+        32,
+        40
+      ],
+      "dtype": "torch.float32",
+      "forward_seconds": [
+        0.2032485999952769,
+        0.010611600009724498,
+        0.010111900002812035
+      ],
+      "forward_median_seconds": 0.010611600009724498,
+      "forward_backward_seconds": [
+        0.15190820000134408,
+        0.030673000001115724,
+        0.030959899988374673
+      ],
+      "forward_backward_median_seconds": 0.030959899988374673,
+      "final_state_bytes": 160,
+      "process_rss_start_bytes": 409149440,
+      "process_rss_peak_bytes": 1532219392,
+      "device_peak_allocated_bytes": 133120,
+      "finite": true,
+      "input_gradient_finite": true,
+      "gap_id": "TG-C01",
+      "core": "signature",
+      "device": "xpu",
+      "batch_size": 1,
+      "sequence_length": 32,
+      "path_dimension": 3,
+      "state_feature_width": 40,
+      "trainable_parameter_count": 0,
+      "buffer_bytes": 0,
+      "seed": 20261208,
+      "status": "PASS"
+    },
+    {
+      "output_shape": [
+        4,
+        32,
+        40
+      ],
+      "dtype": "torch.float32",
+      "forward_seconds": [
+        0.01078620000043884,
+        0.010313999999198131,
+        0.010332699996070005
+      ],
+      "forward_median_seconds": 0.010332699996070005,
+      "forward_backward_seconds": [
+        0.030518400002620183,
+        0.0320410999993328,
+        0.03091600000334438
+      ],
+      "forward_backward_median_seconds": 0.03091600000334438,
+      "final_state_bytes": 640,
+      "process_rss_start_bytes": 1532248064,
+      "process_rss_peak_bytes": 1536856064,
+      "device_peak_allocated_bytes": 208896,
+      "finite": true,
+      "input_gradient_finite": true,
+      "gap_id": "TG-C01",
+      "core": "signature",
+      "device": "xpu",
+      "batch_size": 4,
+      "sequence_length": 32,
+      "path_dimension": 3,
+      "state_feature_width": 40,
+      "trainable_parameter_count": 0,
+      "buffer_bytes": 0,
+      "seed": 20261211,
+      "status": "PASS"
+    },
+    {
+      "output_shape": [
+        8,
+        32,
+        40
+      ],
+      "dtype": "torch.float32",
+      "forward_seconds": [
+        0.010258800000883639,
+        0.009768799995072186,
+        0.010521699994569644
+      ],
+      "forward_median_seconds": 0.010258800000883639,
+      "forward_backward_seconds": [
+        0.030343799997353926,
+        0.030680600000778213,
+        0.03159070000401698
+      ],
+      "forward_backward_median_seconds": 0.030680600000778213,
+      "final_state_bytes": 1280,
+      "process_rss_start_bytes": 1536843776,
+      "process_rss_peak_bytes": 1536868352,
+      "device_peak_allocated_bytes": 315392,
+      "finite": true,
+      "input_gradient_finite": true,
+      "gap_id": "TG-C01",
+      "core": "signature",
+      "device": "xpu",
+      "batch_size": 8,
+      "sequence_length": 32,
+      "path_dimension": 3,
+      "state_feature_width": 40,
+      "trainable_parameter_count": 0,
+      "buffer_bytes": 0,
+      "seed": 20261215,
+      "status": "PASS"
+    },
+    {
+      "output_shape": [
+        16,
+        32,
+        40
+      ],
+      "dtype": "torch.float32",
+      "forward_seconds": [
+        0.01065060000109952,
+        0.010972499992931262,
+        0.010878400004003197
+      ],
+      "forward_median_seconds": 0.010878400004003197,
+      "forward_backward_seconds": [
+        0.028694699998595752,
+        0.029993999996804632,
+        0.031411699994350784
+      ],
+      "forward_backward_median_seconds": 0.029993999996804632,
+      "final_state_bytes": 2560,
+      "process_rss_start_bytes": 1536868352,
+      "process_rss_peak_bytes": 1536892928,
+      "device_peak_allocated_bytes": 562176,
+      "finite": true,
+      "input_gradient_finite": true,
+      "gap_id": "TG-C01",
+      "core": "signature",
+      "device": "xpu",
+      "batch_size": 16,
+      "sequence_length": 32,
+      "path_dimension": 3,
+      "state_feature_width": 40,
+      "trainable_parameter_count": 0,
+      "buffer_bytes": 0,
+      "seed": 20261223,
+      "status": "PASS"
+    },
+    {
+      "output_shape": [
+        32,
+        32,
+        40
+      ],
+      "dtype": "torch.float32",
+      "forward_seconds": [
+        0.009864200008451007,
+        0.010177600008319132,
+        0.009963399992557243
+      ],
+      "forward_median_seconds": 0.009963399992557243,
+      "forward_backward_seconds": [
+        0.030474400002276525,
+        0.03094720000808593,
+        0.03157199999259319
+      ],
+      "forward_backward_median_seconds": 0.03094720000808593,
+      "final_state_bytes": 5120,
+      "process_rss_start_bytes": 1536901120,
+      "process_rss_peak_bytes": 1536925696,
+      "device_peak_allocated_bytes": 1020928,
+      "finite": true,
+      "input_gradient_finite": true,
+      "gap_id": "TG-C01",
+      "core": "signature",
+      "device": "xpu",
+      "batch_size": 32,
+      "sequence_length": 32,
+      "path_dimension": 3,
+      "state_feature_width": 40,
+      "trainable_parameter_count": 0,
+      "buffer_bytes": 0,
+      "seed": 20261239,
+      "status": "PASS"
+    }
+  ]
+}

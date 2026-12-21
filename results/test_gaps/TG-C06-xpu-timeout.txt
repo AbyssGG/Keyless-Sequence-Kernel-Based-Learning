@@ -1,0 +1,6 @@
+status=BLOCKED
+test_id=TG-C06
+elapsed_limit_seconds=90
+The command produced no output before the bounded wait.
+The exact process and spawned child were terminated after the limit.
+No correctness conclusion was reached.

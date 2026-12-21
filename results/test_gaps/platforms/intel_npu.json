@@ -1,0 +1,77 @@
+{
+  "test_id": "TG-D03",
+  "status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "SKIP",
+    "BLOCKED",
+    "NOT_RUN"
+  ],
+  "status": "BLOCKED",
+  "timestamp_utc": "2026-12-06T21:13:50.739712+00:00",
+  "command": "\"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\.venv\\Scripts\\python.exe\" -m benchmarks.record_platform_limits --output-dir results\\test_gaps\\platforms",
+  "git_commit": "8fbe4650c5272fb8348d80d097c51804668790a8",
+  "working_tree_dirty": true,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "cuda_available": false,
+    "cuda_runtime": null,
+    "rocm_runtime": null,
+    "mps_available": false,
+    "xpu_available": false,
+    "hardware_inventory_commands": [
+      {
+        "command": [
+          "nvidia-smi",
+          "-L"
+        ],
+        "exit_code": 0,
+        "stdout": "GPU 0: NVIDIA GeForce RTX 5080 (UUID: GPU-ab46c157-e92f-dc60-b72b-1c70c4ca153c)",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "nvidia-smi",
+          "--query-gpu=power.draw,power.limit",
+          "--format=csv,noheader,nounits"
+        ],
+        "exit_code": 0,
+        "stdout": "50.74, 400.00",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-Command",
+          "Get-PnpDevice -Class Display | Select-Object -ExpandProperty FriendlyName"
+        ],
+        "exit_code": 0,
+        "stdout": "GameViewer Virtual Display Adapter\nNVIDIA GeForce RTX 5080\nIntel(R) Graphics",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-Command",
+          "Get-PnpDevice | Where-Object {$_.FriendlyName -match 'NPU|Neural'} | Select-Object -ExpandProperty FriendlyName"
+        ],
+        "exit_code": 0,
+        "stdout": "gvinput Device",
+        "stderr": ""
+      }
+    ]
+  },
+  "reason": "No Intel NPU device or compatible runtime is enumerated or configured on the available host.",
+  "next_validation": "Run the registered protocol on the named hardware/runtime and append its software, driver, measurements, and raw logs.",
+  "source_hashes": {
+    "benchmarks\\record_platform_limits.py": "fd84d2d62e039ebb055a777b17c0e8eb5cc06335d801d65858ebed65692321ad"
+  }
+}

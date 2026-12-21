@@ -1,0 +1,5 @@
+status=BLOCKED
+test_id=TG-C06
+core=e2
+elapsed_limit_seconds=90
+No correctness conclusion was reached.

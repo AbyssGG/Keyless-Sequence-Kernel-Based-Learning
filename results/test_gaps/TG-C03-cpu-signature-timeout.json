@@ -1,0 +1,15 @@
+{
+  "test_id": "TG-C03",
+  "core": "signature",
+  "device": "cpu",
+  "status": "SKIP",
+  "timestamp_utc": "2026-12-06T19:49:25.947811Z",
+  "command": ".venv/Scripts/python.exe -m benchmarks.validate_test_gaps --gap TG-C03 --device cpu --core signature --output results/test_gaps/TG-C03-cpu-signature.json",
+  "git_commit": "156ab7d360aeb1770c11b3c4345fdab1cb3c93c4",
+  "working_tree_dirty": true,
+  "environment": "Python 3.14.7; PyTorch 2.15.0+cpu; Windows 11",
+  "elapsed_seconds_over_30": true,
+  "observed": "The run completed before the stop command took effect. Its durable result at TG-C03-cpu-signature.json reports PASS for N=1024 through N=32768 and SKIP at N=65536 because the predeclared runtime estimate was 55.62 seconds, over the 30-second limit. The earlier BLOCKED assessment was corrected after collecting the completed output.",
+  "next_action": "No correctness rerun is needed for this core; the 65536 condition remains SKIP under the declared resource limit.",
+  "result_artifact": "results/test_gaps/TG-C03-cpu-signature.json"
+}

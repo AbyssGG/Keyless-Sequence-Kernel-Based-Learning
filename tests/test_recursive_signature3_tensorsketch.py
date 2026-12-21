@@ -112,6 +112,40 @@ def test_recursive_state_continues_across_chunks() -> None:
         torch.testing.assert_close(whole_value, chunked_value)
 
 
+def test_forward_chunk_matches_forward_with_explicit_state() -> None:
+    """The shared chunk interface delegates to the same E4 state update."""
+    torch.manual_seed(161)
+    increments = torch.randn(2, 6, 3)
+    model = RecursiveSignature3TensorSketch(3, 11, seed=7)
+    _, continuation = model(increments[:, :2])
+    mask = torch.tensor([[True, False, True, True], [True, True, False, True]])
+
+    expected_features, expected_state = model(
+        increments[:, 2:], continuation, mask
+    )
+    actual_features, actual_state = model.forward_chunk(
+        increments[:, 2:], continuation, mask
+    )
+
+    torch.testing.assert_close(actual_features, expected_features)
+    for actual, expected in zip(
+        (
+            actual_state.level_zero,
+            actual_state.level_one,
+            actual_state.level_two,
+            actual_state.level_three_sketch,
+        ),
+        (
+            expected_state.level_zero,
+            expected_state.level_one,
+            expected_state.level_two,
+            expected_state.level_three_sketch,
+        ),
+        strict=True,
+    ):
+        torch.testing.assert_close(actual, expected)
+
+
 def test_recursive_and_dense_projection_input_gradients_match() -> None:
     """The projected state recurrence should preserve input gradients."""
     torch.manual_seed(17)
@@ -144,10 +178,14 @@ def test_fixed_projected_features_define_a_psd_gram_matrix() -> None:
     model = RecursiveSignature3TensorSketch(2, 9, seed=20)
     prefix_features, _ = model(increments)
     final_features = prefix_features[:, -1]
-    gram = final_features @ final_features.T
+    # Run the PSD diagnostic in float64: the FP32 eigensolver reports a
+    # negative eigenvalue around -2e-5 for this low-rank Gram matrix on
+    # PyTorch 2.2, despite the explicit F @ F.T construction.
+    stable_features = final_features.double()
+    gram = stable_features @ stable_features.T
     minimum_eigenvalue = torch.linalg.eigvalsh(gram).min().item()
 
-    assert minimum_eigenvalue >= -1e-5
+    assert minimum_eigenvalue >= -1e-10
 
 
 def test_masked_and_empty_chunks_preserve_state() -> None:

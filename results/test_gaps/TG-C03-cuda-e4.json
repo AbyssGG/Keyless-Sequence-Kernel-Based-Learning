@@ -1,0 +1,212 @@
+{
+  "experiment": "test_gap_validation_tg-c03",
+  "timestamp_utc": "2026-12-06T19:54:41.183181+00:00",
+  "test_id": "TG-C03",
+  "status": "SKIP",
+  "git_commit": "156ab7d360aeb1770c11b3c4345fdab1cb3c93c4",
+  "working_tree_dirty": true,
+  "command": "\"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\build\\test-envs\\cuda\\Scripts\\python.exe\" -m benchmarks.validate_test_gaps --gap TG-C03 --device cuda --core e4 --output results/test_gaps/TG-C03-cuda-e4.json",
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "logical_cpu_count": 24,
+    "torch_intraop_threads": 24,
+    "torch_interop_threads": 24,
+    "system_memory_bytes": 50873466880,
+    "device": "cuda",
+    "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch_version": "2.15.0+cu132",
+    "numpy_version": "2.5.5",
+    "psutil_version": "7.2.2",
+    "cuda_runtime": "13.2",
+    "cuda_available": true,
+    "xpu_available": false,
+    "device_name": "NVIDIA GeForce RTX 5080",
+    "device_total_memory_bytes": 17066360832,
+    "compute_capability": [
+      12,
+      0
+    ]
+  },
+  "protocol": {
+    "path": "research/protocols/TG-C01-C03_SHAPE_SWEEPS.md",
+    "compiler": "eager",
+    "dtype": "float32 unless the protocol specifies otherwise",
+    "seed_base": 20261207,
+    "accelerator_synchronization": true
+  },
+  "source_sha256": {
+    "benchmarks\\validate_test_gaps.py": "31ba2b8c397d721b45103295fa47d736af55a9d8ecf1bbb8b160c1143e50cf4b",
+    "kskbl\\core.py": "06f28be71f1a61654d20c9bbe5760867c8f3575ff069456bb27d937862473b0d",
+    "kskbl\\logsignature.py": "c57849c9376aad2c7137331e08d09ba478d71bee4a63ea4d71aa293806ef40be",
+    "kskbl\\model.py": "2311fca2a842c3c1fab85dc2be1f3a47b20ba4dc5083d2bc5725aaaaa200ea90",
+    "experiments\\synthetic\\recursive_signature3_tensorsketch.py": "bf035d7ead92ed48060c0a81ddb2d43bf01724d00197d38651c900ee30806782"
+  },
+  "records": [
+    {
+      "output_shape": [
+        1,
+        1024,
+        29
+      ],
+      "dtype": "torch.float32",
+      "forward_seconds": [
+        0.6391212000016822
+      ],
+      "forward_median_seconds": 0.6391212000016822,
+      "forward_backward_seconds": [
+        1.6748862999957055
+      ],
+      "forward_backward_median_seconds": 1.6748862999957055,
+      "final_state_bytes": 116,
+      "process_rss_start_bytes": 699371520,
+      "process_rss_peak_bytes": 1121193984,
+      "device_peak_allocated_bytes": 8655872,
+      "finite": true,
+      "input_gradient_finite": true,
+      "gap_id": "TG-C03",
+      "core": "e4",
+      "device": "cuda",
+      "batch_size": 1,
+      "sequence_length": 1024,
+      "path_dimension": 3,
+      "state_feature_width": 29,
+      "trainable_parameter_count": 0,
+      "buffer_bytes": 108,
+      "seed": 20262324,
+      "status": "PASS"
+    },
+    {
+      "output_shape": [
+        1,
+        2048,
+        29
+      ],
+      "dtype": "torch.float32",
+      "forward_seconds": [
+        1.1211983999965014
+      ],
+      "forward_median_seconds": 1.1211983999965014,
+      "forward_backward_seconds": [
+        3.1438640000123996
+      ],
+      "forward_backward_median_seconds": 3.1438640000123996,
+      "final_state_bytes": 116,
+      "process_rss_start_bytes": 1066479616,
+      "process_rss_peak_bytes": 1195499520,
+      "device_peak_allocated_bytes": 17306624,
+      "finite": true,
+      "input_gradient_finite": true,
+      "gap_id": "TG-C03",
+      "core": "e4",
+      "device": "cuda",
+      "batch_size": 1,
+      "sequence_length": 2048,
+      "path_dimension": 3,
+      "state_feature_width": 29,
+      "trainable_parameter_count": 0,
+      "buffer_bytes": 108,
+      "seed": 20263348,
+      "status": "PASS"
+    },
+    {
+      "output_shape": [
+        1,
+        4096,
+        29
+      ],
+      "dtype": "torch.float32",
+      "forward_seconds": [
+        2.238836900010938
+      ],
+      "forward_median_seconds": 2.238836900010938,
+      "forward_backward_seconds": [
+        6.330229099999997
+      ],
+      "forward_backward_median_seconds": 6.330229099999997,
+      "final_state_bytes": 116,
+      "process_rss_start_bytes": 1067798528,
+      "process_rss_peak_bytes": 1339822080,
+      "device_peak_allocated_bytes": 34608128,
+      "finite": true,
+      "input_gradient_finite": true,
+      "gap_id": "TG-C03",
+      "core": "e4",
+      "device": "cuda",
+      "batch_size": 1,
+      "sequence_length": 4096,
+      "path_dimension": 3,
+      "state_feature_width": 29,
+      "trainable_parameter_count": 0,
+      "buffer_bytes": 108,
+      "seed": 20265396,
+      "status": "PASS"
+    },
+    {
+      "output_shape": [
+        1,
+        8192,
+        29
+      ],
+      "dtype": "torch.float32",
+      "forward_seconds": [
+        4.3552973000041675
+      ],
+      "forward_median_seconds": 4.3552973000041675,
+      "forward_backward_seconds": [
+        12.791337899994687
+      ],
+      "forward_backward_median_seconds": 12.791337899994687,
+      "final_state_bytes": 116,
+      "process_rss_start_bytes": 1072398336,
+      "process_rss_peak_bytes": 1628569600,
+      "device_peak_allocated_bytes": 69211136,
+      "finite": true,
+      "input_gradient_finite": true,
+      "gap_id": "TG-C03",
+      "core": "e4",
+      "device": "cuda",
+      "batch_size": 1,
+      "sequence_length": 8192,
+      "path_dimension": 3,
+      "state_feature_width": 29,
+      "trainable_parameter_count": 0,
+      "buffer_bytes": 108,
+      "seed": 20269492,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C03",
+      "core": "e4",
+      "device": "cuda",
+      "batch_size": 1,
+      "sequence_length": 16384,
+      "estimated_seconds": 51.439905599996564,
+      "time_limit_seconds": 30.0,
+      "status": "SKIP",
+      "reason": "Predeclared per-case runtime limit."
+    },
+    {
+      "gap_id": "TG-C03",
+      "core": "e4",
+      "device": "cuda",
+      "batch_size": 1,
+      "sequence_length": 32768,
+      "estimated_seconds": 102.87981119999313,
+      "time_limit_seconds": 30.0,
+      "status": "SKIP",
+      "reason": "Predeclared per-case runtime limit."
+    },
+    {
+      "gap_id": "TG-C03",
+      "core": "e4",
+      "device": "cuda",
+      "batch_size": 1,
+      "sequence_length": 65536,
+      "estimated_seconds": 205.75962239998626,
+      "time_limit_seconds": 30.0,
+      "status": "SKIP",
+      "reason": "Predeclared per-case runtime limit."
+    }
+  ]
+}

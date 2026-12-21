@@ -1,0 +1,14 @@
+{
+  "test_id": "TG-C05",
+  "device": "xpu",
+  "dtype": "fp16",
+  "status": "BLOCKED",
+  "timestamp_utc": "2026-12-06T20:04:09.6987881Z",
+  "command": "build/test-envs/xpu/Scripts/python.exe -m benchmarks.validate_mixed_precision --device xpu --dtype fp16 --output results/test_gaps/TG-C05-xpu-fp16.json",
+  "git_commit": "156ab7d360aeb1770c11b3c4345fdab1cb3c93c4",
+  "working_tree_dirty": true,
+  "environment": "Python 3.14.7; PyTorch 2.15.0+xpu; Intel(R) Graphics",
+  "timeout_seconds": 90,
+  "observed": "The mixed-precision quality/gradient task did not return within 90 seconds and produced no result JSON; no correctness conclusion was reached.",
+  "stdout_file": "results/test_gaps/TG-C05-xpu-fp16.stdout.txt"
+}

@@ -1,0 +1,42 @@
+{
+  "test_id": "TG-P01",
+  "status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "SKIP",
+    "BLOCKED",
+    "NOT_RUN"
+  ],
+  "timestamp_utc": "2026-12-06T20:37:26.861667+00:00",
+  "git": [
+    "8c6548071f3185bd25610044f115890a3bc873db",
+    true
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "device": "cuda",
+    "cuda_available": true,
+    "cuda_runtime": "13.2",
+    "xpu_available": false,
+    "device_name": "NVIDIA GeForce RTX 5080",
+    "device_memory_bytes": 17066360832
+  },
+  "source_hashes": {
+    "benchmarks\\validate_performance_probes.py": "058cd2f65bb5c751e16c1ccb50cc63b5a4b2dab6288f5562601e71316b64d4b1",
+    "kskbl\\core.py": "06f28be71f1a61654d20c9bbe5760867c8f3575ff069456bb27d937862473b0d",
+    "kskbl\\logsignature.py": "c57849c9376aad2c7137331e08d09ba478d71bee4a63ea4d71aa293806ef40be",
+    "experiments\\synthetic\\recursive_signature3_tensorsketch.py": "bf035d7ead92ed48060c0a81ddb2d43bf01724d00197d38651c900ee30806782"
+  },
+  "seed": 20261214,
+  "protocol": "research/protocols/TG-P01_PERFORMANCE.md",
+  "command": "\"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\build\\test-envs\\cuda\\Scripts\\python.exe\" -m benchmarks.validate_performance_probes --device cuda --probe compile",
+  "status": "BLOCKED",
+  "exception_type": "TritonMissing",
+  "exception_message": "Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton\n\nSet TORCHDYNAMO_VERBOSE=1 for the full Dynamo stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\benchmarks\\validate_performance_probes.py\", line 101, in _compile_probe\n    compiled_output, _ = compiled(inputs)\n                         ~~~~~~~~^^^^^^^^\n  File \"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\build\\test-envs\\cuda\\Lib\\site-packages\\torch\\_dynamo\\eval_frame.py\", line 563, in __call__\n    return super().__call__(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\build\\test-envs\\cuda\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1787, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\build\\test-envs\\cuda\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1798, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\build\\test-envs\\cuda\\Lib\\site-packages\\torch\\_dynamo\\eval_frame.py\", line 1282, in compile_wrapper\n    raise e.remove_dynamo_frames() from None\n  File \"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\build\\test-envs\\cuda\\Lib\\site-packages\\torch\\_inductor\\scheduler.py\", line 11691, in create_backend\n    raise TritonMissing(inspect.currentframe())\ntorch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton\n\nSet TORCHDYNAMO_VERBOSE=1 for the full Dynamo stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n\n",
+  "output_path": "results\\test_gaps\\compiled-performance-cuda.json"
+}

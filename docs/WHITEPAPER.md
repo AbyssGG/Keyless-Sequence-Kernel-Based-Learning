@@ -6,7 +6,7 @@
 | --- | --- |
 | Developed by | Isvik-Team |
 | Version | 1.0 research draft |
-| Date | 2026-12-06 |
+| Date | 2026-12-07 |
 | Status | Research report; not peer reviewed; included in the archived v0.0.1 software snapshot |
 | Software snapshot DOI | [10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866) |
 
@@ -21,7 +21,7 @@ positive-definite kernel on ordered histories must affect inference-time
 state formation, updating, or prediction; and the model must not retrieve
 stored historical token values through query-addressed lookup. This report
 summarizes the mathematical audit, attributed PyTorch prototypes, synthetic
-experiments, hardware checks, and open limits recorded through 2026-12-06.
+experiments, hardware checks, and open limits recorded through 2026-12-07.
 The current evidence includes full suites on a central processing unit (CPU),
 one NVIDIA graphics processing unit (GPU) using Compute Unified Device
 Architecture (CUDA), and scoped testing on Intel XPU.
@@ -341,13 +341,21 @@ results are:
 
 | Environment | Result | Scope |
 | --- | --- | --- |
-| CPU, PyTorch 2.15.0+cpu | 148 passed, 31 skipped | Core correctness, state/chunk behavior, gradients, models, and synthetic utilities; accelerator-only checks are skipped. |
-| CUDA, PyTorch 2.15.0+cu132 | 181 passed, 1 skipped | One NVIDIA GeForce RTX 5080. Includes parity, gradients, chunking, edge cases, and finite 16-bit floating-point (FP16) and brain floating-point (BF16) execution for scoped paths. |
-| Intel XPU, PyTorch 2.15.0+xpu | 149 passed, 30 skipped | One Intel graphics device. The supported verification is limited to truncated-signature forward/state/gradient parity and chunking. |
+| CPU, Python 3.14.7 / PyTorch 2.15.0+cpu | 149 passed, 31 skipped | Core correctness, state/chunk behavior, gradients, models, and synthetic utilities; accelerator-only checks are skipped. |
+| CPU, Python 3.10.11 / PyTorch 2.2.2+cpu | 149 passed, 31 skipped | Declared Python floor and PyTorch 2.2.2 tested together; accelerator-only checks are skipped. |
+| CUDA, Python 3.14.7 / PyTorch 2.15.0+cu132 | 182 passed, 1 skipped | One NVIDIA GeForce RTX 5080. Includes parity, gradients, chunking, edge cases, and scoped FP16/BF16 execution; C05 still records a CUDA BF16 tolerance failure. |
+| Intel XPU, Python 3.14.7 / PyTorch 2.15.0+xpu | 150 passed, 30 skipped | One Intel Graphics device; scoped Signature/E4 paths pass, while LogSignature/E2, classifier, and mixed-precision probes remain blocked. |
+
+These latest full-suite records were captured at commit
+`402949da3cd1552812035939f8277b6157f8d644` with a dirty worktree; per-run
+source hashes and raw output are indexed in [`TEST_DATA_INDEX.md`](TEST_DATA_INDEX.md).
+The Python 3.10.11/PyTorch 2.2.2 run validates that declared floor pair. The
+suite records do not establish cross-version compatibility or approve a
+distinct KSKBL core.
 
 A finite FP16/BF16 forward pass is not a full mixed-precision training
-validation. The XPU E2/E4 and log-signature probes did not complete within
-bounded waits and remain unverified. AMD Radeon Open Compute (ROCm) and Apple
+validation. The XPU E2 and log-signature probes did not complete within
+bounded waits; focused E4 checks passed. AMD Radeon Open Compute (ROCm) and Apple
 Metal Performance Shaders (MPS) were not tested.
 These results are specific to the recorded software and devices.
 

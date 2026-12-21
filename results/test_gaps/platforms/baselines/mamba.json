@@ -1,0 +1,78 @@
+{
+  "test_id": "TG-P05",
+  "status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "SKIP",
+    "BLOCKED",
+    "NOT_RUN"
+  ],
+  "status": "BLOCKED",
+  "timestamp_utc": "2026-12-06T20:47:24.440423+00:00",
+  "command": "\"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\.venv\\Scripts\\python.exe\" -m benchmarks.record_platform_limits --output-dir results\\test_gaps\\platforms",
+  "git_commit": "f0ced44a37de0cc4105ffa62aa6911242f55c1f8",
+  "working_tree_dirty": true,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "cuda_available": false,
+    "cuda_runtime": null,
+    "rocm_runtime": null,
+    "mps_available": false,
+    "xpu_available": false,
+    "hardware_inventory_commands": [
+      {
+        "command": [
+          "nvidia-smi",
+          "-L"
+        ],
+        "exit_code": 0,
+        "stdout": "GPU 0: NVIDIA GeForce RTX 5080 (UUID: GPU-ab46c157-e92f-dc60-b72b-1c70c4ca153c)",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "nvidia-smi",
+          "--query-gpu=power.draw,power.limit",
+          "--format=csv,noheader,nounits"
+        ],
+        "exit_code": 0,
+        "stdout": "50.33, 400.00",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-Command",
+          "Get-PnpDevice -Class Display | Select-Object -ExpandProperty FriendlyName"
+        ],
+        "exit_code": 0,
+        "stdout": "GameViewer Virtual Display Adapter\nNVIDIA GeForce RTX 5080\nIntel(R) Graphics",
+        "stderr": ""
+      }
+    ]
+  },
+  "reason": "The official Mamba package lists Linux as a core requirement; the available host is Windows and no Linux baseline environment is configured.",
+  "next_validation": "Run the registered protocol on the named hardware/runtime and append its software, driver, measurements, and raw logs.",
+  "source_hashes": {
+    "benchmarks\\record_platform_limits.py": "cd9e20579885faf873c3e23db79ea7343eb2894271501d6cdc8a9f0aa6ab2df1"
+  },
+  "external_evidence": [
+    {
+      "title": "Official Mamba installation requirements",
+      "url": "https://github.com/state-spaces/mamba/blob/main/README.md",
+      "observation": "The upstream README lists Linux as a core requirement; no Mamba package was installed or benchmarked on this Windows host."
+    },
+    {
+      "title": "Official Mamba project metadata",
+      "url": "https://github.com/state-spaces/mamba/blob/main/pyproject.toml",
+      "observation": "Use the attributed upstream package only after matching its supported Linux/PyTorch/CUDA environment."
+    }
+  ]
+}

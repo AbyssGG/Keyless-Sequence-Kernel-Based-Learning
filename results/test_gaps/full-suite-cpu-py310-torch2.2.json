@@ -1,0 +1,46 @@
+{
+  "test_id": "FULL-PYTEST",
+  "scope": "cpu-py3.10-torch2.2.2",
+  "status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "SKIP",
+    "BLOCKED",
+    "NOT_RUN"
+  ],
+  "status": "PASS",
+  "started_utc": "2026-12-06T20:30:45.699437+00:00",
+  "finished_utc": "2026-12-06T20:30:48.099457+00:00",
+  "duration_seconds": 2.40002,
+  "command": [
+    "D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\build\\test-envs\\python310\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "exit_code": 0,
+  "summary": "148 passed, 31 skipped in 1.96s",
+  "git_commit": "156ab7d360aeb1770c11b3c4345fdab1cb3c93c4",
+  "working_tree_dirty_at_start": true,
+  "hardware_software": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "logical_cpu_count": 24,
+    "system_memory_bytes": 50873466880,
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "torch": "2.2.2+cpu",
+    "numpy": "1.26.4",
+    "cuda_available": false,
+    "cuda_runtime": null,
+    "xpu_available": false,
+    "psutil": "6.1.1"
+  },
+  "seed_policy": "Test modules use explicit fixed seeds where declared; no process-wide seed was imposed.",
+  "configuration": {
+    "pytest_args": [
+      "-q"
+    ],
+    "working_directory": "D:\\py\\Keyless-Sequence-Kernel-Based-Learning"
+  },
+  "raw_output": "results\\test_gaps\\full-suite-cpu-py310-torch2.2.txt"
+}

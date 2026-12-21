@@ -1,0 +1,8 @@
+status=SKIP
+test_id=TG-C03
+core=signature
+device=cpu
+Completed artifact: TG-C03-cpu-signature.json
+PASS lengths=1024,2048,4096,8192,16384,32768
+SKIP length=65536: projected 55.62s exceeds predeclared 30s limit
+The initial operator timeout note was corrected after the command completed.

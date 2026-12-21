@@ -1,0 +1,841 @@
+{
+  "experiment": "test_gap_validation_tg-c04",
+  "timestamp_utc": "2026-12-06T19:55:09.603775+00:00",
+  "test_id": "TG-C04",
+  "status": "FAIL",
+  "git_commit": "156ab7d360aeb1770c11b3c4345fdab1cb3c93c4",
+  "working_tree_dirty": true,
+  "command": "\"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\.venv\\Scripts\\python.exe\" -m benchmarks.validate_test_gaps --gap TG-C04 --device cpu --output results/test_gaps/TG-C04-cpu.json",
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "logical_cpu_count": 24,
+    "torch_intraop_threads": 1,
+    "torch_interop_threads": 24,
+    "system_memory_bytes": 50873466880,
+    "device": "cpu",
+    "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch_version": "2.15.0+cpu",
+    "numpy_version": "2.5.5",
+    "psutil_version": "7.2.2",
+    "cuda_runtime": null,
+    "cuda_available": false,
+    "xpu_available": false
+  },
+  "protocol": {
+    "path": "research/protocols/TG-C04_NUMERICAL_STRESS.md",
+    "compiler": "eager",
+    "dtype": "float32 unless the protocol specifies otherwise",
+    "seed_base": 20261207,
+    "accelerator_synchronization": true
+  },
+  "source_sha256": {
+    "benchmarks\\validate_test_gaps.py": "c51f3c4015e6474268301bfec157b32ba3a17684a563c813e38672f1901fde9d",
+    "kskbl\\core.py": "06f28be71f1a61654d20c9bbe5760867c8f3575ff069456bb27d937862473b0d",
+    "kskbl\\logsignature.py": "c57849c9376aad2c7137331e08d09ba478d71bee4a63ea4d71aa293806ef40be",
+    "kskbl\\model.py": "2311fca2a842c3c1fab85dc2be1f3a47b20ba4dc5083d2bc5725aaaaa200ea90",
+    "experiments\\synthetic\\recursive_signature3_tensorsketch.py": "bf035d7ead92ed48060c0a81ddb2d43bf01724d00197d38651c900ee30806782"
+  },
+  "records": [
+    {
+      "gap_id": "TG-C04",
+      "core": "signature",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 0.0001,
+      "pattern": "random",
+      "seed": 20261214,
+      "output_error": {
+        "max_absolute_error": 2.3598545340064447e-10,
+        "mean_absolute_error": 4.948934555410264e-12,
+        "within_tolerance": true
+      },
+      "gradient_error": {
+        "max_absolute_error": 1.6835881430296573e-11,
+        "mean_absolute_error": 4.2099032901972215e-12,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 1.482760580984177e-10,
+          "mean_absolute_error": 7.502383899312311e-11,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 3.3696500118581013e-13,
+          "mean_absolute_error": 1.337292219886961e-13,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 5.380203531283146e-16,
+          "mean_absolute_error": 1.280770783985363e-16,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "signature",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 1.0,
+      "pattern": "random",
+      "seed": 20261224,
+      "output_error": {
+        "max_absolute_error": 0.0013269900131263057,
+        "mean_absolute_error": 8.462158522129604e-05,
+        "within_tolerance": false
+      },
+      "gradient_error": {
+        "max_absolute_error": 0.015443445096025243,
+        "mean_absolute_error": 0.004232238999134164,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 1.7462298274040222e-06,
+          "mean_absolute_error": 1.3186751554409664e-06,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 5.3023847613076214e-05,
+          "mean_absolute_error": 2.3455600855173645e-05,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.0007578767601899017,
+          "mean_absolute_error": 0.00020854137785452376,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": false,
+      "status": "FAIL"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "signature",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 100.0,
+      "pattern": "random",
+      "seed": 20262214,
+      "output_error": {
+        "max_absolute_error": 1390.8377215862274,
+        "mean_absolute_error": 70.82826107857409,
+        "within_tolerance": false
+      },
+      "gradient_error": {
+        "max_absolute_error": 1239106674.0,
+        "mean_absolute_error": 376521818.68433636,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.0003104358911514282,
+          "mean_absolute_error": 0.00023824473222096762,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 1.333033223520033,
+          "mean_absolute_error": 0.4327260633743006,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 1384.2684168815613,
+          "mean_absolute_error": 390.2707808746232,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": false,
+      "status": "FAIL"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "signature",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 1.0,
+      "pattern": "alternating",
+      "seed": 20261229,
+      "output_error": {
+        "max_absolute_error": 0.001602459428163172,
+        "mean_absolute_error": 0.00013312402165027734,
+        "within_tolerance": false
+      },
+      "gradient_error": {
+        "max_absolute_error": 0.0625075922725955,
+        "mean_absolute_error": 0.01995477140157372,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 2.2123567759990692e-06,
+          "mean_absolute_error": 1.3278137582043807e-06,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.00015295361001221863,
+          "mean_absolute_error": 7.550683451857449e-05,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.0013145011737094592,
+          "mean_absolute_error": 0.0003819562410279714,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": false,
+      "status": "FAIL"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "signature",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 100.0,
+      "pattern": "alternating",
+      "seed": 20262219,
+      "output_error": {
+        "max_absolute_error": 1654.674234867096,
+        "mean_absolute_error": 51.707131070052,
+        "within_tolerance": false
+      },
+      "gradient_error": {
+        "max_absolute_error": 3227157827.0,
+        "mean_absolute_error": 578283458.6003062,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.0003098398447036743,
+          "mean_absolute_error": 0.0002091526985168457,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 1.0788505165837705,
+          "mean_absolute_error": 0.4276062131393701,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 1144.4336853027344,
+          "mean_absolute_error": 365.8215128114378,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": false,
+      "status": "FAIL"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "log_signature",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 0.0001,
+      "pattern": "random",
+      "seed": 20261225,
+      "output_error": {
+        "max_absolute_error": 1.3826593203702942e-09,
+        "mean_absolute_error": 1.391560292551129e-10,
+        "within_tolerance": true
+      },
+      "gradient_error": {
+        "max_absolute_error": 4.266483301634122e-10,
+        "mean_absolute_error": 2.411179648894122e-10,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 1.3526459952117875e-09,
+          "mean_absolute_error": 9.218794616572268e-10,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 1.5211749504582642e-12,
+          "mean_absolute_error": 6.79027551574403e-13,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "log_signature",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 1.0,
+      "pattern": "random",
+      "seed": 20261235,
+      "output_error": {
+        "max_absolute_error": 9.711614347907016e-05,
+        "mean_absolute_error": 5.992885523681777e-06,
+        "within_tolerance": true
+      },
+      "gradient_error": {
+        "max_absolute_error": 0.00039235155895767093,
+        "mean_absolute_error": 0.0001694918236569883,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 6.454065442085266e-06,
+          "mean_absolute_error": 3.920637633806716e-06,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 3.098814835311714e-05,
+          "mean_absolute_error": 2.2383295799954794e-05,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "log_signature",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 100.0,
+      "pattern": "random",
+      "seed": 20262225,
+      "output_error": {
+        "max_absolute_error": 0.36031119036488235,
+        "mean_absolute_error": 0.03746765641941303,
+        "within_tolerance": false
+      },
+      "gradient_error": {
+        "max_absolute_error": 131.82835432887077,
+        "mean_absolute_error": 43.51205156834029,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 0.00039009004831314087,
+          "mean_absolute_error": 0.0003164137403170268,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.2706619886739645,
+          "mean_absolute_error": 0.10920727077852159,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": false,
+      "status": "FAIL"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "log_signature",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 1.0,
+      "pattern": "alternating",
+      "seed": 20261240,
+      "output_error": {
+        "max_absolute_error": 4.95077951256917e-05,
+        "mean_absolute_error": 6.915307075929364e-06,
+        "within_tolerance": true
+      },
+      "gradient_error": {
+        "max_absolute_error": 0.00024237572579011157,
+        "mean_absolute_error": 6.987201763303599e-05,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 1.730397343635559e-06,
+          "mean_absolute_error": 9.671784937381744e-07,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 3.476021002768448e-05,
+          "mean_absolute_error": 2.2801293828441278e-05,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "log_signature",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 100.0,
+      "pattern": "alternating",
+      "seed": 20262230,
+      "output_error": {
+        "max_absolute_error": 0.2094059835653752,
+        "mean_absolute_error": 0.01407208226165275,
+        "within_tolerance": true
+      },
+      "gradient_error": {
+        "max_absolute_error": 49.04954695701599,
+        "mean_absolute_error": 15.093893803186196,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 0.00025156140327453613,
+          "mean_absolute_error": 0.0001573351522286733,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.09005197213264182,
+          "mean_absolute_error": 0.06258548918412998,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "e2",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 0.0001,
+      "pattern": "random",
+      "seed": 20261236,
+      "output_error": {
+        "max_absolute_error": 1.2816769867640687e-09,
+        "mean_absolute_error": 3.1021284749225184e-11,
+        "within_tolerance": true
+      },
+      "gradient_error": {
+        "max_absolute_error": 1.6148598075611288e-10,
+        "mean_absolute_error": 5.532477495673243e-11,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 1.0533938166190637e-09,
+          "mean_absolute_error": 4.2870359114507056e-10,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 1.3303220122345201e-12,
+          "mean_absolute_error": 5.976447496072573e-13,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "e2",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 1.0,
+      "pattern": "random",
+      "seed": 20261246,
+      "output_error": {
+        "max_absolute_error": 9.555880498623992e-05,
+        "mean_absolute_error": 8.440771003722867e-06,
+        "within_tolerance": false
+      },
+      "gradient_error": {
+        "max_absolute_error": 0.0007764230126667826,
+        "mean_absolute_error": 0.00041087758913660455,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 5.241483449935913e-06,
+          "mean_absolute_error": 4.1637492055694265e-06,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 3.671797489346318e-05,
+          "mean_absolute_error": 2.8482833097124665e-05,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": false,
+      "status": "FAIL"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "e2",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 100.0,
+      "pattern": "random",
+      "seed": 20262236,
+      "output_error": {
+        "max_absolute_error": 0.7242834263015538,
+        "mean_absolute_error": 0.055080253607732346,
+        "within_tolerance": false
+      },
+      "gradient_error": {
+        "max_absolute_error": 283.7524258494377,
+        "mean_absolute_error": 112.06262808661995,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 0.0005952324718236923,
+          "mean_absolute_error": 0.0003575204561154048,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.45966919604688883,
+          "mean_absolute_error": 0.31550105987116694,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": false,
+      "status": "FAIL"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "e2",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 1.0,
+      "pattern": "alternating",
+      "seed": 20261251,
+      "output_error": {
+        "max_absolute_error": 0.00014643533114622187,
+        "mean_absolute_error": 8.722571785083455e-06,
+        "within_tolerance": false
+      },
+      "gradient_error": {
+        "max_absolute_error": 0.0001424414501229876,
+        "mean_absolute_error": 4.5369365105675984e-05,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 3.7178397178649902e-06,
+          "mean_absolute_error": 1.7557758837938309e-06,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 3.209589955588399e-05,
+          "mean_absolute_error": 1.3267431853591916e-05,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": false,
+      "status": "FAIL"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "e2",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 100.0,
+      "pattern": "alternating",
+      "seed": 20262241,
+      "output_error": {
+        "max_absolute_error": 0.8959266329184175,
+        "mean_absolute_error": 0.03628549855654556,
+        "within_tolerance": false
+      },
+      "gradient_error": {
+        "max_absolute_error": 212.33615839481354,
+        "mean_absolute_error": 52.46697306767843,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 0.00035822391510009766,
+          "mean_absolute_error": 0.0003033379713694255,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.43075456842780113,
+          "mean_absolute_error": 0.27462952320153516,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": false,
+      "status": "FAIL"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "e4",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 0.0001,
+      "pattern": "random",
+      "seed": 20261247,
+      "output_error": {
+        "max_absolute_error": 3.9767655835021287e-10,
+        "mean_absolute_error": 1.269701049587419e-11,
+        "within_tolerance": true
+      },
+      "gradient_error": {
+        "max_absolute_error": 2.7469296978656528e-11,
+        "mean_absolute_error": 6.966501151502706e-12,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 1.8633272702572867e-10,
+          "mean_absolute_error": 1.2806822269340046e-10,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 5.130205745971272e-13,
+          "mean_absolute_error": 1.8820347766184263e-13,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 6.352095401889847e-16,
+          "mean_absolute_error": 2.5845921193453307e-16,
+          "within_tolerance": true
+        }
+      ],
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "e4",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 1.0,
+      "pattern": "random",
+      "seed": 20261257,
+      "output_error": {
+        "max_absolute_error": 0.005485976362251677,
+        "mean_absolute_error": 0.00033435912998364874,
+        "within_tolerance": false
+      },
+      "gradient_error": {
+        "max_absolute_error": 0.3470903191482648,
+        "mean_absolute_error": 0.09953900328691016,
+        "within_tolerance": false
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 1.3345968909561634e-05,
+          "mean_absolute_error": 1.183846810211738e-05,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.0003273555468581435,
+          "mean_absolute_error": 0.00015846159849057054,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.002221954421202099,
+          "mean_absolute_error": 0.0010507870446896219,
+          "within_tolerance": false
+        }
+      ],
+      "finite": true,
+      "within_tolerance": false,
+      "status": "FAIL"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "e4",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 100.0,
+      "pattern": "random",
+      "seed": 20262247,
+      "output_error": {
+        "max_absolute_error": 1902.0583381652832,
+        "mean_absolute_error": 102.96079189170081,
+        "within_tolerance": false
+      },
+      "gradient_error": {
+        "max_absolute_error": 846761980.0,
+        "mean_absolute_error": 394047200.70477813,
+        "within_tolerance": false
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.0009124279022216797,
+          "mean_absolute_error": 0.0003229578336079915,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.9550408972427249,
+          "mean_absolute_error": 0.345883440433277,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 1653.0504360198975,
+          "mean_absolute_error": 625.026785659444,
+          "within_tolerance": false
+        }
+      ],
+      "finite": true,
+      "within_tolerance": false,
+      "status": "FAIL"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "e4",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 1.0,
+      "pattern": "alternating",
+      "seed": 20261262,
+      "output_error": {
+        "max_absolute_error": 0.004457267909856455,
+        "mean_absolute_error": 0.00023306704685426417,
+        "within_tolerance": false
+      },
+      "gradient_error": {
+        "max_absolute_error": 0.22017610864713788,
+        "mean_absolute_error": 0.05119320340887836,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 7.793307304382324e-06,
+          "mean_absolute_error": 6.077151435116927e-06,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.00025318224470538553,
+          "mean_absolute_error": 9.43290565950229e-05,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.003424948658903304,
+          "mean_absolute_error": 0.0008879925367543254,
+          "within_tolerance": false
+        }
+      ],
+      "finite": true,
+      "within_tolerance": false,
+      "status": "FAIL"
+    },
+    {
+      "gap_id": "TG-C04",
+      "core": "e4",
+      "device": "cpu",
+      "path_dimension": 3,
+      "sequence_length": 256,
+      "scale": 100.0,
+      "pattern": "alternating",
+      "seed": 20262252,
+      "output_error": {
+        "max_absolute_error": 2068.01029253006,
+        "mean_absolute_error": 106.30307272080053,
+        "within_tolerance": false
+      },
+      "gradient_error": {
+        "max_absolute_error": 882711194.75,
+        "mean_absolute_error": 248312359.52883124,
+        "within_tolerance": true
+      },
+      "state_errors": [
+        {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 0.0009810924530029297,
+          "mean_absolute_error": 0.0005131661891937256,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 2.1413661218248308,
+          "mean_absolute_error": 0.5074917461412648,
+          "within_tolerance": true
+        },
+        {
+          "max_absolute_error": 2068.01029253006,
+          "mean_absolute_error": 386.8078665640361,
+          "within_tolerance": false
+        }
+      ],
+      "finite": true,
+      "within_tolerance": false,
+      "status": "FAIL"
+    }
+  ]
+}

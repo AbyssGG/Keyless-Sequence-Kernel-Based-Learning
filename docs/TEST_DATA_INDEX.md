@@ -6,21 +6,36 @@ is not a passing result.
 
 ## Recorded hardware test results
 
-The full-suite results below were recorded on 2026-12-06 in separate
-Windows environments. They cover diagnostic and attributed prototype
-code; no originality-approved KSKBL core exists.
+The latest full-suite results below were recorded on 2026-12-07 in isolated
+Windows environments after the PSD diagnostic precision correction and the
+E4 chunk API regression test. They cover diagnostic and attributed prototype
+code; no originality-approved KSKBL core exists. Each JSON record contains
+the exact commit and worktree state captured for that run, source hashes,
+environment, command, summary, and raw output.
 
 | Environment | Full suite | Scope boundary |
 | --- | --- | --- |
-| CPU, PyTorch 2.15.0+cpu | 148 passed, 31 skipped | Accelerator-only cases skipped. |
-| CUDA, PyTorch 2.15.0+cu132, RTX 5080 | 181 passed, 1 skipped | The skipped case requires Intel XPU. |
-| Intel XPU, PyTorch 2.15.0+xpu, Intel Graphics | 149 passed, 30 skipped | CUDA-only cases skipped. |
+| CPU, Python 3.14.7 / PyTorch 2.15.0+cpu | 149 passed, 31 skipped | Accelerator-only cases skipped. [JSON](../results/test_gaps/review-full-suite-cpu-py314.json), [raw](../results/test_gaps/review-full-suite-cpu-py314.txt) |
+| CPU, Python 3.10.11 / PyTorch 2.2.2+cpu | 149 passed, 31 skipped | Declared Python floor and PyTorch 2.2.2 minimum tested together; accelerator-only cases skipped. [JSON](../results/test_gaps/review-full-suite-cpu-py310-torch2.json), [raw](../results/test_gaps/review-full-suite-cpu-py310-torch2.txt) |
+| CUDA, Python 3.14.7 / PyTorch 2.15.0+cu132 / RTX 5080 | 182 passed, 1 skipped | Skipped case requires Intel XPU. [JSON](../results/test_gaps/review-full-suite-cuda.json), [raw](../results/test_gaps/review-full-suite-cuda.txt) |
+| Intel XPU, Python 3.14.7 / PyTorch 2.15.0+xpu / Intel Graphics | 150 passed, 30 skipped | CUDA-only cases skipped. [JSON](../results/test_gaps/review-full-suite-xpu.json), [raw](../results/test_gaps/review-full-suite-xpu.txt) |
 
 The installed-wheel XPU forward path timed out and remains unverified.
 Details: [`CUDA_VALIDATION.md`](../research/CUDA_VALIDATION.md),
 [`XPU_VALIDATION.md`](../research/XPU_VALIDATION.md),
 [`TEST_COVERAGE.md`](../research/TEST_COVERAGE.md), and
 [`RELEASE_READINESS.md`](../research/RELEASE_READINESS.md).
+
+## Package, static-quality, and security checks
+
+| Check | Result | Evidence and scope |
+| --- | --- | --- |
+| Wheel and source distribution | PASS | [Latest record](../results/test_gaps/package-build-review-checkpoint.json) builds both artifacts, checks archive names, installs the wheel outside the checkout, and runs finite forward/backward smoke. The dirty-tree artifact hashes and uncommitted-source limitation are recorded there. The first checker attempt is preserved in [the failed record](../results/test_gaps/package-build-review.json); it exposed and led to a fix for the archive-name checker. |
+| Static quality | PASS | [Record](../results/test_gaps/static-quality-review.json) captures Pyink, Mypy, Pylint, compileall, and `pip check` commands, outputs, and environment. |
+| Dependency and secret inventory | PASS with scoped exception | [Latest audit record](../results/test_gaps/security-inventory-review-checkpoint.json) retains the raw Black advisory, records its reviewed GitHub Action-only scope, scans the current tree, and validates the environment SBOM. See [security audit](../research/SECURITY_AUDIT.md). |
+| Environment SBOM | Generated | [CycloneDX JSON](../research/sbom/kskbl-python314-cpu-dev-test-checkpoint.cdx.json), SHA-256 `cc16c9130d4d5139b84f3680f7f69339e9cbcfc19bf825d70cea9005d94ede32`; it describes the local development/test environment, not a release artifact. |
+
+The full-suite reruns used commit `402949da3cd1552812035939f8277b6157f8d644` with a dirty worktree. They contain exact Python source hashes and per-environment software/hardware metadata. The package build and security audit also used dirty worktrees. A clean-commit replay and clean-source package build remain open under TG-R01.
 
 ## Test modules
 
@@ -56,81 +71,76 @@ external benchmark dataset is required by the test suite.
 
 ## Open validation register
 
-[`TEST_GAP_REGISTER.csv`](../research/TEST_GAP_REGISTER.csv) contains 54 groups.
-The counts below preserve the register's current status labels.
+[`TEST_GAP_REGISTER.csv`](../research/TEST_GAP_REGISTER.csv) contains 54 validation groups. A group may contain many parameter combinations and device runs. The CSV is authoritative for acceptance criteria, priority, status, blocker, and next artifact. Each executed JSON record contains its own Git SHA and worktree state; runs span multiple recorded commits because the upstream branch advanced during this work.
 
 | Status | Groups |
 | --- | ---: |
-| Blocked | 2 |
-| Deferred | 3 |
-| Not applicable | 5 |
-| Not started | 34 |
-| Unavailable on current host | 6 |
-| Unverified (timeout) | 4 |
+| PASS | 3 |
+| FAIL | 2 |
+| SKIP | 13 |
+| BLOCKED | 20 |
+| NOT_RUN | 16 |
 
-The CSV is the authoritative source for scope, acceptance criteria,
-dependencies, priority, and planned paths. The
-[`test execution workflow`](../research/TEST_EXECUTION_WORKFLOW.md)
-describes how to run and record them.
+`PASS` means the complete registered acceptance criteria passed. `FAIL` retains an executed counterexample. `SKIP` retains an explicit resource/scope boundary. `BLOCKED` includes missing platform/dependency conditions and bounded timeouts. `NOT_RUN` means no execution was recorded. None is silently converted to a pass. See [`TEST_EXECUTION_WORKFLOW.md`](../research/TEST_EXECUTION_WORKFLOW.md) for the run-record contract and [`ARTIFACT_MANIFEST.csv`](../results/test_gaps/ARTIFACT_MANIFEST.csv) for SHA-256 hashes and metadata of every JSON/raw text artifact in `results/test_gaps/`.
 
-None of the 52 distinct planned output files currently exists under `results/test_gaps/`. These are unrun outputs, not failed tests, and no empty placeholders were created.
-
-| ID | Category | Test item | Priority | Status | Planned output |
+| ID | Category | Test item | Priority | Status | Evidence or next output |
 | --- | --- | --- | --- | --- | --- |
-| TG-C01 | Correctness | Batch-size sweep | P0 | Not started | results/test_gaps/shape_sweep.json |
-| TG-C02 | Correctness | Hidden-width sweep | P0 | Not started | results/test_gaps/shape_sweep.json |
-| TG-C03 | Correctness | Long-sequence sweep | P0 | Not started | results/test_gaps/shape_sweep.json |
-| TG-C04 | Correctness | Magnitude and numerical-stress suite | P0 | Not started | results/test_gaps/numerical_stress.json |
-| TG-C05 | Correctness | Mixed-precision quality and gradient parity | P1 | Not started | results/test_gaps/mixed_precision.json |
-| TG-C06 | Correctness | Full-versus-chunk gradient equivalence | P0 | Not started | results/test_gaps/chunk_gradient_equivalence.json |
-| TG-C07 | Correctness | Accelerator invalid-input and mask behavior | P1 | Not started | results/test_gaps/accelerator_input_validation.json |
-| TG-P01 | Performance | Compiled execution and compile-time measurement | P1 | Blocked | results/test_gaps/compiled_performance.json |
-| TG-P02 | Performance | FLOPs estimate or profiler record | P1 | Not started | results/test_gaps/flops.json |
-| TG-P03 | Performance | Energy measurement | P2 | Blocked | results/test_gaps/energy.json |
-| TG-P04 | Performance | Optimized PyTorch SDPA Transformer baseline | P1 | Not started | results/test_gaps/baselines/sdpa_transformer.json |
-| TG-P05 | Performance | Mamba baseline | P1 | Not started | results/test_gaps/baselines/mamba.json |
-| TG-P06 | Performance | Mamba-2 baseline | P1 | Not started | results/test_gaps/baselines/mamba2.json |
-| TG-P07 | Performance | RWKV baseline | P1 | Not started | results/test_gaps/baselines/rwkv.json |
-| TG-P08 | Performance | RetNet baseline | P1 | Not started | results/test_gaps/baselines/retnet.json |
-| TG-P09 | Performance | Average Attention Network baseline | P1 | Not started | results/test_gaps/baselines/average_attention.json |
-| TG-P10 | Performance | Equal-parameter comparison | P1 | Not started | results/test_gaps/equal_parameters.json |
-| TG-P11 | Performance | Equal-compute comparison | P1 | Not started | results/test_gaps/equal_compute.json |
-| TG-P12 | Performance | Equal-quality comparison | P1 | Not started | results/test_gaps/equal_quality.json |
-| TG-P13 | Performance | Training-throughput shape sweep | P1 | Not started | results/test_gaps/training_throughput.json |
-| TG-P14 | Performance | Inference-throughput shape sweep | P1 | Not started | results/test_gaps/inference_throughput.json |
-| TG-P15 | Performance | Training and activation-memory sweep | P1 | Not started | results/test_gaps/memory_sweep.json |
-| TG-L01 | Learning | Sequence Copy | P1 | Not started | results/test_gaps/sequence_copy.json |
-| TG-L02 | Learning | Selective Copy | P1 | Not started | results/test_gaps/selective_copy.json |
-| TG-L03 | Learning | Delayed Recall | P1 | Not started | results/test_gaps/delayed_recall.json |
-| TG-L04 | Learning | Long-range dependency | P1 | Not started | results/test_gaps/long_range_dependency.json |
-| TG-L05 | Learning | State tracking | P1 | Not started | results/test_gaps/state_tracking.json |
-| TG-L06 | Learning | Information retrieval | P1 | Not started | results/test_gaps/information_retrieval.json |
-| TG-L07 | Learning | Synthetic language modeling | P2 | Not applicable | results/test_gaps/synthetic_language_modeling.json |
-| TG-A01 | Ablation | Mechanism-removal ablations | P1 | Not started | results/test_gaps/ablations/mechanism_removal.json |
-| TG-A02 | Ablation | State-dimension ablation | P1 | Not started | results/test_gaps/ablations/state_dimension.json |
-| TG-A03 | Ablation | Parameter-count ablation | P1 | Not started | results/test_gaps/ablations/parameter_count.json |
-| TG-A04 | Ablation | Initialization ablation | P2 | Not started | results/test_gaps/ablations/initialization.json |
-| TG-A05 | Ablation | Sequence-length ablation | P1 | Not started | results/test_gaps/ablations/sequence_length.json |
-| TG-H01 | Hardware | Intel XPU log-signature core | P1 | Unverified (timeout) | results/test_gaps/xpu/log_signature.json |
-| TG-H02 | Hardware | Intel XPU E2 selective TensorSketch | P1 | Unverified (timeout) | results/test_gaps/xpu/e2.json |
-| TG-H03 | Hardware | Intel XPU E4 recursive TensorSketch | P1 | Unverified (timeout) | results/test_gaps/xpu/e4.json |
-| TG-H04 | Hardware | Intel XPU classifiers | P1 | Unverified (timeout) | results/test_gaps/xpu/classifiers.json |
-| TG-H05 | Hardware | Intel XPU mixed precision | P1 | Not started | results/test_gaps/xpu/mixed_precision.json |
-| TG-H06 | Hardware | Intel XPU long-sequence performance and memory | P2 | Not started | results/test_gaps/xpu/performance.json |
-| TG-H07 | Hardware | ROCm backend | P2 | Unavailable on current host | results/test_gaps/platforms/rocm.json |
-| TG-H08 | Hardware | Apple MPS backend | P2 | Unavailable on current host | results/test_gaps/platforms/mps.json |
-| TG-H09 | Hardware | Linux platform | P2 | Unavailable on current host | results/test_gaps/platforms/linux.json |
-| TG-H10 | Hardware | macOS platform | P2 | Unavailable on current host | results/test_gaps/platforms/macos.json |
-| TG-H11 | Hardware | Intel discrete GPU | P2 | Unavailable on current host | results/test_gaps/platforms/intel_discrete_gpu.json |
-| TG-H12 | Hardware | Second NVIDIA GPU | P2 | Unavailable on current host | results/test_gaps/platforms/second_nvidia.json |
-| TG-G01 | Generation | Prefill latency | P3 | Not applicable | results/test_gaps/generation/prefill.json |
-| TG-G02 | Generation | Token decode latency | P3 | Not applicable | results/test_gaps/generation/decode.json |
-| TG-G03 | Generation | Inference-state/cache memory | P3 | Not applicable | results/test_gaps/generation/state_memory.json |
-| TG-G04 | Generation | Time to first token | P3 | Not applicable | results/test_gaps/generation/ttft.json |
-| TG-D01 | Deployment | OpenVINO export and inference | P3 | Deferred | results/test_gaps/deployment/openvino.json |
-| TG-D02 | Deployment | ONNX export and inference | P3 | Deferred | results/test_gaps/deployment/onnx.json |
-| TG-D03 | Deployment | Intel NPU validation | P3 | Deferred | results/test_gaps/deployment/intel_npu.json |
-| TG-R01 | Reproducibility | Clean-commit benchmark replay | P1 | Not started | results/test_gaps/reproducibility/clean_replay.json |
+| TG-C01 | Correctness | Batch-size sweep | P0 | BLOCKED | [results/test_gaps/TG-C01-cpu.json](../results/test_gaps/TG-C01-cpu.json) |
+| TG-C02 | Correctness | Hidden-width sweep | P0 | SKIP | [results/test_gaps/TG-C02-cpu.json](../results/test_gaps/TG-C02-cpu.json) |
+| TG-C03 | Correctness | Long-sequence sweep | P0 | BLOCKED | [results/test_gaps/TG-C03-cpu-signature.json](../results/test_gaps/TG-C03-cpu-signature.json) |
+| TG-C04 | Correctness | Magnitude and numerical-stress suite | P0 | FAIL | [results/test_gaps/TG-C04-cpu-rerun.json](../results/test_gaps/TG-C04-cpu-rerun.json) |
+| TG-C05 | Correctness | Mixed-precision quality and gradient parity | P1 | FAIL | [results/test_gaps/TG-C05-cuda-bf16.json](../results/test_gaps/TG-C05-cuda-bf16.json) |
+| TG-C06 | Correctness | Full-versus-chunk gradient equivalence | P0 | BLOCKED | [results/test_gaps/TG-C06-cpu-rerun.json](../results/test_gaps/TG-C06-cpu-rerun.json) |
+| TG-C07 | Correctness | Accelerator invalid-input and mask behavior | P1 | BLOCKED | [results/test_gaps/TG-C07-cpu-final.json](../results/test_gaps/TG-C07-cpu-final.json) |
+| TG-P01 | Performance | Compiled execution and compile-time measurement | P1 | BLOCKED | [results/test_gaps/compiled-performance-cuda.json](../results/test_gaps/compiled-performance-cuda.json) |
+| TG-P02 | Performance | FLOPs estimate or profiler record | P1 | PASS | [results/test_gaps/flops-cuda.json](../results/test_gaps/flops-cuda.json) |
+| TG-P03 | Performance | Energy measurement | P2 | BLOCKED | [results/test_gaps/platforms/energy.json](../results/test_gaps/platforms/energy.json) |
+| TG-P04 | Performance | Optimized PyTorch SDPA Transformer baseline | P1 | PASS | [results/test_gaps/sdpa-baseline-cuda.json](../results/test_gaps/sdpa-baseline-cuda.json); related runs in `results/test_gaps/` |
+| TG-P05 | Performance | Mamba baseline | P1 | BLOCKED | [results/test_gaps/platforms/baselines/mamba.json](../results/test_gaps/platforms/baselines/mamba.json) |
+| TG-P06 | Performance | Mamba-2 baseline | P1 | BLOCKED | [results/test_gaps/platforms/baselines/mamba2.json](../results/test_gaps/platforms/baselines/mamba2.json) |
+| TG-P07 | Performance | RWKV baseline | P1 | NOT_RUN | Next: `results/test_gaps/baselines/rwkv.json` |
+| TG-P08 | Performance | RetNet baseline | P1 | NOT_RUN | Next: `results/test_gaps/baselines/retnet.json` |
+| TG-P09 | Performance | Average Attention Network baseline | P1 | NOT_RUN | Next: `results/test_gaps/baselines/average_attention.json` |
+| TG-P10 | Performance | Equal-parameter comparison | P1 | SKIP | [results/test_gaps/TG-P04-phase8-current.json](../results/test_gaps/TG-P04-phase8-current.json) |
+| TG-P11 | Performance | Equal-compute comparison | P1 | BLOCKED | [results/test_gaps/flops-cuda.json](../results/test_gaps/flops-cuda.json) |
+| TG-P12 | Performance | Equal-quality comparison | P1 | NOT_RUN | Next: `results/test_gaps/equal_quality.json` |
+| TG-P13 | Performance | Training-throughput shape sweep | P1 | SKIP | [results/test_gaps/TG-P13-P15-phase8-cuda-current.json](../results/test_gaps/TG-P13-P15-phase8-cuda-current.json) |
+| TG-P14 | Performance | Inference-throughput shape sweep | P1 | SKIP | [results/test_gaps/TG-P13-P15-phase8-cuda-current.json](../results/test_gaps/TG-P13-P15-phase8-cuda-current.json) |
+| TG-P15 | Performance | Training and activation-memory sweep | P1 | SKIP | [results/test_gaps/TG-P13-P15-phase8-cuda-current.json](../results/test_gaps/TG-P13-P15-phase8-cuda-current.json) |
+| TG-L01 | Learning | Sequence Copy | P1 | NOT_RUN | Next: `results/test_gaps/sequence_copy.json` |
+| TG-L02 | Learning | Selective Copy | P1 | NOT_RUN | Next: `results/test_gaps/selective_copy.json` |
+| TG-L03 | Learning | Delayed Recall | P1 | NOT_RUN | Next: `results/test_gaps/delayed_recall.json` |
+| TG-L04 | Learning | Long-range dependency | P1 | NOT_RUN | Next: `results/test_gaps/long_range_dependency.json` |
+| TG-L05 | Learning | State tracking | P1 | NOT_RUN | Next: `results/test_gaps/state_tracking.json` |
+| TG-L06 | Learning | Information retrieval | P1 | NOT_RUN | Next: `results/test_gaps/information_retrieval.json` |
+| TG-L07 | Learning | Synthetic language modeling | P2 | SKIP | Next: `results/test_gaps/synthetic_language_modeling.json` |
+| TG-A01 | Ablation | Mechanism-removal ablations | P1 | SKIP | Next: `results/test_gaps/ablations/mechanism_removal.json` |
+| TG-A02 | Ablation | State-dimension ablation | P1 | SKIP | Next: `results/test_gaps/ablations/state_dimension.json` |
+| TG-A03 | Ablation | Parameter-count ablation | P1 | SKIP | Next: `results/test_gaps/ablations/parameter_count.json` |
+| TG-A04 | Ablation | Initialization ablation | P2 | NOT_RUN | Next: `results/test_gaps/ablations/initialization.json` |
+| TG-A05 | Ablation | Sequence-length ablation | P1 | NOT_RUN | Next: `results/test_gaps/ablations/sequence_length.json` |
+| TG-H01 | Hardware | Intel XPU log-signature core | P1 | BLOCKED | [results/test_gaps/TG-C01-xpu-log-signature-timeout.json](../results/test_gaps/TG-C01-xpu-log-signature-timeout.json) |
+| TG-H02 | Hardware | Intel XPU E2 selective TensorSketch | P1 | BLOCKED | [results/test_gaps/TG-C01-xpu-e2-timeout.json](../results/test_gaps/TG-C01-xpu-e2-timeout.json) |
+| TG-H03 | Hardware | Intel XPU E4 recursive TensorSketch | P1 | PASS | [results/test_gaps/TG-H03-xpu-e4-rerun.json](../results/test_gaps/TG-H03-xpu-e4-rerun.json) |
+| TG-H04 | Hardware | Intel XPU classifiers | P1 | BLOCKED | [results/test_gaps/TG-H04-xpu-signature-timeout.json](../results/test_gaps/TG-H04-xpu-signature-timeout.json) |
+| TG-H05 | Hardware | Intel XPU mixed precision | P1 | BLOCKED | [results/test_gaps/TG-C05-xpu-fp16-timeout.json](../results/test_gaps/TG-C05-xpu-fp16-timeout.json) |
+| TG-H06 | Hardware | Intel XPU long-sequence performance and memory | P2 | SKIP | [results/test_gaps/TG-H06-xpu-signature-8192.json](../results/test_gaps/TG-H06-xpu-signature-8192.json); related runs in `results/test_gaps/` |
+| TG-H07 | Hardware | ROCm backend | P2 | BLOCKED | [results/test_gaps/platforms/rocm.json](../results/test_gaps/platforms/rocm.json) |
+| TG-H08 | Hardware | Apple MPS backend | P2 | BLOCKED | [results/test_gaps/platforms/mps.json](../results/test_gaps/platforms/mps.json) |
+| TG-H09 | Hardware | Linux platform | P2 | BLOCKED | [results/test_gaps/platforms/linux.json](../results/test_gaps/platforms/linux.json) |
+| TG-H10 | Hardware | macOS platform | P2 | BLOCKED | [results/test_gaps/platforms/macos.json](../results/test_gaps/platforms/macos.json) |
+| TG-H11 | Hardware | Intel discrete GPU | P2 | BLOCKED | [results/test_gaps/platforms/intel_discrete_gpu.json](../results/test_gaps/platforms/intel_discrete_gpu.json) |
+| TG-H12 | Hardware | Second NVIDIA GPU | P2 | BLOCKED | [results/test_gaps/platforms/second_nvidia.json](../results/test_gaps/platforms/second_nvidia.json) |
+| TG-G01 | Generation | Prefill latency | P3 | SKIP | Next: `results/test_gaps/generation/prefill.json` |
+| TG-G02 | Generation | Token decode latency | P3 | SKIP | Next: `results/test_gaps/generation/decode.json` |
+| TG-G03 | Generation | Inference-state/cache memory | P3 | SKIP | Next: `results/test_gaps/generation/state_memory.json` |
+| TG-G04 | Generation | Time to first token | P3 | SKIP | Next: `results/test_gaps/generation/ttft.json` |
+| TG-D01 | Deployment | OpenVINO export and inference | P3 | SKIP | Next: `results/test_gaps/deployment/openvino.json` |
+| TG-D02 | Deployment | ONNX export and inference | P3 | SKIP | Next: `results/test_gaps/deployment/onnx.json` |
+| TG-D03 | Deployment | Intel NPU validation | P3 | BLOCKED | Next: `results/test_gaps/deployment/intel_npu.json` |
+| TG-R01 | Reproducibility | Clean-commit benchmark replay | P1 | NOT_RUN | Next: `results/test_gaps/reproducibility/clean_replay.json` |
+
+The current overall result is mixed: CPU, CUDA, and XPU full pytest suites passed; registered numeric-stability and CUDA BF16 parity cases failed their frozen tolerances; XPU LogSignature/E2/masked/classifier/mixed-precision paths remain blocked by bounded timeouts. Each is retained as its own artifact.
 
 ## Synthetic experiment scripts
 
@@ -196,6 +206,18 @@ hardware before reusing a result.
 | --- |
 | [research/TEST_GAP_REGISTER.csv](../research/TEST_GAP_REGISTER.csv) |
 | [research/third_party_inventory.json](../research/third_party_inventory.json) |
+| [results/test_gaps/ARTIFACT_MANIFEST.csv](../results/test_gaps/ARTIFACT_MANIFEST.csv) |
+
+## Evidence and maintenance tooling
+
+| Tool | Purpose |
+| --- | --- |
+| [index_test_artifacts.py](../benchmarks/index_test_artifacts.py) | Hash and index every JSON result and captured text output under `results/test_gaps/`; `--check` detects stale manifests. |
+| [check_repository_docs.py](../benchmarks/check_repository_docs.py) | Check local Markdown links, indexed test modules, gap statuses, and required governance files. |
+| [run_recorded_pytest.py](../benchmarks/run_recorded_pytest.py) | Run pytest and record exact command, runtime, commit/worktree state, source hashes, environment, and output. |
+| [validate_static_quality.py](../benchmarks/validate_static_quality.py) | Run and record formatting, typing, lint, syntax compilation, and dependency consistency checks. |
+| [validate_package_build.py](../benchmarks/validate_package_build.py) | Build wheel and sdist, inspect archive names, install wheel outside the checkout, and run forward/backward smoke. |
+| [validate_security_inventory.py](../benchmarks/validate_security_inventory.py) | Audit installed dependencies, scan current tracked/new files for selected secret patterns, and generate a locked-environment SBOM. |
 
 ## Reproduction commands
 

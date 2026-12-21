@@ -12,8 +12,8 @@ implementations are included.
 
 ## Dependencies
 
-The local environment used the following declared dependencies and optional
-environment packages:
+The local Python 3.14 CPU validation environment used the following declared
+dependencies and optional environment packages as of 2026-12-07:
 
 | Project | Version | License | Purpose | Source copied or modified |
 | --- | --- | --- | --- | --- |
@@ -24,13 +24,17 @@ environment packages:
 | [Pyink](https://github.com/google/pyink) | 26.5.1 | MIT | Optional Google-style formatter | No |
 | [Pylint](https://github.com/pylint-dev/pylint) | 4.1.5 | GPL-2.0-or-later | Optional static analysis | No |
 | [Mypy](https://github.com/python/mypy) | 2.4.1 | MIT | Optional type checking | No |
-| [Setuptools](https://github.com/pypa/setuptools) | 78.1.0 | MIT classifier | Build backend | No |
+| [Setuptools](https://github.com/pypa/setuptools) | 84.2.1 | MIT | Current local build backend; `pyproject.toml` declares the minimum | No |
+| [filelock](https://github.com/tox-dev/filelock) | 4.3.3 | MIT | Transitive development dependency; updated after audit | No |
+| [CycloneDX Python](https://github.com/CycloneDX/cyclonedx-python) | 9.0.2 | Apache-2.0 | Optional SBOM generation | No |
+| [pip-audit](https://github.com/pypa/pip-audit) | 2.10.1 | Apache-2.0 | Optional dependency vulnerability audit | No |
 
-The resolved environment also installed transitive packages. Their versions,
-license metadata, project URLs, purposes, and source-copy status are recorded
-in research/third_party_inventory.json. Package licenses apply to those
-packages, not to KSKBL research results. No third-party package source is
-vendored or modified here.
+The 2026-12-04 `research/third_party_inventory.json` is a historical inventory
+of the earlier environment. The current environment is covered by the
+[CycloneDX SBOM](research/sbom/kskbl-python314-cpu-dev-test-final.cdx.json)
+and [security audit](research/SECURITY_AUDIT.md). Package licenses apply to
+those packages, not to KSKBL research results. No third-party package source
+is vendored or modified here.
 
 Before distributing an environment or binary, review and preserve the license
 notices for PyTorch and its bundled components, plus any tools that are

@@ -9,22 +9,19 @@ not a count of individual test cases.
 
 ## Status values
 
-Update the register with one of these values:
+Every row uses exactly one of these values:
 
 | Status | Meaning |
 | --- | --- |
-| Not started | No execution has been recorded. |
-| In progress | A protocol is frozen and a run is active. |
-| Verified | The acceptance criteria passed and the evidence artifact is present. |
-| Failed | A test completed and contradicted an expected property. Preserve the failure and diagnose it. |
-| Unverified (timeout) | The run did not finish within its declared time limit. This is neither a pass nor a correctness failure. |
-| Blocked | A required dependency, compiler, resource, or implementation interface is missing. |
-| Unavailable on current host | The required hardware or operating system is not available. |
-| Not applicable | The test requires a model or interface that does not exist yet. |
-| Deferred | The test belongs to a later implementation or deployment phase. |
+| PASS | The predeclared acceptance criteria passed and the evidence artifact is present. |
+| FAIL | A completed test contradicted an expected property. Preserve the failure and diagnose it. |
+| SKIP | A predeclared resource guard or conditional scope intentionally excluded a case; state which cases. |
+| BLOCKED | A dependency, compiler, hardware, operating system, or interface is missing, or a bounded attempt timed out. This is neither a pass nor a correctness failure. |
+| NOT_RUN | No execution has been recorded. State why and what must happen next. |
 
-Never change a row to `Verified` based only on code inspection, a skipped
-pytest case, a timeout, or an unrelated run.
+Never change a row to `PASS` based only on code inspection, a skipped pytest
+case, a timeout, an unrelated run, or partial coverage of the acceptance
+criteria.
 
 ## Execution stages
 
@@ -62,8 +59,8 @@ timeout outside the default suite if the operation can block the entire test
 run.
 
 When a test fails, preserve the command, traceback, inputs, seed, and device
-metadata. When it times out, record the elapsed wait and mark the row
-`Unverified (timeout)`; do not label it passed or failed.
+metadata. When it times out, preserve the bounded-attempt record and mark the
+row `BLOCKED`; do not label it passed or failed.
 
 ### 4. Run the experiment
 
@@ -109,7 +106,7 @@ raw files.
 
 ### 6. Review and update the register
 
-Before marking a group `Verified`, check that:
+Before marking a group `PASS`, check that:
 
 1. The frozen acceptance criteria passed.
 2. The recorded command reproduces the artifact.
@@ -120,9 +117,9 @@ Before marking a group `Verified`, check that:
 
 Then update the row's status and artifact path. Add the result to
 `research/RESEARCH_LOG.md`, summarize material changes in
-`research/TEST_COVERAGE.md`, and commit the raw data and records. For a
-`Failed`, `Blocked`, `Unavailable on current host`, or `Not applicable` row,
-record the reason and the next condition that could change the status.
+`research/TEST_COVERAGE.md`, and commit the raw data and records. For `FAIL`,
+`BLOCKED`, `SKIP`, and `NOT_RUN` rows, record the exact reason and the next
+condition or command that could change the status.
 
 ## Recommended order
 

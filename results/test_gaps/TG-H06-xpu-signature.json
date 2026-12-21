@@ -1,0 +1,136 @@
+{
+  "experiment": "test_gap_validation_tg-c03",
+  "timestamp_utc": "2026-12-06T20:24:22.958322+00:00",
+  "test_id": "TG-C03",
+  "status": "SKIP",
+  "git_commit": "156ab7d360aeb1770c11b3c4345fdab1cb3c93c4",
+  "working_tree_dirty": true,
+  "command": "\"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\build\\test-envs\\xpu\\Scripts\\python.exe\" -m benchmarks.validate_test_gaps --gap TG-C03 --device xpu --core signature --max-length 1024 --output results/test_gaps/TG-H06-xpu-signature.json",
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "logical_cpu_count": 24,
+    "torch_intraop_threads": 24,
+    "torch_interop_threads": 24,
+    "system_memory_bytes": 50873466880,
+    "device": "xpu",
+    "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch_version": "2.15.0+xpu",
+    "numpy_version": "2.5.5",
+    "psutil_version": "7.2.2",
+    "cuda_runtime": null,
+    "cuda_available": false,
+    "xpu_available": true,
+    "device_name": "Intel(R) Graphics",
+    "device_total_memory_bytes": 26786144256
+  },
+  "protocol": {
+    "path": "research/protocols/TG-C01-C03_SHAPE_SWEEPS.md",
+    "compiler": "eager",
+    "dtype": "float32 unless the protocol specifies otherwise",
+    "seed_base": 20261207,
+    "accelerator_synchronization": true
+  },
+  "source_sha256": {
+    "benchmarks\\validate_test_gaps.py": "68108ed841d7c4e75951a1dc1a29c7334ba68257299c4a887354e65c1438c909",
+    "kskbl\\core.py": "06f28be71f1a61654d20c9bbe5760867c8f3575ff069456bb27d937862473b0d",
+    "kskbl\\logsignature.py": "c57849c9376aad2c7137331e08d09ba478d71bee4a63ea4d71aa293806ef40be",
+    "kskbl\\model.py": "2311fca2a842c3c1fab85dc2be1f3a47b20ba4dc5083d2bc5725aaaaa200ea90",
+    "experiments\\synthetic\\recursive_signature3_tensorsketch.py": "bf035d7ead92ed48060c0a81ddb2d43bf01724d00197d38651c900ee30806782"
+  },
+  "records": [
+    {
+      "output_shape": [
+        1,
+        1024,
+        40
+      ],
+      "dtype": "torch.float32",
+      "forward_seconds": [
+        0.5212624999985565
+      ],
+      "forward_median_seconds": 0.5212624999985565,
+      "forward_backward_seconds": [
+        1.1606198999943445
+      ],
+      "forward_backward_median_seconds": 1.1606198999943445,
+      "final_state_bytes": 160,
+      "process_rss_start_bytes": 409714688,
+      "process_rss_peak_bytes": 1620152320,
+      "device_peak_allocated_bytes": 4026368,
+      "finite": true,
+      "input_gradient_finite": true,
+      "gap_id": "TG-C03",
+      "core": "signature",
+      "device": "xpu",
+      "batch_size": 1,
+      "sequence_length": 1024,
+      "path_dimension": 3,
+      "state_feature_width": 40,
+      "trainable_parameter_count": 0,
+      "buffer_bytes": 0,
+      "seed": 20262324,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C03",
+      "core": "signature",
+      "device": "xpu",
+      "batch_size": 1,
+      "sequence_length": 2048,
+      "maximum_tested_length": 1024,
+      "status": "SKIP",
+      "reason": "Excluded by the explicit --max-length bound for this run."
+    },
+    {
+      "gap_id": "TG-C03",
+      "core": "signature",
+      "device": "xpu",
+      "batch_size": 1,
+      "sequence_length": 4096,
+      "maximum_tested_length": 1024,
+      "status": "SKIP",
+      "reason": "Excluded by the explicit --max-length bound for this run."
+    },
+    {
+      "gap_id": "TG-C03",
+      "core": "signature",
+      "device": "xpu",
+      "batch_size": 1,
+      "sequence_length": 8192,
+      "maximum_tested_length": 1024,
+      "status": "SKIP",
+      "reason": "Excluded by the explicit --max-length bound for this run."
+    },
+    {
+      "gap_id": "TG-C03",
+      "core": "signature",
+      "device": "xpu",
+      "batch_size": 1,
+      "sequence_length": 16384,
+      "maximum_tested_length": 1024,
+      "status": "SKIP",
+      "reason": "Excluded by the explicit --max-length bound for this run."
+    },
+    {
+      "gap_id": "TG-C03",
+      "core": "signature",
+      "device": "xpu",
+      "batch_size": 1,
+      "sequence_length": 32768,
+      "maximum_tested_length": 1024,
+      "status": "SKIP",
+      "reason": "Excluded by the explicit --max-length bound for this run."
+    },
+    {
+      "gap_id": "TG-C03",
+      "core": "signature",
+      "device": "xpu",
+      "batch_size": 1,
+      "sequence_length": 65536,
+      "maximum_tested_length": 1024,
+      "status": "SKIP",
+      "reason": "Excluded by the explicit --max-length bound for this run."
+    }
+  ]
+}

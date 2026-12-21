@@ -1,0 +1,531 @@
+{
+  "experiment": "test_gap_validation_tg-c06",
+  "timestamp_utc": "2026-12-06T20:54:51.986918+00:00",
+  "test_id": "TG-C06",
+  "status": "PASS",
+  "git_commit": "2ba1d8c24877e0fe05fb283ec7608ab29dcdd294",
+  "working_tree_dirty": true,
+  "command": "\"D:\\py\\Keyless-Sequence-Kernel-Based-Learning\\build\\test-envs\\cuda\\Scripts\\python.exe\" -m benchmarks.validate_test_gaps --gap TG-C06 --device cuda --output results/test_gaps/TG-C06-cuda-forward-chunk-api.json",
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "logical_cpu_count": 24,
+    "torch_intraop_threads": 24,
+    "torch_interop_threads": 24,
+    "system_memory_bytes": 50873466880,
+    "device": "cuda",
+    "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "torch_version": "2.15.0+cu132",
+    "numpy_version": "2.5.5",
+    "psutil_version": "7.2.2",
+    "cuda_runtime": "13.2",
+    "cuda_available": true,
+    "xpu_available": false,
+    "device_name": "NVIDIA GeForce RTX 5080",
+    "device_total_memory_bytes": 17066360832,
+    "compute_capability": [
+      12,
+      0
+    ]
+  },
+  "protocol": {
+    "path": "research/protocols/TG-C06_CHUNK_GRADIENTS.md",
+    "compiler": "eager",
+    "dtype": "float32 unless the protocol specifies otherwise",
+    "seed_base": 20261207,
+    "accelerator_synchronization": true
+  },
+  "source_sha256": {
+    "benchmarks\\validate_test_gaps.py": "68108ed841d7c4e75951a1dc1a29c7334ba68257299c4a887354e65c1438c909",
+    "kskbl\\core.py": "06f28be71f1a61654d20c9bbe5760867c8f3575ff069456bb27d937862473b0d",
+    "kskbl\\logsignature.py": "c57849c9376aad2c7137331e08d09ba478d71bee4a63ea4d71aa293806ef40be",
+    "kskbl\\model.py": "2311fca2a842c3c1fab85dc2be1f3a47b20ba4dc5083d2bc5725aaaaa200ea90",
+    "experiments\\synthetic\\recursive_signature3_tensorsketch.py": "60c5804f61549e35370a465d60f041ab58d1b0de1d4fd690a8326f328c306850"
+  },
+  "records": [
+    {
+      "gap_id": "TG-C06",
+      "core": "signature",
+      "device": "cuda",
+      "partition": [
+        1,
+        11
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261212,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C06",
+      "core": "signature",
+      "device": "cuda",
+      "partition": [
+        3,
+        4,
+        5
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261212,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C06",
+      "core": "signature",
+      "device": "cuda",
+      "partition": [
+        5,
+        7
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261212,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C06",
+      "core": "log_signature",
+      "device": "cuda",
+      "partition": [
+        1,
+        11
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261213,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C06",
+      "core": "log_signature",
+      "device": "cuda",
+      "partition": [
+        3,
+        4,
+        5
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261213,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C06",
+      "core": "log_signature",
+      "device": "cuda",
+      "partition": [
+        5,
+        7
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261213,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C06",
+      "core": "e2",
+      "device": "cuda",
+      "partition": [
+        1,
+        11
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261214,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C06",
+      "core": "e2",
+      "device": "cuda",
+      "partition": [
+        3,
+        4,
+        5
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261214,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C06",
+      "core": "e2",
+      "device": "cuda",
+      "partition": [
+        5,
+        7
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261214,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C06",
+      "core": "e4",
+      "device": "cuda",
+      "partition": [
+        1,
+        11
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261215,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C06",
+      "core": "e4",
+      "device": "cuda",
+      "partition": [
+        3,
+        4,
+        5
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261215,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    },
+    {
+      "gap_id": "TG-C06",
+      "core": "e4",
+      "device": "cuda",
+      "partition": [
+        5,
+        7
+      ],
+      "dtype": "torch.float32",
+      "seed": 20261215,
+      "nonzero_continuation_state": true,
+      "core_trainable_parameter_count": 0,
+      "core_parameter_gradient_status": "NOT_APPLICABLE",
+      "readout_gradient_errors": {
+        "features": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "input_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_weight_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        },
+        "readout_bias_gradient": {
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "within_tolerance": true
+        }
+      },
+      "state_max_absolute_error": 0.0,
+      "finite": true,
+      "within_tolerance": true,
+      "status": "PASS"
+    }
+  ]
+}
