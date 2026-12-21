@@ -3021,3 +3021,11 @@ revalidate the digests against their run-time snapshots.
 The separate data dedication and its notices were removed from the current
 tree. Previously released data remains subject to the terms in effect at
 release. The historical decision above is retained for provenance.
+
+## 2026-12-22 — first-party license update
+
+At the project owner's direction, the current first-party software is offered
+under MITNC-1.0 or the Isvik-Team No Claude License 1.0. The latter is derived
+from the Apache License 2.0 with additional exclusions. The prior license texts
+are retained for previously distributed copies. Third-party terms and the
+separate CC BY 4.0 documentation option remain unchanged.

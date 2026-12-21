@@ -8,8 +8,8 @@ version = "0.0.1"
 description = "Research records and diagnostic candidates for KSKBL."
 readme = "README.md"
 requires-python = ">=3.10"
-license = "Apache-2.0 OR MIT"
-license-files = ["LICENSE-APACHE", "LICENSE-MIT"]
+license = "LicenseRef-MITNC-1.0 OR LicenseRef-Isvik-No-Claude-1.0"
+license-files = ["LICENSE.md", "LICENSE-MITNC", "LICENSE-NO-CLAUDE", "licenses/Apache-2.0.txt", "licenses/MIT.txt"]
 dependencies = ["torch>=2.2"]
 
 [project.optional-dependencies]

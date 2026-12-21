@@ -3,7 +3,7 @@
 [![Concept DOI: 10.5281/zenodo.24899865](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.24899865-blue)](https://doi.org/10.5281/zenodo.24899865) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB)](https://www.python.org/) [![PyTorch 2.2+](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C)](https://pytorch.org/)
 [![ONNX deferred](https://img.shields.io/badge/ONNX-deferred-9CA3AF)](docs/TEST_DATA_INDEX.md) [![CUDA tested on one GPU](https://img.shields.io/badge/CUDA-tested%20on%201%20GPU-76B900)](docs/TEST_DATA_INDEX.md) [![Intel XPU limited verification](https://img.shields.io/badge/Intel_XPU-limited%20verification-0071C5)](docs/TEST_DATA_INDEX.md)
 [![Documentation: CC BY 4.0](https://img.shields.io/badge/Docs-CC_BY_4.0-efbf00)](docs/LICENSE.md)
-[![Software license: Apache-2.0 OR MIT](https://img.shields.io/badge/Software_license-Apache--2.0_OR_MIT-3b82f6)](pyproject.toml)
+[![Software license: see terms](https://img.shields.io/badge/Software_license-See_terms-3b82f6)](LICENSE.md)
 
 **中文名称：无键序列核学习** · [简体中文](README.zh-CN.md)
 
@@ -106,7 +106,7 @@ Hardware test counts, skipped paths, failures, and device-specific artifacts are
 
 The [GitHub v0.0.1 pre-release](https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning/releases/tag/v0.0.1) is archived at the version-specific [Zenodo DOI 10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866). The [concept DOI 10.5281/zenodo.24899865](https://doi.org/10.5281/zenodo.24899865) resolves to the latest Zenodo version. Zenodo created the record manually from the tag source archive after automatic archiving failed to load citation metadata. The archived record records the license in force at v0.0.1 (MIT) and contains source files; wheel packages and model weights are absent. Citation metadata is in [CITATION.cff](CITATION.cff). See [release readiness](research/RELEASE_READINESS.md) for the release record and scope.
 
-First-party software is licensed under Apache-2.0 OR MIT. First-party documentation is also offered under CC BY 4.0. No new general license is specified here for first-party research data. Previously released data remains subject to the terms in effect at release. Third-party materials retain their own terms. See the [documentation license](docs/LICENSE.md), [Apache-2.0 license](LICENSE-APACHE), [MIT license](LICENSE-MIT), and [third-party notices](THIRD_PARTY_NOTICES.md).
+First-party software is offered under [MITNC-1.0](LICENSE-MITNC) or the [Isvik-Team No Claude License 1.0](LICENSE-NO-CLAUDE). Both exclude Anthropic and the parties defined in their terms. First-party documentation is also offered under CC BY 4.0. See [licensing](LICENSE.md), the [documentation license](docs/LICENSE.md), and [third-party notices](THIRD_PARTY_NOTICES.md). Earlier releases retain their original terms. No new general license is specified here for first-party research data.
 
 ## Limitations
 

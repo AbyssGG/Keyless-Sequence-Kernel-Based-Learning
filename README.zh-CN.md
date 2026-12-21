@@ -3,7 +3,7 @@
 [![概念 DOI：10.5281/zenodo.24899865](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.24899865-blue)](https://doi.org/10.5281/zenodo.24899865) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB)](https://www.python.org/) [![PyTorch 2.2+](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C)](https://pytorch.org/)
 [![ONNX deferred](https://img.shields.io/badge/ONNX-deferred-9CA3AF)](docs/TEST_DATA_INDEX.md) [![CUDA tested on one GPU](https://img.shields.io/badge/CUDA-tested%20on%201%20GPU-76B900)](docs/TEST_DATA_INDEX.md) [![Intel XPU limited verification](https://img.shields.io/badge/Intel_XPU-limited%20verification-0071C5)](docs/TEST_DATA_INDEX.md)
 [![文档许可：CC BY 4.0](https://img.shields.io/badge/Docs-CC_BY_4.0-efbf00)](docs/LICENSE.md)
-[![软件许可：Apache-2.0 OR MIT](https://img.shields.io/badge/Software_license-Apache--2.0_OR_MIT-3b82f6)](pyproject.toml)
+[![软件许可：查看条款](https://img.shields.io/badge/Software_license-See_terms-3b82f6)](LICENSE.md)
 
 [English](README.md) · 简体中文
 
@@ -104,12 +104,12 @@ HIP 设备枚举、显存分配、拷贝和 memset 测试通过；这不代表 R
 
 ## 许可证与引用
 
-除非文件另有说明，当前公开源码树中的 Isvik-Team 自有软件源码采用
-Apache-2.0 OR MIT。许可证正文见 [`LICENSE-APACHE`](LICENSE-APACHE) 和
-[`LICENSE-MIT`](LICENSE-MIT)。第一方文档继续采用 Apache-2.0 OR MIT，并额外提供
-CC BY 4.0，适用范围见 [`docs/LICENSE.md`](docs/LICENSE.md)。此处未为第一方科研数据指定新的通用许可。此前发布的数据仍适用发布时的条款。第三方材料仍适用各自条款，详见
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。这些条款适用于当前公开源码树，
-不适用于私有资料或此前的发行快照。
+除非文件另有说明，第一方软件采用 [MITNC-1.0](LICENSE-MITNC) 或
+[Isvik-Team No Claude License 1.0](LICENSE-NO-CLAUDE)。两份许可均排除
+Anthropic 及条款定义的相关主体。第一方文档还提供 CC BY 4.0，范围见
+[文档许可](docs/LICENSE.md)。详见[许可说明](LICENSE.md)和
+[第三方说明](THIRD_PARTY_NOTICES.md)。此前发布的副本仍适用发布时的条款。
+此处未为第一方科研数据指定新的通用许可。
 
 引用 v0.0.1 软件快照时，请使用版本 DOI：
 [10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866)。

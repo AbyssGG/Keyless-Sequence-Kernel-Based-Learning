@@ -7,11 +7,11 @@ work.
 
 ## Before contributing
 
-First-party software source contributions are distributed under Apache-2.0 OR
-MIT. First-party documentation contributions follow
-[`docs/LICENSE.md`](docs/LICENSE.md), including CC BY 4.0. No separate
-contributor license agreement is currently used. Third-party
-material must retain its own license and attribution; see
+First-party software contributions use the terms in [`LICENSE.md`](LICENSE.md).
+Submit only material you have authority to license under those terms. First-party
+documentation contributions also follow [`docs/LICENSE.md`](docs/LICENSE.md),
+including CC BY 4.0. No separate contributor license agreement is currently
+used. Third-party material must retain its own license and attribution; see
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 Review the current research status and public contribution requirements

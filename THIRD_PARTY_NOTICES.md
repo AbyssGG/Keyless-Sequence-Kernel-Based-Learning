@@ -39,8 +39,8 @@ is vendored or modified here.
 Before distributing an environment or binary, review and preserve the license
 notices for PyTorch and its bundled components, plus any tools that are
 actually redistributed. Pylint is an optional development dependency and is
-not imported by the project. First-party software source remains licensed
-under Apache-2.0 OR MIT. First-party documentation is additionally offered
-under CC BY 4.0. See [`docs/LICENSE.md`](docs/LICENSE.md) for scope. Third-party packages, datasets, research contributions, figures,
+not imported by the project. See [`LICENSE.md`](LICENSE.md) for first-party
+software terms and [`docs/LICENSE.md`](docs/LICENSE.md) for documentation
+terms. Third-party packages, datasets, research contributions, figures,
 and excerpts retain their own license and attribution terms. These terms do
 not cover private internal materials or earlier repository snapshots.

@@ -2273,3 +2273,10 @@ inline and display math delimiters were also changed to the GitHub-supported
 `$...$` and `$$...$$` forms after inspecting its rendered output. No algorithm,
 experiment, or Python test suite was added or run. Source-distribution and
 wheel contents were checked separately.
+
+## 2026-12-22 — first-party license update
+
+At the project owner's direction, AI assistance adapted the MITNC-1.0 template
+and drafted the Isvik-Team No Claude License 1.0 from the Apache License 2.0.
+The package metadata, citation link, and current licensing notices were updated.
+Prior license texts and third-party notices were retained.

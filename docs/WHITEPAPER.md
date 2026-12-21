@@ -553,9 +553,8 @@ non-Intel devices; mixed-precision training checks; compiler and kernel
 profiling; and evaluation on memory, latency, and numerical stability at
 larger sequence lengths.
 
-First-party software source is licensed under Apache-2.0 OR MIT. First-party
-documentation is additionally offered under CC BY 4.0. See
-[the documentation license](LICENSE.md) for scope and exclusions.
+See the [project license terms](../LICENSE.md) and [documentation license](LICENSE.md)
+for scope and exclusions, including the additional CC BY 4.0 terms for documentation.
 Third-party materials retain their own terms. The package is a research
 prototype, and validation on one installed CPU wheel does not establish a
 stable release. Release status and checks are tracked in
