@@ -1,19 +1,19 @@
-D:\py\Keyless-Sequence-Kernel-Based-Learning\.venv\Lib\site-packages\torch\jit\_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+<PROJECT_ROOT>\.venv\Lib\site-packages\torch\jit\_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
   warnings.warn(
 Traceback (most recent call last):
   File "<frozen runpy>", line 203, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "D:\py\Keyless-Sequence-Kernel-Based-Learning\experiments\synthetic\attributed_baseline_comparison.py", line 885, in <module>
+  File "<PROJECT_ROOT>\experiments\synthetic\attributed_baseline_comparison.py", line 885, in <module>
     main()
-  File "D:\py\Keyless-Sequence-Kernel-Based-Learning\experiments\synthetic\attributed_baseline_comparison.py", line 874, in main
+  File "<PROJECT_ROOT>\experiments\synthetic\attributed_baseline_comparison.py", line 874, in main
     result = run_experiment(
         torchscale_path=args.torchscale_path.resolve(),
     ...<3 lines>...
         command=command,
     )
-  File "D:\py\Keyless-Sequence-Kernel-Based-Learning\experiments\synthetic\attributed_baseline_comparison.py", line 722, in run_experiment
+  File "<PROJECT_ROOT>\experiments\synthetic\attributed_baseline_comparison.py", line 722, in run_experiment
     "raw_split_directory": str(raw_split_dir.relative_to(project_root)),
                                ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-  File "C:\Users\WANG\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 490, in relative_to
+  File "<PYTHON_INSTALL>\Lib\pathlib\__init__.py", line 490, in relative_to
     raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
-ValueError: 'results\\test_gaps\\baselines\\paired-sequence-order-splits' is not in the subpath of 'D:\\py\\Keyless-Sequence-Kernel-Based-Learning'
+ValueError: 'results\\test_gaps\\baselines\\paired-sequence-order-splits' is not in the subpath of '<PROJECT_ROOT>'

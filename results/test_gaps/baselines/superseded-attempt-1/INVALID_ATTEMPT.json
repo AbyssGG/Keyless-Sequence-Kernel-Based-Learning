@@ -41,5 +41,6 @@
   "error": "ValueError: 'results\\\\test_gaps\\\\baselines\\\\paired-sequence-order-splits' is not in the subpath of the project root when calling Path.relative_to.",
   "root_cause": "The output directory remained relative while the project root was absolute.",
   "correction": "Resolve the output directory before deriving the recorded project-relative split path.",
+  "raw_output_sha256_after_local_path_redaction": "56ab712dffc9b885d5e4194cfedcb81b024fdd74db439973c1f416125e8f26db",
   "raw_output_file": "results/test_gaps/baselines/superseded-attempt-1/RAW_OUTPUT.txt"
 }
