@@ -5,8 +5,11 @@ repository.
 
 ## Unreleased
 
-- Added CC BY 4.0 for first-party documentation. First-party software source remains Apache-2.0 OR MIT. The
-  v0.0.1 Zenodo archive is unchanged.
+- Added CC BY 4.0 for first-party documentation. Removed the separate
+  research-data dedication and its notices from the current tree. Previously
+  released data remains subject to the terms in effect at release.
+  First-party software source remains Apache-2.0 OR MIT. The v0.0.1 Zenodo
+  archive is unchanged.
 
 ## 0.0.1 (2026-12-06)
 

@@ -107,7 +107,7 @@ HIP 设备枚举、显存分配、拷贝和 memset 测试通过；这不代表 R
 除非文件另有说明，当前公开源码树中的 Isvik-Team 自有软件源码采用
 Apache-2.0 OR MIT。许可证正文见 [`LICENSE-APACHE`](LICENSE-APACHE) 和
 [`LICENSE-MIT`](LICENSE-MIT)。第一方文档继续采用 Apache-2.0 OR MIT，并额外提供
-CC BY 4.0，适用范围见 [`docs/LICENSE.md`](docs/LICENSE.md)。第三方材料仍适用各自条款，详见
+CC BY 4.0，适用范围见 [`docs/LICENSE.md`](docs/LICENSE.md)。此处未为第一方科研数据指定新的通用许可。此前发布的数据仍适用发布时的条款。第三方材料仍适用各自条款，详见
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。这些条款适用于当前公开源码树，
 不适用于私有资料或此前的发行快照。
 

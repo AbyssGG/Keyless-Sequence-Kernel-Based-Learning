@@ -300,9 +300,12 @@ the internal project specification remained in effect.
 ### Update — 2026-12-07
 
 The repository subsequently selected Apache-2.0 OR MIT for first-party
-software and CC BY 4.0 for first-party documentation. GitHub pre-release `v0.0.1` and the Zenodo record are now
-available. See the current [README](../README.md),
-[`docs/LICENSE.md`](../docs/LICENSE.md) for current terms and scope.
+software, CC BY 4.0 for first-party documentation, and CC0 1.0 for first-party
+research data. GitHub pre-release `v0.0.1` and the Zenodo record are now
+available. The separate data dedication was subsequently removed from the
+current tree. Previously released data remains subject to its original terms.
+See the [README](../README.md) and [`docs/LICENSE.md`](../docs/LICENSE.md)
+for current software and documentation terms.
 
 ## Test backlog and execution workflow — 2026-12-06
 

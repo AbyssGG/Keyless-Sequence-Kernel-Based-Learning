@@ -106,7 +106,7 @@ Hardware test counts, skipped paths, failures, and device-specific artifacts are
 
 The [GitHub v0.0.1 pre-release](https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning/releases/tag/v0.0.1) is archived at the version-specific [Zenodo DOI 10.5281/zenodo.24899866](https://doi.org/10.5281/zenodo.24899866). The [concept DOI 10.5281/zenodo.24899865](https://doi.org/10.5281/zenodo.24899865) resolves to the latest Zenodo version. Zenodo created the record manually from the tag source archive after automatic archiving failed to load citation metadata. The archived record records the license in force at v0.0.1 (MIT) and contains source files; wheel packages and model weights are absent. Citation metadata is in [CITATION.cff](CITATION.cff). See [release readiness](research/RELEASE_READINESS.md) for the release record and scope.
 
-First-party software is licensed under Apache-2.0 OR MIT. First-party documentation is also offered under CC BY 4.0. Third-party materials retain their own terms. See [documentation license](docs/LICENSE.md), [Apache-2.0 license](LICENSE-APACHE), [MIT license](LICENSE-MIT), and [third-party notices](THIRD_PARTY_NOTICES.md).
+First-party software is licensed under Apache-2.0 OR MIT. First-party documentation is also offered under CC BY 4.0. No new general license is specified here for first-party research data. Previously released data remains subject to the terms in effect at release. Third-party materials retain their own terms. See the [documentation license](docs/LICENSE.md), [Apache-2.0 license](LICENSE-APACHE), [MIT license](LICENSE-MIT), and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Limitations
 
