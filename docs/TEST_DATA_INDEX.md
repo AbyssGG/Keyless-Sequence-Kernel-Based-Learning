@@ -20,6 +20,21 @@ environment, command, summary, and raw output.
 | CUDA, Python 3.14.7 / PyTorch 2.15.0+cu132 / RTX 5080, clean `main` commit `969855b` | 183 passed, 1 skipped | Post-precision-fix regression; the XPU-only test skipped. [JSON](../results/test_gaps/systematic/full-suite-main-969855b-cuda-py314.json), [raw](../results/test_gaps/systematic/full-suite-main-969855b-cuda-py314.txt) |
 | Intel XPU, Python 3.14.7 / PyTorch 2.15.0+xpu / Intel Graphics, clean `main` commit `80ed5d3` | 151 passed, 30 skipped | Post-precision-fix regression; CUDA-only cases skipped. [JSON](../results/test_gaps/systematic/full-suite-main-80ed5d3-xpu-py314.json), [raw](../results/test_gaps/systematic/full-suite-main-80ed5d3-xpu-py314.txt) |
 
+## Supplemental Windows HIP runtime check (2026-12-08)
+
+The current Windows host ran the full suite under system Python 3.13.14 and
+PyTorch 2.15.0+cu132: 184 passed and 1 XPU-only test skipped. The new
+[`test_hip_runtime.py`](../tests/test_hip_runtime.py) test passed direct HIP
+device enumeration and 4 MiB allocation/copy/memset checks using the AMD
+display driver's `amdhip64.dll`. See the [machine-readable record](../results/test_gaps/platforms/hip-runtime.json)
+and [raw full-suite output](../results/test_gaps/platforms/hip-runtime-full-suite.txt).
+
+This does not establish ROCm PyTorch support. AMD ROCm 7.2.1's `hipInfo`
+reported no ROCm-capable device; the official PyTorch ROCm wheel likewise
+reported zero devices for this Radeon 610M (`gfx1036`). The installed SDK's
+target list does not include `gfx1036`. The ROCm backend remains blocked for
+this GPU; the direct HIP API smoke is recorded separately from ROCm compute.
+
 The installed-wheel XPU forward path timed out and remains unverified.
 Details: [`CUDA_VALIDATION.md`](../research/CUDA_VALIDATION.md),
 [`XPU_VALIDATION.md`](../research/XPU_VALIDATION.md),
@@ -238,7 +253,7 @@ external benchmark dataset is required by the test suite.
 | TG-H04 | Hardware | Intel XPU classifiers | P1 | BLOCKED | [results/test_gaps/TG-H04-xpu-signature-timeout.json](../results/test_gaps/TG-H04-xpu-signature-timeout.json) |
 | TG-H05 | Hardware | Intel XPU mixed precision | P1 | BLOCKED | [results/test_gaps/TG-C05-xpu-fp16-timeout.json](../results/test_gaps/TG-C05-xpu-fp16-timeout.json) |
 | TG-H06 | Hardware | Intel XPU long-sequence performance and memory | P2 | SKIP | [results/test_gaps/TG-H06-xpu-signature-8192.json](../results/test_gaps/TG-H06-xpu-signature-8192.json); related runs in `results/test_gaps/` |
-| TG-H07 | Hardware | ROCm backend | P2 | BLOCKED | [results/test_gaps/platforms/rocm.json](../results/test_gaps/platforms/rocm.json) |
+| TG-H07 | Hardware | ROCm backend | P2 | BLOCKED | [historical inventory](../results/test_gaps/platforms/rocm.json); [current HIP/ROCm retest](../results/test_gaps/platforms/hip-runtime.json) |
 | TG-H08 | Hardware | Apple MPS backend | P2 | BLOCKED | [results/test_gaps/platforms/mps.json](../results/test_gaps/platforms/mps.json) |
 | TG-H09 | Hardware | Linux platform | P2 | BLOCKED | [results/test_gaps/platforms/linux.json](../results/test_gaps/platforms/linux.json) |
 | TG-H10 | Hardware | macOS platform | P2 | BLOCKED | [results/test_gaps/platforms/macos.json](../results/test_gaps/platforms/macos.json) |

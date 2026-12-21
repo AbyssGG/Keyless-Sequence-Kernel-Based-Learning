@@ -1,0 +1,82 @@
+{
+  "test_id": "TG-H07-HIP-API-SMOKE",
+  "status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "SKIP",
+    "BLOCKED",
+    "NOT_RUN"
+  ],
+  "status": "PASS",
+  "timestamp_utc": "2026-12-07T18:32:32Z",
+  "scope": "Direct Windows HIP runtime API smoke only. This does not establish compiled HIP kernel execution or ROCm PyTorch support.",
+  "repository_metadata": {
+    "git_metadata_available": false,
+    "git_commit": null,
+    "reason": "The current workspace snapshot has no .git directory."
+  },
+  "hip_runtime_api_smoke": {
+    "command": "python -m pytest -q tests\\test_hip_runtime.py",
+    "result": "1 passed",
+    "runtime_library": "C:\\Windows\\System32\\amdhip64.dll",
+    "runtime_library_file_version": "10.0.3592.0",
+    "hip_runtime_version_integer": 50732000,
+    "device_count": 1,
+    "device_name": "AMD Radeon(TM) 610M",
+    "device_architecture": "gfx1036",
+    "operations": {
+      "hipMalloc_4MiB": "PASS",
+      "host_to_device_copy_4MiB": "PASS",
+      "device_to_host_copy_matches": "PASS",
+      "hipMemset_4MiB": "PASS",
+      "memset_readback_matches": "PASS",
+      "hipDeviceSynchronize": "PASS",
+      "hipFree": "PASS"
+    },
+    "additional_manual_probe": {
+      "host_device_roundtrip_bytes": 1048576,
+      "device_memset_roundtrip_bytes": 4194304,
+      "result": "PASS"
+    }
+  },
+  "rocm_pytorch_probe": {
+    "status": "BLOCKED",
+    "python": "3.12.13",
+    "torch": "2.9.1+rocm7.2.1",
+    "hip_runtime": "7.2.53211-158bd99533",
+    "torch_cuda_is_available": false,
+    "torch_device_count": 0,
+    "hipInfo_result": "HIP API error 0100: no ROCm-capable device is detected",
+    "offload_arch_result": "gfx1036",
+    "rocm_sdk_version": "7.2.1",
+    "rocm_sdk_targets": [
+      "gfx1100",
+      "gfx1201",
+      "gfx1151",
+      "gfx1150",
+      "gfx1200",
+      "gfx1101",
+      "gfx1102"
+    ],
+    "gfx1036_in_sdk_targets": false,
+    "sdk_self_test": "25 tests run; OK, 1 Linux-only symlink test skipped. This validates SDK packaging, not GPU execution."
+  },
+  "full_suite": {
+    "command": "python -m pytest -q",
+    "python": "3.13.14",
+    "torch": "2.15.0+cu132",
+    "cuda_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "summary": "184 passed, 1 skipped in 27.48s",
+    "skip": "Intel XPU is not available in this PyTorch environment.",
+    "warnings": [
+      "AnyIO pytest plugin uses a deprecated pytest API.",
+      "NumPy is not installed in the system Python 3.13 user site."
+    ]
+  },
+  "evidence": {
+    "test_file": "tests/test_hip_runtime.py",
+    "test_file_sha256": "d49f5c540c7acc1cdd90175d57ec845440f389596171427f7cbecbf400296c6f",
+    "full_suite_raw_output": "results/test_gaps/platforms/hip-runtime-full-suite.txt",
+    "full_suite_raw_output_sha256": "bb2faff6a8add7ddf914777e5f374a7c615e2308d4fa0811a24f5a7cb8e29511"
+  }
+}

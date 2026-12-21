@@ -75,13 +75,18 @@ logits = model(token_ids, lengths)
 
 ## 验证概况
 
-截至 2026-12-06，记录的完整测试套件结果如下：
+截至 2026-12-08，记录的完整测试套件结果如下：
 
 | 环境 | 结果 | 范围 |
 | --- | --- | --- |
 | CPU，PyTorch 2.15.0+cpu | 148 项通过，31 项跳过 | 跳过项为加速设备专用测试。 |
 | CUDA，PyTorch 2.15.0+cu132 | 181 项通过，1 项跳过 | 在一块 NVIDIA GeForce RTX 5080 上执行。 |
+| 当前本机 CUDA + HIP API，Python 3.13.14 / PyTorch 2.15.0+cu132 | 184 项通过，1 项跳过 | RTX 5070 Laptop；包含 Radeon 610M 的 HIP 设备内存 smoke，Intel XPU 测试跳过。[原始输出](results/test_gaps/platforms/hip-runtime-full-suite.txt) |
 | Intel XPU，PyTorch 2.15.0+xpu | 149 项通过，30 项跳过 | 仅验证截断路径签名核心。 |
+
+HIP 设备枚举、显存分配、拷贝和 memset 测试通过；这不代表 ROCm PyTorch
+可用。AMD ROCm 7.2.1 / PyTorch 在 Radeon 610M（gfx1036）上检测到 0 个设备。
+详见[HIP 运行时测试记录](results/test_gaps/platforms/hip-runtime.json)。
 
 这些测试不能证明模型质量或速度优势。已测学习与性能实验规模较小，并使用
 合成数据。跳过项和硬件限制见[测试覆盖记录](research/TEST_COVERAGE.md)。
