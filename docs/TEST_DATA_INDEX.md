@@ -35,7 +35,7 @@ Details: [`CUDA_VALIDATION.md`](../research/CUDA_VALIDATION.md),
 | Dependency and secret inventory | PASS with scoped exception | [Latest audit record](../results/test_gaps/security-inventory-review-checkpoint.json) retains the raw Black advisory, records its reviewed GitHub Action-only scope, scans the current tree, and validates the environment SBOM. See [security audit](../research/SECURITY_AUDIT.md). |
 | Environment SBOM | Generated | [CycloneDX JSON](../research/sbom/kskbl-python314-cpu-dev-test-checkpoint.cdx.json), SHA-256 `cc16c9130d4d5139b84f3680f7f69339e9cbcfc19bf825d70cea9005d94ede32`; it describes the local development/test environment, not a release artifact. |
 
-The full-suite reruns used commit `402949da3cd1552812035939f8277b6157f8d644` with a dirty worktree. They contain exact Python source hashes and per-environment software/hardware metadata. The package build and security audit also used dirty worktrees. A clean-commit replay and clean-source package build remain open under TG-R01.
+The four environment reruns used commit `402949da3cd1552812035939f8277b6157f8d644` with a dirty worktree and contain exact Python source hashes plus per-environment software/hardware metadata. TG-R01 then passed from clean commit `85e033f021ac696178cd2cb8d757e0143d2b8cb1`: [Python 3.10.11/PyTorch 2.2.2 replay JSON](../results/test_gaps/reproducibility/clean-replay-python310-torch22.json) and [raw output](../results/test_gaps/reproducibility/clean-replay-python310-torch22.txt). The package build and security audit records still identify their dirty worktrees; a clean-source package build remains a release-readiness follow-up.
 
 ## Test modules
 
@@ -75,11 +75,11 @@ external benchmark dataset is required by the test suite.
 
 | Status | Groups |
 | --- | ---: |
-| PASS | 3 |
+| PASS | 4 |
 | FAIL | 2 |
 | SKIP | 13 |
 | BLOCKED | 20 |
-| NOT_RUN | 16 |
+| NOT_RUN | 15 |
 
 `PASS` means the complete registered acceptance criteria passed. `FAIL` retains an executed counterexample. `SKIP` retains an explicit resource/scope boundary. `BLOCKED` includes missing platform/dependency conditions and bounded timeouts. `NOT_RUN` means no execution was recorded. None is silently converted to a pass. See [`TEST_EXECUTION_WORKFLOW.md`](../research/TEST_EXECUTION_WORKFLOW.md) for the run-record contract and [`ARTIFACT_MANIFEST.csv`](../results/test_gaps/ARTIFACT_MANIFEST.csv) for SHA-256 hashes and metadata of every JSON/raw text artifact in `results/test_gaps/`.
 
@@ -138,7 +138,7 @@ external benchmark dataset is required by the test suite.
 | TG-D01 | Deployment | OpenVINO export and inference | P3 | SKIP | Next: `results/test_gaps/deployment/openvino.json` |
 | TG-D02 | Deployment | ONNX export and inference | P3 | SKIP | Next: `results/test_gaps/deployment/onnx.json` |
 | TG-D03 | Deployment | Intel NPU validation | P3 | BLOCKED | Next: `results/test_gaps/deployment/intel_npu.json` |
-| TG-R01 | Reproducibility | Clean-commit benchmark replay | P1 | NOT_RUN | Next: `results/test_gaps/reproducibility/clean_replay.json` |
+| TG-R01 | Reproducibility | Clean-commit benchmark replay | P1 | PASS | [results/test_gaps/reproducibility/clean-replay-python310-torch22.json](../results/test_gaps/reproducibility/clean-replay-python310-torch22.json) |
 
 The current overall result is mixed: CPU, CUDA, and XPU full pytest suites passed; registered numeric-stability and CUDA BF16 parity cases failed their frozen tolerances; XPU LogSignature/E2/masked/classifier/mixed-precision paths remain blocked by bounded timeouts. Each is retained as its own artifact.
 

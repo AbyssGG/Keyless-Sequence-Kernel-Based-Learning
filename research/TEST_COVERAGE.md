@@ -11,7 +11,7 @@ The following latest full pytest suites ran on 2026-12-07 after the PSD diagnost
 | Python 3.14.7, PyTorch 2.15.0+cu132, RTX 5080 | 182 passed, 1 skipped | [record](../results/test_gaps/review-full-suite-cuda.json), [raw output](../results/test_gaps/review-full-suite-cuda.txt) |
 | Python 3.14.7, PyTorch 2.15.0+xpu, Intel Graphics | 150 passed, 30 skipped | [record](../results/test_gaps/review-full-suite-xpu.json), [raw output](../results/test_gaps/review-full-suite-xpu.txt) |
 
-The Python 3.10 run verifies the declared Python floor with PyTorch 2.2.2. Accelerator skips in CPU environments and CUDA-only skips in XPU are not passes for those devices. These reruns used commit `402949da3cd1552812035939f8277b6157f8d644` with the worktree dirty; each JSON record includes source hashes and exact runtime metadata. TG-R01 remains open for a clean-commit replay. The new GitHub Actions workflow has not run remotely.
+The Python 3.10 run verifies the declared Python floor with PyTorch 2.2.2. Accelerator skips in CPU environments and CUDA-only skips in XPU are not passes for those devices. These four reruns used commit `402949da3cd1552812035939f8277b6157f8d644` with the worktree dirty; each JSON record includes source hashes and exact runtime metadata. TG-R01 subsequently passed in a clean worktree at commit `85e033f021ac696178cd2cb8d757e0143d2b8cb1` (149 passed, 31 skipped); see the [clean replay](../results/test_gaps/reproducibility/clean-replay-python310-torch22.json). The new GitHub Actions workflow has not run remotely.
 
 ## Correctness gaps TG-C01–TG-C07
 
@@ -63,6 +63,6 @@ The CUDA study recorded six small models on one RTX 5080. It found the tiny GRU 
 - **TG-A01–A05 — SKIP/NOT_RUN:** no formal KSKBL core mechanism set is admitted; candidate-specific ablations cannot yet be scoped. Initialization and sequence-length protocols were also not frozen.
 - **TG-G01–G04 — SKIP:** there is no autoregressive generation API, decode state or cache.
 - **TG-D01/D02 — SKIP:** no stable export target or deployment protocol is admitted. **TG-D03 — BLOCKED:** no Intel NPU target/runtime is available.
-- **TG-R01 — NOT_RUN:** a clean committed replay has not been performed. Current results were recorded with a dirty worktree; the replay remains after review/commit.
+- **TG-R01 — PASS:** the complete CPU suite replayed from clean commit `85e033f021ac696178cd2cb8d757e0143d2b8cb1` under Python 3.10.11/PyTorch 2.2.2. CUDA raw-record replay remains a separate follow-up. [Record](../results/test_gaps/reproducibility/clean-replay-python310-torch22.json).
 
 The complete 54-group status register is [`TEST_GAP_REGISTER.csv`](TEST_GAP_REGISTER.csv); test/data link index is [`docs/TEST_DATA_INDEX.md`](../docs/TEST_DATA_INDEX.md). Failure, timeout, skip and not-run evidence remains distinct. No missing platform or interface is represented as a successful test.
