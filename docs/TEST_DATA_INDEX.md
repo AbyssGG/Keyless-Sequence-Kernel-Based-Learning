@@ -15,6 +15,7 @@ environment, command, summary, and raw output.
 
 | Environment | Full suite | Scope boundary |
 | --- | --- | --- |
+| CPU, Python 3.14.7 / PyTorch 2.15.0+cpu, clean `main` commit `52b13cc` | 149 passed, 31 skipped | Replayed after the registered ablation runner and evidence changes; 30 CUDA and 1 XPU cases skipped because those backends are unavailable in this environment. [JSON](../results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.json), [raw](../results/test_gaps/systematic/full-suite-main-52b13cc-cpu-py314.txt) |
 | CPU, Python 3.14.7 / PyTorch 2.15.0+cpu | 149 passed, 31 skipped | Accelerator-only cases skipped. [JSON](../results/test_gaps/review-full-suite-cpu-py314.json), [raw](../results/test_gaps/review-full-suite-cpu-py314.txt) |
 | CPU, Python 3.10.11 / PyTorch 2.2.2+cpu | 149 passed, 31 skipped | Declared Python floor and PyTorch 2.2.2 minimum tested together; accelerator-only cases skipped. [JSON](../results/test_gaps/review-full-suite-cpu-py310-torch2.json), [raw](../results/test_gaps/review-full-suite-cpu-py310-torch2.txt) |
 | CUDA, Python 3.14.7 / PyTorch 2.15.0+cu132 / RTX 5080 | 182 passed, 1 skipped | Skipped case requires Intel XPU. [JSON](../results/test_gaps/review-full-suite-cuda.json), [raw](../results/test_gaps/review-full-suite-cuda.txt) |
