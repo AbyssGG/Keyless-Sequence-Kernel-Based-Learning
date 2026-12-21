@@ -430,6 +430,32 @@ distinct algorithm. E4 is an attributed experimental adaptation with
 potential overlap. See the [E4 record](../research/candidates/E4_RECURSIVE_TENSORSKETCH_STATE.md)
 and [raw results](../results/recursive_signature3_tensorsketch.json).
 
+### 9.5 Registered learning capability diagnostics
+
+A frozen three-seed CPU protocol evaluated delayed recall (TG-L03), long-range
+cue dependency (TG-L04), state tracking with a held-out adjacent event order
+(TG-L05), and controlled key-value retrieval (TG-L06). It compared the
+depth-two signature classifier (128 trainable parameters) with a GRU (1,154
+parameters) under the same task splits, 40 epochs, and no hyperparameter
+search. The following values are mean accuracy ± sample standard deviation
+over three seeds for selected held-out conditions:
+
+| Task condition | Depth-two signature | GRU | Deterministic input rule |
+| --- | ---: | ---: | ---: |
+| TG-L03, delay 32 | 0.549 ± 0.032 | 0.524 ± 0.022 | Count/frequency 0.667 ± 0.036; exact lookup 1.000 ± 0.000 |
+| TG-L04, distance 128 | 0.698 ± 0.184 | 0.691 ± 0.535 | First-cue read 1.000 ± 0.000 |
+| TG-L05, length 32 with held-out (TOGGLE, SET1) order | 0.503 ± 0.016 | 1.000 ± 0.000 | Finite-state rule 1.000 ± 0.000 |
+| TG-L06, load 8 and 64 intervening distractor tokens | 0.528 ± 0.039 | 0.604 ± 0.110 | Count/frequency 0.667 ± 0.028; exact lookup 1.000 ± 0.000 |
+
+The input-rule references parse the tokens and do not use generated labels.
+They are deterministic task solutions rather than learned-model controls.
+The signature and GRU parameter budgets differ substantially, and these
+synthetic classification diagnostics do not support a general capability,
+quality, or efficiency ranking. Their protocol, per-seed outcomes, split
+hashes, raw data, and scope limits are in the
+[test/data index](TEST_DATA_INDEX.md) and
+[machine-readable record](../results/test_gaps/learning/registered-learning.json).
+
 ## 10. Performance and hardware interpretation
 
 The CUDA core benchmark measured 24 conditions across four feature cores,

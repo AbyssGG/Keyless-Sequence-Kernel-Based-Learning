@@ -37,6 +37,19 @@ Details: [`CUDA_VALIDATION.md`](../research/CUDA_VALIDATION.md),
 
 The four environment reruns used commit `402949da3cd1552812035939f8277b6157f8d644` with a dirty worktree and contain exact Python source hashes plus per-environment software/hardware metadata. TG-R01 then passed from clean commit `85e033f021ac696178cd2cb8d757e0143d2b8cb1`: [Python 3.10.11/PyTorch 2.2.2 replay JSON](../results/test_gaps/reproducibility/clean-replay-python310-torch22.json) and [raw output](../results/test_gaps/reproducibility/clean-replay-python310-torch22.txt). The latest wheel/sdist build also passed from clean commit `0ad1256e995bc4a3a3c77c55053486efabaf73f9`; the dependency/secret audit remains a dirty-tree local-environment scan, not a release artifact audit.
 
+## Registered synthetic learning diagnostics
+
+TG-L03–L06 were executed under the frozen [protocol](../research/protocols/TG-L03-L06_LEARNING_TASKS.md) from clean commit `9c8eb74c40c26924c7689f65e404b4de527b7c5c`. The run used CPU only, Python 3.14.7, PyTorch 2.15.0+cpu, Intel Core Ultra 7 270K Plus (24 cores), one PyTorch intra-op thread, and seeds 20261231–20261233. The command was `python -m experiments.synthetic.registered_learning_capabilities --output-prefix results/test_gaps/learning/registered-learning`. All 24 task/model/seed runs completed with finite metrics; all 36 serialized split hashes were independently checked against the three raw split files. The [machine-readable record](../results/test_gaps/learning/registered-learning.json) includes per-seed train/validation/test results, exact configuration, source hashes, parameter counts, update counts, gradient norms, wall times, and token-derived controls. Raw splits: [seed 20261231](../results/test_gaps/learning/registered-learning-raw-seed-20261231.json), [seed 20261232](../results/test_gaps/learning/registered-learning-raw-seed-20261232.json), [seed 20261233](../results/test_gaps/learning/registered-learning-raw-seed-20261233.json).
+
+| Gap and selected held-out condition | Depth-two signature, mean accuracy ± sample SD | GRU, mean accuracy ± sample SD | Input-rule reference, mean accuracy ± sample SD |
+| --- | ---: | ---: | ---: |
+| TG-L03, delay 32 | 0.549 ± 0.032 | 0.524 ± 0.022 | Count/frequency 0.667 ± 0.036; exact lookup 1.000 ± 0.000 |
+| TG-L04, distance 128 | 0.698 ± 0.184 | 0.691 ± 0.535 | First-cue read 1.000 ± 0.000 |
+| TG-L05, length 32 with held-out (TOGGLE, SET1) order | 0.503 ± 0.016 | 1.000 ± 0.000 | Finite-state rule 1.000 ± 0.000 |
+| TG-L06, load 8 and 64 distractor tokens | 0.528 ± 0.039 | 0.604 ± 0.110 | Count/frequency 0.667 ± 0.028; exact lookup 1.000 ± 0.000 |
+
+The models have 128 and 1,154 trainable parameters respectively; this is not a parameter-matched comparison. Exact lookup, cue read, and finite-state controls are deterministic rules over input tokens, not learned models. `PASS` records completion of the frozen diagnostic, not successful learning, generalization, or superiority. The first run with target-derived controls and the intermediate TG-L05 run without a held-out event order are preserved as [superseded control-leak evidence](../results/test_gaps/learning/superseded-control-leak/VALIDITY.md) and [partial-scope evidence](../results/test_gaps/learning/superseded-no-order-holdout/VALIDITY.md); neither is counted as a passing result.
+
 ## Test modules
 
 The current tests use small generated tensors and synthetic tasks. No
@@ -75,11 +88,11 @@ external benchmark dataset is required by the test suite.
 
 | Status | Groups |
 | --- | ---: |
-| PASS | 4 |
+| PASS | 8 |
 | FAIL | 2 |
 | SKIP | 13 |
 | BLOCKED | 20 |
-| NOT_RUN | 15 |
+| NOT_RUN | 11 |
 
 `PASS` means the complete registered acceptance criteria passed. `FAIL` retains an executed counterexample. `SKIP` retains an explicit resource/scope boundary. `BLOCKED` includes missing platform/dependency conditions and bounded timeouts. `NOT_RUN` means no execution was recorded. None is silently converted to a pass. See [`TEST_EXECUTION_WORKFLOW.md`](../research/TEST_EXECUTION_WORKFLOW.md) for the run-record contract and [`ARTIFACT_MANIFEST.csv`](../results/test_gaps/ARTIFACT_MANIFEST.csv) for SHA-256 hashes and metadata of every JSON/raw text artifact in `results/test_gaps/`.
 
@@ -109,10 +122,10 @@ external benchmark dataset is required by the test suite.
 | TG-P15 | Performance | Training and activation-memory sweep | P1 | SKIP | [results/test_gaps/TG-P13-P15-phase8-cuda-current.json](../results/test_gaps/TG-P13-P15-phase8-cuda-current.json) |
 | TG-L01 | Learning | Sequence Copy | P1 | NOT_RUN | Next: `results/test_gaps/sequence_copy.json` |
 | TG-L02 | Learning | Selective Copy | P1 | NOT_RUN | Next: `results/test_gaps/selective_copy.json` |
-| TG-L03 | Learning | Delayed Recall | P1 | NOT_RUN | Next: `results/test_gaps/delayed_recall.json` |
-| TG-L04 | Learning | Long-range dependency | P1 | NOT_RUN | Next: `results/test_gaps/long_range_dependency.json` |
-| TG-L05 | Learning | State tracking | P1 | NOT_RUN | Next: `results/test_gaps/state_tracking.json` |
-| TG-L06 | Learning | Information retrieval | P1 | NOT_RUN | Next: `results/test_gaps/information_retrieval.json` |
+| TG-L03 | Learning | Delayed Recall | P1 | PASS | [registered run](../results/test_gaps/learning/registered-learning.json); [protocol](../research/protocols/TG-L03-L06_LEARNING_TASKS.md) |
+| TG-L04 | Learning | Long-range dependency | P1 | PASS | [registered run](../results/test_gaps/learning/registered-learning.json); [protocol](../research/protocols/TG-L03-L06_LEARNING_TASKS.md) |
+| TG-L05 | Learning | State tracking | P1 | PASS | [registered run](../results/test_gaps/learning/registered-learning.json); [held-out order protocol](../research/protocols/TG-L03-L06_LEARNING_TASKS.md) |
+| TG-L06 | Learning | Information retrieval | P1 | PASS | [registered run](../results/test_gaps/learning/registered-learning.json); [protocol](../research/protocols/TG-L03-L06_LEARNING_TASKS.md) |
 | TG-L07 | Learning | Synthetic language modeling | P2 | SKIP | Next: `results/test_gaps/synthetic_language_modeling.json` |
 | TG-A01 | Ablation | Mechanism-removal ablations | P1 | SKIP | Next: `results/test_gaps/ablations/mechanism_removal.json` |
 | TG-A02 | Ablation | State-dimension ablation | P1 | SKIP | Next: `results/test_gaps/ablations/state_dimension.json` |
