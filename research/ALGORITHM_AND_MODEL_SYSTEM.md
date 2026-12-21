@@ -107,6 +107,16 @@ and mixed-precision failures are recorded in `TEST_COVERAGE.md`; any future
 accumulator or precision change requires a new frozen reference comparison
 and regression record.
 
+The frozen CPU TG-C04 run at `path_dim=3`, `L=256` found 13 of 20 float32
+outputs/states/gradients outside elementwise `atol=1e-5`, `rtol=5e-4`
+acceptance (gradient `rtol=2e-3`); all measured tensors remained finite. Most
+misses were output comparisons, including scale-1 random and cancellation
+paths, so the evidence does not support a general float32 parity guarantee at
+that horizon. The 80-case follow-up is exploratory and does not replace the
+frozen failure. Use float64 only where the selected backend and workload have
+been separately validated; this repository does not currently claim a
+scale/horizon-independent numerical-accuracy envelope.
+
 ## Maintenance labels
 
 - **Reference / attributed:** exact truncated signature and step-two
