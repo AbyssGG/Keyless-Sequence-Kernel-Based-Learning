@@ -788,6 +788,11 @@ def main() -> None:
     if "AUDIT preflight " not in log_contents:
         report = preflight(candidates, matrix)
         append_log("AUDIT preflight " + " ".join(f"{key}={value}" for key, value in report.items()))
+    if args.phase in ("confirmatory", "all"):
+        # Recalculate queued ETAs at the actual start/resume time. Pilot
+        # audits and checkpointing can take long enough to make an earlier
+        # queue estimate stale before confirmatory execution begins.
+        update_confirmatory_etas(candidates)
 
     selected: list[dict[str, Any]] = []
     for item in candidates:
