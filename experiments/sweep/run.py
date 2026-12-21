@@ -374,12 +374,24 @@ class WorkingSetSampler:
     def _sample(self) -> int:
         if sys.platform != "win32":
             raise OSError("working-set sampler is implemented for Windows")
+        from ctypes import wintypes
+
         counters = self._Counters()
         counters.cb = ctypes.sizeof(self._Counters)
-        handle = ctypes.windll.kernel32.GetCurrentProcess()
-        ok = ctypes.windll.psapi.GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.cb)
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        psapi = ctypes.WinDLL("psapi", use_last_error=True)
+        get_current_process = kernel32.GetCurrentProcess
+        get_current_process.argtypes = []
+        get_current_process.restype = wintypes.HANDLE
+        get_process_memory_info = psapi.GetProcessMemoryInfo
+        get_process_memory_info.argtypes = [
+            wintypes.HANDLE, ctypes.POINTER(self._Counters), wintypes.DWORD,
+        ]
+        get_process_memory_info.restype = wintypes.BOOL
+        handle = get_current_process()
+        ok = get_process_memory_info(handle, ctypes.byref(counters), counters.cb)
         if not ok:
-            raise ctypes.WinError()
+            raise ctypes.WinError(ctypes.get_last_error())
         return int(counters.WorkingSetSize)
 
     def _loop(self) -> None:

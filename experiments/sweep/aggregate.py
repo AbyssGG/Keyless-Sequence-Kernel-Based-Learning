@@ -134,6 +134,7 @@ def rebuild() -> dict[str, Any]:
             "training_config": json.dumps(record.get("training_config"), ensure_ascii=False, sort_keys=True),
             "dataset_config": json.dumps(record.get("dataset_config"), ensure_ascii=False, sort_keys=True),
             "method_details": json.dumps(record.get("method_details"), ensure_ascii=False, sort_keys=True) if record.get("method_details") is not None else None,
+            "missing_metric_reasons": json.dumps(record.get("missing_metric_reasons"), ensure_ascii=False, sort_keys=True),
             "status": record.get("status", "PENDING"), "reason": record.get("reason"),
             "skip_code": record.get("skip_code"),
             "started_at": record.get("started_at"), "finished_at": record.get("finished_at"),
@@ -157,6 +158,7 @@ def rebuild() -> dict[str, Any]:
     eligible = sum(1 for item in candidates if method_support(item, matrix)[0] is None)
     skip_reasons = Counter()
     failure_reasons = Counter()
+    missing_metric_reasons = Counter()
     group_keys = set()
     for item in candidates:
         key = (item["experiment_phase"], item["method"], item["order"], item["width"], item["binding_count"])
@@ -167,6 +169,10 @@ def rebuild() -> dict[str, Any]:
         elif record.get("status") == "FAILED":
             detail = record.get("error_details") or {}
             failure_reasons[str(detail.get("type") or record.get("reason") or "UNSPECIFIED")] += 1
+        elif record.get("status") == "COMPLETED":
+            for metric, reason in (record.get("missing_metric_reasons") or {}).items():
+                if record.get(metric) is None and reason:
+                    missing_metric_reasons[(metric, str(reason))] += 1
 
     complete = (
         len(candidates) == int(matrix["plan_counts"]["total"])
@@ -218,6 +224,12 @@ def rebuild() -> dict[str, Any]:
         lines.extend(f"| {reason} | {count} |" for reason, count in sorted(failure_reasons.items()))
     else:
         lines.append("| none | 0 |")
+    lines += ["", "## Missing measurement reasons", "", "| Metric | Reason | Count |", "|---|---|---:|"]
+    if missing_metric_reasons:
+        lines.extend(f"| {metric} | {reason} | {count} |"
+                     for (metric, reason), count in sorted(missing_metric_reasons.items()))
+    else:
+        lines.append("| none | none | 0 |")
     lines += [
         "", "## Configuration statistics", "",
         "Pilot and confirmatory samples are summarized separately. SD is sample standard deviation; 95% CI uses a two-sided t interval (normal approximation for df > 29). Per-seed measurements and matched order deltas are in `results.csv`.",
