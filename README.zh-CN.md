@@ -112,7 +112,7 @@ CC BY 4.0，适用范围见 [`docs/LICENSE.md`](docs/LICENSE.md)。第三方材�
 引用元数据见 [CITATION.cff](CITATION.cff)。
 
 GitHub 自动归档因无法读取引用元数据而失败。Zenodo 记录由 v0.0.1 GitHub
-标签源码包手动创建，归档记录采用 MIT 许可。本次后续添加的文档与数据条款不改变
+标签源码包手动创建，归档记录记载了 v0.0.1 时有效的许可（MIT）。本次后续添加的文档与数据条款不改变
 已归档的 `v0.0.1` 快照。
 
 由 Isvik-Team 开发。
