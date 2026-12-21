@@ -32,10 +32,11 @@ BATCH_SIZE = 64
 SIGNATURE_LR = 0.03
 GRU_LR = 0.01
 VOCAB_SIZE = 16
+HELD_OUT_STATE_ORDER = (3, 2)
 TRAIN_BUCKETS = {
     "TG-L03": ("delay_2", "delay_8"),
     "TG-L04": ("distance_8", "distance_32"),
-    "TG-L05": ("length_8", "length_16"),
+    "TG-L05": ("length_8_seen", "length_16_seen"),
     "TG-L06": tuple(
         f"load{load}_distance{distance}"
         for load in (2, 4)
@@ -45,7 +46,11 @@ TRAIN_BUCKETS = {
 TEST_BUCKETS = {
     "TG-L03": ("delay_2", "delay_8", "delay_32"),
     "TG-L04": ("distance_8", "distance_32", "distance_128"),
-    "TG-L05": ("length_8", "length_16", "length_32"),
+    "TG-L05": tuple(
+        f"length_{length}_{order}"
+        for length in (8, 16, 32)
+        for order in ("seen", "heldout")
+    ),
     "TG-L06": tuple(
         f"load{load}_distance{distance}"
         for load in (2, 4, 8)
@@ -98,6 +103,16 @@ def _parse_condition(task_id: str, condition: str) -> tuple[int, ...]:
         return (int(condition.split("_")[1]),)
     parts = condition.split("_")
     return (int(parts[0][4:]), int(parts[1][8:]))
+
+
+def _state_condition(condition: str) -> tuple[int, str]:
+    """Return sequence length and frozen event-order split label."""
+    parts = condition.split("_")
+    if len(parts) != 3 or parts[0] != "length":
+        raise ValueError(f"invalid TG-L05 condition: {condition}")
+    if parts[2] not in ("seen", "heldout"):
+        raise ValueError(f"invalid TG-L05 order split: {condition}")
+    return int(parts[1]), parts[2]
 
 
 def _baseline_controls(
@@ -185,8 +200,15 @@ def _state_example(
     condition: str,
     rng: random.Random,
 ) -> Example:
-    (length,) = _parse_condition("TG-L05", condition)
-    events = tuple(rng.choice((1, 2, 3)) for _ in range(length))
+    length, order_split = _state_condition(condition)
+    while True:
+        events = tuple(rng.choice((1, 2, 3)) for _ in range(length))
+        has_heldout_order = any(
+            events[index : index + 2] == HELD_OUT_STATE_ORDER
+            for index in range(len(events) - 1)
+        )
+        if (order_split == "heldout") == has_heldout_order:
+            break
     state = 0
     transitions = 0
     for event in events:
@@ -198,7 +220,7 @@ def _state_example(
         else:
             state = 1 - state
         transitions += int(state != previous)
-    bucket = f"length_{length}_changes_{transitions}"
+    bucket = f"{condition}_changes_{transitions}"
     return Example(
         events,
         state,
@@ -323,6 +345,16 @@ def _validate_splits(task_id: str, splits: dict[str, list[Example]]) -> None:
                 raise ValueError(
                     f"{task_id}: reference rule disagrees with target label"
                 )
+            if task_id == "TG-L05":
+                _, order_split = _state_condition(example.condition)
+                has_heldout_order = any(
+                    example.tokens[index : index + 2] == HELD_OUT_STATE_ORDER
+                    for index in range(len(example.tokens) - 1)
+                )
+                if (order_split == "heldout") != has_heldout_order:
+                    raise ValueError(
+                        "TG-L05 sequence does not match its order split"
+                    )
             seen.add(example.tokens)
 
 
@@ -627,7 +659,7 @@ def run_experiment(output_prefix: Path) -> dict[str, Any]:
             "No accuracy threshold or KSKBL-over-baseline superiority claim was preregistered.",
             "L01 sequence copy and L02 selective copy are not covered by this classification-only script.",
             "The measured GRU and signature models have different parameter counts.",
-            "TG-L05 transition-count strata are reported as generated and may be class-imbalanced.",
+            "TG-L05 length-by-order-by-transition strata are reported as generated and may be class-imbalanced.",
         ],
     }
 
