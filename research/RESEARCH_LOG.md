@@ -1,5 +1,18 @@
 # Research log
 
+## Clean-main full-suite replay — 2026-12-07
+
+Reran the full pytest suite after adding the registered learning scripts and
+records. Clean commit `f8c123fa47f881eb76b4e65241f38d7bfedbdcc6` passed 149
+tests with 31 accelerator-specific skips on Windows 11, Intel Core Ultra 7
+270K Plus (24 cores), Python 3.14.7, PyTorch 2.15.0+cpu, NumPy 2.5.5, and
+psutil 7.2.2. The recorded command was `python -m pytest -q`; no process-wide
+seed was imposed. The [JSON record](../results/test_gaps/reproducibility/clean-main-cpu-py314.json)
+contains source hashes and environment details; the [raw output](../results/test_gaps/reproducibility/clean-main-cpu-py314.txt)
+retains the exact pytest summary. CUDA and XPU were unavailable in this
+environment; their separately recorded runs remain the applicable device
+evidence.
+
 ## Registered sequence-copy diagnostics — 2026-12-07
 
 Executed TG-L01/L02 under the frozen
