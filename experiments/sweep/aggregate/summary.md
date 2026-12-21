@@ -20,23 +20,28 @@
 - Repository URL: https://github.com/AbyssGG/Keyless-Sequence-Kernel-Based-Learning.git
 - Research branch: main (remote default: main)
 - Initial SHA: d9cbbc06618533a228d63f2ba3f3b5eb48267429
-- Local HEAD SHA: f4dae63dc9373bceebaf525c1aad2bb76ab0804d
-- Remote default-branch SHA: f4dae63dc9373bceebaf525c1aad2bb76ab0804d
+- Final data delivery SHA: 930f7a89b497c795d0df3d03b9d22988030f1c75
+- Final verified repository SHA at audit: 930f7a89b497c795d0df3d03b9d22988030f1c75
+- Local HEAD SHA: 930f7a89b497c795d0df3d03b9d22988030f1c75
+- Remote default-branch SHA: 930f7a89b497c795d0df3d03b9d22988030f1c75
 - Remote verification: MATCH (local HEAD compared with live origin default branch).
 - Added files since initial SHA: 4586
-- Modified files since initial SHA: 3
+- Modified files since initial SHA: 7
 - Deleted files since initial SHA: 0
 - Unauthorized changes: 0
 - Unauthorized deleted files: 0
 - Other researcher commits since initial SHA: 2
 - Commits on remote after local HEAD: 0
 - Experiment execution SHAs: 89b471d5f6927a9eeee65904299bb23e874abb43, ada453045b5a83b252d112242f5041a1326f14e3, f04be1b88e947de265a69b200f4bb307a78c36b5
-- Verified pushed SHAs: 89b471d5f6927a9eeee65904299bb23e874abb43, ada453045b5a83b252d112242f5041a1326f14e3, f04be1b88e947de265a69b200f4bb307a78c36b5
+- Verified pushed SHAs: 4dfcb29d00e0e7d1e524fccb7f1998c6a1099590, 89b471d5f6927a9eeee65904299bb23e874abb43, 930f7a89b497c795d0df3d03b9d22988030f1c75, ada453045b5a83b252d112242f5041a1326f14e3, f04be1b88e947de265a69b200f4bb307a78c36b5, f4dae63dc9373bceebaf525c1aad2bb76ab0804d
 
 ## Skip reason distribution
 
 | Reason | Count |
 |---|---:|
+| DIM_GT_H | 65 |
+| METHOD_UNSUPPORTED | 689 |
+| OTHER | 3432 |
 
 ## Data audit findings
 
@@ -54,9 +59,6 @@
 ## Remote commits after local HEAD
 
 - None
-| DIM_GT_H | 65 |
-| METHOD_UNSUPPORTED | 689 |
-| OTHER | 3432 |
 
 ## Failure reason distribution
 
