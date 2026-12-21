@@ -176,12 +176,14 @@ model or deployment interface.
 
 The registered baseline run TG-P07–P09 is complete with scoped CPU evidence;
 its three JSON records, protocol, failed-attempt retention, coverage and
-provenance are linked in `docs/TEST_DATA_INDEX.md`. The register currently has
-17 PASS, 4 FAIL, 13 SKIP, 20 BLOCKED, and 0 NOT_RUN groups. The initial status
-tables above remain the inventory-time snapshot; current statuses are governed
-by the test register and the dated research log. TG-P12, TG-A01, TG-A03, and TG-A04 completed under frozen protocols. A02 is reclassified FAIL for its changing readout width, and A05 has a preserved capacity failure; both revised runs are pending. Full host-only,
-blocked-device, and non-test portions of the five systems remain under review.
+provenance are linked in `docs/TEST_DATA_INDEX.md`. The initial status tables
+above remain the inventory-time snapshot; current statuses are governed by
+the test register and dated research log. TG-P12 and TG-A01–A04 have completed
+with scoped records; TG-A02 retains two failed attempts and one passing,
+post-result exploratory rerun. TG-A05's infeasible first attempt is preserved;
+its corrected capacity-bounded run is next. Full host-only, blocked-device,
+and non-test portions of the five systems remain under review.
 
 ### Ablation evidence correction — 2026-12-07
 
-TG-A02's first fixed-readout attempt is reclassified `FAIL`: its projection was not a registered persistent buffer, so buffer accounting was zero and serialization omitted the projection. Protocol revision 1.3 adds an explicit invariant and schedules a fresh post-result exploratory run. TG-A05's infeasible initial attempt remains `FAIL`; its corrected capacity-bounded protocol remains pending execution. Preserve both historical attempts in the manifest and do not upgrade either until the corrected run itself meets the recorded checks.
+TG-A02's first fixed-readout attempt is `FAIL`: its projection was not a registered persistent buffer, so buffer accounting was zero and serialization omitted the projection. Protocol revision 1.3 adds explicit invariants; the fresh post-result exploratory run passed with fixed readout width and persistent buffer evidence. TG-A05's infeasible initial attempt remains `FAIL`; its corrected capacity-bounded protocol remains pending execution. Historical attempts stay in the manifest.

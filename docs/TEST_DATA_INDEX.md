@@ -139,15 +139,15 @@ splits. These small CPU diagnostics have no minimum-accuracy criterion.
 | Gap | Completed measurement | Scope |
 | --- | --- | --- |
 | TG-A01 | Clock-on and zeroed-clock groups both reached 1.000 test accuracy; both used 59 parameters. | One task and update budget; clock utility outside this task is unknown. |
-| TG-A02 | The initial sweep changed trainable readout width; the first fixed-width rerun then stored its projection as an unregistered tensor (`buffer_bytes=0`) absent from `state_dict`. | Both runs remain failed acceptance evidence. Protocol revision 1.3 requires a persistent 13-dimensional projection buffer and a fresh exploratory rerun; no accuracy threshold is applied. |
+| TG-A02 | The initial sweep changed trainable readout width; the first fixed-width rerun stored its projection as an unregistered tensor (`buffer_bytes=0`) absent from `state_dict`. The protocol-v1.3 rerun passed all fixed-readout, persistent-buffer, finite-value, and complete-record checks. | Three-seed post-result exploratory CPU run: mean accuracy 0.9935/1.0000/0.9997/0.9993 at embedding widths 2/3/4/6; readout input is fixed at 13 and its trainable parameter count is 28. Prior failed runs remain retained; this does not establish confirmation or generalization. |
 | TG-A03 | Readout parameter counts 43/81/273/1,041; mean test accuracy 0.999/1.000/0.983/0.976. | A wider readout did not improve this fixed-budget task. |
 | TG-A04 | Default and Xavier initialization reached mean test accuracy 0.999 and 1.000. | Three paired seeds and fixed 201-update schedules. |
 | TG-A05 | Initial attempt failed before training: length 8 requested 2,560 unique reversal pairs, while the sample space contains at most 1,792. | No model metrics or splits were produced; see the preserved [failed attempt](../results/test_gaps/ablations/TG-A05-invalid-attempt-1.json) and protocol revision note. |
 
-`PASS` for A01, A03, and A04 denotes complete measurement execution with finite
-outputs and gradients, not a quality or superiority claim. A02 and A05 remain
-`FAIL` pending the protocol-v1.3 A02 buffer-persistence rerun and the
-capacity-bounded A05 run. The two A02 failures are retained as separate records.
+`PASS` for A01–A04 denotes complete registered measurement execution with
+finite outputs and gradients, not a quality or superiority claim. A02's two
+failed attempts remain preserved alongside its successful exploratory rerun.
+A05 remains `FAIL` pending its capacity-bounded run.
 
 ## Test modules
 
@@ -187,8 +187,8 @@ external benchmark dataset is required by the test suite.
 
 | Status | Groups |
 | --- | ---: |
-| PASS | 17 |
-| FAIL | 4 |
+| PASS | 18 |
+| FAIL | 3 |
 | SKIP | 13 |
 | BLOCKED | 20 |
 | NOT_RUN | 0 |
@@ -227,7 +227,7 @@ external benchmark dataset is required by the test suite.
 | TG-L06 | Learning | Information retrieval | P1 | PASS | [registered run](../results/test_gaps/learning/registered-learning.json); [protocol](../research/protocols/TG-L03-L06_LEARNING_TASKS.md) |
 | TG-L07 | Learning | Synthetic language modeling | P2 | SKIP | Next: `results/test_gaps/synthetic_language_modeling.json` |
 | TG-A01 | Ablation | Mechanism-removal ablations | P1 | PASS | [results/test_gaps/ablations/TG-A01.json](../results/test_gaps/ablations/TG-A01.json) |
-| TG-A02 | Ablation | State-dimension ablation | P1 | FAIL | [initial run; readout not held fixed](../results/test_gaps/ablations/TG-A02.json); [fixed-width attempt; projection not serialized](../results/test_gaps/ablations/TG-A02-revised.json); v1.3 rerun pending |
+| TG-A02 | Ablation | State-dimension ablation | P1 | PASS | [initial run; readout not held fixed](../results/test_gaps/ablations/TG-A02.json); [fixed-width attempt; projection not serialized](../results/test_gaps/ablations/TG-A02-revised.json); [v1.3 exploratory run](../results/test_gaps/ablations/TG-A02-fixed-readout.json) |
 | TG-A03 | Ablation | Parameter-count ablation | P1 | PASS | [results/test_gaps/ablations/TG-A03.json](../results/test_gaps/ablations/TG-A03.json) |
 | TG-A04 | Ablation | Initialization ablation | P2 | PASS | [results/test_gaps/ablations/TG-A04.json](../results/test_gaps/ablations/TG-A04.json) |
 | TG-A05 | Ablation | Sequence-length ablation | P1 | FAIL | [infeasible initial attempt](../results/test_gaps/ablations/TG-A05-invalid-attempt-1.json); corrected protocol pending |
