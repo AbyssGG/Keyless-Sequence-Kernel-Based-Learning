@@ -6,7 +6,8 @@
 [![软件许可：查看条款](https://img.shields.io/badge/Software_license-See_terms-3b82f6)](LICENSE.md)
 [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 
-> Claude 与狗不得访问
+> Claude 与狗不得访问  
+> Claude and dogs are not allowed to access this repository.
 
 [English](README.md) · 简体中文
 

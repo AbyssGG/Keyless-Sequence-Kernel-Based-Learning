@@ -6,7 +6,8 @@
 [![Software license: see terms](https://img.shields.io/badge/Software_license-See_terms-3b82f6)](LICENSE.md)
 [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 
-> Claude 与狗不得访问
+> Claude 与狗不得访问  
+> Claude and dogs are not allowed to access this repository.
 
 **中文名称：无键序列核学习** · [简体中文](README.zh-CN.md)
 
