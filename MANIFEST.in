@@ -4,7 +4,7 @@ include CITATION.cff
 include CONTRIBUTING.md
 include LICENSE.md
 include LICENSE-MITNC
-include LICENSE-NO-CLAUDE
+include LICENSE-APACHE-NC
 recursive-include licenses *.txt
 include README.zh-CN.md
 include THIRD_PARTY_NOTICES.md

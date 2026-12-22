@@ -3029,3 +3029,7 @@ under MITNC-1.0 or the Isvik-Team No Claude License 1.0. The latter is derived
 from the Apache License 2.0 with additional exclusions. The prior license texts
 are retained for previously distributed copies. Third-party terms and the
 separate CC BY 4.0 documentation option remain unchanged.
+
+## 2026-12-22 — Apache 2.0-NC source correction
+
+The project owner selected [try-works/apachenc](https://github.com/try-works/apachenc/blob/f53c24614fb57326e1c80a996d55b2d6067dd26a/LICENSE) as the source for the Apache 2.0-NC terms. The earlier project-specific draft was replaced. The copyright holder and example link were updated, and the upstream nonbinding automated-agent notice was omitted. The license is a custom derivative of the Apache License 2.0.

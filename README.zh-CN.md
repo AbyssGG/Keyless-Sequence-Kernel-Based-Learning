@@ -4,6 +4,7 @@
 [![ONNX deferred](https://img.shields.io/badge/ONNX-deferred-9CA3AF)](docs/TEST_DATA_INDEX.md) [![CUDA tested on one GPU](https://img.shields.io/badge/CUDA-tested%20on%201%20GPU-76B900)](docs/TEST_DATA_INDEX.md) [![Intel XPU limited verification](https://img.shields.io/badge/Intel_XPU-limited%20verification-0071C5)](docs/TEST_DATA_INDEX.md)
 [![文档许可：CC BY 4.0](https://img.shields.io/badge/Docs-CC_BY_4.0-efbf00)](docs/LICENSE.md)
 [![软件许可：查看条款](https://img.shields.io/badge/Software_license-See_terms-3b82f6)](LICENSE.md)
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 
 [English](README.md) · 简体中文
 
@@ -105,7 +106,7 @@ HIP 设备枚举、显存分配、拷贝和 memset 测试通过；这不代表 R
 ## 许可证与引用
 
 除非文件另有说明，第一方软件采用 [MITNC-1.0](LICENSE-MITNC) 或
-[Isvik-Team No Claude License 1.0](LICENSE-NO-CLAUDE)。两份许可均排除
+[Apache 2.0-NC](LICENSE-APACHE-NC)。两份许可均排除
 Anthropic 及条款定义的相关主体。第一方文档还提供 CC BY 4.0，范围见
 [文档许可](docs/LICENSE.md)。详见[许可说明](LICENSE.md)和
 [第三方说明](THIRD_PARTY_NOTICES.md)。此前发布的副本仍适用发布时的条款。

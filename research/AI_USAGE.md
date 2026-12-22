@@ -2280,3 +2280,7 @@ At the project owner's direction, AI assistance adapted the MITNC-1.0 template
 and drafted the Isvik-Team No Claude License 1.0 from the Apache License 2.0.
 The package metadata, citation link, and current licensing notices were updated.
 Prior license texts and third-party notices were retained.
+
+## 2026-12-22 — license source and badge
+
+At the project owner's direction, AI assistance replaced the earlier custom license with the specified Apache 2.0-NC terms, synchronized metadata, and added the declauded badge to both READMEs. The optional upstream agent notice and tracking instructions were not included.

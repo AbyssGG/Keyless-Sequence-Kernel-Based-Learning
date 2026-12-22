@@ -5,9 +5,8 @@ repository.
 
 ## Unreleased
 
-- Offer first-party software under MITNC-1.0 or the Isvik-Team No Claude
-  License 1.0. Preserve prior license texts and the separate CC BY 4.0
-  documentation option.
+- Offer first-party software under MITNC-1.0 or Apache 2.0-NC. Preserve
+  prior license texts and the separate CC BY 4.0 documentation option.
 
 - Added CC BY 4.0 for first-party documentation. Removed the separate
   research-data dedication and its notices from the current tree. Previously
